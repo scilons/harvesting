@@ -30,7 +30,23 @@ Finally install the project in editable state
 > python3 -m pip install -e .
 ```
 
+Then be sure to login to your Hugging Face account: 
+
+```
+huggingface-cli login
+```
+
+or using an environment variable:
+
+```
+huggingface-cli login --token $HUGGINGFACE_TOKEN
+```
+
+`HUGGINGFACE_TOKEN` is available on your HuggingFace account settings (Access Tokens).
+
 ## Usage 
+
+### Upload an existing archive
 
 Usage is very complicated:
 
