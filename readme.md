@@ -30,35 +30,51 @@ Finally install the project in editable state
 > python3 -m pip install -e .
 ```
 
-Then be sure to login to your Hugging Face account: 
+## Authenticate
 
-```
+Three options: login to your HuggingFace account with command line or add your secret token in the config file or add the secret token as environment variable. 
+
+`HUGGINGFACE_TOKEN` is available on your HuggingFace account settings (Access Tokens).
+
+### Login with command line
+
+Assuming `huggingface-cli` is installed, login to your HuggingFace account
+
+```console
 huggingface-cli login
 ```
 
-or using an environment variable:
+### Config file
 
-```
-huggingface-cli login --token $HUGGINGFACE_TOKEN
+Enter your HuggingFace repo token in the config file `config.yaml`:
+
+```yaml
+token: ~
 ```
 
-`HUGGINGFACE_TOKEN` is available on your HuggingFace account settings (Access Tokens).
+### Environment variable
+
+```console
+export HUGGINGFACE_TOKEN="HERE_THE_SECRET_TOKEN_FROM_HF"
+echo $HUGGINGFACE_TOKEN
+```
 
 ## Usage 
 
 ### Upload an existing archive
 
-Usage is very complicated:
-
 ```
-usage: upload.py [-h] [--input INPUT]
+usage: upload.py [-h] [--input INPUT] [--repo-id REPO_ID] [--config CONFIG]
 
 Upload archive(s) on HuggingFace Dataset Hub
 
 optional arguments:
-  -h, --help     show this help message and exit
-  --input INPUT  path to either one archive file or a directory of archive files (will be all
-                 updloaded recursively)
+  -h, --help         show this help message and exit
+  --input INPUT      path to either one archive file or a directory of archive files (will be
+                     all updloaded recursively)
+  --repo-id REPO_ID  path to either one archive file or a directory of archive files (will be
+                     all updloaded recursively)
+  --config CONFIG    configuration file to be used
 ```
 
 Upload an archive file: 
@@ -67,12 +83,11 @@ Upload an archive file:
 python3 -m harvesting.upload --input ~/huggingface/test_dataset/sandbox2.tar.gz
 ```
 
-Upload the archive files recursively in a repository:
+Upload the archive files recursively in a repository and specify a config file containing the HuggingFace access token:
 
 ```console
-python3 -m harvesting.upload --input ~/huggingface/test_dataset
+python3 -m harvesting.upload --input ~/huggingface/test_dataset --config myconfig.yaml
 ```
 
 All the files with extensions `.gz`, `.tar`, `.zip` and `.bz2` are considered as archives.
-
 
