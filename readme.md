@@ -63,10 +63,10 @@ echo $HUGGINGFACE_TOKEN
 
 ### Create archives 
 
-The following script createx archives with different types of full text resource files, given a large hierarchy of full text resources
-following the description in <https://github.com/scilons/documentation/blob/main/references/resource_file_organisation.md>. Basically resources files are distributed by UUID, with a catalogue to describe every UUID, to manage typically hundred millions of files. 
+The following script creates archives corresponding to different types of full text resource files, from a large hierarchy of full text resources
+following the description in <https://github.com/scilons/documentation/blob/main/references/resource_file_organisation.md>. Resources files are distributed by their UUID, with a catalogue to describe every UUID, to manage typically hundred millions of files. 
 
-The types of resource such as PDF, TEI XML, JATS XML, JSON metadata, images assets, thumbnails, etc. will be associated to different archive, with same UUID prefix path as documented. 
+The types of resource such as PDF, TEI XML, JATS XML, JSON metadata, images assets, thumbnails, etc. will be associated to different archive, with same common UUID prefix path in the different archives as documented. 
 
 ```
 usage: create_archives.py [-h] [--input INPUT] [--output OUTPUT] [--config CONFIG]
@@ -121,6 +121,4 @@ python3 -m harvesting.upload --input ~/huggingface/test_dataset --config myconfi
 ```
 
 All the files with extensions `.gz`, `.tar`, `.zip` and `.bz2` are considered as archives.
-
-
 
