@@ -61,7 +61,38 @@ echo $HUGGINGFACE_TOKEN
 
 ## Usage 
 
-### Upload an existing archive
+### Create archives 
+
+The following script createx archives with different types of full text resource files, given a large hierarchy of full text resources
+following the description in <https://github.com/scilons/documentation/blob/main/references/resource_file_organisation.md>. Basically resources files are distributed by UUID, with a catalogue to describe every UUID, to manage typically hundred millions of files. 
+
+The types of resource such as PDF, TEI XML, JATS XML, JSON metadata, images assets, thumbnails, etc. will be associated to different archive, with same UUID prefix path as documented. 
+
+```
+usage: create_archives.py [-h] [--input INPUT] [--output OUTPUT] [--config CONFIG]
+
+Create archives of full text resources by file types
+
+optional arguments:
+  -h, --help       show this help message and exit
+  --input INPUT    path to the repository of full text resources using UUID distribution and
+                   directory structure
+  --output OUTPUT  path where to write the archives
+  --config CONFIG  configuration file to be used, optional
+```
+
+Create archives from a full text resource data path: 
+
+```
+python3 -m harvesting.create_archives --input ~/article_dataset_builder/data --output ~/tmp/test_tar
+...
+ls ~/tmp/test_tar
+jats.tar.gz  metadata.tar.gz  pdf.tar.gz  tei.tar.gz
+```
+
+Note: Archive files are overwritten ! Be sure to write the archives in a proper location and move/upload them before reusing the output path. Be sure  process are not writing archives concurrently.
+
+### Upload existing archives
 
 ```
 usage: upload.py [-h] [--input INPUT] [--repo-id REPO_ID] [--config CONFIG]
@@ -90,4 +121,6 @@ python3 -m harvesting.upload --input ~/huggingface/test_dataset --config myconfi
 ```
 
 All the files with extensions `.gz`, `.tar`, `.zip` and `.bz2` are considered as archives.
+
+
 

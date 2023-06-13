@@ -65,10 +65,8 @@ def create_archives(input_raw, output=None, config=None):
 
 def make_tarfile(archive_file_path, source_file_paths, base_path):
     output_filename = archive_file_path
-    print(output_filename)
     with tarfile.open(output_filename, "w:gz") as tar:
         for file_path in source_file_paths:
-            print(file_path)
             tar.add(os.path.join(base_path,file_path), arcname=file_path)
 
 if __name__ == "__main__":
