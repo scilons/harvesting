@@ -15,13 +15,20 @@ def upload_dir(dir_path, config=None):
             if filename.endswith(".gz") or filename.endswith(".tar") or filename.endswith(".zip") or filename.endswith(".bz2"):
                 nb_archives += 1
                 the_file = os.path.join(root,filename)
-                try:
-                    upload_file(the_file, config=config)
-                except Exception as e:
-                    print("Failed to load file", the_file, str(e))
-                    print("Continue uploading...")
+                attempt = 0
+                while attempt < 10:
+                    try:
+                        upload_file(the_file, config=config)
+                        attempt = 10
+                    except Exception as e:
+                        attempt += 1
+                        print("Failed to load file", the_file, str(e))
+                        if attempt < 10:
+                            print("New attempt...")
+                            time.sleep(20)
+                        else:
+                            print("10 failed attempts, move to the next archive...")
     return nb_archives
-
 
 def upload_file(file_path, config=None):
     # note POSIX only below
