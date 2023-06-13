@@ -83,9 +83,6 @@ if __name__ == "__main__":
     the_config = None
     if config_path and os.path.exists(config_path) and os.path.isfile(config_path):
         the_config = _load_config(config_path)
-    else:
-        print("something wrong with the config file path:", config_path)
-        exit(-1)
 
     start_time = time.time()
     nb_file_uploaded = 0
@@ -100,7 +97,7 @@ if __name__ == "__main__":
             nb_file_uploaded = 1
         except Exception as e:
             print("Failed to load file", input_raw, str(e))
-            sys.exit(0)
+            sys.exit(1)
     else:
         nb_file_uploaded = upload_dir(input_raw, config=the_config)
 
