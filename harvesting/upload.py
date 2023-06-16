@@ -8,7 +8,7 @@ import yaml
 from pathlib import Path
 from huggingface_hub import HfApi
 
-def upload_dir(dir_path, config=None):
+def upload_dir(dir_path, repo_id=None, config=None):
     nb_archives = 0
     for root, directories, filenames in os.walk(dir_path):
         for filename in filenames: 
@@ -18,7 +18,7 @@ def upload_dir(dir_path, config=None):
                 attempt = 0
                 while attempt < 10:
                     try:
-                        upload_file(the_file, config=config)
+                        upload_file(the_file, repo_id=repo_id, config=config)
                         attempt = 10
                     except Exception as e:
                         attempt += 1
@@ -30,15 +30,19 @@ def upload_dir(dir_path, config=None):
                             print("10 failed attempts, move to the next archive...")
     return nb_archives
 
-def upload_file(file_path, config=None):
+def upload_file(file_path, repo_id=None, config=None):
     # note POSIX only below
     file_name = os.path.basename(file_path)
     token = _get_token(config)
-    repo_id = "scilons/test_dataset"
-    if config != None:
+    
+    if config != None && repo_id == None:
         if "repo_id" in config:
             if config["repo_id"] != None and len(config["repo_id"]) > 1:
                 repo_id = config["repo_id"]
+
+    if repo_id == None:
+        repo_id = "scilons/test_dataset"
+
     api = HfApi()
     if token == None:
         api.upload_file(
@@ -86,6 +90,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     input_raw = args.input
     config_path = args.config
+    repo_id = None
+    repo_id = args.repo_id
+    if repo_id != None and len(repo_id) < 2:
+        repo_id = None
 
     the_config = None
     if config_path and os.path.exists(config_path) and os.path.isfile(config_path):
@@ -100,13 +108,13 @@ if __name__ == "__main__":
         print("invalid path:", input_raw)
     elif os.path.isfile(input_raw):
         try:
-            upload_file(input_raw, config=the_config)
+            upload_file(input_raw, repo_id=repo_id, config=the_config)
             nb_file_uploaded = 1
         except Exception as e:
-            print("Failed to load file", input_raw, str(e))
+            print("Failed to load file", repo_id=input_raw, str(e))
             sys.exit(1)
     else:
-        nb_file_uploaded = upload_dir(input_raw, config=the_config)
+        nb_file_uploaded = upload_dir(input_raw, repo_id, config=the_config)
 
     runtime = round(time.time() - start_time, 3)
     print("%s file uploaded in %s seconds " % (nb_file_uploaded, runtime))
