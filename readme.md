@@ -120,5 +120,5 @@ Upload the archive files recursively in a repository and specify a config file c
 python3 -m harvesting.upload --input ~/huggingface/test_dataset --config myconfig.yaml
 ```
 
-All the files with extensions `.gz`, `.tar`, `.zip` and `.bz2` are considered as archives.
+All the files with extensions `.tar.gz`, `.zip` and `.bz2` are considered as archives.
 

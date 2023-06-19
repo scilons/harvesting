@@ -8,26 +8,29 @@ import yaml
 from pathlib import Path
 from huggingface_hub import HfApi
 
+MAX_ATTEMPTS = 20
+SLEEP_TIME_SECONDS = 30
+
 def upload_dir(dir_path, repo_id=None, config=None):
     nb_archives = 0
     for root, directories, filenames in os.walk(dir_path):
         for filename in filenames: 
-            if filename.endswith(".gz") or filename.endswith(".tar") or filename.endswith(".zip") or filename.endswith(".bz2"):
+            if filename.endswith(".tar.gz") or filename.endswith(".zip") or filename.endswith(".bz2"):
                 nb_archives += 1
                 the_file = os.path.join(root,filename)
                 attempt = 0
-                while attempt < 10:
+                while attempt < MAX_ATTEMPTS:
                     try:
                         upload_file(the_file, repo_id=repo_id, config=config)
-                        attempt = 10
+                        attempt = MAX_ATTEMPTS
                     except Exception as e:
                         attempt += 1
                         print("Failed to load file", the_file, str(e))
-                        if attempt < 10:
+                        if attempt < MAX_ATTEMPTS:
                             print("New attempt...")
-                            time.sleep(20)
+                            time.sleep(SLEEP_TIME_SECONDS)
                         else:
-                            print("10 failed attempts, move to the next archive...")
+                            print(str(MAX_ATTEMPTS), "failed attempts, move to the next archive...")
     return nb_archives
 
 def upload_file(file_path, repo_id=None, config=None):
