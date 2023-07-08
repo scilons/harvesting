@@ -30,17 +30,19 @@ def create_archives(input_raw, output=None, config=None):
             if len(subroot.split("/")) <= 2:
                 continue
 
-            if root.endswith("latex"):
+            if root.endswith("latex") or filename.endswith(".zip"):
                 # LaTeX sources (arXiv)
                 all_lists["latex_sources"].append(os.path.join(subroot,filename))
+                
             elif root.endswith("_assets"):
                 # embedded bitmap and SVG from Grobid
                 all_lists["img_assets"].append(os.path.join(subroot,filename))
+
             elif filename.endswith(".pdf") or filename.endswith(".PDF"):
                 all_lists["pdf"].append(os.path.join(subroot,filename))
 
             elif filename.endswith(".tei.xml"):
-                # structured fulltext produced either by Grobid or Pub2TEI
+                # structured fulltext produced either by Grobid or Pub2TEI or latexml
                 all_lists["tei"].append(os.path.join(subroot,filename))
 
             elif filename.endswith(".jats.xml") or filename.endswith(".nxml"):

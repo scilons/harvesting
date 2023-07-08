@@ -1,5 +1,13 @@
 Collection of scientific data harvester for the SciLonS project.
 
+## Standard harvesters 
+
+* [biblio_glutton_harvester](https://github.com/kermitt2/biblio_glutton_harvester): a large scale Harvester for the full Unpaywall collection, supporting S3 and Swift cloud storage, robust and full of tricks. It is the main harvester used for full texts. 
+
+* [arxiv_harvester](https://github.com/kermitt2/arxiv_harvester): for creating a mirror of all arXiv resources in a cloud storage, with consistent naming to access any individual files.
+
+The following are extra scripts developed for managing/storing full texts in the SciLonS project.
+
 ## Requirements
 
 This has been tested with Python 3.8-3.9. 
