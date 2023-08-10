@@ -12,18 +12,12 @@ import os
 import xml
 from collections import OrderedDict
 from xml.sax import make_parser
-import argparse
-import json
-import ntpath
-import os
-import xml
-from collections import OrderedDict
 from xml.sax import make_parser
 
 
 class TEIContentHandler(xml.sax.ContentHandler):
-    """ 
-    TEI XML SAX handler for reading sections/paragraph with mixed content within xml text tags  
+    """
+    TEI XML SAX handler for reading sections/paragraph with mixed content within xml text tags
     """
 
     # local paragraph
@@ -64,7 +58,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif self.accumulated != '':
             if self.section is None:
                 self.section = ''
-            self.section += self.accumulated 
+            self.section += self.accumulated
             self.currentOffset += len(self.accumulated)
 
         if name == 'TEI' or name == 'tei':
@@ -112,7 +106,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.formula_spans = None
             self.list_spans = None
             self.currentOffset = 0
-        elif name == "note": 
+        elif name == "note":
             # footnotes will be considered as paragraphs, others are not relevant (in header or reference section)
             self.is_footnote = False
             if attrs.getLength() != 0:
@@ -129,7 +123,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 if "type" in attrs:
                     self.current_reference = OrderedDict()
                     self.current_reference["type"] = attrs.getValue("type")
-                    #if "target" in attrs:
+                    # if "target" in attrs:
                     #    if attrs.getValue("target") is not None:
                     #        self.current_reference["ref_id"] = attrs.getValue("target").replace("#", "")
                     self.current_reference["start"] = self.currentOffset
@@ -141,7 +135,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.paragraph = '\n'
             else:
                 self.paragraph += '\n'
-            self.currentOffset += 1    
+            self.currentOffset += 1
         elif name == 'item' or name == 'label':
             self.current_item_list = OrderedDict()
             self.current_item_list["start"] = self.currentOffset
@@ -163,7 +157,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.section += self.accumulated
             local_paragraph = OrderedDict()
             local_paragraph['text'] = self.section
-            
+
             if self.ref_spans is not None and len(self.ref_spans) > 0:
                 local_paragraph['ref_spans'] = self.ref_spans
 
@@ -289,7 +283,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.formula_spans.append(self.current_formula)
             self.current_formula = None
 
-            # at this point, if the formula appears outside a paragraph (GROBID TEI schema), we consider it as a 
+            # at this point, if the formula appears outside a paragraph (GROBID TEI schema), we consider it as a
             # paragraph in the JSON output
             if self.paragraph == None:
                 self.paragraph = self.accumulated
@@ -309,7 +303,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             else:
                 self.paragraph += self.accumulated
         elif name == 'mi' or name == 'mo' or name == "mn" or name == '<mrow>':
-            # these are the mathml only, chemical formulas are external files not considered here 
+            # these are the mathml only, chemical formulas are external files not considered here
             if self.paragraph == None:
                 self.paragraph = ''
             self.paragraph += self.accumulated
@@ -335,9 +329,11 @@ class TEIContentHandler(xml.sax.ContentHandler):
     def clear(self):  # clear the accumulator for re-use
         self.accumulated = ""
 
+
 def _is_not_empty(string):
     string = string.strip(' \n\r\t')
     return (len(string) != 0)
+
 
 def convert_tei_string(stringXml):
     # as we have XML mixed content, we need a real XML parser...
@@ -349,7 +345,7 @@ def convert_tei_string(stringXml):
     return json.dumps(document, indent=4)
 
 
-def convert_tei_file(tei_file, output_path=None):
+def convert_tei_file(tei_file) -> OrderedDict:
     # as we have XML mixed content, we need a real XML parser...
     parser = make_parser()
     handler = TEIContentHandler()
@@ -360,13 +356,7 @@ def convert_tei_file(tei_file, output_path=None):
 
     add_paragraph_ids(document)
 
-    if output_path is None:
-        output_file = tei_file.replace(".tei.xml", ".json")
-    else:
-        output_file = os.path.join(output_path, ntpath.basename(tei_file).replace(".tei.xml", ".json"))
-    print(output_file)
-    with open(output_file, 'w') as outfile:
-        json.dump(document, outfile, indent=4)
+    return document
 
 
 def add_paragraph_ids(document):
@@ -383,13 +373,31 @@ def add_paragraph_ids(document):
     return document
 
 
+def get_output_filename(input_file, output_path):
+    if output_path is None:
+        output_file = tei_file.replace(".tei.xml", ".json")
+    else:
+        output_file = os.path.join(output_path, ntpath.basename(input_file).replace(".tei.xml", ".json"))
+    print(output_file)
+
+    return output_file
+
+
 def convert_batch_tei_files(path_to_tei_files, output_path=None):
-    for file in os.listdir(path_to_tei_files):
-        if file.endswith(".xml"):
+    for root, directories, filenames in os.walk(path_to_tei_files):
+        for filename in filenames:
+            if not filename.endswith(".xml"):
+                continue
+
+            input_file_path = os.path.join(path_to_tei_files, filename)
             if output_path is None:
-                convert_tei_file(os.path.join(path_to_tei_files, file), path_to_tei_files)
+                json_content = convert_tei_file(input_file_path)
             else:
-                convert_tei_file(os.path.join(path_to_tei_files, file), output_path)
+                json_content = convert_tei_file(input_file_path)
+
+            output_file = get_output_filename(input_file_path, output_path)
+            with open(output_file, 'w') as outfile:
+                json.dump(json_content, outfile, indent=4)
 
 
 if __name__ == "__main__":
@@ -412,7 +420,10 @@ if __name__ == "__main__":
             print("the path to the TEI XML file is not valid: ", tei_file)
             exit(-1)
         else:
-            convert_tei_file(tei_file, output_path)
+            json_content = convert_tei_file(tei_file)
+            output_file = get_output_filename(tei_file, output_path)
+            with open(output_file, 'w') as outfile:
+                json.dump(json_content, outfile, indent=4)
             exit(1)
     elif tei_corpus_path is not None:
         if not os.path.isdir(tei_corpus_path):
