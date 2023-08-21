@@ -106,6 +106,8 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.formula_spans = None
             self.list_spans = None
             self.currentOffset = 0
+        elif name == 's':
+            pass
         elif name == "note":
             # footnotes will be considered as paragraphs, others are not relevant (in header or reference section)
             self.is_footnote = False
@@ -235,6 +237,14 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.formula_spans = None
             self.list_spans = None
 
+        elif name == 's':
+            if self.paragraph is None:
+                self.paragraph = ''
+            if len(self.paragraph) > 0:
+                if self.paragraph.endswith(" "):
+                    self.paragraph += self.accumulated
+                else:
+                    self.paragraph += " " + self.accumulated
         elif name == "abstract":
             self.abstract = False
         elif name == 'ref':
