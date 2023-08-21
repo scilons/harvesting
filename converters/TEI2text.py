@@ -1,6 +1,6 @@
 """
-    Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID, Pub2TEI and LaTeXML into
-    simple serialized text.
+    Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID, 
+    Pub2TEI and LaTeXML into simple serialized text.
 
     Derived from the TEI to JSON transformation originally here:
     https://github.com/howisonlab/softcite-dataset/blob/master/code/corpus/TEI2LossyJSON.py
@@ -62,7 +62,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.is_inline_formula = False
             self.formula_string = None
             if attrs.getLength() != 0:
-                if "rend" in attrs and attrs.getValue("rend") == 'inline':
+                if "rend" in attrs and attrs.getValue("rend") == "inline":
                     # this is inline formula
                     self.document.write(self.accumulated.getvalue())
                     self.is_inline_formula = True
@@ -313,7 +313,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None):
                 output_file = os.path.join(output_path_file, filename.replace(".tei.xml", ".txt"))
                 print("Output:", output_file)
                 with open(output_file, 'w') as outfile:
-                    outfile.write("\n".join(txt_content))
+                    outfile.write(txt_content)
             elif filename.endswith(".zip"):
                 if output_path is None:
                     print("When working with zip files, it's mandatory to supply an output directory with --output")
@@ -329,7 +329,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None):
                             output_file = get_output_file_zip(tei_file_in_zip, input_file_path, output_path)
                             print("Output:", output_file)
                             with open(output_file, 'w') as outfile:
-                                outfile.write("\n".join(txt_content))
+                                outfile.write(txt_content)
 
 
 def get_output_file_zip(filename_in_zip, input_zip_file, output_path):
@@ -368,7 +368,7 @@ if __name__ == "__main__":
                 output_file = get_output_filename(tei_file, output_path)
                 print("Output:", output_file)
                 with open(output_file, 'w') as outfile:
-                    outfile.write("\n".join(txt_content))
+                    outfile.write(txt_content)
             elif tei_file.endswith("zip") or zipfile.is_zipfile(tei_file):
                 if output_path is None:
                     print("When working with zip files, it's mandatory to supply an output directory with --output")
@@ -384,7 +384,7 @@ if __name__ == "__main__":
                             output_file = get_output_file_zip(tei_file_in_zip, tei_file, output_path)
                             print("Output:", output_file)
                             with open(output_file, 'w') as outfile:
-                                outfile.write("\n".join(txt_content))
+                                outfile.write(txt_content)
 
             exit(1)
     elif tei_corpus_path is not None:
