@@ -1,5 +1,5 @@
 """
-    Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID and Pub2TEI into 
+    Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID into 
     something similar to CORD-19 degraded JSON format (let's call it a working format)
 
     Original version: https://github.com/howisonlab/softcite-dataset/blob/master/code/corpus/TEI2LossyJSON.py
