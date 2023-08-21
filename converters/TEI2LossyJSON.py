@@ -46,7 +46,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
     def startElement(self, name, attrs):
         if self.accumulated != '' and not self.in_head_section:
-            if self.paragraph == None:
+            if self.paragraph is None:
                 self.paragraph = ''
             self.paragraph += self.accumulated
             self.currentOffset += len(self.accumulated)
@@ -131,7 +131,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.document["body_text"] = []
         elif name == 'list':
             self.list_spans = []
-            if self.paragraph == None:
+            if self.paragraph is None:
                 self.paragraph = '\n'
             else:
                 self.paragraph += '\n'
@@ -142,7 +142,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.current_item_list["type"] = name
         elif name == 'formula':
             self.current_formula = OrderedDict()
-            if self.paragraph == None:
+            if self.paragraph is None:
                 self.currentOffset = 0
             self.current_formula["start"] = self.currentOffset
         else:
@@ -188,7 +188,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 else:
                     self.section += self.accumulated
             else:
-                if self.paragraph == None:
+                if self.paragraph is None:
                     self.paragraph = ''
                 self.paragraph += self.accumulated
             if self.current_reference is not None:
@@ -198,7 +198,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                     self.current_reference['text'] = self.accumulated
         elif name == "p" or name == 'figDesc' or (name == 'note' and self.is_footnote):
             # end of paragraph
-            if self.paragraph == None:
+            if self.paragraph is None:
                 self.paragraph = ''
             self.paragraph += self.accumulated
 
@@ -244,7 +244,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 else:
                     self.section += self.accumulated
             else:
-                if self.paragraph == None:
+                if self.paragraph is None:
                     self.paragraph = ''
                 self.paragraph += self.accumulated
 
@@ -266,12 +266,12 @@ class TEIContentHandler(xml.sax.ContentHandler):
                     self.list_spans.append(self.current_item_list)
             self.current_item_list = None
             if name == 'item':
-                if self.paragraph == None:
+                if self.paragraph is None:
                     self.paragraph = '\n'
                 else:
                     self.paragraph += '\n'
             elif name == 'label':
-                if self.paragraph == None:
+                if self.paragraph is None:
                     self.paragraph = ' '
                 else:
                     self.paragraph += ' '
@@ -285,7 +285,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
             # at this point, if the formula appears outside a paragraph (GROBID TEI schema), we consider it as a
             # paragraph in the JSON output
-            if self.paragraph == None:
+            if self.paragraph is None:
                 self.paragraph = self.accumulated
                 local_paragraph = OrderedDict()
                 if self.section is not None:
@@ -304,7 +304,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.paragraph += self.accumulated
         elif name == 'mi' or name == 'mo' or name == "mn" or name == '<mrow>':
             # these are the mathml only, chemical formulas are external files not considered here
-            if self.paragraph == None:
+            if self.paragraph is None:
                 self.paragraph = ''
             self.paragraph += self.accumulated
         else:
