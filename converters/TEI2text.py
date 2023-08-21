@@ -13,6 +13,7 @@ import zipfile
 from pathlib import Path
 import xml
 from xml.sax import make_parser
+import re
 
 try:
     import StringIO
@@ -23,10 +24,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
     """
     TEI XML SAX handler for reading sections/paragraph with mixed content within xml text tags
     """
+    LATEXML_FAILURE_MSG = "An error in the conversion from LaTeX to XML has occurred here."
 
-    inline_elements = ["ref", "hi", "label", "rs"]
-
-    latexml_failure_msg = "An error in the conversion from LaTeX to XML has occurred here."
+    inline_elements = ["ref", "hi", "label", "rs"]    
 
     # working variables
     accumulated = None
@@ -40,6 +40,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
     has_s_element = False
     is_inline_formula = False
     in_formula = False
+    is_first_term = True
 
     # if no raw reference string is available, we create one from the parsed reference
     reference_string = None
@@ -67,10 +68,12 @@ class TEIContentHandler(xml.sax.ContentHandler):
                     self.document.write(self.accumulated.getvalue())
                     self.is_inline_formula = True
 
+        # we serialize latex equation currently
         if name == "m:math":
             if "alttext" in attrs:
                 self.formula_string = "$" + attrs.getValue("alttext") + "$"
 
+        # reset read text in XML
         self.clear()
 
         if name == 'TEI' or name == 'tei':
@@ -88,6 +91,8 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.has_s_element = False
             self.in_references = False
             self.is_inline_formula = False
+            self.in_formula = False
+            self.is_first_term = True
 
         elif name == "teiHeader":
             self.in_header = True
@@ -106,50 +111,63 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.has_s_element = True
 
         elif name == "note":
-            # footnotes will be considered as paragraphs, others are not relevant (in header or reference section)
+            # footnotes will be considered as paragraphs, other notes are not relevant (in header or recurring head notes)
             self.is_footnote = False
             if attrs.getLength() != 0:
-                if "place" in attrs and attrs.getValue("place") == 'foot':
+                if "place" in attrs and attrs.getValue("place") == "foot":
                     # this is a foot note that can usually be serialized
                     self.is_footnote = True
-                if "type" in attrs and (attrs.getValue("type") == 'raw_affiliation' or attrs.getValue("type") == 'raw_reference'):
+                if "type" in attrs and (attrs.getValue("type") == "raw_affiliation" or attrs.getValue("type") == "raw_reference"):
                     # this is note element for the raw text content of affiliation or references
                     self.is_raw = True
 
         elif name == "keywords":
             self.document.write("Keywords: ")
+            self.is_first_term = True
 
         elif name == "listBibl":
             self.in_references = True
             self.document.write("References")
             self.document.write(os.linesep)
+            self.document.write(os.linesep)
 
         elif name == "biblStruct" and self.in_references:
             self.reference_string = ""
 
+        elif name == "title" and self.in_sourceDesc:
+            if attrs.getLength() != 0:
+                if "level" in attrs and attrs.getValue("level") == "j":
+                    if "type" in attrs and attrs.getValue("type") == "abbrev":
+                        self.document.write("Journal abbrev.: ")
+                    else:
+                        self.document.write("Journal: ")
+
     def endElement(self, name):
         if name == "head":
-            self.document.write(self.accumulated.getvalue())
-            self.document.write(os.linesep)
-            self.document.write(os.linesep)
+            local_header = self.accumulated.getvalue()
+            # avoid double reference section header via Pub2TEI
+            if local_header.lower() != "references":
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(os.linesep)
+                self.document.write(os.linesep)
             self.in_head_section = False
 
-        elif name == 'div':
+        elif name == "div":
             self.document.write(os.linesep)
 
-        elif name == 'title' and self.in_sourceDesc:
+        elif name == "title" and self.in_sourceDesc:
             self.document.write(self.accumulated.getvalue())
             self.document.write(os.linesep)
             self.document.write(os.linesep)
 
-        elif name == 'title' and self.in_references:
+        elif name == "title" and self.in_references:
             self.reference_string += self.accumulated.getvalue() + ". "
 
-        elif name == 'author' and self.in_sourceDesc:
+        elif name == "author" and self.in_sourceDesc:
             self.document.write(self.accumulated.getvalue())
             self.document.write(os.linesep)
 
-        elif name == 'note':
+        elif name == "note":
             if self.is_footnote or self.is_raw:
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(os.linesep)
@@ -159,6 +177,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.is_raw = False
 
         elif name == "hi":
+            self.document.write(self.accumulated.getvalue())
+
+        elif name == "rs":
             self.document.write(self.accumulated.getvalue())
 
         elif name == "p" or name == 'figDesc' or (name == 'note' and self.is_footnote):
@@ -174,7 +195,8 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
         elif name == "s":
             self.document.write(self.accumulated.getvalue())
-            self.document.write(os.linesep)
+            #self.document.write(os.linesep)
+            self.document.write(" ")
 
         elif name == "abstract":
             self.in_abstract = False
@@ -215,7 +237,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.document.write(os.linesep)
 
         elif name == "term":
-            self.document.write(", ")
+            if not self.is_first_term:
+                self.document.write(", ")
+            else:
+                self.is_first_term = False
             self.document.write(self.accumulated.getvalue())
 
         elif name == "forename" and self.in_sourceDesc:
@@ -225,6 +250,15 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "surname" and self.in_sourceDesc:
             self.document.write(self.accumulated.getvalue())
             self.document.write(" ")
+
+        elif name == "roleName" and self.in_sourceDesc:
+            self.document.write(self.accumulated.getvalue())
+            self.document.write(" ")
+
+        elif name == "email" and self.in_sourceDesc:
+            self.document.write("email: ")
+            self.document.write(self.accumulated.getvalue())
+            self.document.write(os.linesep)
 
         elif name == "persName" and self.in_sourceDesc:
             self.document.write(os.linesep)
@@ -244,7 +278,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
     def characters(self, content):
         content = content.replace("\n", " ")
-        content = content.replace(r"( )+", " ")
+        # replace non-breakable space by normal space
+        content = content.replace("\xa0", " ")
+        content = content.replace(self.LATEXML_FAILURE_MSG, " ")
+        content = re.sub("( )+", " ", content)
         self.accumulated.write(content)
 
     def getDocument(self):

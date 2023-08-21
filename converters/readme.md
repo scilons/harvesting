@@ -2,16 +2,14 @@
 
 ## TEI2text
 
-_Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID and Pub2TEI into
-plain text._
+_Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID, Pub2TEI and LaTeXML into plain text._
 
-**This script supports reading from Zip files without decompressing either the zip files are specified with `--tei-file` or if they are loacted under `--tei-corpus` specified directory path**
+**This script supports reading from Zip files without decompressing either the zip files are specified with `--tei-file` or if they are located under `--tei-corpus` specified directory path**
 
 Notes: 
 1. references callout are kept in text
 2. sentences if present, are concatenated in paragraphs (one space is added between sentences, when not present)
 3. The `--output` is mandatory when processing zip files
-
 
 ```bash
 usage: TEI2text.py [-h] [--tei-file TEI_FILE] [--tei-corpus TEI_CORPUS] [--output OUTPUT]
@@ -25,40 +23,6 @@ options:
                         path to a directory containing XML or ZIP files.
   --output OUTPUT       path to an output directory where to write the converted TEI XML file, default is the same directory as the input file
 ```
-
-## TEI2LossyJSON
-
-_Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID and Pub2TEI into
-something similar to CORD-19 degraded JSON format (let's call it a working format)_
-
-```bash
-usage: TEI2LossyJSON.py [-h] [--tei-file TEI_FILE] [--tei-corpus TEI_CORPUS]
-                        [--output OUTPUT]
-
-Convert a TEI XML file into CORD-19-style JSON format
-
-optional arguments:
-  -h, --help            show this help message and exit
-  --tei-file TEI_FILE   path to a TEI XML file to convert
-  --tei-corpus TEI_CORPUS
-                        path to a directory of TEI XML files to convert
-  --output OUTPUT       path to an output directory where to write the
-                        converted TEI XML file, default is the same directory
-                        as the input file
-
-```
-
-Example: 
-> python converters/TEI2LossyJSON.py --tei-file /Users/lfoppiano/Downloads/gashteovski2019opiec.pdf.tei.xml 
-
-
-## Lossy JSON format description
-
-While an XML encoding offers a comprehensive document model covering all type of usages, extensions and a data validation schema, remaining readable by a human, XML is complex and challenging to use by a majority of today developers. For this reason, a simple JSON format, limited to the particular scope of interest is now often introduced for more easily engaging users.
-
-[CORD-19](https://www.semanticscholar.org/cord19) (COVID-19 Open Research Dataset) is a recent dataset of academic article full texts about the COVID-19 disease and related coronavirus research. It was produced and is maintained by the [Allen Institute for AI](https://allenai.org), in partnership with various institutions, the [NIH](https://www.nlm.nih.gov), [CZI](https://chanzuckerberg.com/ ), [IBM](https://www.ibm.com), the [University of Georgetown](https://www.georgetown.edu), the [University of Washington](https://www.washington.edu) and [Microsoft](https://www.microsoft.com). Its main objective is to support text mining and NLP research on COVID-19 publications. A large [Kaggle](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) competition based on the CORD-19 dataset took place earlier in 2020.
-
-The CORD-19 JSON format is a simple full text format providing a simplified view of a document structure, in particular without any inline mark-up and metadata. Annotations are only locally specified with character offsets. Using this format is a way to ensure that the dataset will be easy to reuse in the next years by a broad public of developers, researchers and students.
 
 ## Full text structure
 

@@ -1,0 +1,403 @@
+Vu Duc-Viet 
+  
+Density currents and relative non-pluripolar products
+
+
+Let $X$ be a compact Kähler manifold of dimension $n$. For $1\leq j\leq m$, let $T_{j}$ be a closed positive $(1,1)$-current on $X$ whose cohomology class is Kähler. Let $T$ be a closed positive current of bi-degree $(p,p)$ with $m+p\leq n$. We prove that if $T_{1},\ldots,T_{m}$ are of $T$-relative full mass intersection, then the $T$-relative non-pluripolar product of $T_{1},\ldots,T_{m}$ is equal to the Dinh-Sibony product of $T_{1},\ldots,T_{m},T$.
+
+Keywords: non-pluripolar product, full mass intersection, density current, Dinh-Sibony product. 
+
+Mathematics Subject Classification 2010: 32Uxx, 32Q15.
+
+Introduction
+
+The purpose of this paper is to compare the notion of relative non-pluripolar products of currents given in [2, 3, 13, 20] and that of density currents introduced in [11]. This can be seen as a follow-up of our previous works [14, 16].
+
+Let $X$ be a compact Kähler manifold of dimension $n$ and $T_{1},\ldots,T_{m}$ closed positive $(1,1)$-currents on $X$. Let $T$ be a closed positive $(p,p)$-current on $X$ with $m+p\leq n$. The $T$-relative non-pluripolar product$\langle\wedge_{j=1}^{m}T_{j}\dot{\wedge}T\rangle$ of $T_{1},\ldots,T_{m}$, which was introduced in [20], is a closed positive current of bi-degree $(m+p,m+p)$. We can view it as a sort of intersection of $T_{1},\ldots,T_{m},T$. When $T\equiv 1$, we recover the usual non-pluripolar product of $T_{1},\ldots,T_{m}$ given in [2, 3, 13].
+
+To continue, we need to recall some terminologies and notations. For closed positive currents $S$, we denote by $\{S\}$ the cohomology class of $S$. For cohomology classes $\alpha,\beta$ in $H^{p,p}(X,\mathbb{R})$, we write $\alpha\leq\beta$ if $(\beta-\alpha)$ can be represented by a closed positive current. Given two closed positive $(1,1)$-currents $S,S^{\prime}$, we say that $S^{\prime}$ is less singular than$S$ if every (global) potential of $S$ is bounded from above by a potential of $S^{\prime}$. A currents $S^{\prime}$ in a pseudoeffective $(1,1)$-class $\alpha$ is said to have minimal singularities if for every current $S$ in $\alpha$, then $S^{\prime}$ is less singular than $S$. Such a current always exists by taking a suitable envelop of quasi-plurisubharmonic functions. We refer to [6] for details.
+
+A crucial feature of relative non-pluripolar products is that they satisfy the following monotonicity: for every closed positive $(1,1)$-current $T^{\prime}_{j}$ in the same cohomology class of $T_{j}$ such that $T_{j}^{\prime}$ is less singular than $T_{j}$ for $1\leq j\leq m$, we have
+
+$\displaystyle\{\langle T_{1}\wedge\cdots\wedge T_{m}\dot{\wedge}T\rangle\}\leq%
+\{\langle T_{1}^{\prime}\wedge\cdots\wedge T_{m}^{\prime}\dot{\wedge}T\rangle\}.$
+  
+
+We refer to [20, Theorem 1.1] for a proof; see also [3, 4, 21] for weaker versions. Recall that $T_{1},\ldots,T_{m}$ are said to be of $T$-relative full mass intersection if the equality in (1.1) occurs for $T^{\prime}_{j}$ to be a current with minimal singularities in the cohomology class of $T_{j}$. This is independent of the choice of currents with minimal singularities.
+
+We have another general way to look at the intersection of $T_{1},\ldots,T_{m},T$ provided by the theory of density currents coined in [11]. The last theory has found deep applications in complex dynamics and holomorphic foliations; for example, see [12, 7, 18, 10, 8, 9, 15]. We refer to the next section for basic facts about density currents. In nice situations, the theory of density currents gives rise to a new notion of intersection of currents which is called the Dinh-Sibony product. It was proved in [10, 14, 16] that the last product covers classical intersections of currents. The following main result of this paper shows that this is also the case for currents of full mass intersection in Kähler classes.
+
+  .  Assume that the cohomology class of $T_{j}$ is Kähler for $1\leq j\leq m$. Then, $T_{1},\ldots,T_{m}$ are of $T$-relative full mass intersection if and only if we have  
+
+$\langle T_{1}\wedge\cdots\wedge T_{m}\dot{\wedge}T\rangle=T_{1}\curlywedge%
+\cdots\curlywedge T_{m}\curlywedge T.$
+  
+
+Note that the above result is no longer true if the classes of $T_{j}$’s are not Kähler. This can be seen by using the fact that currents with minimal singularities in a non-nef pseudoeffective $(1,1)$-class must have strictly positive Lelong number somewhere; see [5, Corollary 6.4]. However, it is still plausible to expect that Theorem 1.1 still holds if $T\equiv 1$ and the classes of $T_{j}$’s are big nef. Unfortunately, we don’t know how to prove it.
+
+The uniform quasi-continuity of bounded psh functions proved in [20] will play a key role in our proof of Theorem 1.1; see Theorem 3.2 below. This property allows us to prove that in general, the relative non-pluripolar product $\langle\wedge_{j=1}^{m}T_{j}\dot{\wedge}T\rangle$ is always bounded from above by density currents associated to $T_{1},\ldots,T_{m},T$. We note that the case where $T\equiv 1$ was treated in [16]. 
+
+Acknowledgments. This research is supported by a postdoctoral fellowship of the Alexander von Humboldt Foundation. 
+
+
+Preliminaries on density currents
+
+In this section, we recall some basic properties of density currents. The last notion was introduced in [11]. Most of materials below is taken from the last paper. Readers can also consult [19] for some simplifications.
+
+Let $X$ be a complex Kähler manifold of dimension $n$ and $V$ a smooth complex submanifold of $X$ of dimension $l.$ Let $T$ be a closed positive $(p,p)$-current on $X,$ where $0\leq p\leq n.$ Denote by $\pi:E\to V$ the normal bundle of $V$ in $X$ and $\overline{E}:=\mathbb{P}(E\oplus\mathbb{C})$ the projective compactification of $E.$ By abuse of notation, we also use $\pi$ to denote the natural projection from $\overline{E}$ to $V$.
+
+Let $U$ be an open subset of $X$ with $U\cap V\not=\varnothing.$ Let $\tau$ be a smooth diffeomorphism from $U$ to an open neighborhood of $V\cap U$ in $E$ which is identity on $V\cap U$ such that the restriction of its differential $d\tau$ to $E|_{V\cap U}$ is identity. Such a map is called an admissible map. Note that in [11], to define an admissible map, it is required furthermore that $d\tau$ is $\mathbb{C}$-linear at every point of $V$. This difference doesn’t affect what follows. When $U$ is a small enough tubular neighborhood of $V,$ there always exists an admissible map $\tau$ by [11, Lemma 4.2]. In general, $\tau$ is not holomorphic. When $U$ is a small enough local chart, we can choose a holomorphic admissible map by using suitable holomorphic coordinates on $U$. For $\lambda\in\mathbb{C}^{*},$ let $A_{\lambda}:E\to E$ be the multiplication by $\lambda$ on fibers of $E.$
+
+Let $\tau$ be an admissible map defined on a tubular neighborhood of $V$. It was proved in [11, Theorem 4.6] that the family $(A_{\lambda})_{*}\tau_{*}T$ is of mass uniformly bounded in $\lambda$ and every limit current is a closed positive current on $\overline{E}$. We call these limits tangent currents to $T$ along $V$. Moreover, if
+
+$S=\lim_{k\to\infty}(A_{\lambda_{k}})_{*}\tau_{*}T$
+  
+
+for some sequence $(\lambda_{k})_{k}$ converging to $\infty$, then for every open subset $U$ of $X$ and every admissible map $\tau^{\prime}:U^{\prime}\to E$ , we also have
+
+$S=\lim_{k\to\infty}(A_{\lambda_{k}})_{*}\tau^{\prime}_{*}T.$
+  
+
+This is equivalent to saying that tangent currents are independent of the choice of the admissible map $\tau$. By this reason, the sequence $(\lambda_{k})_{k}$ is called a defining sequence of $T_{\infty}.$ In practice, we usually choose $\tau_{j}$ to be a change of coordinates. Another crucial property of tangent currents to $T$ along $V$ is that although in general they are no unique, their cohomology classes are unique. We call the last class the total tangent class of $T$ along $V$.
+
+  .  ([11]) Let $F$ be a complex manifold and $\pi_{F}:F\to V$ a holomorphic submersion. Let $S$ be a positive current $S$ of bi-degree $(p,p)$ on $F$. The h-dimension of $S$ with respect to $\pi_{F}$ is the biggest integer $q$ such that $S\wedge\pi_{F}^{*}\theta^{q}\not=0$ for some Hermitian metric $\theta$ on $V$.  
+
+We have the following description of currents with minimal h-dimension.
+
+  .  ([11, Lemma 3.4]) Let $\pi_{F}:F\to V$ be a submersion. Let $S$ be a closed positive current of bi-degree $(p,p)$ on $F$ of h-dimension $(l-p)$ with respect to $\pi_{F}$. Then $S=\pi^{*}S^{\prime}$ for some closed positive current $S^{\prime}$ on $V$.  
+
+Let $m\in\mathbb{N}^{*}$. Let $T_{j}$ be a closed positive current of bi-degree $(p_{j},p_{j})$ for $1\leq j\leq m$ on $X$ and $T_{1}\otimes\cdots\otimes T_{m}$ the tensor current of $T_{1},\ldots,T_{m}$ which is a current on $X^{m}.$ A density current associated to $T_{1},\ldots,T_{m}$ is a tangent current to $\otimes_{j=1}^{m}T_{j}$ along the diagonal $\Delta_{m}$ of $X^{m}.$ Let $\pi_{m}:E_{m}\to\Delta$ be the normal bundle of $\Delta_{m}$ in $X^{m}$. The unique cohomology class of density currents associated to $T_{1},\ldots,T_{m}$ is called the total density class of $T_{1},\ldots,T_{m}$. When $m=2$, $T_{2}=[V]$, the density currents of $T_{1},T_{2}$ are naturally identified with the tangent currents to $T_{1}$ along $V$ (see [19, Lemma 2.3]).
+
+  .  We say that the Dinh-Sibony product$T_{1}\curlywedge\cdots\curlywedge T_{m}$ of $T_{1},\ldots,T_{m}$ is well-defined if $\sum_{j=1}^{m}p_{j}\leq n$ and there is only one density current associated to $T_{1},\ldots,T_{m}$ and this current is the pull-back by $\pi_{m}$ of a current $S$ on $\Delta_{m}$. We define $T_{1}\curlywedge\cdots\curlywedge T_{m}$ to be $S$.  
+
+The notion of Dinh-Sibony products generalizes well-known notions of intersections of currents. We refer to [10, 11, 14] for details. We only cite here the following particular case of main results in [14] (see Remark 2.7 below for a definition of density currents in a general complex manifolds).
+
+  .  Let $X$ be a complex manifold. Let $T_{1},\ldots,T_{m}$ be closed positive currents of bi-degree $(1,1)$ on $X$ with locally bounded potentials and $T$ a closed positive current on $X$. Then the Dinh-Sibony product of $T_{1},\ldots,T_{m},T$ is well-defined and equal to the usual intersection $T_{1}\wedge\cdots\wedge T_{m}\wedge T$.  
+
+The following results will be important later.
+
+  .  ([11, Page 546]) Let $T_{j}$ be a closed positive current of bi-degree $(p_{j},p_{j})$ on $X$ for $1\leq j\leq m$ such that $\sum_{j=1}^{m}p_{j}\leq n$. Assume that the h-dimension of the total density class associated to $T_{1},\ldots,T_{m}$ is minimal, i.e, equal to $n-\sum_{j=1}^{m}p_{j}$. Then the total density class of $T_{1},\ldots,T_{m}$ is equal to $\pi_{m}^{*}(\wedge_{j=1}^{m}\{T_{j}\})$.  
+
+We consider now a technical lemma which is useful later. Let $X$ be a complex manifold of dimension $n$. Let $\omega$ be a Hermitian metric on $X$. Let $V$ be a smooth complex submanifold on $X$ and $\pi:E\to V$ the normal bundle of $V$ in $X$. Let $\sigma:\widehat{X}\to X$ be the blowup of $X$ along $V$ and $\widehat{V}$ the exceptional hypersurface. Let $W_{1}$ be an open subset of $X$ so that $W_{1}\cap V\not=\varnothing$ and $W_{1}\cap V\Subset X$.
+
+Let $\widehat{\omega}_{h}$ be a Chern form of the dual of the line bundle generated by $\widehat{V}$ on $\widehat{X}$ such that the restriction of $\widehat{\omega}_{h}$ to every fiber of the projection $\sigma|_{\widehat{V}}:\widehat{V}\to V$ is strictly positive. We have
+
+$\widehat{\omega}:=c_{0}\sigma^{*}\omega+\widehat{\omega}_{h}>0$
+  
+
+on $\widehat{W}_{1}:=\sigma^{-1}(W_{1})$ for some constant $c_{0}>0$. Note that if $\omega$ is Kähler, then so is $\widehat{\omega}$ because $\widehat{\omega}_{h}$ is closed. Let $W_{2}$ be an open neighborhood of $V$ in $X$. Let $\varphi_{V}$ be a potential of $\sigma_{*}\widehat{\omega}_{h}$ with ${\rm Supp}\varphi\Subset W_{2}$ if ${\rm codim\ \!}V\geq 2$ (this is always possible because $\sigma_{*}\widehat{\omega}_{h}$ is smooth outside $V$), otherwise let $\varphi_{V}$ be a smooth potential of $[V]$ compactly supported in $W_{2}$.
+
+Observe that there exists a constant $c>0$ such that $(dd^{c}\sigma^{*}\varphi_{V}-c[\widehat{V}])$ is a smooth form (see [11, Page 509]). By rescaling $\widehat{\omega}_{h}$, we can assume that the constant $c$ in the above lemma is equal to $1$ or in other words, the current $(dd^{c}\sigma^{*}\varphi_{V}-[\widehat{V}])$ is smooth. The function $\varphi_{V}$ plays a crucial role in estimating the mass of tangent currents as showed in [11].
+
+Let $x:=(x^{\prime},x^{\prime\prime})$ be a local coordinate system on a local chart $U$ on $X$ with $V=\{x^{\prime\prime}=0\}$. Put $\gamma:=\varphi_{V}-\log\|x^{\prime\prime}\|$. Then $\sigma^{*}\gamma$ is smooth on $\widehat{U}:=\sigma^{-1}(U)$. Particularly, $|\gamma|$ is uniformly bounded on $K\backslash V$ where $K$ is a compact of $U$. Thus if $\|x^{\prime\prime}\|\leq|\lambda|^{-1}$, then $e^{\varphi_{V}}\leq e^{A}|\lambda|^{-1}$ on $K$, where $A:=\|\gamma\|_{L^{\infty}(K)}$.
+
+  .  ([11, Lemma 2.12]) Let $A>0$ be a constant. There exists a sequence of smooth quasi-psh $(\varphi_{V,\lambda})_{\lambda}$ on $X$ depending only on $|\lambda|$ and decreasing to $\varphi_{V}$ as $|\lambda|\to\infty$ such that ${\rm Supp}\varphi_{V,\lambda}\subset{\rm Supp}\varphi_{V}\Subset W_{2}$ and for any local coordinate system $\big{(}U,x:=(x^{\prime},x^{\prime\prime})\big{)}$ on $W_{1}$ with $V=\{x^{\prime\prime}=0\}$ and $K\Subset U$, we have  
+
+$\displaystyle|\lambda|^{2}dd^{c}\|x^{\prime\prime}\|^{2}\leq C_{1}\big{(}dd^{c%
+}\varphi_{V,\lambda}+C_{1}\sigma_{*}\widehat{\omega}\big{)}$
+  
+
+  on $\{e^{\varphi_{V}}\leq e^{A}|\lambda|^{-1}\}\cap K$ for some constant $C_{1}>1$ independent of $\lambda$.  
+
+We conclude this section with the following remark.
+
+  .  It is sometimes convenient to work with non-closed currents or work in the local setting. We provide here some terminology for later use. Assume $X$ is now not necessarily compact nor Kähler and $T$ a positive current on $X$. We say that $T$ admits tangent currents along $V$ if for every local holomorphic admissible map $\tau:U\to E$, the family $(A_{\lambda})_{*}\tau_{*}T$ is of uniformly bounded mass on compact subsets of $E|_{U\cap V}$. A tangent current$T_{\infty}$ to $T$ along $V$ is a current on $E$ such that there are a sequence $(\lambda_{k})_{k}\subset\mathbb{C}^{*}$ converging to $\infty$ and a collection of holomorphic admissible maps $\tau_{j}:U_{j}\to E$ for $j\in J$ satisfying that $V\subset\bigcup_{j\in J}U_{j}$ and  
+
+$T_{\infty}:=\lim_{k\to\infty}(A_{\lambda_{k}})_{*}(\tau_{j})_{*}T$
+  
+
+  on $\pi^{-1}(U_{j}\cap V)$ for every $j\in J.$ In this setting, it is still true that tangent currents are independent of the choices of admissible maps; see [16, Proposition 2.5] (the proof there requires only the positivity of currents).  
+
+
+Proof of the main result
+
+To study the relation between relative non-pluripolar products and density currents, we need to digress for a moment to recall some facts about quasi-continuity of bounded psh functions.
+
+Let $U$ be an open subset of $\mathbb{C}^{n}$. Let $K$ be a Borel subset of $U$. For a closed positive current $T$ of bi-dimension $(m,m)$ on $U$ ($0\leq m\leq n$), recall that
+
+$\text{cap}_{T}(K,U):=\sup\bigg{\{}\int_{K}(dd^{c}u)^{m}\wedge T:u\text{ is psh%
+ on }U\text{ and }0\leq u\leq 1\bigg{\}},$
+  
+
+see [1, 17, 22]. Note that the above notion makes sense if $T$ is a smooth (not necessarily closed) positive form.
+
+  .  ([20, Lemma 2.1]) Let $A$ be a locally complete pluripolar set in $U$. Let $T$ be a closed positive current of bi-dimension $(m,m)$ on $U$. Assume that $T$ has no mass on $A$. Then, we have $\text{cap}_{T}(A,U)=0$.  
+
+Here is the uniform strong quasi-continuity of bounded p.s.h. functions which we will need to use.
+
+  .  (a particular case of [20, Theorem 2.4]) Let $T_{k}=dd^{c}w_{k}\wedge S$, $T=dd^{c}w\wedge S$, where $S$ is a closed positive current, $w$ is a psh function locally integrable with respect to $S$ and $w_{k}$ is a psh function converging to $w$ in $L^{1}_{loc}$ as $k\to\infty$ so that $w_{k}\geq w$ for every $k$. Then, for every constant $\epsilon>0$, there exists an open subset $U^{\prime}$ of $U$ such that $\text{cap}_{T_{k}}(U^{\prime},U)<\epsilon$ for every $k$ and the restriction of $u$ to $U\backslash U^{\prime}$ is continuous.  
+
+As a direct consequence, we obtain the following.
+
+  .  Let $T_{k}$ be as in Theorem 3.2. Let $T^{\prime}_{k}$ be either a closed positive current of the same bi-degree as $T_{k}$ or a (not necessarily closed) smooth positive form of the same bi-degree as $T_{k}$ such that $T^{\prime}_{k}\leq T_{k}$ for every $k$. Let $R_{k}:=dd^{c}v_{1k}\wedge\cdots\wedge dd^{c}v_{mk}\wedge T_{k}$ and $R:=dd^{c}v_{1}\wedge\cdots\wedge dd^{c}v_{m}\wedge T$, where $v_{jk},v_{j}$ are bounded psh functions on $U$ such that $v_{jk}$ is bounded uniformly in $k$. Let $u$ be a bounded psh function on $U$ and $\chi$ a continuous function on $\mathbb{R}$. Assume that $R_{k}\to R$ as $k\to\infty$ on $U$. Then we have  
+
+$\chi(u)R_{k}\to\chi(u)R$
+  
+
+  as $k\to\infty$. In particular, the last convergence holds when $T_{k}=T$ for every $k$ or $T_{k}=dd^{c}w_{k}\wedge S$, $T=dd^{c}w\wedge S$, where $S$ is a closed positive current, $w$ is a psh function locally integrable with respect to $S$ and $w_{k}$ is a psh function converging to $w$ in $L^{1}_{loc}$ as $k\to\infty$ so that $w_{k}\geq w$ for every $k$.  
+
+Since $T^{\prime}_{k}\leq T_{k}$, the uniform strong quasi-continuity of bounded psh functions also holds for $(T^{\prime}_{k})_{k}$. The proof now goes verbatim as that of [20, Corollary 2.5]. ∎
+
+Let $X$ be a complex manifold of dimension $n$ and $m\in\mathbb{N}$. Let $\Delta_{m+1}$ be the diagonal of $X^{m+1}$ and $\pi_{m+1}:E_{m+1}\to\Delta_{m+1}$ the normal bundle of $\Delta_{m+1}$ in $X^{m+1}$. Let $T$ be a closed positive current of bi-degree $(p,p)$ on $X$. Let $T_{j}$ be closed positive current of bi-degree $(1,1)$ for $1\leq j\leq m$. Let $p_{j}:X^{m+1}\to X$ be the natural projection from $X^{m+1}$ to its $j^{th}$-component for $1\leq j\leq m+1$.
+
+In what follows, we will use terminologies from Remark 2.7. Here is a key auxiliary result for us.
+
+  .  Let $\psi$ be a locally bounded quasi-psh function on $X^{m+1}$. Let $R:=\otimes_{j=1}^{m}T_{j}\otimes T$. Assume that $T_{1},\ldots,T_{m}$ have locally bounded potentials. Then, the unique tangent current to $\psi R$ along $\Delta_{m+1}$ is $\pi_{m+1}^{*}\big{(}(\psi|_{\Delta_{m+1}})\wedge_{j=1}^{m}T_{j}\wedge T\big{)}$.  
+
+Recall that $\psi|_{\Delta_{m+1}}$ is the restriction of $\psi$ to $\Delta_{m+1}$.
+
+By Theorem 2.4, the tangent current to $R$ along $\Delta_{m+1}$ is equal to $\pi_{m+1}^{*}(\wedge_{j=1}^{m}T_{j}\wedge T)$. Hence, the desired assertion is clear if $\psi$ is continuous. The whole arguments below are to justify that we still have the same conclusion for every locally bounded psh function $\psi$. This will be done by using the uniform strong quasi-continuity of bounded psh functions mentioned above.
+
+Since the problem is local, we can assume $X\Subset\mathbb{C}^{n}$, $T_{j}=dd^{c}u_{j}$ for some psh function $-1\leq u_{j}\leq 0$ on $X$ for $1\leq j\leq m$ and $\psi$ is bounded on $X$. Let $Y:=X^{m+1}$ and $\sigma:\widehat{Y}\to Y$ the blow-up of $Y$ along $V:=\Delta_{m+1}$. Let $\widehat{V}$ be the exceptional hypersurface. Let $\pi:E\to V$ be the normal bundle of $V$ in $Y$ (we change a bit our notations here for convenience). Let $\widehat{E}$ be the blowup of $E$ along $V$. Note that $\widehat{E}$ is naturally identified with the normal bundle of $\widehat{V}$ in $\widehat{Y}$. Let $\pi_{\widehat{E}}:\widehat{E}\to\widehat{V}$ be the natural projection.
+
+Let $\widehat{R}$ be the strict transform of $R$ by $\sigma$. Put
+
+$Q:=\wedge_{j=1}^{m}T_{j}\wedge T.$
+  
+
+We recall that there is an one-to-one correspondence between tangent currents to $\widehat{R}$ along $\widehat{V}$ and those to $R$ along $V$, see [11, Lemma 4.7]. Thus, the unique tangent current to $\widehat{R}$ along $\widehat{V}$ is $\pi_{\widehat{E}}^{*}(\sigma|_{\widehat{V}})^{*}Q,$ here we implicitly identify $V$ with $X$. As a consequence, for every admissible map $\widehat{\tau}$ from an open subset of $\widehat{Y}$ to $\widehat{E}$ and every continuous function $g$ on $\widehat{Y}$, we have
+
+$\displaystyle(A_{\lambda})_{*}\widehat{\tau}_{*}(g\widehat{R})=\pi_{\widehat{E%
+}}^{*}\big{(}(g|_{\widehat{V}})(\sigma|_{\widehat{V}})^{*}Q\big{)},$
+  
+
+where $A_{\lambda}$ is the fiberwise multiplication by $\lambda$ in $\widehat{E}$. Observe that $p_{j}\circ\sigma$ is submersion for every $j$. One can see it by using standard local coordinates on $\widehat{Y}$. Put
+
+$\widehat{u}_{j}:=(p_{j}\circ\sigma)^{*}u_{j}$
+  
+
+for every $j,k$, and
+
+$\widehat{T}:=(p_{m+1}\circ\sigma)^{*}T.$
+  
+
+Note $\widehat{u}_{j}$ is bounded by hypothesis. Let $\varphi_{\widehat{V}},\varphi_{\widehat{V},\lambda}$ be functions in Lemma 2.6 for $\widehat{V},\widehat{Y}$ in place of $V,X$ respectively. Recall that $\varphi_{\widehat{V},\lambda}$ decreases to $\varphi_{\widehat{V}}$ as $\lambda\to\infty$ and $\varphi_{\widehat{V}}$ is a potential of $\widehat{V}$.
+
+Since the fibers of $p_{m+1}\circ\sigma$ intersect $\widehat{V}$ properly, we see that $\varphi_{\widehat{V}}$ is locally integrable with respect to $\widehat{T}$. In particular the last current has no mass on $\widehat{V}$. It follows that the current
+
+$\wedge_{j=1}^{m}dd^{c}\widehat{u}_{j}\wedge\widehat{T}$
+  
+
+has no mass on $\widehat{V}$ by Lemma 3.1. On the other hand, since $\sigma$ is isomorphic outside $\widehat{V}$, we get
+
+$\wedge_{j=1}^{m}dd^{c}\widehat{u}_{j}\wedge\widehat{T}=\widehat{R}$
+  
+
+on $\widehat{Y}\backslash\widehat{V}$. This combined with the fact that the both sides of the last equality have no mass on $\widehat{V}$ yields that
+
+$\wedge_{j=1}^{m}dd^{c}\widehat{u}_{j}\wedge\widehat{T}=\widehat{R}$
+  
+
+on $\widehat{Y}$. Using the last equality, the local integrability of $\varphi_{\widehat{V}}$ with respect to $\widehat{T}$, we deduce that $\varphi_{\widehat{V}}$ is locally integrable with respect to $\widehat{R}$. This together with Theorem 3.2 implies that we have a uniform strong quasi-continuity property for $\widehat{\psi}:=\sigma^{*}\psi$ with respect to the sequence of currents $(dd^{c}\varphi_{\widehat{V},\lambda}+\widehat{\omega})\wedge\widehat{T}$ as $\lambda\to\infty$.
+
+Let $\widehat{U}$ be a local chart of $\widehat{Y}$ small enough such that $\widehat{E}$ is trivializable on $\widehat{V}\cap\widehat{U}$. Thus, we can consider $\widehat{U}$ as an open subset of $\widehat{E}$ (by shrinking $\widehat{U}$ a bit if necessary) and use the identity map as a holomorphic admissible map from $\widehat{U}$ to $\widehat{E}$.
+
+Let $q:=\dim Y-(m+p)$ and let $\Phi$ be a smooth positive form of bi-degree $(q,q)$ with compact support in $\widehat{U}$. By Lemma 2.6, we obtain
+
+$A_{\lambda}^{*}\Phi\lesssim(dd^{c}\varphi_{\widehat{V},\lambda}+\widehat{%
+\omega})\wedge\widehat{\omega}^{q-1}.$
+  
+
+Using this and Corollary 3.3 and the above uniform quasi-continuity of $\widehat{\psi}$, we get a uniform strong quasi-continuity of $\widehat{\psi}$ with respect to the sequence of positive currents $\widehat{T}\wedge A_{\lambda}^{*}\Phi$ as $\lambda\to\infty$. In other words, for every constant $\epsilon>0$, there exists an open subset $\widehat{U}^{\prime}$ in $\widehat{U}$ such that
+
+$\displaystyle\text{cap}_{\widehat{T}\wedge A_{\lambda}^{*}\Phi}(\widehat{U}^{%
+\prime},\widehat{U})\leq\epsilon$
+  
+
+for every $\lambda$ and $\widehat{\psi}$ is continuous on $\widehat{U}\backslash\widehat{U}^{\prime}$. Furthermore, we can also choose an open subset $W$ of $X\approx V$ so that $\psi|_{V}$ is continuous on $X\backslash W$ and
+
+$\displaystyle\text{cap}_{T}(W)\leq\epsilon.$
+  
+
+We deduce that $\widehat{\psi}$ is continuous on
+
+$B:=(\widehat{U}\backslash\widehat{U}^{\prime})\cup\sigma^{-1}(V\backslash W)$
+  
+
+(we identified $V$ with $X$). Let $\psi^{\prime}$ be a bounded continuous function on $\widehat{U}$ such that $\psi^{\prime}=\widehat{\psi}$ on $B\cap\widehat{U}$. The inequality (3.2) ensures that
+
+$\|(A_{\lambda})_{*}(\widehat{\psi}\widehat{R})-(A_{\lambda})_{*}(\psi^{\prime}%
+\widehat{R})\|\lesssim\epsilon,$
+  
+
+where the mass is measured on compact subsets of $\widehat{U}$ and (3.3) yields that
+
+$\|(\widehat{\psi}|_{\widehat{V}}-\psi^{\prime}|_{\widehat{V}})(\sigma|_{%
+\widehat{V}})^{*}(\wedge_{j=1}^{m}T_{j}\wedge T)\|\lesssim\epsilon,$
+  
+
+note here that
+
+$\widehat{\psi}|_{\widehat{V}}=(\psi\circ\sigma)|_{\widehat{V}}=(\sigma|_{%
+\widehat{V}})^{*}(\psi|_{V}).$
+  
+
+This combined with (3.1) applied to $g=\psi^{\prime}$ gives the desired assertion. The proof is finished. ∎
+
+Here is a crucial connection between density currents and relative non-pluripolar products.
+
+  .  Assume that $T_{1},\ldots,T_{m},T$ admit density currents. Let $R_{\infty}$ be a density current associated to $T_{1},\ldots,T_{m},T$. Then we have  
+
+$\displaystyle\pi^{*}_{m+1}\langle\wedge_{j=1}^{m}T_{j}\dot{\wedge}T\rangle\leq
+R%
+_{\infty}$
+  
+
+  (recall that we identify $\Delta_{m+1}$ with $X$).  
+
+Note that (3.4) was proved in [16, Theorem 3.1] provided that $T$ is a constant function. The proof below will clarify some arguments there.
+
+Since the problem is local, we can assume $X\Subset\mathbb{C}^{n}$ and every current in question is defined in an open neighborhood of $\overline{X}$ and $T_{j}=dd^{c}u_{j}$ for some negative psh function $u_{j}$ on $X$ for $1\leq j\leq m$. Write $T_{j}=dd^{c}u_{j}+\theta_{j}$, where $\theta_{j}$ is a smooth form and $u_{j}$ is a $\theta_{j}$-psh on $X$. Let
+
+$\psi:=\sum_{j=1}^{m}p_{j}^{*}u_{j},\quad\psi_{k}:=k^{-1}\max\{\psi,-k\}$
+  
+
+for $k\in\mathbb{N}$. Put
+
+$u_{jk}:=\max\{u_{j},-k\},\quad T_{jk}:=dd^{c}u_{jk}$
+  
+
+for $k\in\mathbb{N}$. Define
+
+$R:=\otimes_{j=1}^{m}T_{j}\otimes T,\quad R_{k}:=\otimes_{j=1}^{m}T_{jk}\otimes
+T.$
+  
+
+By definition, $R_{\infty}$ is a tangent current of $R$ along $\Delta_{m+1}$. To simplify the notation (without loss of generality), we assume that $R_{\infty}$ is the unique density current associated to $T_{1},\ldots,T_{m},T$.
+
+Let $\omega$ be a Kähler form on $(\mathbb{C}^{n})^{m+1}$ and $q:=m(n-1)+n-p$. Observe that
+
+$\psi_{k}=k^{-1}\max\{\sum_{j=1}^{m}u_{jk},-k\}.$
+  
+
+Let $\epsilon>0$ be a constant. Using the uniform strong quasi-continuity for $u_{jk}$ (Theorem 3.2), we see that there is a continuous function $v_{jk}$ on $X$ such that
+
+$\text{cap}_{T_{j}}(v_{jk}\not=u_{jk})\leq\epsilon,\quad\text{cap}_{T_{jr}}(v_{%
+jk}\not=u_{jk})\leq\epsilon$
+  
+
+for every $r\in\mathbb{N}$. Put
+
+$\tilde{\psi}_{k}:=k^{-1}\max\{\sum_{j=1}^{m}v_{jk},-k\}$
+  
+
+which is a continuous function. Notice that
+
+$\{\tilde{\psi}_{k}\not=\psi_{k}\}\subset\cup_{j=1}^{m}p_{j}^{*}\{v_{jk}\not=u_%
+{jk}\}.$
+  
+
+Thus
+
+$\int_{X^{m+1}}|\psi_{k}-\tilde{\psi}_{k}|R_{r}\wedge\omega^{q}\leq\sum_{j=1}^{%
+m}\int_{p_{j}^{*}\{u_{jk}\not=v_{jk}\}}R_{r}\wedge\omega^{q}\lesssim\sum_{j=1}%
+^{m}\|T_{jr}\|_{\{u_{jk}\not=v_{jk}\}}\leq m\epsilon$
+  
+
+and similarly,
+
+$\int_{X^{m+1}}|\psi_{k}-\tilde{\psi}_{k}|R\wedge\omega^{q}\lesssim\epsilon$
+  
+
+This combined with the fact that $\tilde{\psi}_{k}R_{r}\to\tilde{\psi}_{k}R$ as $r\to\infty$ implies that
+
+$\displaystyle\psi_{k}R_{r}\to\psi_{k}R$
+  
+
+as $r\to\infty$. Using this and the equality $\psi_{k}+1=0$ on $\cup_{j=1}^{m}p_{j}^{*}\{u_{j}\leq-k\}$, we have
+
+$\displaystyle-\psi_{k}R=-(\psi_{k}+1)R+R=-\lim_{r\to\infty}(\psi_{k}+1)R_{r}+R$
+$\displaystyle=-\lim_{r\to\infty}(\psi_{k}+1)R_{k}+R=R-(\psi_{k}+1)R_{k}.$
+  
+
+Let $R_{k,\infty}$ be a tangent current to $-\psi_{k}R$ along $\Delta_{m+1}$. Note that $R_{k,\infty}$ is a positive current. Since $\psi_{k}$ is bounded, we can apply Lemma 3.4 to $(\psi_{k}+1)R_{k}$. Consequently,
+
+$\displaystyle R_{k,\infty}=R_{\infty}-\pi^{*}\bigg{(}(1+\rho_{k})\wedge_{j=1}^%
+{m}T_{jk}\wedge T\bigg{)},$
+  
+
+where $\rho_{k}:=\psi_{k}|_{\Delta_{m+1}}$. Now observe
+
+$\displaystyle(1+\rho_{k})\wedge_{j=1}^{m}T_{jk}\wedge T=(1+\rho_{k})\mathbb{1}%
+_{\cap_{j=1}^{m}\{u_{j}>-k\}}\wedge_{j=1}^{m}T_{jk}\wedge T$
+$\displaystyle=(1+\rho_{k})\mathbb{1}_{\cap_{j=1}^{m}\{u_{j}>-k\}}\langle\wedge%
+_{j=1}^{m}T_{j}\dot{\wedge}T\rangle=(1+\rho_{k})\langle\wedge_{j=1}^{m}T_{j}%
+\dot{\wedge}T\rangle$
+  
+
+which converges to $\langle\wedge_{j=1}^{m}T_{j}\dot{\wedge}T\rangle$ as $k\to\infty$. This together with (3.7) yields the desired assertion and finishes the proof. ∎
+
+For every closed positive current $S$ of bi-degree $(1,1)$ on $X$, let $I_{S}$ be the polar set of potentials of $S$, i.e, the set of points in $X$ where potentials of $S$ are equal to $-\infty$. For $x\in X$, we denote $\nu(S,x)$ the Lelong number of $S$ at $x$. The following result allows one to estimate the h-dimension of density currents.
+
+  .  Let $A$ be a Borel subset of $X$. Assume that for every $J\subset\{1,\ldots,m\}$, the currents $(T_{j})_{j\in J},T$ admit density currents and if $R_{J}$ is a density current associated to $(T_{j})_{j\in J},T$ and $m_{J}:=|J|<m$, then $R_{J}$ has no mass on the set  
+
+$\pi_{m_{J}+1}^{*}(\cap_{j\not\in J}\{x\in A:\nu(T_{j},x)>0\}).$
+  
+
+  Then for every density current $S$ associated to $T_{1},\ldots,T_{m},T$, the h-dimension of the current $\mathbb{1}_{A}S$ is equal to $n-m-p$. In particular, if $p+m>n$, the current $\mathbb{1}_{X\backslash\cup_{j=1}^{m}I_{T_{j}}}S$ is zero, and if $p+m\leq n$, the last current is of minimal h-dimension.  
+
+Note that $R_{J}$ is a current on $E_{m_{J}+1}$ and $\pi_{m_{J}+1}$ is the projection from $E_{m_{J}+1}$ to $\Delta_{m_{J}+1}$.
+
+Let $\omega$ is a Hermitian metric on $X$. Recall that we frequently identify $\Delta_{m+1}$ with $X$. Let $q>n-m-p$ be an integer. We need to show that $S\wedge\pi_{m+1}^{*}\omega^{q}$ has no mass on $A$. Let $\Phi$ be a compactly supported positive smooth form of bi-dimension $(q+m+p,q+m+p)$ in the normal bundle $E_{m+1}$ of $\Delta_{m+1}$ in $X^{m+1}$.
+
+Let $S$ be a density current associated to $T_{1},\ldots,T_{m},T$ with a defining sequence $(\lambda_{l})_{l}$. By extracting a subsequence of $(\lambda_{l})_{l}$ if necessary, we can assume that for every non-empty subset $J\subset\{1,\ldots,m\}$, there is a density current $R_{J}$ associated to $(T_{j})_{j\in J},T$ such that $(\lambda_{l})_{l}$ is a defining sequence of $R_{J}$. For every $J\in\{1,\ldots,m\}$, let $p_{J}:X^{m+1}\to X^{m_{J}+1}$ be given by
+
+$p_{J}(x_{1},\ldots,x_{m+1})=\big{(}(x_{j})_{j\in J},x_{m+1}\big{)}.$
+  
+
+The map $p_{J}$ induces a vector bundle map $\tilde{p}_{J}$ from $E_{m+1}$ to $E_{m_{J}+1}$. Let $\Omega_{J}$ be a compactly supported positive form of bi-dimension $(m_{J}+p,m_{J}+p)$ in $E_{m_{J}+1}$ such that $\Omega_{J}$ is strictly positive on an open neighborhood of $\tilde{p}_{J}({\rm Supp}\Phi)$ in $E_{m_{J}+1}$.
+
+Observe that $(\pi_{m+1})_{*}(S\wedge\omega^{q}\wedge\Phi)$ and $(\pi_{m_{J}+1})_{*}(R_{J}\wedge\Omega_{J})$ are measures on $X$. Arguing as in the proof of [14, Theorem 3.1] and using the fact that $q>n-m-p$, we see that
+
+$\displaystyle(\pi_{m+1})_{*}(S\wedge\omega^{q}\wedge\Phi)\leq C\sum_{J:\,|J|<m%
+}\bigg{(}\prod_{j\not\in J}\nu(T_{j},\cdot)\bigg{)}(\pi_{m_{J}+1})_{*}(R_{J}%
+\wedge\Omega_{J})$
+  
+
+for some constant $C$ independent of $T_{1},\ldots,T_{m},T$. The desired assertion immediately follows because the right-hand side of (3.8) has no mass on $A$ by hypothesis. This finishes the proof. ∎
+
+End of the proof of Theorem 1.1Notice now that we work with a compact Kähler manifold $X$. Assume first that $\langle\wedge_{j=1}^{m}T_{j}\dot{\wedge}T\rangle=\curlywedge_{j=1}^{m}T_{j}\curlywedge
+T$. It follows that the class of $\langle\wedge_{j=1}^{m}T_{j}\dot{\wedge}T\rangle$ is equal to that of $\wedge_{j=1}^{m}\{T_{j}\}\wedge\{T\}$ by Corollary 2.5. In other words, $T_{1},\ldots,T_{m}$ are of $T$-relative full mass intersection. We now prove the converse statement.
+
+Consider the case where $T_{1},\ldots,T_{m}$ are of $T$-relative full mass intersection. We have
+
+$\{\langle\wedge_{j=1}^{m}T_{j}\wedge T\}=\wedge_{j=1}^{m}\{T_{j}\}\wedge\{T\}.$
+  
+
+By [20, Lemma 4.10], for every $J\subset\{1,\ldots,m\}$, the currents $(T_{j})_{j\in J}$ are of $T$-relative full mass intersection and $T$ has no mass on $I_{T_{j}}$.
+
+We prove the desired assertion by induction on $m$. When $m=0$, it is clear. We assume it holds for every $m^{\prime}<m$. We prove it for $m$. By induction hypothesis, for every $J\subsetneq\{1,\ldots,m\}$, the Dinh-Sibony product of $(T_{j})_{j\in J},T$ is well-defined and equal to $\langle\wedge_{j\in J}T_{j}\dot{\wedge}T\rangle$. The last current has no mass on $I_{T_{l}}$ because $T$ does so, for $1\leq l\leq m$. This allows one to apply Proposition 3.6 to $A:=X$, $T_{1},\ldots,T_{m},T$ to see that the density h-dimension of $T_{1},\ldots,T_{m},T$ is minimal. We deduce that
+
+$\pi_{m+1}^{*}\big{(}\wedge_{j=1}^{m}\{T_{j}\}\wedge\{T\}\big{)}$
+  
+
+(which is equal to the pull-back by $\pi_{m+1}$ of the class of $\langle\wedge_{j=1}^{m}T_{j}\wedge T\rangle$) is the total density class of $T_{1},\ldots,T_{m},T$. This combined with Theorem 3.5 gives the desired assertion. The proof is finished. ∎
+
+
+Density currents and relative non-pluripolar products
+
+References
+
+E. Bedford and B. A. Taylor, A new capacity for plurisubharmonic functions, Acta Math., 149 (1982), pp. 1–40. 
+, Fine topology, Šilov boundary, and $(dd^{c})^{n}$, J. Funct. Anal., 72 (1987), pp. 225–251. 
+S. Boucksom, P. Eyssidieux, V. Guedj, and A. Zeriahi, Monge-Ampère equations in big cohomology classes, Acta Math., 205 (2010), pp. 199–262. 
+T. Darvas, E. Di Nezza, and C. H. Lu, Monotonicity of nonpluripolar products and complex Monge-Ampère equations with prescribed singularity, Anal. PDE, 11 (2018), pp. 2049–2087. 
+J.-P. Demailly, Regularization of closed positive currents and intersection theory, J. Algebraic Geom., 1 (1992). 
+, Analytic methods in algebraic geometry, vol. 1 of Surveys of Modern Mathematics, International Press, Somerville, MA; Higher Education Press, Beijing, 2012. 
+T.-C. Dinh, V.-A. Nguyên, and N. Sibony, Unique ergodicity for foliations on compact kähler surfaces. arxiv:1811.07450. 
+T.-C. Dinh, V.-A. Nguyên, and T. T. Truong, Equidistribution for meromorphic maps with dominant topological degree, Indiana Univ. Math. J., 64 (2015), pp. 1805–1828. 
+, Growth of the number of periodic points for meromorphic maps, Bull. Lond. Math. Soc., 49 (2017), pp. 947–964. 
+T.-C. Dinh, V.-A. Nguyên, and D.-V. Vu, Super-potentials, densities of currents and number of periodic points for holomorphic maps, Adv. Math., 331 (2018), pp. 874–907. 
+T.-C. Dinh and N. Sibony, Density of positive closed currents, a theory of non-generic intersections, J. Algebraic Geom., 27 (2018), pp. 497–551. 
+, Unique ergodicity for foliations in $\mathbb{P}^{2}$ with an invariant curve, Invent. Math., 211 (2018), pp. 1–38. 
+V. Guedj and A. Zeriahi, The weighted Monge-Ampère energy of quasiplurisubharmonic functions, J. Funct. Anal., 250 (2007), pp. 442–482. 
+D. T. Huynh, L. Kaufmann, and D.-V. Vu, Intersection of (1,1)-currents and the domain of definition of the Monge-Ampère operator. arxiv:2003.12501, 2020. 
+L. Kaufmann, Self-intersection of foliation cycles on complex manifolds, Internat. J. Math., 28 (2017), pp. 1750054, 18. 
+L. Kaufmann and D.-V. Vu, Density and intersection of $(1,1)$-currents, J. Funct. Anal., 277 (2019), pp. 392–417. 
+S. Kołodziej, The complex Monge-Ampère equation and pluripotential theory, Mem. Amer. Math. Soc., 178 (2005). 
+V.-A. Nguyên, Singular holomorphic foliations by curves II: Negative lyapunov exponent. arxiv:1812.10125, 2018. 
+D.-V. Vu, Densities of currents on non-kahler manifolds. https://doi.org/10.1093/imrn/rnz270. to appear in Int. Math. Res. Not. IMRN. 
+, Relative non-pluripolar product. arxiv:2004.11111, 2020. 
+D. Witt Nyström, Monotonicity of non-pluripolar Monge-Ampère masses, Indiana Univ. Math. J., 68 (2019), pp. 579–591. 
+Y. Xing, Continuity of the complex Monge-Ampère operator, Proc. Amer. Math. Soc., 124 (1996), pp. 457–467. 
+
