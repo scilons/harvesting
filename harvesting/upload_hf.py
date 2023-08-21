@@ -2,6 +2,7 @@
 Modest script to upload archives on HuggingFace dataset without git LFS
 '''
 import os
+import sys
 import time
 import argparse
 import yaml
@@ -38,7 +39,7 @@ def upload_file(file_path, repo_id=None, config=None):
     file_name = os.path.basename(file_path)
     token = _get_token(config)
     
-    if config != None && repo_id == None:
+    if config != None and repo_id == None:
         if "repo_id" in config:
             if config["repo_id"] != None and len(config["repo_id"]) > 1:
                 repo_id = config["repo_id"]
@@ -114,7 +115,7 @@ if __name__ == "__main__":
             upload_file(input_raw, repo_id=repo_id, config=the_config)
             nb_file_uploaded = 1
         except Exception as e:
-            print("Failed to load file", repo_id=input_raw, str(e))
+            print("Failed to load file", input_raw,":", str(e))
             sys.exit(1)
     else:
         nb_file_uploaded = upload_dir(input_raw, repo_id, config=the_config)
