@@ -24,6 +24,8 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
     inline_elements = ["ref", "hi", "label", "rs"]
 
+    latexml_failure_msg = "An error in the conversion from LaTeX to XML has occurred here."
+
     # working variables
     accumulated = None
     in_abstract = False
@@ -284,7 +286,7 @@ def convert_tei_file(tei_file):
 
 def get_output_filename(input_file, output_path):
     if output_path is None:
-        output_file = input_file.replace(".tei.xml", ".text")
+        output_file = input_file.replace(".tei.xml", ".txt")
     else:
         output_file = os.path.join(output_path, ntpath.basename(input_file).replace(".tei.xml", ".txt"))
     print(output_file)
