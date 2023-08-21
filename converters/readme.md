@@ -24,7 +24,9 @@ options:
   --output OUTPUT       path to an output directory where to write the converted TEI XML file, default is the same directory as the input file
 ```
 
-## Full text structure
+## For reference, TEI2LossyJSON: Full text structure
+
+This reproduces the S2ORC format. Just for reference, because it is skipping many structures, does not cover TEI from Pub2TEI and from LaTeXML, and we do not need such intermediary format when serializing LLM training data. 
 
 The JSON full text format retains only basic structures:
 

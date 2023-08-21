@@ -210,46 +210,46 @@ References
 
 2021 Global Nutrition Report: The State of Global Nutrition.. 
 Lancet.Global, regional, and national incidence, prevalence, and years lived with disability for 354 diseases and injuries for 195 countries and territories, 1990-2017: a systematic analysis for the global burden of disease study 2017.. . 
-Science.Carbohydrates, insulin, and obesity.. . 
-Nutrients.Ultraprocessed food: addictive, toxic, and ready for regulation.. . 
-Obes Rev.Ultra-processed products are becoming dominant in the global food system.. . 
-Obes Rev.Ultra-processed foods and the nutrition transition: global, regional and national trends, food systems transformations and political economy drivers.. . 
-Curr Diab Rep.Nutrition transition and the global diabetes epidemic.. . 
-Public Health Nutr.The global nutrition transition: trends, disease burdens and policy interventions.. . 
-Ecol Soc.Agriculture production as a major driver of the Earth system exceeding planetary boundaries.. . 
-Science.Planetary boundaries: guiding human development on a changing planet.. . 
-Lancet.Food in the anthropocene: the EAT–lancet commission on healthy diets from sustainable food systems.. . 
-Food Ethics.Healthy and sustainable diets and food systems: the key to achieving sustainable development goal 2?. . 
-Am J Clin Nutr.USDA’s FoodData central: what is it and why is it needed today?. . 
-Genes Nutr.Foodomics: a new comprehensive approach to food and nutrition.. . 
-Database.Phenol–explorer: an online comprehensive database on polyphenol contents in foods.. . 
-Database (Oxford).Carotenoids database: structures, chemical fingerprints and distribution among organisms.. . 
-Undefined.PhytoHub, an online platform to gather expert knowledge on polyphenols and other dietary phytochemicals.. . 
-BMJ Open.Nutrient composition databases in the age of big data: foodDB, a comprehensive, real-time database infrastructure.. . 
-J Chromatogr A.Food analysis and foodomics.. . 
-Foodomics: Principles and Applications, Foodomics.. 
-J Chromatogr A.The evolution of analytical chemistry methods in foodomics.. . 
-Expert Rev Proteomics.Foodomics for human health: current status and perspectives.. . 
-Foodomics: Omic Strategies and Applications in Food ScienceChapter 1:Foodomics – fundamentals, state of the art and future trends.. . 
-Front Plant Sci.Environmental factors variably impact tea secondary metabolites in the context of climate change.. . 
-Elementa Sci Anth.Beyond yields: climate change effects on specialty crop quality and agroecological management.. . 
-Sustainability.Assessing polyphenol components and antioxidant activity during fermented assam tea ball processing.. . 
-Cultivated Plants, Primarily as Food Sources.. 
-FAO/INFOODS Food Composition Database for Biodiversity – Version 4.0 (BioFoodComp4.0).. 
-Nat Food.The unmapped chemical complexity of our diet.. . 
-Front Microbiol.The computational diet: a review of computational methods across diet, microbiome, and health.. . 
-Nutrients.Nutrient estimation from 24-hour food recalls using machine learning and database mapping: a case study with lactose.. . 
-Am J Clin Nutr.The food metabolome: a window over dietary exposure.. . 
-Mol Nutr Food Res.Demonstration of the utility of biomarkers for dietary intake assessment; proline betaine as an example.. . 
-Am J Clin Nutr.Identifying biomarkers of dietary patterns by using metabolomics.. . 
-Metabolites.Vertical transfer of metabolites detectable from Newborn’s dried blood spot samples using UPLC-MS: a chemometric study.. . 
-Curr Opin Clin Nutr Metab Care.Development of personalized functional foods needs metabolic profiling.. . 
-Science.Structural basis for gluten intolerance in celiac sprue.. . 
-Nutrients.Gluten free wheat: are we there?. . 
-J Am Chem Soc.Computational design of an α-gliadin peptidase.. . 
-Gastroenterology.Gluten degradation, pharmacokinetics, safety, and tolerability of TAK-062, an engineered enzyme to treat celiac disease.. . 
-Sci Adv.Discovery of a natural cyan blue: a unique food-sourced anthocyanin could replace synthetic brilliant blue.. . 
-Br J Nutr.Higher antioxidant and lower cadmium concentrations and lower incidence of pesticide residues in organically grown crops: a systematic literature review and meta-analyses.. . 
-N Biotechnol.Bioeconomy in Latin America.. . 
-J Agric Food Chem.Variation of microbiological and biochemical profiles of Laowo dry-cured ham, an indigenous fermented food, during ripening by GC-TOF-MS and UPLC-QTOF-MS.. . 
+Science.Carbohydrates, insulin, and obesity.. Speakman JR , Hall KD. , . 
+Nutrients.Ultraprocessed food: addictive, toxic, and ready for regulation.. Lustig RH. , . 
+Obes Rev.Ultra-processed products are becoming dominant in the global food system.. Monteiro CA , Moubarac J-C , Cannon G , Ng SW , Popkin B. , . 
+Obes Rev.Ultra-processed foods and the nutrition transition: global, regional and national trends, food systems transformations and political economy drivers.. Baker P , Machado P , Santos T , Sievert K , Backholer K , Hadjikakou M , , . 
+Curr Diab Rep.Nutrition transition and the global diabetes epidemic.. Popkin BM. , . 
+Public Health Nutr.The global nutrition transition: trends, disease burdens and policy interventions.. Ronto R , Wu JH , Singh GM. , . 
+Ecol Soc.Agriculture production as a major driver of the Earth system exceeding planetary boundaries.. Campbell B , Beare D , Bennett E , Hall-Spencer J , Ingram J , Jaramillo F , , . 
+Science.Planetary boundaries: guiding human development on a changing planet.. Steffen W , Richardson K , Rockström J , Cornell SE , Fetzer I , Bennett EM , , . 
+Lancet.Food in the anthropocene: the EAT–lancet commission on healthy diets from sustainable food systems.. Willett W , Rockström J , Loken B , Springmann M , Lang T , Vermeulen S , , . 
+Food Ethics.Healthy and sustainable diets and food systems: the key to achieving sustainable development goal 2?. Fanzo J. , . 
+Am J Clin Nutr.USDA’s FoodData central: what is it and why is it needed today?. Fukagawa NK , McKillop K , Pehrsson PR , Moshfegh A , Harnly J , Finley J. , . 
+Genes Nutr.Foodomics: a new comprehensive approach to food and nutrition.. Capozzi F , Bordoni A. , . 
+Database.Phenol–explorer: an online comprehensive database on polyphenol contents in foods.. Neveu V , Perez-Jimenez J , Vos F , Crespy V , du Chaffaut L , Mennen L , , . 
+Database (Oxford).Carotenoids database: structures, chemical fingerprints and distribution among organisms.. Yabuzaki J. , . 
+Undefined.PhytoHub, an online platform to gather expert knowledge on polyphenols and other dietary phytochemicals.. Giacomoni F , Silva AB , Bronze M , Gladine C , Hollman P , Kopec R , , . 
+BMJ Open.Nutrient composition databases in the age of big data: foodDB, a comprehensive, real-time database infrastructure.. Harrington RA , Adhikari V , Rayner M , Scarborough P. , . 
+J Chromatogr A.Food analysis and foodomics.. Cifuentes A. , . 
+Foodomics: Principles and Applications, Foodomics.Cifuentes A. , . 
+J Chromatogr A.The evolution of analytical chemistry methods in foodomics.. Gallo M , Ferranti P. , . 
+Expert Rev Proteomics.Foodomics for human health: current status and perspectives.. Braconi D , Bernardini G , Millucci L , Santucci A. , . 
+Foodomics: Omic Strategies and Applications in Food ScienceChapter 1:Foodomics – fundamentals, state of the art and future trends.. Álvarez-Rivera G , Valdés A , León C , Cifuentes A. , Barros-Velázquez J . 
+Front Plant Sci.Environmental factors variably impact tea secondary metabolites in the context of climate change.. Ahmed S , Griffin TS , Kraner D , Schaffner MK , Sharma D , Hazel M , , . 
+Elementa Sci Anth.Beyond yields: climate change effects on specialty crop quality and agroecological management.. Ahmed S , Stepp JR. , . 
+Sustainability.Assessing polyphenol components and antioxidant activity during fermented assam tea ball processing.. Somsong P , Santivarangkna C , Tiyayon P , Hsieh C-M , Srichamnong W. , . 
+Cultivated Plants, Primarily as Food Sources.Füleky G. , . 
+FAO/INFOODS Food Composition Database for Biodiversity – Version 4.0 (BioFoodComp4.0).FAO, Charrondiere UR , Stadlmayr B , Rittenschober D , Grande F. , . 
+Nat Food.The unmapped chemical complexity of our diet.. Barabási A-L , Menichetti G , Loscalzo J. , . 
+Front Microbiol.The computational diet: a review of computational methods across diet, microbiome, and health.. Eetemadi A , Rai N , Pereira BMP , Kim M , Schmitz H , Tagkopoulos I. , . 
+Nutrients.Nutrient estimation from 24-hour food recalls using machine learning and database mapping: a case study with lactose.. Chin EL , Simmons G , Bouzid YY , Kan A , Burnett DJ , Tagkopoulos I , , . 
+Am J Clin Nutr.The food metabolome: a window over dietary exposure.. Scalbert A , Brennan L , Manach C , Andres-Lacueva C , Dragsted LO , Draper J , , . 
+Mol Nutr Food Res.Demonstration of the utility of biomarkers for dietary intake assessment; proline betaine as an example.. Gibbons H , Michielsen CJR , Rundle M , Frost G , McNulty BA , Nugent AP , , . 
+Am J Clin Nutr.Identifying biomarkers of dietary patterns by using metabolomics.. Playdon MC , Moore SC , Derkach A , Reedy J , Subar AF , Sampson JN , , . 
+Metabolites.Vertical transfer of metabolites detectable from Newborn’s dried blood spot samples using UPLC-MS: a chemometric study.. Olarini A , Ernst M , Gürdeniz G , Kim M , Brustad N , Bønnelykke K , , . 
+Curr Opin Clin Nutr Metab Care.Development of personalized functional foods needs metabolic profiling.. Claus SP. , . 
+Science.Structural basis for gluten intolerance in celiac sprue.. Shan L , Molberg Ø , Parrot I , Hausch F , Filiz F , Gray GM , , . 
+Nutrients.Gluten free wheat: are we there?. García-Molina MD , Giménez MJ , Sánchez-León S , Barro F. , . 
+J Am Chem Soc.Computational design of an α-gliadin peptidase.. Gordon SR , Stanley EJ , Wolf S , Toland A , Wu SJ , Hadidi D , , . 
+Gastroenterology.Gluten degradation, pharmacokinetics, safety, and tolerability of TAK-062, an engineered enzyme to treat celiac disease.. Pultz IS , Hill M , Vitanza JM , Wolf C , Saaby L , Liu T , , . 
+Sci Adv.Discovery of a natural cyan blue: a unique food-sourced anthocyanin could replace synthetic brilliant blue.. Denish PR , Fenger J-A , Powers R , Sigurdson GT , Grisanti L , Guggenheim KG , , . 
+Br J Nutr.Higher antioxidant and lower cadmium concentrations and lower incidence of pesticide residues in organically grown crops: a systematic literature review and meta-analyses.. Barański M , Średnicka-Tober D , Volakakis N , Seal C , Sanderson R , Stewart GB , , . 
+N Biotechnol.Bioeconomy in Latin America.. Sasson A , Malpica C. , . 
+J Agric Food Chem.Variation of microbiological and biochemical profiles of Laowo dry-cured ham, an indigenous fermented food, during ripening by GC-TOF-MS and UPLC-QTOF-MS.. Lin F , Cai F , Luo B , Gu R , Ahmed S , Long C. , . 
 

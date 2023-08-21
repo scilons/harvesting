@@ -167,6 +167,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.document.write(self.accumulated.getvalue())
             self.document.write(os.linesep)
 
+        elif name == "author" and self.reference_string != None:
+            self.reference_string += ", "
+
         elif name == "note":
             if self.is_footnote or self.is_raw:
                 self.document.write(self.accumulated.getvalue())
@@ -243,17 +246,12 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.is_first_term = False
             self.document.write(self.accumulated.getvalue())
 
-        elif name == "forename" and self.in_sourceDesc:
-            self.document.write(self.accumulated.getvalue())
-            self.document.write(" ")
-
-        elif name == "surname" and self.in_sourceDesc:
-            self.document.write(self.accumulated.getvalue())
-            self.document.write(" ")
-
-        elif name == "roleName" and self.in_sourceDesc:
-            self.document.write(self.accumulated.getvalue())
-            self.document.write(" ")
+        elif name == "surname" or name == "forename" or name == "roleName":
+            if self.in_sourceDesc:
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(" ")
+            elif self.in_references:
+                self.reference_string += self.accumulated.getvalue() + " "    
 
         elif name == "email" and self.in_sourceDesc:
             self.document.write("email: ")

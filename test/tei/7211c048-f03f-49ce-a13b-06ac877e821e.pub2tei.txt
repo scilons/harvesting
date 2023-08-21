@@ -244,39 +244,39 @@ The present work is part of the doctoral thesis of the first author. Sylvain Han
 
 References
 
-Utilizing meteorological data for modeling crop and weed growth. Biometeorology in integrated pest management. 
-Etude des processus écophysiologiques caractérisant la distribution du carbone entre les sources et les puits au sein de la charpentière du pommier. Eléments pour un modèle fonction-structure. 
-Models for predicting the architecture of different shoot types in apple. Front. Plant Sci.. 
-Sectorial patterns in leaves on fruit tree shoots produced by radioactive assimilates and solutions. Ann. Bot.. 
-Effects of fruit load on whole tree carbon assimilation, dark respiration, and water relations in apple. Acta Hortic.. 
-A space-time model of carbon translocation along a shoot bearing fruits. Ann. Bot.. 
-Functional-Structural Plant Modeling. Encyclopedia of Systems Biology. 
-Light Environment and Time of Harvest Affect Delicious’ Apple Fruit Quality Characteristics. J. Am. Soc. Hortic. Sci.. 
-Phylloclimate or the climate perceived by individual plant organs: what is it? How to model it? What for. New Phytol.. 
-Winter bud content according to position in 3-year-old branching systems of ‘Granny Smith’ apple. Ann. Bot.. 
-The shoot apical meristem and development of vascular architecture. Can J. Botany. 
-A Comparison of ‘Empire’ Apple Fruit Size and Anatomy in Unthinned and Hand-Thinned Trees. J. Hortic. Sci. Biotechnol.. 
-Early-season patterns of carbohydrate partitioning in exposed and shaded apple branches. J. Am. Soc. Hortic. Sci.. 
- 14C-studies on apple trees. IV. Photosynthate consumption in fruits in relation to the leaf–fruit ratio and to the leaf-fruit position. Physiol Plant. 
-An expolinear model of the growth pattern of the apple fruit. J. Hortic. Sci. Biotechnol.. 
-A model for C3 leaves describing the dependence of net photosynthesis on irradiance. J. Exp. Bot.. 
-How are leaves plumbed inside a branch? Differences in leaf-to-leaf hydraulic sectoriality among six temperate tree species. J. Exp. Bot.. 
-Growth and carbon balance are differently regulated by tree and shoot fruiting contexts: an integrative study on apple genotypes with contrasted bearing patterns. Tree Physiol.. 
-Effects of varying crop load on photosynthesis, dry matter production and partitioning of Crispin/M.27 apple trees. Tree Physiol.. 
-Effect of crop load on fruiting and leaf photosynthesis of ‘Braeburn’/M.26 apple trees. Tree Physiol.. 
-Modelling temporal variation of parameters used in two photosynthesis models: influence of fruit load and girdling on leaf photosynthesis in fruit-bearing branches of apple. Ann. Bot.. 
-Maximum growth potential and periods of resource limitation in apple tree. Front. Plant Sci.. 
-Light interception, yield and fruit quality of ‘Empire’ and ‘Delicious’ apple trees grown in four orchard systems. IV International Symposium on Research and Development on Orchard and Plantation Systems. 
-The effect of elevated [CO2] on growth and photosynthesis of two eucalyptus species exposed to high temperatures and water deficits. Plant Physiol.. 
-Effects of fruit load and intra-inflorescence competition of fruits on apple growth during fruit development. Acta Hortic.. 
-The von Bertalanffy growth model for horticulture: predicting tomato size at harvest. Acta Hortic.. 
-A quantitative theory of organic growth (inquiries on growth laws. II). Human Biol.. 
-Functional–structural plant modelling: a new versatile tool in crop science. J. Exp. Bot.. 
-Influence of light interception on apple yield and fruit quality related to arrangement and tree height. IV International Symposium on Research and Development on Orchard and Plantation Systems. 
-Light distribution in apple orchard systems in relation to production and fruit quality. J. Hortic. Sci.. 
-Morphogenetic constraints on patterns of ion in plants. Annu. Rev. Ecol. Syst.. 
-Apple tree physiology—implications for orchard and tree management. Compact Fruit Tree. 
-The relationship between leaf area and light interception by spur and extension shoot leaves and apple orchard productivity. HortScience. 
-Physiological and biochemical leaf and tree responses to crop load in apple. Tree Physiol.. 
-Fruit growth patterns of four apple cultivars using nonlinear growth models. Eur. J. Hortic. Sci.. 
+Utilizing meteorological data for modeling crop and weed growth. Anderson J. L. , Richardson E. A. , Hatfield J. L. Thomason I. J. Biometeorology in integrated pest management. 
+Etude des processus écophysiologiques caractérisant la distribution du carbone entre les sources et les puits au sein de la charpentière du pommier. Eléments pour un modèle fonction-structure. Baïram E. , 
+Models for predicting the architecture of different shoot types in apple. Baïram E. , Delaire M. , Le Morvan C. , Buck-Sorlin G. , Front. Plant Sci.. 
+Sectorial patterns in leaves on fruit tree shoots produced by radioactive assimilates and solutions. Barlow H. W. B. , Ann. Bot.. 
+Effects of fruit load on whole tree carbon assimilation, dark respiration, and water relations in apple. Blanke M. M. , Acta Hortic.. 
+A space-time model of carbon translocation along a shoot bearing fruits. Bruchou C. , Génard M. , Ann. Bot.. 
+Functional-Structural Plant Modeling. Buck-Sorlin G. H. , Dubitzky W. Wolkenhauer O. Cho K. Yokota H. Encyclopedia of Systems Biology. 
+Light Environment and Time of Harvest Affect Delicious’ Apple Fruit Quality Characteristics. Campbell R. J. , Marini R. P. , J. Am. Soc. Hortic. Sci.. 
+Phylloclimate or the climate perceived by individual plant organs: what is it? How to model it? What for. Chelle M. , New Phytol.. 
+Winter bud content according to position in 3-year-old branching systems of ‘Granny Smith’ apple. Costes E. , Ann. Bot.. 
+The shoot apical meristem and development of vascular architecture. Dengler N. G. , Can J. Botany. 
+A Comparison of ‘Empire’ Apple Fruit Size and Anatomy in Unthinned and Hand-Thinned Trees. Goffinet M. C. , Robinson T. L. , Lakso A. N. , J. Hortic. Sci. Biotechnol.. 
+Early-season patterns of carbohydrate partitioning in exposed and shaded apple branches. Grappadelli L. C. , Lakso A. N. , Flore J. A. , J. Am. Soc. Hortic. Sci.. 
+ 14C-studies on apple trees. IV. Photosynthate consumption in fruits in relation to the leaf–fruit ratio and to the leaf-fruit position. Hansen P. , Physiol Plant. 
+An expolinear model of the growth pattern of the apple fruit. Lakso A. N. , Grappadelli C. L. , Barnard J. , Goffinet M. C. , J. Hortic. Sci. Biotechnol.. 
+A model for C3 leaves describing the dependence of net photosynthesis on irradiance. Marshall B. , Biscoe P. V. , J. Exp. Bot.. 
+How are leaves plumbed inside a branch? Differences in leaf-to-leaf hydraulic sectoriality among six temperate tree species. Orians C. M. , Smith S. D. , Sack L. , J. Exp. Bot.. 
+Growth and carbon balance are differently regulated by tree and shoot fruiting contexts: an integrative study on apple genotypes with contrasted bearing patterns. Pallas B. , Bluy S. , Ngao J. , Martinez S. , Clément-Vidal A. , Kelner J. J. , , Tree Physiol.. 
+Effects of varying crop load on photosynthesis, dry matter production and partitioning of Crispin/M.27 apple trees. Palmer J. W. , Tree Physiol.. 
+Effect of crop load on fruiting and leaf photosynthesis of ‘Braeburn’/M.26 apple trees. Palmer J. W. , Giuliani R. , Adams H. M. , Tree Physiol.. 
+Modelling temporal variation of parameters used in two photosynthesis models: influence of fruit load and girdling on leaf photosynthesis in fruit-bearing branches of apple. Poirier-Pocovi M. , Lothier J. , Buck-Sorlin G. H. , Ann. Bot.. 
+Maximum growth potential and periods of resource limitation in apple tree. Reyes F. , DeJong T. , Franceschi P. , Tagliavini M. , Gianelle D. , Front. Plant Sci.. 
+Light interception, yield and fruit quality of ‘Empire’ and ‘Delicious’ apple trees grown in four orchard systems. Robinson T. L. , Lakso A. N. , IV International Symposium on Research and Development on Orchard and Plantation Systems. 
+The effect of elevated [CO2] on growth and photosynthesis of two eucalyptus species exposed to high temperatures and water deficits. Roden J. S. , Ball M. C. , Plant Physiol.. 
+Effects of fruit load and intra-inflorescence competition of fruits on apple growth during fruit development. Sané F. , Guillermin P. , Mauget J. C. , Delaire M. , Acta Hortic.. 
+The von Bertalanffy growth model for horticulture: predicting tomato size at harvest. Tijskens L. M. M. , Schouten R. E. , Unuk T. , Šumak D. , Acta Hortic.. 
+A quantitative theory of organic growth (inquiries on growth laws. II). von Bertalanffy L. , Human Biol.. 
+Functional–structural plant modelling: a new versatile tool in crop science. Vos J. , Evers J. B. , Buck-Sorlin G. H. , Andrieu B. , Chelle M. , de Visser P. H. B. , J. Exp. Bot.. 
+Influence of light interception on apple yield and fruit quality related to arrangement and tree height. Wagenmakers P. S. , Callesen O. , IV International Symposium on Research and Development on Orchard and Plantation Systems. 
+Light distribution in apple orchard systems in relation to production and fruit quality. Wagenmakers P. S. , Callesen O. , J. Hortic. Sci.. 
+Morphogenetic constraints on patterns of ion in plants. Watson M. A. , Casper B. B. , Annu. Rev. Ecol. Syst.. 
+Apple tree physiology—implications for orchard and tree management. Wünsche J. , Lakso A. N. , Compact Fruit Tree. 
+The relationship between leaf area and light interception by spur and extension shoot leaves and apple orchard productivity. Wünsche J. , Lakso A. N. , HortScience. 
+Physiological and biochemical leaf and tree responses to crop load in apple. Wünsche J. , Greer D. H. , Laing W. A. , Palmer J. W. , Tree Physiol.. 
+Fruit growth patterns of four apple cultivars using nonlinear growth models. Zadravec P. , Veberic R. , Stampar F. , Schmitzer V. , Eler K. , Eur. J. Hortic. Sci.. 
 
