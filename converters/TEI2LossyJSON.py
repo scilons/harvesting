@@ -153,6 +153,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
         self.accumulated = ''
 
     def endElement(self, name):
+        add_space = False
         if name == "head":
             if self.section is None:
                 self.section = ''
@@ -244,7 +245,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 if self.paragraph.endswith(" "):
                     self.paragraph += self.accumulated
                 else:
+                    add_space = True
                     self.paragraph += " " + self.accumulated
+            else:
+                self.paragraph += self.accumulated
         elif name == "abstract":
             self.abstract = False
         elif name == 'ref':
@@ -280,11 +284,13 @@ class TEIContentHandler(xml.sax.ContentHandler):
                     self.paragraph = '\n'
                 else:
                     self.paragraph += '\n'
+                add_space = True
             elif name == 'label':
                 if self.paragraph is None:
                     self.paragraph = ' '
                 else:
                     self.paragraph += ' '
+                add_space = True
         elif name == 'formula':
             if self.current_formula is not None:
                 self.current_formula["end"] = self.currentOffset + len(self.accumulated)
@@ -323,10 +329,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.skip = False
         # print("endElement '" + name + "'")
 
-        if name == 'item' or name == 'label':
-            self.currentOffset += len(self.accumulated) + 1
-        else:
-            self.currentOffset += len(self.accumulated)
+
+        self.currentOffset += len(self.accumulated)
+        if add_space:
+            self.currentOffset += 1
 
         self.accumulated = ''
 
