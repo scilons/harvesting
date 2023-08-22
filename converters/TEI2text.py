@@ -42,6 +42,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
     in_formula = False
     is_first_term = True
     idno_type = None
+    in_bibl = False
 
     # if no raw reference string is available, we create one from the parsed reference
     reference_string = None
@@ -95,6 +96,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.in_formula = False
             self.is_first_term = True
             self.idno_type = None
+            self.in_bibl = False
 
         elif name == "teiHeader":
             self.in_header = True
@@ -149,6 +151,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 if "type" in attrs:
                     self.idno_type = attrs.getValue("type")
 
+        elif name == "bibl" and self.in_references:
+            self.in_bibl = True
+
     def endElement(self, name):
         if name == "head":
             local_header = self.accumulated.getvalue()
@@ -169,11 +174,12 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
         elif name == "title" and self.in_references:
             local_string = self.accumulated.getvalue().strip()
-            self.reference_string += local_string
-            if local_string.endswith("."):
-                self.reference_string += " "
-            else:
-                self.reference_string += ". "
+            if self.reference_string != None:
+                self.reference_string += local_string
+                if local_string.endswith("."):
+                    self.reference_string += " "
+                else:
+                    self.reference_string += ". "
 
         elif name == "author" and self.in_sourceDesc:
             self.document.write(self.accumulated.getvalue())
@@ -181,6 +187,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
         elif name == "author" and self.reference_string != None:
             self.reference_string += ", "
+
+        elif name == "author" and self.in_bibl:
+            self.document.write(self.accumulated.getvalue())
 
         elif name == "note":
             if self.is_footnote or self.is_raw:
@@ -192,7 +201,18 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.is_raw = False
 
         elif name == "hi":
-            self.document.write(self.accumulated.getvalue())
+            if not self.in_references:
+                self.document.write(self.accumulated.getvalue())
+            elif self.reference_string != None:
+                local_string = self.accumulated.getvalue().strip()
+                if self.reference_string != None:
+                    self.reference_string += local_string
+                    if local_string.endswith("."):
+                        self.reference_string += " "
+                    else:
+                        self.reference_string += ". "
+            elif self.in_bibl:
+                self.document.write(self.accumulated.getvalue())
 
         elif name == "rs":
             self.document.write(self.accumulated.getvalue())
@@ -238,10 +258,6 @@ class TEIContentHandler(xml.sax.ContentHandler):
             if not self.is_inline_formula:
                 self.document.write(os.linesep)
 
-        elif name == 'mi' or name == 'mo' or name == "mn" or name == '<mrow>':
-            # these are the mathml only, chemical formulas are external files not considered here
-            self.document.write(self.accumulated.getvalue())
-
         elif name == "sourceDesc":
             self.in_sourceDesc = False
 
@@ -262,10 +278,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
             if self.in_sourceDesc:
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(" ")
-            elif self.in_references:
+            elif self.in_references and self.reference_string != None:
                 self.reference_string += self.accumulated.getvalue() + " "    
 
-        elif name == "date" and self.in_references:
+        elif (name == "date" or name == "year") and self.in_references and self.reference_string != None:
             self.reference_string += self.accumulated.getvalue() + ". "
 
         elif name == "email" and self.in_sourceDesc:
@@ -289,12 +305,16 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.document.write(self.accumulated.getvalue())
             self.document.write(os.linesep)
             self.reference_string = None
+            self.in_bibl = False
 
-        elif name == "idno" and self.in_references:
+        elif name == "idno" and self.in_references and self.reference_string != None:
             if self.idno_type != None:
                 self.reference_string += " " + self.idno_type + ": "
             self.reference_string += self.accumulated.getvalue() + ". "
             self.idno_type = None
+
+        elif name == "biblScope" and self.in_references and self.reference_string != None:
+            self.reference_string += self.accumulated.getvalue() + ", "
 
         self.clear()
 
