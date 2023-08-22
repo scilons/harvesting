@@ -136,9 +136,6 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "biblStruct" and self.in_references:
             self.reference_string = ""
 
-        elif name == "bibl" and self.in_references:
-            self.reference_string = ""
-
         elif name == "title" and self.in_sourceDesc:
             if attrs.getLength() != 0:
                 if "level" in attrs and attrs.getValue("level") == "j":
