@@ -29,22 +29,61 @@ class TEIContentHandler(xml.sax.ContentHandler):
     inline_elements = ["ref", "hi", "label", "rs"]    
 
     # working variables
+
+    # stringIO for current text read in the XML before the parsing event
     accumulated = None
+    
+    # true if we are in the abstract section
     in_abstract = False
+
+    # true if we are in a foot note
     is_footnote = False
+
+    # true if we have a raw text version (not parsed) for the current element, we might
+    # prefered to use such raw text when serializing because it is identical with the original text
     is_raw = False
+
+    # true if we are in a section header
     in_head_section = False
+
+    # true if we are in the source description part of a document header
     in_sourceDesc = False
+
+    # true if we are in the header part
     in_header = False
+
+    # true if we are in the bibliographical reference section
     in_references = False
+
+    # true if the current section has sentence segmentation
     has_s_element = False
+
+    # true if the current formula is inline
     is_inline_formula = False
+
+    # true if we are in a formula
     in_formula = False
+
+    # flag to print list of keywords
     is_first_term = True
+
+    # keep track of the type of the current parsed idno (DOI, PMID, etc.)
     idno_type = None
+
+    # true if the bibliographical reference is expressed as a bibl element (inline reference
+    # with mark-up), in contrast to fully structured bibliographical element (<listBibl>)
     in_bibl = False
 
-    # if no raw reference string is available, we create one from the parsed reference
+    # true if we are within a table
+    in_table = False
+
+    # for itemized list, we keep track if a bullet/number label has been serialized or not inside a given item
+    in_item = False
+    in_list = False
+    label_out = False
+
+    # if no raw reference string is available, we create one from the parsed reference, this is
+    # very short string so no need to use StringIO
     reference_string = None
 
     # formula is a bit tricky with different notations, so we pre-build it
@@ -97,6 +136,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.is_first_term = True
             self.idno_type = None
             self.in_bibl = False
+            self.in_item = False
+            self.in_list = False
+            self.label_out = False
 
         elif name == "teiHeader":
             self.in_header = True
@@ -154,12 +196,24 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "bibl" and self.in_references:
             self.in_bibl = True
 
+        elif name == "item" and not self.in_references and not self.in_header:
+            self.in_item = True
+
+        elif name == "list" and not self.in_references and not self.in_header:
+            self.in_list = True
+
+        elif name == "table":
+            self.in_table = True
+
     def endElement(self, name):
         if name == "head":
             local_header = self.accumulated.getvalue()
             # avoid double reference section header via Pub2TEI
             if local_header.lower() != "references":
-                self.document.write(self.accumulated.getvalue())
+                if self.in_table:
+                    self.document.write("\nTable: " + local_header)
+                else:
+                    self.document.write(local_header)
                 self.document.write(os.linesep)
                 self.document.write(os.linesep)
             self.in_head_section = False
@@ -180,16 +234,20 @@ class TEIContentHandler(xml.sax.ContentHandler):
                     self.reference_string += " "
                 else:
                     self.reference_string += ". "
+            elif self.in_bibl:
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(". ")
 
         elif name == "author" and self.in_sourceDesc:
             self.document.write(self.accumulated.getvalue())
             self.document.write(os.linesep)
 
-        elif name == "author" and self.reference_string != None:
-            self.reference_string += ", "
-
-        elif name == "author" and self.in_bibl:
-            self.document.write(self.accumulated.getvalue())
+        elif name == "author" and self.in_references:
+            if self.reference_string != None:
+                self.reference_string += ", "
+            elif self.in_bibl:
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(". ")
 
         elif name == "note":
             if self.is_footnote or self.is_raw:
@@ -240,14 +298,27 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.document.write(self.accumulated.getvalue())
 
         elif name == 'item' and not self.in_header:
-            self.document.write("- ")
+            if not self.label_out:
+                self.document.write("- ")
             self.document.write(self.accumulated.getvalue())
             self.document.write(os.linesep)
+            self.label_out = False
+            self.in_item = False
+
+        elif name == 'list':
+            self.in_list = False
 
         elif name == 'label':
-            self.document.write(" ")
-            self.document.write(self.accumulated.getvalue())
-            self.document.write(" ")
+            if self.in_list:
+                # the label is used to encode the "bullet" or number of an itemized list in certain TEI
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(" ")
+                self.label_out = True
+            else:
+                # the general case, where the label can be defined inline in a formula, table or figure    
+                self.document.write(" ")
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(" ")
 
         elif name == 'formula':
             if self.formula_string != None:
@@ -316,12 +387,24 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "biblScope" and self.in_references and self.reference_string != None:
             self.reference_string += self.accumulated.getvalue() + ", "
 
+        elif name == "table":
+            self.document.write("\n")
+            self.in_table = False
+
+        elif name == "row":
+            self.document.write("\n")
+
+        elif name == "cell":
+            self.document.write("\t" + self.accumulated.getvalue())
+
         self.clear()
 
     def characters(self, content):
         content = content.replace("\n", " ")
         # replace non-breakable space by normal space
-        content = content.replace("\xa0", " ")
+        #content = content.replace("\xa0", " ")
+        content = re.sub(r"\s", " ", content)
+
         content = content.replace(self.LATEXML_FAILURE_MSG, " ")
         content = re.sub("( )+", " ", content)
         self.accumulated.write(content)
