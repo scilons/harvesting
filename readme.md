@@ -56,24 +56,26 @@ This is the parser for the TEI XML documents, to be used and extended as needed.
 
 _Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID, Pub2TEI and LaTeXML into plain text._
 
-**This script supports reading from Zip files without decompressing either the zip files are specified with `--tei-file` or if they are located under `--tei-corpus` specified directory path**
+This script supports reading from the Zip files produced by the full text harvester, without decompressing either the zip files are specified with `--input-file` or if they are located under `--input-corpus` specified directory path. 
 
 Notes on the current state of the parser: 
-1. references callout are kept in text
+1. references callout are kept in text, as well as the reference section
 2. sentences if present, are concatenated in paragraphs (one space is added between sentences, when not present)
-3. The `--output` is mandatory when processing zip files
+3. If no `--output` is provided, the default directory is the same directory as the input file
 
 ```bash
-usage: TEI2text.py [-h] [--tei-file TEI_FILE] [--tei-corpus TEI_CORPUS] [--output OUTPUT]
+usage: TEI2text.py [-h] [--input-file INPUT_FILE] [--input-corpus INPUT_CORPUS] [--output OUTPUT]
 
-Convert a TEI XML file into plain text format. Supports input as compressed Zip file.
+Convert TEI XML files into plain text format. Supports input as compressed Zip file.
 
-options:
+optional arguments:
   -h, --help            show this help message and exit
-  --tei-file TEI_FILE   path to a TEI XML file to convert (as XML or zip file)
-  --tei-corpus TEI_CORPUS
+  --input-file INPUT_FILE
+                        path to a TEI XML file or a Zip file containing TEI XML files to convert
+  --input-corpus INPUT_CORPUS
                         path to a directory containing XML or ZIP files.
-  --output OUTPUT       path to an output directory where to write the converted TEI XML file, default is the same directory as the input file
+  --output OUTPUT       path to an output directory where to write a zip file containing the converted
+                        text file, default is the same directory as the input file
 ```
 
 ## Other unused stuff
