@@ -1,0 +1,2509 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title level="a" type="main">Manipulation of optical-pulse-imprinted memory in a <formula notation="mathml" rend="inline" xml:id="m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\Lambda</m:annotation></m:semantics></m:math></formula> system</title>
+        <author>
+          <persName>
+            <surname>Gutiérrez-Cuevas</surname>
+            <forename>Rodrigo</forename>
+          </persName>
+          <email>rgutier2@ur.rochester.edu</email>
+          <affiliation>Center for Coherence and Quantum Optics, University of
+Rochester, Rochester, New York 14627, USA</affiliation>
+          <affiliation>Institute of Optics, University of Rochester, Rochester, New
+York 14627, USA</affiliation>
+        </author>
+        <author>
+          <persName>
+            <surname>Eberly</surname>
+            <forename>Joseph H.</forename>
+          </persName>
+          <affiliation>Center for Coherence and Quantum Optics, University of
+Rochester, Rochester, New York 14627, USA</affiliation>
+          <affiliation>Department of Physics and Astronomy, University of Rochester,
+Rochester, New York 14627, USA</affiliation>
+        </author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher/>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <author>
+              <persName>
+                <surname>Gutiérrez-Cuevas</surname>
+                <forename>Rodrigo</forename>
+              </persName>
+              <email>rgutier2@ur.rochester.edu</email>
+              <affiliation>Center for Coherence and Quantum Optics, University of
+Rochester, Rochester, New York 14627, USA</affiliation>
+              <affiliation>Institute of Optics, University of Rochester, Rochester, New
+York 14627, USA</affiliation>
+            </author>
+            <author>
+              <persName>
+                <surname>Eberly</surname>
+                <forename>Joseph H.</forename>
+              </persName>
+              <affiliation>Center for Coherence and Quantum Optics, University of
+Rochester, Rochester, New York 14627, USA</affiliation>
+              <affiliation>Department of Physics and Astronomy, University of Rochester,
+Rochester, New York 14627, USA</affiliation>
+            </author>
+            <title level="a" type="main">Manipulation of optical-pulse-imprinted memory in a <formula notation="mathml" rend="inline" xml:id="m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\Lambda</m:annotation></m:semantics></m:math></formula> system</title>
+          </analytic>
+          <monogr>
+            <imprint>
+              <date type="published" when="2023"/>
+            </imprint>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <abstract>
+        <p>We examine coherent memory manipulation in a <formula notation="mathml" rend="inline" xml:id="m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\Lambda</m:annotation></m:semantics></m:math></formula>-type medium, using the
+second order solution presented by Groves, Clader and Eberly [J. Phys.
+B: At. Mol. Opt. Phys. <hi rend="bold">46</hi>, 224005 (2013)] as a guide. The analytical
+solution obtained using the Darboux transformation and a nonlinear
+superposition principle describes complicated soliton-pulse dynamics which,
+by an appropriate choice of parameters, can be simplified to a well-defined
+sequence of pulses interacting with the medium. In this report, this solution
+is reviewed and put to test by means of a series of numerical simulations,
+encompassing all the parameter space and adding the effects of homogeneous
+broadening due to spontaneous emission. We find that even though the
+decohered results deviate from the analytical prediction they do follow a
+similar trend that could be used as a guide for future experiments.</p>
+      </abstract>
+      <textClass>
+        <classCode scheme="pacs">42.50.Gy,42.50.Md,42.65.Tg,42.65.Sf</classCode>
+      </textClass>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="section" n="I" xml:id="S1">
+        <head>Introduction</head>
+        <p xml:id="S1.p1">The seminal work by McCall and Hahn McCall and Hahn (<ref target="#bib.bib1">1967</ref>, <ref target="#bib.bib2">1969</ref>)
+showed the relevance of a semiclassical treatment of light-matter
+interactions for strong fields with intensities far above the one-photon
+limit. In this regime, disagreements with quantum electrodynamics are not
+noticeable. Their discovery of self-induced transparency (SIT) showed that
+new kinds of interactions beyond the well-known Beer’s law were possible.
+This paved the way for a number of interesting phenomena such as coherent
+population trapping Gray <hi rend="italic">et al.</hi> (<ref target="#bib.bib3">1978</ref>), electromagnetically induced
+transparency (EIT)
+Kasapi <hi rend="italic">et al.</hi> (<ref target="#bib.bib4">1995</ref>); Harris (<ref target="#bib.bib5">1997</ref>), and slow
+and fast light Garrett and McCumber (<ref target="#bib.bib6">1970</ref>); Boyd and Gauthier (<ref target="#bib.bib7">2002</ref>); Milonni (<ref target="#bib.bib8">2005</ref>), to
+mention a few. There have been a number of discussions dealing with the
+validity of the semiclassical theory against a full QED treatment (see for
+example Milonni (<ref target="#bib.bib9">1976</ref>)), but no one argues about its
+utility. Even today we continue to reap the benefits from this “incomplete”
+theory.</p>
+        <p xml:id="S1.p2">Some of these phenomena have been used to achieve light storage and
+manipulation Grobe <hi rend="italic">et al.</hi> (<ref target="#bib.bib10">1994</ref>). Light can be slowed up to the point
+where it stops and is stored in the medium Fleischhauer and Lukin (<ref target="#bib.bib11">2000</ref>).
+Then it can be regenerated as was observed in Liu <hi rend="italic">et al.</hi> (<ref target="#bib.bib12">2001</ref>).
+Some other schemes have been employed such as a
+combination of EIT and four-wave mixing in hot atomic vapor
+Camacho <hi rend="italic">et al.</hi> (<ref target="#bib.bib13">2009</ref>). The main potential application of the storage and
+retrieval of light is towards quantum memories. Quantum optical systems are
+desirable for this purpose as they have small decoherence and short
+interaction times Milonni (<ref target="#bib.bib8">2005</ref>). Here we test the fidelity of the
+complicated atom-pulse dynamics given by the second order solution
+derived in Groves <hi rend="italic">et al.</hi> (<ref target="#bib.bib14">2013</ref>) to one of the major sources of
+decoherence: spontaneous emission.</p>
+        <p xml:id="S1.p3">The interaction of strong electromagnetic fields with atomic systems leads to
+nonlinear dynamics, which makes it difficult to solve analytically, but it is
+worth the effort. The SIT solution to the Maxwell-Bloch equation for a
+two-level atom made clear the importance of the pulse area for the
+interaction. This is defined as</p>
+        <p>
+          <formula notation="mathml" xml:id="S1.E1">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\theta(x,t)=\int^{t}_{-\infty}\Omega(x,t)dt." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mi>θ</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>x</m:mi>
+                        <m:mo>,</m:mo>
+                        <m:mi>t</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo rspace="0.111em">=</m:mo>
+                    <m:mrow>
+                      <m:msubsup>
+                        <m:mo>∫</m:mo>
+                        <m:mrow>
+                          <m:mo>−</m:mo>
+                          <m:mi mathvariant="normal">∞</m:mi>
+                        </m:mrow>
+                        <m:mi>t</m:mi>
+                      </m:msubsup>
+                      <m:mrow>
+                        <m:mi mathvariant="normal">Ω</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>x</m:mi>
+                          <m:mo>,</m:mo>
+                          <m:mi>t</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mo lspace="0em">⁢</m:mo>
+                        <m:mrow>
+                          <m:mo rspace="0em">𝑑</m:mo>
+                          <m:mi>t</m:mi>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\theta(x,t)=\int^{t}_{-\infty}\Omega(x,t)dt.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S1.p3">When one takes the limit of infinite time we get the entire area of the given
+pulse which follows the predictions of the area theorem, namely, the pulse
+area tends to the closest even multiple of <formula notation="mathml" rend="inline" xml:id="S1.p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\pi" display="inline"><m:semantics><m:mi>π</m:mi><m:annotation encoding="application/x-tex">\pi</m:annotation></m:semantics></m:math></formula>. This results from the
+smoothing properties of Doppler broadening Allen and Eberly (<ref target="#bib.bib15">1987</ref>) by taking
+the average over the corresponding inhomogeneous distribution function of the
+atomic part in the evolution equation for the field. Here we further explore
+the usage of nonlinear optical interaction for light storage and memory
+manipulation in a <formula notation="mathml" rend="inline" xml:id="S1.p3.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\Lambda</m:annotation></m:semantics></m:math></formula>-type system (see Fig. <ref target="#S1.F1">1</ref>) of ultra cold
+atoms, where it is appropriate to neglect the effects of collisional and
+Doppler broadening.</p>
+        <figure xml:id="S1.F1">
+          <head> (Color online) Three-level
+atom in a <formula notation="mathml" rend="inline" xml:id="S1.F1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\Lambda</m:annotation></m:semantics></m:math></formula> configuration
+interacting with two fields in two-photon resonance via the common detuning
+<formula notation="mathml" rend="inline" xml:id="S1.F1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Delta" display="inline"><m:semantics><m:mi mathvariant="normal">Δ</m:mi><m:annotation encoding="application/x-tex">\Delta</m:annotation></m:semantics></m:math></formula>, with spontaneous emission <formula notation="mathml" rend="inline" xml:id="S1.F1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Gamma_{3}" display="inline"><m:semantics><m:msub><m:mi mathvariant="normal">Γ</m:mi><m:mn>3</m:mn></m:msub><m:annotation encoding="application/x-tex">\Gamma_{3}</m:annotation></m:semantics></m:math></formula> from the excited state.</head>
+          <graphic url="fig1.eps"/>
+        </figure>
+      </div>
+      <div type="section" n="II" xml:id="S2">
+        <head>Mathematical Model</head>
+        <p xml:id="S2.p1">We consider the interaction of two fields with a <formula notation="mathml" rend="inline" xml:id="S2.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\Lambda</m:annotation></m:semantics></m:math></formula>-system in
+two-photon resonance with each field addressing a different atomic transition
+as shown in Fig. <ref target="#S1.F1">1</ref>.
+Each field interacts with the atomic system via the dipole moment operator
+which only links levels 1 to 3 and 2 to 3;
+<formula notation="mathml" rend="inline" xml:id="S2.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\hat{\vec{d}}=\vec{d}_{13}\left|1\right&gt;\left&lt;3\right|+\vec{d}_{23}\left|2%&#10;\right&gt;\left&lt;3\right|+\vec{d}_{31}\left|3\right&gt;\left&lt;1\right|+\vec{d}_{32}%&#10;\left|3\right&gt;\left&lt;2\right|" display="inline"><m:semantics><m:mrow><m:mover accent="true"><m:mover accent="true"><m:mi>d</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mo>^</m:mo></m:mover><m:mo>=</m:mo><m:mrow><m:msub><m:mover accent="true"><m:mi>d</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mn>13</m:mn></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo>|</m:mo><m:mn>1</m:mn><m:mo>⟩</m:mo></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo>⟨</m:mo><m:mn>3</m:mn><m:mo>|</m:mo><m:mrow><m:mo>+</m:mo><m:msub><m:mover accent="true"><m:mi>d</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mn>23</m:mn></m:msub></m:mrow><m:mo>|</m:mo><m:mn>2</m:mn><m:mo>⟩</m:mo></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo>⟨</m:mo><m:mn>3</m:mn><m:mo>|</m:mo><m:mrow><m:mo>+</m:mo><m:msub><m:mover accent="true"><m:mi>d</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mn>31</m:mn></m:msub></m:mrow><m:mo>|</m:mo><m:mn>3</m:mn><m:mo>⟩</m:mo></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo>⟨</m:mo><m:mn>1</m:mn><m:mo>|</m:mo><m:mrow><m:mo>+</m:mo><m:msub><m:mover accent="true"><m:mi>d</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mn>32</m:mn></m:msub></m:mrow><m:mo>|</m:mo><m:mn>3</m:mn><m:mo>⟩</m:mo></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo>⟨</m:mo><m:mn>2</m:mn><m:mo>|</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\hat{\vec{d}}=\vec{d}_{13}\left|1\right&gt;\left&lt;3\right|+\vec{d}_{23}\left|2%
+\right&gt;\left&lt;3\right|+\vec{d}_{31}\left|3\right&gt;\left&lt;1\right|+\vec{d}_{32}%
+\left|3\right&gt;\left&lt;2\right|</m:annotation></m:semantics></m:math></formula>.
+We write the fields in carrier-envelope form:</p>
+        <p xml:id="S4.EGx1">
+          <formula notation="mathml" xml:id="S2.Ex1">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\vec{E}(x,t)=\vec{\mathcal{E}}_{13}(x,t)e^{i(k_{13}x-\omega_{13}t)}" display="inline">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mover accent="true">
+                      <m:mi>E</m:mi>
+                      <m:mo stretchy="false">→</m:mo>
+                    </m:mover>
+                    <m:mo>⁢</m:mo>
+                    <m:mrow>
+                      <m:mo stretchy="false">(</m:mo>
+                      <m:mi>x</m:mi>
+                      <m:mo>,</m:mo>
+                      <m:mi>t</m:mi>
+                      <m:mo stretchy="false">)</m:mo>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>=</m:mo>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mover accent="true">
+                        <m:mi class="ltx_font_mathcaligraphic">ℰ</m:mi>
+                        <m:mo stretchy="false">→</m:mo>
+                      </m:mover>
+                      <m:mn>13</m:mn>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:mrow>
+                      <m:mo stretchy="false">(</m:mo>
+                      <m:mi>x</m:mi>
+                      <m:mo>,</m:mo>
+                      <m:mi>t</m:mi>
+                      <m:mo stretchy="false">)</m:mo>
+                    </m:mrow>
+                    <m:mo>⁢</m:mo>
+                    <m:msup>
+                      <m:mi>e</m:mi>
+                      <m:mrow>
+                        <m:mi>i</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:msub>
+                                <m:mi>k</m:mi>
+                                <m:mn>13</m:mn>
+                              </m:msub>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>x</m:mi>
+                            </m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:mrow>
+                              <m:msub>
+                                <m:mi>ω</m:mi>
+                                <m:mn>13</m:mn>
+                              </m:msub>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>t</m:mi>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:msup>
+                  </m:mrow>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\displaystyle\vec{E}(x,t)=\vec{\mathcal{E}}_{13}(x,t)e^{i(k_{13}x-\omega_{13}t)}</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+          <formula notation="mathml" xml:id="S2.E2">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle+\vec{\mathcal{E}}_{23}(x,t)e^{i(k_{23}x-\omega_{23}t)}+c.c" display="inline">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mo>+</m:mo>
+                      <m:mrow>
+                        <m:msub>
+                          <m:mover accent="true">
+                            <m:mi class="ltx_font_mathcaligraphic">ℰ</m:mi>
+                            <m:mo stretchy="false">→</m:mo>
+                          </m:mover>
+                          <m:mn>23</m:mn>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>x</m:mi>
+                          <m:mo>,</m:mo>
+                          <m:mi>t</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mo>⁢</m:mo>
+                        <m:msup>
+                          <m:mi>e</m:mi>
+                          <m:mrow>
+                            <m:mi>i</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mrow>
+                                  <m:msub>
+                                    <m:mi>k</m:mi>
+                                    <m:mn>23</m:mn>
+                                  </m:msub>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>x</m:mi>
+                                </m:mrow>
+                                <m:mo>−</m:mo>
+                                <m:mrow>
+                                  <m:msub>
+                                    <m:mi>ω</m:mi>
+                                    <m:mn>23</m:mn>
+                                  </m:msub>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>t</m:mi>
+                                </m:mrow>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                        </m:msup>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>+</m:mo>
+                    <m:mi>c</m:mi>
+                  </m:mrow>
+                  <m:mo lspace="0em" rspace="0.167em">.</m:mo>
+                  <m:mi>c</m:mi>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\displaystyle+\vec{\mathcal{E}}_{23}(x,t)e^{i(k_{23}x-\omega_{23}t)}+c.c</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">where <formula notation="mathml" rend="inline" xml:id="S2.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\omega_{13}" display="inline"><m:semantics><m:msub><m:mi>ω</m:mi><m:mn>13</m:mn></m:msub><m:annotation encoding="application/x-tex">\omega_{13}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\omega_{23}" display="inline"><m:semantics><m:msub><m:mi>ω</m:mi><m:mn>23</m:mn></m:msub><m:annotation encoding="application/x-tex">\omega_{23}</m:annotation></m:semantics></m:math></formula> are the field frequencies, <formula notation="mathml" rend="inline" xml:id="S2.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="k_{13}" display="inline"><m:semantics><m:msub><m:mi>k</m:mi><m:mn>13</m:mn></m:msub><m:annotation encoding="application/x-tex">k_{13}</m:annotation></m:semantics></m:math></formula> and
+<formula notation="mathml" rend="inline" xml:id="S2.p1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="k_{23}" display="inline"><m:semantics><m:msub><m:mi>k</m:mi><m:mn>23</m:mn></m:msub><m:annotation encoding="application/x-tex">k_{23}</m:annotation></m:semantics></m:math></formula> the vacuum wave numbers and <formula notation="mathml" rend="inline" xml:id="S2.p1.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\vec{\mathcal{E}}_{13}(x,t)" display="inline"><m:semantics><m:mrow><m:msub><m:mover accent="true"><m:mi class="ltx_font_mathcaligraphic">ℰ</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mn>13</m:mn></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo>,</m:mo><m:mi>t</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\vec{\mathcal{E}}_{13}(x,t)</m:annotation></m:semantics></m:math></formula> and
+<formula notation="mathml" rend="inline" xml:id="S2.p1.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\vec{\mathcal{E}}_{23}(x,t)" display="inline"><m:semantics><m:mrow><m:msub><m:mover accent="true"><m:mi class="ltx_font_mathcaligraphic">ℰ</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mn>23</m:mn></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo>,</m:mo><m:mi>t</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\vec{\mathcal{E}}_{23}(x,t)</m:annotation></m:semantics></m:math></formula> the slowly-varying field envelopes. We
+assume that the envelopes change slowly over many cycles of the optical
+frequency, thus justifying the slow-varying envelope approximation (SVEA).
+Following Groves <hi rend="italic">et al.</hi> (<ref target="#bib.bib14">2013</ref>) we refer to the 1-3 field as the signal
+pulse and the 2-3 field as the control pulse. In the rotating-wave
+approximation (RWA) the bare frequencies <formula notation="mathml" rend="inline" xml:id="S2.p1.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\omega_{13}" display="inline"><m:semantics><m:msub><m:mi>ω</m:mi><m:mn>13</m:mn></m:msub><m:annotation encoding="application/x-tex">\omega_{13}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p1.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\omega_{23}" display="inline"><m:semantics><m:msub><m:mi>ω</m:mi><m:mn>23</m:mn></m:msub><m:annotation encoding="application/x-tex">\omega_{23}</m:annotation></m:semantics></m:math></formula> are
+eliminated in favor of <formula notation="mathml" rend="inline" xml:id="S2.p1.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Delta" display="inline"><m:semantics><m:mi mathvariant="normal">Δ</m:mi><m:annotation encoding="application/x-tex">\Delta</m:annotation></m:semantics></m:math></formula>, their common detuning, and the total
+Hamiltonian takes the form:</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E3">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\hat{H}=-\frac{\hbar}{2}\left(\begin{array}[]{ccc}0&amp;0&amp;\Omega_{13}^{*}\\&#10;0&amp;0&amp;\Omega_{23}^{*}\\&#10;\Omega_{13}&amp;\Omega_{23}&amp;-2\Delta\end{array}\right)," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mover accent="true">
+                      <m:mi>H</m:mi>
+                      <m:mo>^</m:mo>
+                    </m:mover>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mo>−</m:mo>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:mi mathvariant="normal">ℏ</m:mi>
+                          <m:mn>2</m:mn>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mtable columnspacing="5pt" displaystyle="true" rowspacing="0pt">
+                            <m:mtr>
+                              <m:mtd>
+                                <m:mn>0</m:mn>
+                              </m:mtd>
+                              <m:mtd>
+                                <m:mn>0</m:mn>
+                              </m:mtd>
+                              <m:mtd>
+                                <m:msubsup>
+                                  <m:mi mathvariant="normal">Ω</m:mi>
+                                  <m:mn>13</m:mn>
+                                  <m:mo>*</m:mo>
+                                </m:msubsup>
+                              </m:mtd>
+                            </m:mtr>
+                            <m:mtr>
+                              <m:mtd>
+                                <m:mn>0</m:mn>
+                              </m:mtd>
+                              <m:mtd>
+                                <m:mn>0</m:mn>
+                              </m:mtd>
+                              <m:mtd>
+                                <m:msubsup>
+                                  <m:mi mathvariant="normal">Ω</m:mi>
+                                  <m:mn>23</m:mn>
+                                  <m:mo>*</m:mo>
+                                </m:msubsup>
+                              </m:mtd>
+                            </m:mtr>
+                            <m:mtr>
+                              <m:mtd>
+                                <m:msub>
+                                  <m:mi mathvariant="normal">Ω</m:mi>
+                                  <m:mn>13</m:mn>
+                                </m:msub>
+                              </m:mtd>
+                              <m:mtd>
+                                <m:msub>
+                                  <m:mi mathvariant="normal">Ω</m:mi>
+                                  <m:mn>23</m:mn>
+                                </m:msub>
+                              </m:mtd>
+                              <m:mtd>
+                                <m:mrow>
+                                  <m:mo>−</m:mo>
+                                  <m:mrow>
+                                    <m:mn>2</m:mn>
+                                    <m:mo>⁢</m:mo>
+                                    <m:mi mathvariant="normal">Δ</m:mi>
+                                  </m:mrow>
+                                </m:mrow>
+                              </m:mtd>
+                            </m:mtr>
+                          </m:mtable>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\hat{H}=-\frac{\hbar}{2}\left(\begin{array}[]{ccc}0&amp;0&amp;\Omega_{13}^{*}\\
+0&amp;0&amp;\Omega_{23}^{*}\\
+\Omega_{13}&amp;\Omega_{23}&amp;-2\Delta\end{array}\right),</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">where we defined the Rabi frequencies, <formula notation="mathml" rend="inline" xml:id="S2.p1.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Omega_{13}(x,t)=2\vec{d}_{31}\cdot\vec{\mathcal{E}}_{13}(x,t)/\hbar" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi mathvariant="normal">Ω</m:mi><m:mn>13</m:mn></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo>,</m:mo><m:mi>t</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mrow><m:mrow><m:mrow><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:msub><m:mover accent="true"><m:mi>d</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mn>31</m:mn></m:msub></m:mrow><m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo><m:msub><m:mover accent="true"><m:mi class="ltx_font_mathcaligraphic">ℰ</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mn>13</m:mn></m:msub></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo>,</m:mo><m:mi>t</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>/</m:mo><m:mi mathvariant="normal">ℏ</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\Omega_{13}(x,t)=2\vec{d}_{31}\cdot\vec{\mathcal{E}}_{13}(x,t)/\hbar</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p1.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Omega_{23}(x,t)=2\vec{d}_{32}\cdot\vec{\mathcal{E}}_{23}(x,t)/\hbar" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi mathvariant="normal">Ω</m:mi><m:mn>23</m:mn></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo>,</m:mo><m:mi>t</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mrow><m:mrow><m:mrow><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:msub><m:mover accent="true"><m:mi>d</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mn>32</m:mn></m:msub></m:mrow><m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo><m:msub><m:mover accent="true"><m:mi class="ltx_font_mathcaligraphic">ℰ</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mn>23</m:mn></m:msub></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo>,</m:mo><m:mi>t</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>/</m:mo><m:mi mathvariant="normal">ℏ</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\Omega_{23}(x,t)=2\vec{d}_{32}\cdot\vec{\mathcal{E}}_{23}(x,t)/\hbar</m:annotation></m:semantics></m:math></formula>, and the detuning <formula notation="mathml" rend="inline" xml:id="S2.p1.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Delta=(E_{3}-E_{1})/\hbar-\omega_{13}=(E_{3}-E_{2})/\hbar-\omega_{23}" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Δ</m:mi><m:mo>=</m:mo><m:mrow><m:mrow><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:msub><m:mi>E</m:mi><m:mn>3</m:mn></m:msub><m:mo>−</m:mo><m:msub><m:mi>E</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow><m:mo>/</m:mo><m:mi mathvariant="normal">ℏ</m:mi></m:mrow><m:mo>−</m:mo><m:msub><m:mi>ω</m:mi><m:mn>13</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mrow><m:mrow><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:msub><m:mi>E</m:mi><m:mn>3</m:mn></m:msub><m:mo>−</m:mo><m:msub><m:mi>E</m:mi><m:mn>2</m:mn></m:msub></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow><m:mo>/</m:mo><m:mi mathvariant="normal">ℏ</m:mi></m:mrow><m:mo>−</m:mo><m:msub><m:mi>ω</m:mi><m:mn>23</m:mn></m:msub></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\Delta=(E_{3}-E_{1})/\hbar-\omega_{13}=(E_{3}-E_{2})/\hbar-\omega_{23}</m:annotation></m:semantics></m:math></formula> (<formula notation="mathml" rend="inline" xml:id="S2.p1.m15"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="E_{i}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mi>i</m:mi></m:msub><m:annotation encoding="application/x-tex">E_{i}</m:annotation></m:semantics></m:math></formula> corresponds to the
+energy of level <formula notation="mathml" rend="inline" xml:id="S2.p1.m16"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\left|i\right&gt;" display="inline"><m:semantics><m:mrow><m:mo>|</m:mo><m:mi>i</m:mi><m:mo>⟩</m:mo></m:mrow><m:annotation encoding="application/x-tex">\left|i\right&gt;</m:annotation></m:semantics></m:math></formula>). The dynamics of the system are dictated by the von
+Neumann equation for the density matrix of the atomic sample:</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E4">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="i\hbar\frac{\partial\hat{\rho}}{\partial t}=[\hat{H},\hat{\rho}]," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mi>i</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mi mathvariant="normal">ℏ</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mfrac>
+                        <m:mrow>
+                          <m:mo rspace="0em">∂</m:mo>
+                          <m:mover accent="true">
+                            <m:mi>ρ</m:mi>
+                            <m:mo>^</m:mo>
+                          </m:mover>
+                        </m:mrow>
+                        <m:mrow>
+                          <m:mo rspace="0em">∂</m:mo>
+                          <m:mi>t</m:mi>
+                        </m:mrow>
+                      </m:mfrac>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mo stretchy="false">[</m:mo>
+                      <m:mover accent="true">
+                        <m:mi>H</m:mi>
+                        <m:mo>^</m:mo>
+                      </m:mover>
+                      <m:mo>,</m:mo>
+                      <m:mover accent="true">
+                        <m:mi>ρ</m:mi>
+                        <m:mo>^</m:mo>
+                      </m:mover>
+                      <m:mo stretchy="false">]</m:mo>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">i\hbar\frac{\partial\hat{\rho}}{\partial t}=[\hat{H},\hat{\rho}],</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">and by Maxwell’s wave equation in the SVEA for the field evolution:</p>
+        <p xml:id="S2.E5">
+          <p xml:id="S4.EGx2">
+            <formula notation="mathml" xml:id="S2.E5.1">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\left(\frac{\partial}{\partial x}+\frac{1}{c}\frac{\partial}{%&#10;\partial t}\right)\Omega_{13}=i\mu_{13}\rho_{31}" display="inline">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mo>(</m:mo>
+                        <m:mrow>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:mo>∂</m:mo>
+                              <m:mrow>
+                                <m:mo rspace="0em">∂</m:mo>
+                                <m:mi>x</m:mi>
+                              </m:mrow>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>+</m:mo>
+                          <m:mrow>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mn>1</m:mn>
+                                <m:mi>c</m:mi>
+                              </m:mfrac>
+                            </m:mstyle>
+                            <m:mo>⁢</m:mo>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mo>∂</m:mo>
+                                <m:mrow>
+                                  <m:mo rspace="0em">∂</m:mo>
+                                  <m:mi>t</m:mi>
+                                </m:mrow>
+                              </m:mfrac>
+                            </m:mstyle>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>)</m:mo>
+                      </m:mrow>
+                      <m:mo>⁢</m:mo>
+                      <m:msub>
+                        <m:mi mathvariant="normal">Ω</m:mi>
+                        <m:mn>13</m:mn>
+                      </m:msub>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mi>i</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:msub>
+                        <m:mi>μ</m:mi>
+                        <m:mn>13</m:mn>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:msub>
+                        <m:mi>ρ</m:mi>
+                        <m:mn>31</m:mn>
+                      </m:msub>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\displaystyle\left(\frac{\partial}{\partial x}+\frac{1}{c}\frac{\partial}{%
+\partial t}\right)\Omega_{13}=i\mu_{13}\rho_{31}</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+            <p>and</p>
+            <formula notation="mathml" xml:id="S2.E5.2">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\left(\frac{\partial}{\partial x}+\frac{1}{c}\frac{\partial}{%&#10;\partial t}\right)\Omega_{23}=i\mu_{23}\rho_{32}." display="inline">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mrow>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mo>∂</m:mo>
+                                <m:mrow>
+                                  <m:mo rspace="0em">∂</m:mo>
+                                  <m:mi>x</m:mi>
+                                </m:mrow>
+                              </m:mfrac>
+                            </m:mstyle>
+                            <m:mo>+</m:mo>
+                            <m:mrow>
+                              <m:mstyle displaystyle="true">
+                                <m:mfrac>
+                                  <m:mn>1</m:mn>
+                                  <m:mi>c</m:mi>
+                                </m:mfrac>
+                              </m:mstyle>
+                              <m:mo>⁢</m:mo>
+                              <m:mstyle displaystyle="true">
+                                <m:mfrac>
+                                  <m:mo>∂</m:mo>
+                                  <m:mrow>
+                                    <m:mo rspace="0em">∂</m:mo>
+                                    <m:mi>t</m:mi>
+                                  </m:mrow>
+                                </m:mfrac>
+                              </m:mstyle>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi mathvariant="normal">Ω</m:mi>
+                          <m:mn>23</m:mn>
+                        </m:msub>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mi>i</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>μ</m:mi>
+                          <m:mn>23</m:mn>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>ρ</m:mi>
+                          <m:mn>32</m:mn>
+                        </m:msub>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo lspace="0em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\displaystyle\left(\frac{\partial}{\partial x}+\frac{1}{c}\frac{\partial}{%
+\partial t}\right)\Omega_{23}=i\mu_{23}\rho_{32}.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+        </p>
+        <p xml:id="S2.p1">Here, we defined the atom-field coupling parameters <formula notation="mathml" rend="inline" xml:id="S2.p1.m17"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mu_{j3}=N\omega_{j3}|d_{j3}|^{2}/\hbar\epsilon_{0}c" display="inline"><m:semantics><m:mrow><m:msub><m:mi>μ</m:mi><m:mrow><m:mi>j</m:mi><m:mo>⁢</m:mo><m:mn>3</m:mn></m:mrow></m:msub><m:mo>=</m:mo><m:mrow><m:mrow><m:mrow><m:mi>N</m:mi><m:mo>⁢</m:mo><m:msub><m:mi>ω</m:mi><m:mrow><m:mi>j</m:mi><m:mo>⁢</m:mo><m:mn>3</m:mn></m:mrow></m:msub><m:mo>⁢</m:mo><m:msup><m:mrow><m:mo stretchy="false">|</m:mo><m:msub><m:mi>d</m:mi><m:mrow><m:mi>j</m:mi><m:mo>⁢</m:mo><m:mn>3</m:mn></m:mrow></m:msub><m:mo stretchy="false">|</m:mo></m:mrow><m:mn>2</m:mn></m:msup></m:mrow><m:mo>/</m:mo><m:mi mathvariant="normal">ℏ</m:mi></m:mrow><m:mo>⁢</m:mo><m:msub><m:mi>ϵ</m:mi><m:mn>0</m:mn></m:msub><m:mo>⁢</m:mo><m:mi>c</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\mu_{j3}=N\omega_{j3}|d_{j3}|^{2}/\hbar\epsilon_{0}c</m:annotation></m:semantics></m:math></formula> with <formula notation="mathml" rend="inline" xml:id="S2.p1.m18"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="j=1,\,2" display="inline"><m:semantics><m:mrow><m:mi>j</m:mi><m:mo>=</m:mo><m:mrow><m:mn>1</m:mn><m:mo>,</m:mo><m:mn> 2</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">j=1,\,2</m:annotation></m:semantics></m:math></formula>.</p>
+        <p xml:id="S2.p2">We consider the case of coherent short pulses for which it is justified to
+neglect homogeneous relaxation processes due to the fast interaction with the
+medium. This gives us a set of eight nonlinear partial differential equations
+that need to be solved simultaneously. As has been shown by Park and Shin
+Park and Shin (<ref target="#bib.bib16">1998</ref>) and Clader and Eberly Clader and Eberly (<ref target="#bib.bib17">2007</ref>), for the
+case of two-photon resonance and equal atom-field coupling parameters,
+<formula notation="mathml" rend="inline" xml:id="S2.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mu_{13}=\mu_{23}=\mu" display="inline"><m:semantics><m:mrow><m:msub><m:mi>μ</m:mi><m:mn>13</m:mn></m:msub><m:mo>=</m:mo><m:msub><m:mi>μ</m:mi><m:mn>23</m:mn></m:msub><m:mo>=</m:mo><m:mi>μ</m:mi></m:mrow><m:annotation encoding="application/x-tex">\mu_{13}=\mu_{23}=\mu</m:annotation></m:semantics></m:math></formula>, the system of equations given by Eqs. (<ref target="#S2.E4">4</ref>)
+and
+(<ref target="#S2.E5">II</ref>) become integrable and thus can be solved by methods such as
+inverse scattering Lamb (<ref target="#bib.bib18">1980</ref>), the Bäcklund transformation
+Miura (<ref target="#bib.bib19">1976</ref>), and the Darboux transformation
+Gu <hi rend="italic">et al.</hi> (<ref target="#bib.bib20">2005</ref>); Cieśliński (<ref target="#bib.bib21">2009</ref>). This can be easily shown by the
+introduction of the constant matrix</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E6">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\hat{W}=i\left|3\right&gt;\left&lt;3\right|=\left(\begin{array}[]{ccc}0&amp;0&amp;0\\&#10;0&amp;0&amp;0\\&#10;0&amp;0&amp;i\end{array}\right)," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mover accent="true">
+                      <m:mi>W</m:mi>
+                      <m:mo>^</m:mo>
+                    </m:mover>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mi>i</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo>|</m:mo>
+                        <m:mn>3</m:mn>
+                        <m:mo>⟩</m:mo>
+                      </m:mrow>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo>⟨</m:mo>
+                        <m:mn>3</m:mn>
+                        <m:mo>|</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mo>(</m:mo>
+                      <m:mtable columnspacing="5pt" displaystyle="true" rowspacing="0pt">
+                        <m:mtr>
+                          <m:mtd>
+                            <m:mn>0</m:mn>
+                          </m:mtd>
+                          <m:mtd>
+                            <m:mn>0</m:mn>
+                          </m:mtd>
+                          <m:mtd>
+                            <m:mn>0</m:mn>
+                          </m:mtd>
+                        </m:mtr>
+                        <m:mtr>
+                          <m:mtd>
+                            <m:mn>0</m:mn>
+                          </m:mtd>
+                          <m:mtd>
+                            <m:mn>0</m:mn>
+                          </m:mtd>
+                          <m:mtd>
+                            <m:mn>0</m:mn>
+                          </m:mtd>
+                        </m:mtr>
+                        <m:mtr>
+                          <m:mtd>
+                            <m:mn>0</m:mn>
+                          </m:mtd>
+                          <m:mtd>
+                            <m:mn>0</m:mn>
+                          </m:mtd>
+                          <m:mtd>
+                            <m:mi>i</m:mi>
+                          </m:mtd>
+                        </m:mtr>
+                      </m:mtable>
+                      <m:mo>)</m:mo>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\hat{W}=i\left|3\right&gt;\left&lt;3\right|=\left(\begin{array}[]{ccc}0&amp;0&amp;0\\
+0&amp;0&amp;0\\
+0&amp;0&amp;i\end{array}\right),</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p2">so that Eqs. (<ref target="#S2.E4">4</ref>) and (<ref target="#S2.E5">II</ref>) in the traveling-wave
+coordinates <formula notation="mathml" rend="inline" xml:id="S2.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="T=t-x/c" display="inline"><m:semantics><m:mrow><m:mi>T</m:mi><m:mo>=</m:mo><m:mrow><m:mi>t</m:mi><m:mo>−</m:mo><m:mrow><m:mi>x</m:mi><m:mo>/</m:mo><m:mi>c</m:mi></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">T=t-x/c</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="Z=x" display="inline"><m:semantics><m:mrow><m:mi>Z</m:mi><m:mo>=</m:mo><m:mi>x</m:mi></m:mrow><m:annotation encoding="application/x-tex">Z=x</m:annotation></m:semantics></m:math></formula> can be expressed as:</p>
+        <p xml:id="S2.E7">
+          <formula notation="mathml" xml:id="S2.E7.1">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="i\hbar\frac{\partial\hat{\rho}}{\partial T}=[\hat{H},\hat{\rho}]" display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mi>i</m:mi>
+                    <m:mo>⁢</m:mo>
+                    <m:mi mathvariant="normal">ℏ</m:mi>
+                    <m:mo>⁢</m:mo>
+                    <m:mfrac>
+                      <m:mrow>
+                        <m:mo rspace="0em">∂</m:mo>
+                        <m:mover accent="true">
+                          <m:mi>ρ</m:mi>
+                          <m:mo>^</m:mo>
+                        </m:mover>
+                      </m:mrow>
+                      <m:mrow>
+                        <m:mo rspace="0em">∂</m:mo>
+                        <m:mi>T</m:mi>
+                      </m:mrow>
+                    </m:mfrac>
+                  </m:mrow>
+                  <m:mo>=</m:mo>
+                  <m:mrow>
+                    <m:mo stretchy="false">[</m:mo>
+                    <m:mover accent="true">
+                      <m:mi>H</m:mi>
+                      <m:mo>^</m:mo>
+                    </m:mover>
+                    <m:mo>,</m:mo>
+                    <m:mover accent="true">
+                      <m:mi>ρ</m:mi>
+                      <m:mo>^</m:mo>
+                    </m:mover>
+                    <m:mo stretchy="false">]</m:mo>
+                  </m:mrow>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">i\hbar\frac{\partial\hat{\rho}}{\partial T}=[\hat{H},\hat{\rho}]</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+          <p>and</p>
+          <formula notation="mathml" xml:id="S2.E7.2">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\frac{\partial\hat{H}}{\partial Z}=-\frac{\hbar\mu}{2}[\hat{W},\hat{\rho}]." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mfrac>
+                      <m:mrow>
+                        <m:mo rspace="0em">∂</m:mo>
+                        <m:mover accent="true">
+                          <m:mi>H</m:mi>
+                          <m:mo>^</m:mo>
+                        </m:mover>
+                      </m:mrow>
+                      <m:mrow>
+                        <m:mo rspace="0em">∂</m:mo>
+                        <m:mi>Z</m:mi>
+                      </m:mrow>
+                    </m:mfrac>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mo>−</m:mo>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:mi mathvariant="normal">ℏ</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>μ</m:mi>
+                          </m:mrow>
+                          <m:mn>2</m:mn>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">[</m:mo>
+                          <m:mover accent="true">
+                            <m:mi>W</m:mi>
+                            <m:mo>^</m:mo>
+                          </m:mover>
+                          <m:mo>,</m:mo>
+                          <m:mover accent="true">
+                            <m:mi>ρ</m:mi>
+                            <m:mo>^</m:mo>
+                          </m:mover>
+                          <m:mo stretchy="false">]</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\frac{\partial\hat{H}}{\partial Z}=-\frac{\hbar\mu}{2}[\hat{W},\hat{\rho}].</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p3">By combining these two equations it is clear that the Lax equation,</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E8">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\partial_{Z}\hat{U}-\partial_{T}\hat{V}+[\hat{U},\hat{V}]=0," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:msub>
+                            <m:mo>∂</m:mo>
+                            <m:mi>Z</m:mi>
+                          </m:msub>
+                          <m:mover accent="true">
+                            <m:mi>U</m:mi>
+                            <m:mo>^</m:mo>
+                          </m:mover>
+                        </m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mrow>
+                          <m:msub>
+                            <m:mo lspace="0em" rspace="0em">∂</m:mo>
+                            <m:mi>T</m:mi>
+                          </m:msub>
+                          <m:mover accent="true">
+                            <m:mi>V</m:mi>
+                            <m:mo>^</m:mo>
+                          </m:mover>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>+</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mover accent="true">
+                          <m:mi>U</m:mi>
+                          <m:mo>^</m:mo>
+                        </m:mover>
+                        <m:mo>,</m:mo>
+                        <m:mover accent="true">
+                          <m:mi>V</m:mi>
+                          <m:mo>^</m:mo>
+                        </m:mover>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mn>0</m:mn>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\partial_{Z}\hat{U}-\partial_{T}\hat{V}+[\hat{U},\hat{V}]=0,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p3">is satisfied where the Lax operators are defined as <formula notation="mathml" rend="inline" xml:id="S2.p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\hat{U}=-(i/\hbar)\hat{H}-\lambda\hat{W}" display="inline"><m:semantics><m:mrow><m:mover accent="true"><m:mi>U</m:mi><m:mo>^</m:mo></m:mover><m:mo>=</m:mo><m:mrow><m:mrow><m:mo>−</m:mo><m:mrow><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mi>i</m:mi><m:mo>/</m:mo><m:mi mathvariant="normal">ℏ</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>H</m:mi><m:mo>^</m:mo></m:mover></m:mrow></m:mrow><m:mo>−</m:mo><m:mrow><m:mi>λ</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>W</m:mi><m:mo>^</m:mo></m:mover></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\hat{U}=-(i/\hbar)\hat{H}-\lambda\hat{W}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p3.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\hat{V}=(i\mu/2\lambda)\hat{\rho}" display="inline"><m:semantics><m:mrow><m:mover accent="true"><m:mi>V</m:mi><m:mo>^</m:mo></m:mover><m:mo>=</m:mo><m:mrow><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mrow><m:mrow><m:mi>i</m:mi><m:mo>⁢</m:mo><m:mi>μ</m:mi></m:mrow><m:mo>/</m:mo><m:mn>2</m:mn></m:mrow><m:mo>⁢</m:mo><m:mi>λ</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>ρ</m:mi><m:mo>^</m:mo></m:mover></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\hat{V}=(i\mu/2\lambda)\hat{\rho}</m:annotation></m:semantics></m:math></formula>, and <formula notation="mathml" rend="inline" xml:id="S2.p3.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\lambda" display="inline"><m:semantics><m:mi>λ</m:mi><m:annotation encoding="application/x-tex">\lambda</m:annotation></m:semantics></m:math></formula> is a
+constant known as the spectral parameter. This effectively shows that the
+Maxwell-Bloch equations (<ref target="#S2.E7">II</ref>) are integrable.</p>
+        <p xml:id="S2.p4">The solution obtained in Groves <hi rend="italic">et al.</hi> (<ref target="#bib.bib14">2013</ref>) is a second-order solution
+obtained from the nonlinear superposition of two first-order solutions, which
+in turn were obtained by means of the Darboux transformation from the trivial
+solution of a quiescent medium, <formula notation="mathml" rend="inline" xml:id="S2.p4.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\hat{\rho}=\left|1\right&gt;\left&lt;1\right|" display="inline"><m:semantics><m:mrow><m:mover accent="true"><m:mi>ρ</m:mi><m:mo>^</m:mo></m:mover><m:mo>=</m:mo><m:mrow><m:mrow><m:mo>|</m:mo><m:mn>1</m:mn><m:mo>⟩</m:mo></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo>⟨</m:mo><m:mn>1</m:mn><m:mo>|</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\hat{\rho}=\left|1\right&gt;\left&lt;1\right|</m:annotation></m:semantics></m:math></formula>, and no fields,
+<formula notation="mathml" rend="inline" xml:id="S2.p4.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Omega_{13}=\Omega_{23}=0" display="inline"><m:semantics><m:mrow><m:msub><m:mi mathvariant="normal">Ω</m:mi><m:mn>13</m:mn></m:msub><m:mo>=</m:mo><m:msub><m:mi mathvariant="normal">Ω</m:mi><m:mn>23</m:mn></m:msub><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\Omega_{13}=\Omega_{23}=0</m:annotation></m:semantics></m:math></formula>. With an appropriate choice of parameters, this
+complicated solution can be reduced to a well-defined sequence of pulses
+interacting with the medium (see Fig. <ref target="#S2.F2">2</ref>), transferring information
+back and forth.</p>
+        <figure xml:id="S2.F2">
+          <head> (Color online)Pulse evolution dictated by the
+second order analytical solution obtained by Groves <hi rend="italic">et al.</hi>Groves <hi rend="italic">et al.</hi> (<ref target="#bib.bib14">2013</ref>). Appropriate parameters were chosen so that the
+intricate analytical solution could be simplified into a well-defined
+sequence of pulses, composed of two steps (separated by the ellipsis). In the
+first step, at <formula notation="mathml" rend="inline" xml:id="S2.F2.m18"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="t/\tau_{a}=-10" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>t</m:mi><m:mo>/</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:mo>=</m:mo><m:mrow><m:mo>−</m:mo><m:mn>10</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">t/\tau_{a}=-10</m:annotation></m:semantics></m:math></formula>, a <formula notation="mathml" rend="inline" xml:id="S2.F2.m19"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula>-signal pulse comes in; and as it
+interacts with the medium, it gives way to a control pulse while storing its
+information at <formula notation="mathml" rend="inline" xml:id="S2.F2.m20"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{1}=0" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}x_{1}=0</m:annotation></m:semantics></m:math></formula>. During the storage process, which takes
+place between <formula notation="mathml" rend="inline" xml:id="S2.F2.m21"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="t/\tau_{a}=-7.5" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>t</m:mi><m:mo>/</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:mo>=</m:mo><m:mrow><m:mo>−</m:mo><m:mn>7.5</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">t/\tau_{a}=-7.5</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.F2.m22"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2.5" display="inline"><m:semantics><m:mn>2.5</m:mn><m:annotation encoding="application/x-tex">2.5</m:annotation></m:semantics></m:math></formula>, the areas of the individual pulses
+are no longer equal to <formula notation="mathml" rend="inline" xml:id="S2.F2.m23"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> but the total pulse area [see Eq. (<ref target="#S2.E9">9</ref>)]
+remains constant and equal to <formula notation="mathml" rend="inline" xml:id="S2.F2.m24"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula>. At <formula notation="mathml" rend="inline" xml:id="S2.F2.m25"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="t/\tau_{a}=2.5" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>t</m:mi><m:mo>/</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:mo>=</m:mo><m:mn>2.5</m:mn></m:mrow><m:annotation encoding="application/x-tex">t/\tau_{a}=2.5</m:annotation></m:semantics></m:math></formula> we can see that the
+initial <formula notation="mathml" rend="inline" xml:id="S2.F2.m26"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> signal pulse is gone and has been taken over by a <formula notation="mathml" rend="inline" xml:id="S2.F2.m27"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula>
+control pulse propagating away at the speed of light. The second step starts
+at <formula notation="mathml" rend="inline" xml:id="S2.F2.m28"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="t/\tau_{a}=12.5" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>t</m:mi><m:mo>/</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:mo>=</m:mo><m:mn>12.5</m:mn></m:mrow><m:annotation encoding="application/x-tex">t/\tau_{a}=12.5</m:annotation></m:semantics></m:math></formula> as a <formula notation="mathml" rend="inline" xml:id="S2.F2.m29"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> control pulse comes in and collides with the
+information imprint left by the signal pulse. During the collision, which
+takes place between times <formula notation="mathml" rend="inline" xml:id="S2.F2.m30"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="t/\tau_{a}=15" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>t</m:mi><m:mo>/</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:mo>=</m:mo><m:mn>15</m:mn></m:mrow><m:annotation encoding="application/x-tex">t/\tau_{a}=15</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.F2.m31"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="22.5" display="inline"><m:semantics><m:mn>22.5</m:mn><m:annotation encoding="application/x-tex">22.5</m:annotation></m:semantics></m:math></formula>, the initial signal pulse
+is retrieved and redeposited at <formula notation="mathml" rend="inline" xml:id="S2.F2.m32"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{2}=3" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>2</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>3</m:mn></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}x_{2}=3</m:annotation></m:semantics></m:math></formula>, effectively pushing the
+imprint farther into the medium. Here again, during the interaction the total
+pulse area is conserved and equal to <formula notation="mathml" rend="inline" xml:id="S2.F2.m33"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula>. When the re-encoding has taken
+place, the control pulse recovers its original pulse area of <formula notation="mathml" rend="inline" xml:id="S2.F2.m34"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> and
+propagates away at the speed of light. The corresponding imprint is depicted
+in Fig. <ref target="#S2.F3">3</ref>.</head>
+          <graphic url="fig2"/>
+        </figure>
+        <p xml:id="S2.p5">As was done in Clader and Eberly (<ref target="#bib.bib17">2007</ref>) we will define the total pulse area as</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E9">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\theta_{\text{tot}}=\sqrt{|\theta_{13}|^{2}+|\theta_{23}|^{2}}," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mi>θ</m:mi>
+                      <m:mtext>tot</m:mtext>
+                    </m:msub>
+                    <m:mo>=</m:mo>
+                    <m:msqrt>
+                      <m:mrow>
+                        <m:msup>
+                          <m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                            <m:msub>
+                              <m:mi>θ</m:mi>
+                              <m:mn>13</m:mn>
+                            </m:msub>
+                            <m:mo stretchy="false">|</m:mo>
+                          </m:mrow>
+                          <m:mn>2</m:mn>
+                        </m:msup>
+                        <m:mo>+</m:mo>
+                        <m:msup>
+                          <m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                            <m:msub>
+                              <m:mi>θ</m:mi>
+                              <m:mn>23</m:mn>
+                            </m:msub>
+                            <m:mo stretchy="false">|</m:mo>
+                          </m:mrow>
+                          <m:mn>2</m:mn>
+                        </m:msup>
+                      </m:mrow>
+                    </m:msqrt>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\theta_{\text{tot}}=\sqrt{|\theta_{13}|^{2}+|\theta_{23}|^{2}},</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p5">and we have that <formula notation="mathml" rend="inline" xml:id="S2.p5.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\theta_{\text{tot}}=2\pi" display="inline"><m:semantics><m:mrow><m:msub><m:mi>θ</m:mi><m:mtext>tot</m:mtext></m:msub><m:mo>=</m:mo><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\theta_{\text{tot}}=2\pi</m:annotation></m:semantics></m:math></formula> for the two first-order solutions.
+This concept can be extended to the second-order solution by applying it to
+the pulses in each step of the sequence, as long as they are sufficiently
+separated, as in Fig. <ref target="#S2.F2">2</ref> where the two steps are separated by an
+ellipsis.
+We will label the parameters pertaining to different steps of the sequence of
+pulses by the letters <formula notation="mathml" rend="inline" xml:id="S2.p5.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="a" display="inline"><m:semantics><m:mi>a</m:mi><m:annotation encoding="application/x-tex">a</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p5.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="b" display="inline"><m:semantics><m:mi>b</m:mi><m:annotation encoding="application/x-tex">b</m:annotation></m:semantics></m:math></formula>.
+For the first step, in the limit <formula notation="mathml" rend="inline" xml:id="S2.p5.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="t/\tau_{a}\ll-1" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>t</m:mi><m:mo>/</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:mo>≪</m:mo><m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">t/\tau_{a}\ll-1</m:annotation></m:semantics></m:math></formula> we have a SIT-like signal
+pulse propagating, driving population from the ground state <formula notation="mathml" rend="inline" xml:id="S2.p5.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\left|1\right&gt;" display="inline"><m:semantics><m:mrow><m:mo>|</m:mo><m:mn>1</m:mn><m:mo>⟩</m:mo></m:mrow><m:annotation encoding="application/x-tex">\left|1\right&gt;</m:annotation></m:semantics></m:math></formula> into the
+excited state <formula notation="mathml" rend="inline" xml:id="S2.p5.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\left|3\right&gt;" display="inline"><m:semantics><m:mrow><m:mo>|</m:mo><m:mn>3</m:mn><m:mo>⟩</m:mo></m:mrow><m:annotation encoding="application/x-tex">\left|3\right&gt;</m:annotation></m:semantics></m:math></formula> and coherently driving it back, thus obtaining the
+characteristic <formula notation="mathml" rend="inline" xml:id="S2.p5.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> pulse shaped as an hyperbolic secant. As the control
+pulse is only zero in the limit of infinite negative time, some of the
+excited population is coherently driven into the ground state <formula notation="mathml" rend="inline" xml:id="S2.p5.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\left|2\right&gt;" display="inline"><m:semantics><m:mrow><m:mo>|</m:mo><m:mn>2</m:mn><m:mo>⟩</m:mo></m:mrow><m:annotation encoding="application/x-tex">\left|2\right&gt;</m:annotation></m:semantics></m:math></formula>, thus
+amplifying the seed of the control pulse and depleting the signal pulse.
+During this transfer the signal pulse encodes its information into the
+ground-state elements <formula notation="mathml" rend="inline" xml:id="S2.p5.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\rho_{11}" display="inline"><m:semantics><m:msub><m:mi>ρ</m:mi><m:mn>11</m:mn></m:msub><m:annotation encoding="application/x-tex">\rho_{11}</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S2.p5.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\rho_{22}" display="inline"><m:semantics><m:msub><m:mi>ρ</m:mi><m:mn>22</m:mn></m:msub><m:annotation encoding="application/x-tex">\rho_{22}</m:annotation></m:semantics></m:math></formula>, and <formula notation="mathml" rend="inline" xml:id="S2.p5.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\rho_{12}" display="inline"><m:semantics><m:msub><m:mi>ρ</m:mi><m:mn>12</m:mn></m:msub><m:annotation encoding="application/x-tex">\rho_{12}</m:annotation></m:semantics></m:math></formula> of the density
+matrix. This encoding we refer to as an imprint. After the storage process is
+over we get a <formula notation="mathml" rend="inline" xml:id="S2.p5.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> control pulse propagating away at the speed of light as
+it is decoupled from the medium. Both signal and control pulses have a
+duration of <formula notation="mathml" rend="inline" xml:id="S2.p5.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{a}" display="inline"><m:semantics><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:annotation encoding="application/x-tex">\tau_{a}</m:annotation></m:semantics></m:math></formula>, and they are time-matched. Therefore the ratio between
+their Rabi frequencies is independent of time and given by:</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E10">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\frac{\Omega_{13}^{a}(x,t)}{\Omega_{23}^{a}(x,t)}=e^{-\kappa_{a}(x-x_{1})}," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mfrac>
+                      <m:mrow>
+                        <m:msubsup>
+                          <m:mi mathvariant="normal">Ω</m:mi>
+                          <m:mn>13</m:mn>
+                          <m:mi>a</m:mi>
+                        </m:msubsup>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>x</m:mi>
+                          <m:mo>,</m:mo>
+                          <m:mi>t</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mrow>
+                        <m:msubsup>
+                          <m:mi mathvariant="normal">Ω</m:mi>
+                          <m:mn>23</m:mn>
+                          <m:mi>a</m:mi>
+                        </m:msubsup>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>x</m:mi>
+                          <m:mo>,</m:mo>
+                          <m:mi>t</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mfrac>
+                    <m:mo>=</m:mo>
+                    <m:msup>
+                      <m:mi>e</m:mi>
+                      <m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mrow>
+                          <m:msub>
+                            <m:mi>κ</m:mi>
+                            <m:mi>a</m:mi>
+                          </m:msub>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mrow>
+                              <m:mi>x</m:mi>
+                              <m:mo>−</m:mo>
+                              <m:msub>
+                                <m:mi>x</m:mi>
+                                <m:mn>1</m:mn>
+                              </m:msub>
+                            </m:mrow>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:msup>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\frac{\Omega_{13}^{a}(x,t)}{\Omega_{23}^{a}(x,t)}=e^{-\kappa_{a}(x-x_{1})},</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p5">where the absorption coefficient is given by <formula notation="mathml" rend="inline" xml:id="S2.p5.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}=\mu\tau_{a}/2" display="inline"><m:semantics><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>=</m:mo><m:mrow><m:mrow><m:mi>μ</m:mi><m:mo>⁢</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:mo>/</m:mo><m:mn>2</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}=\mu\tau_{a}/2</m:annotation></m:semantics></m:math></formula>, since we
+are neglecting the effects of Doppler broadening, and <formula notation="mathml" rend="inline" xml:id="S2.p5.m15"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="x_{1}" display="inline"><m:semantics><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub><m:annotation encoding="application/x-tex">x_{1}</m:annotation></m:semantics></m:math></formula> is the location
+of the imprint. This relation shows us how we should map the analytical
+solution to appropriate initial conditions for the numerical computation. It
+is easy to see that, by integrating the previous equation with respect to <formula notation="mathml" rend="inline" xml:id="S2.p5.m16"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="T" display="inline"><m:semantics><m:mi>T</m:mi><m:annotation encoding="application/x-tex">T</m:annotation></m:semantics></m:math></formula>
+and by considering that our medium starts at <formula notation="mathml" rend="inline" xml:id="S2.p5.m17"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="x=0" display="inline"><m:semantics><m:mrow><m:mi>x</m:mi><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">x=0</m:annotation></m:semantics></m:math></formula>, we can get <formula notation="mathml" rend="inline" xml:id="S2.p5.m18"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="x_{1}" display="inline"><m:semantics><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub><m:annotation encoding="application/x-tex">x_{1}</m:annotation></m:semantics></m:math></formula> in terms
+of the pulse areas:</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E11">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{1}=\ln\left(\frac{\theta_{13}^{a}(x=0)}{\theta_{23}^{a}(x=0)}%&#10;\right)." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi>κ</m:mi>
+                        <m:mi>a</m:mi>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:msub>
+                        <m:mi>x</m:mi>
+                        <m:mn>1</m:mn>
+                      </m:msub>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mi>ln</m:mi>
+                      <m:mo>⁡</m:mo>
+                      <m:mrow>
+                        <m:mo>(</m:mo>
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:msubsup>
+                              <m:mi>θ</m:mi>
+                              <m:mn>13</m:mn>
+                              <m:mi>a</m:mi>
+                            </m:msubsup>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mi>x</m:mi>
+                                <m:mo>=</m:mo>
+                                <m:mn>0</m:mn>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:msubsup>
+                              <m:mi>θ</m:mi>
+                              <m:mn>23</m:mn>
+                              <m:mi>a</m:mi>
+                            </m:msubsup>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mi>x</m:mi>
+                                <m:mo>=</m:mo>
+                                <m:mn>0</m:mn>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                        </m:mfrac>
+                        <m:mo>)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\kappa_{a}x_{1}=\ln\left(\frac{\theta_{13}^{a}(x=0)}{\theta_{23}^{a}(x=0)}%
+\right).</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p6">For the second step we start with a <formula notation="mathml" rend="inline" xml:id="S2.p6.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula>-control pulse of duration <formula notation="mathml" rend="inline" xml:id="S2.p6.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{b}" display="inline"><m:semantics><m:msub><m:mi>τ</m:mi><m:mi>b</m:mi></m:msub><m:annotation encoding="application/x-tex">\tau_{b}</m:annotation></m:semantics></m:math></formula>
+decoupled from the medium. When this control pulse collides with the imprint,
+the signal pulse is retrieved which, upon interaction with the medium, stores
+its information in a displaced location. When the re-encoding has taken
+place, the control pulse recovers its original pulse area of <formula notation="mathml" rend="inline" xml:id="S2.p6.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> and
+propagates away at the speed of light. The end result is the displacement of
+the imprint farther into the medium with a <formula notation="mathml" rend="inline" xml:id="S2.p6.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\pi" display="inline"><m:semantics><m:mi>π</m:mi><m:annotation encoding="application/x-tex">\pi</m:annotation></m:semantics></m:math></formula>-phase shift
+for <formula notation="mathml" rend="inline" xml:id="S2.p6.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\rho_{12}" display="inline"><m:semantics><m:msub><m:mi>ρ</m:mi><m:mn>12</m:mn></m:msub><m:annotation encoding="application/x-tex">\rho_{12}</m:annotation></m:semantics></m:math></formula> if <formula notation="mathml" rend="inline" xml:id="S2.p6.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{b}&lt;\tau_{a}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>b</m:mi></m:msub><m:mo>&lt;</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:annotation encoding="application/x-tex">\tau_{b}&lt;\tau_{a}</m:annotation></m:semantics></m:math></formula>. The displacement is controlled by the
+phase-lag parameter defined as:</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E12">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\delta^{ab}=\kappa_{a}x_{2}-\kappa_{a}x_{1}=\ln\left|\frac{\tau_{a}+\tau_{b}}{%&#10;\tau_{a}-\tau_{b}}\right|," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:msup>
+                      <m:mi>δ</m:mi>
+                      <m:mrow>
+                        <m:mi>a</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>b</m:mi>
+                      </m:mrow>
+                    </m:msup>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:msub>
+                          <m:mi>κ</m:mi>
+                          <m:mi>a</m:mi>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>x</m:mi>
+                          <m:mn>2</m:mn>
+                        </m:msub>
+                      </m:mrow>
+                      <m:mo>−</m:mo>
+                      <m:mrow>
+                        <m:msub>
+                          <m:mi>κ</m:mi>
+                          <m:mi>a</m:mi>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>x</m:mi>
+                          <m:mn>1</m:mn>
+                        </m:msub>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mi>ln</m:mi>
+                      <m:mo>⁡</m:mo>
+                      <m:mrow>
+                        <m:mo>|</m:mo>
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:msub>
+                              <m:mi>τ</m:mi>
+                              <m:mi>a</m:mi>
+                            </m:msub>
+                            <m:mo>+</m:mo>
+                            <m:msub>
+                              <m:mi>τ</m:mi>
+                              <m:mi>b</m:mi>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:msub>
+                              <m:mi>τ</m:mi>
+                              <m:mi>a</m:mi>
+                            </m:msub>
+                            <m:mo>−</m:mo>
+                            <m:msub>
+                              <m:mi>τ</m:mi>
+                              <m:mi>b</m:mi>
+                            </m:msub>
+                          </m:mrow>
+                        </m:mfrac>
+                        <m:mo>|</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\delta^{ab}=\kappa_{a}x_{2}-\kappa_{a}x_{1}=\ln\left|\frac{\tau_{a}+\tau_{b}}{%
+\tau_{a}-\tau_{b}}\right|,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p6">where <formula notation="mathml" rend="inline" xml:id="S2.p6.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="x_{2}" display="inline"><m:semantics><m:msub><m:mi>x</m:mi><m:mn>2</m:mn></m:msub><m:annotation encoding="application/x-tex">x_{2}</m:annotation></m:semantics></m:math></formula> is the new location of the imprint. Note that the addition of
+Doppler broadening would affect the definition of the absorption coefficient
+and thus change the group velocity of the pulses in the medium as was shown
+in Clader and Eberly (<ref target="#bib.bib17">2007</ref>), but the storage procedure would carry through. The
+results of creation and displacement of the imprint are shown in
+Fig. <ref target="#S2.F3">3</ref>. Continuous lines show the first imprinted density matrix
+elements, and the dashed lines show their displacements.</p>
+        <figure xml:id="S2.F3">
+          <head> (Color online) Information
+encoding into a <formula notation="mathml" rend="inline" xml:id="S2.F3.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\Lambda</m:annotation></m:semantics></m:math></formula>-system:
+Imprint as it has been encoded in the ground state density matrix elements
+before (continuous lines) and after (dashed lines) the displacement. The
+imprint was generated by the pulse sequence depicted in Fig. <ref target="#S2.F2">2</ref>,
+the snapshots were taken at times <formula notation="mathml" rend="inline" xml:id="S2.F3.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="t/\tau_{a}=5" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>t</m:mi><m:mo>/</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:mo>=</m:mo><m:mn>5</m:mn></m:mrow><m:annotation encoding="application/x-tex">t/\tau_{a}=5</m:annotation></m:semantics></m:math></formula> for the initial imprint and
+<formula notation="mathml" rend="inline" xml:id="S2.F3.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="t/\tau_{a}=25" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>t</m:mi><m:mo>/</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:mo>=</m:mo><m:mn>25</m:mn></m:mrow><m:annotation encoding="application/x-tex">t/\tau_{a}=25</m:annotation></m:semantics></m:math></formula> for the displaced one.</head>
+          <graphic url="fig3"/>
+        </figure>
+        <p xml:id="S2.p7">Having reviewed the main results of the analytical solution we now address
+the question of how these ideas can be used for storage and retrieval of
+optical pulses. The first step is to consider media of finite length and use
+Eq. (<ref target="#S2.E11">11</ref>) to determine the pulses’ input areas in order to store the
+signal pulse at the desired location. This location must be chosen so that
+most of the imprint fits inside the medium for optimal information storage.
+Signal pulse storage takes place as described by the dynamics of the first
+step in the sequence of pulses, where the control pulse overtakes the signal
+pulse. Now that we have the information stored inside the medium we want to
+be able to retrieve it. To do this we inject a second control pulse of area
+<formula notation="mathml" rend="inline" xml:id="S2.p7.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> and duration such that according to Eq. (<ref target="#S2.E12">12</ref>) the imprint is
+pushed outside the medium. When the control pulse collides with the imprint
+it retrieves the signal pulse that was stored in the medium, as described by
+the second step in the sequence. According to the previous results, the
+signal pulse travels until it reaches the location where the imprint is
+supposed to be re-encoded. However, this never takes place because the
+location lies outside the medium. Thus by frustrating the signal pulse
+re-storage by means of the end face of the medium we are able to retrieve it.
+Of course this retrieval can be done in any number of steps, displacing the
+imprint closer to the end face before retrieving it.</p>
+      </div>
+      <div type="section" n="III" xml:id="S3">
+        <head>Numerical Results</head>
+        <div type="subsection" n="III.1" xml:id="S3.SS1">
+          <head>Initial considerations</head>
+          <p xml:id="S3.SS1.p1">The analytical solution is fairly restrictive because it assumes an infinite
+medium and <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> pulses with asymptotic hyperbolic secant shape with
+infinitely long tails. Additionally, we have neglected the effects of
+homogeneous relaxation phenomena and the atom-field coupling parameters were
+kept equal. Since we are considering the propagation of pulses in an ultra-cold
+atomic system, we can safely omit the effects of collisional and Doppler
+broadening, but spontaneous emission <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Gamma_{3}" display="inline"><m:semantics><m:msub><m:mi mathvariant="normal">Γ</m:mi><m:mn>3</m:mn></m:msub><m:annotation encoding="application/x-tex">\Gamma_{3}</m:annotation></m:semantics></m:math></formula> is still present and could
+have a noticeable effect. We modify the von Neumann equation (<ref target="#S2.E7.1">7a</ref>)
+to account for this:</p>
+          <p xml:id="S3.E13">
+            <p xml:id="S4.EGx3">
+              <formula notation="mathml" xml:id="S3.E13.1">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{\partial\rho_{11}}{\partial T}=\frac{i}{2}\Omega_{13}^{*}%&#10;\rho_{31}-\frac{i}{2}\Omega_{13}\rho_{13}+\frac{\Gamma_{3}}{2}\rho_{33}" display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>11</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:mi>T</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mi>i</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:mfrac>
+                            </m:mstyle>
+                            <m:mo>⁢</m:mo>
+                            <m:msubsup>
+                              <m:mi mathvariant="normal">Ω</m:mi>
+                              <m:mn>13</m:mn>
+                              <m:mo>*</m:mo>
+                            </m:msubsup>
+                            <m:mo>⁢</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>31</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mo>−</m:mo>
+                          <m:mrow>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mi>i</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:mfrac>
+                            </m:mstyle>
+                            <m:mo>⁢</m:mo>
+                            <m:msub>
+                              <m:mi mathvariant="normal">Ω</m:mi>
+                              <m:mn>13</m:mn>
+                            </m:msub>
+                            <m:mo>⁢</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>13</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>+</m:mo>
+                        <m:mrow>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:msub>
+                                <m:mi mathvariant="normal">Γ</m:mi>
+                                <m:mn>3</m:mn>
+                              </m:msub>
+                              <m:mn>2</m:mn>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>ρ</m:mi>
+                            <m:mn>33</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle\frac{\partial\rho_{11}}{\partial T}=\frac{i}{2}\Omega_{13}^{*}%
+\rho_{31}-\frac{i}{2}\Omega_{13}\rho_{13}+\frac{\Gamma_{3}}{2}\rho_{33}</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+              <formula notation="mathml" xml:id="S3.E13.2">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{\partial\rho_{22}}{\partial T}=\frac{i}{2}\Omega_{23}^{*}%&#10;\rho_{32}-\frac{i}{2}\Omega_{23}\rho_{23}+\frac{\Gamma_{3}}{2}\rho_{33}" display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>22</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:mi>T</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mi>i</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:mfrac>
+                            </m:mstyle>
+                            <m:mo>⁢</m:mo>
+                            <m:msubsup>
+                              <m:mi mathvariant="normal">Ω</m:mi>
+                              <m:mn>23</m:mn>
+                              <m:mo>*</m:mo>
+                            </m:msubsup>
+                            <m:mo>⁢</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>32</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mo>−</m:mo>
+                          <m:mrow>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mi>i</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:mfrac>
+                            </m:mstyle>
+                            <m:mo>⁢</m:mo>
+                            <m:msub>
+                              <m:mi mathvariant="normal">Ω</m:mi>
+                              <m:mn>23</m:mn>
+                            </m:msub>
+                            <m:mo>⁢</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>23</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>+</m:mo>
+                        <m:mrow>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:msub>
+                                <m:mi mathvariant="normal">Γ</m:mi>
+                                <m:mn>3</m:mn>
+                              </m:msub>
+                              <m:mn>2</m:mn>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>ρ</m:mi>
+                            <m:mn>33</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle\frac{\partial\rho_{22}}{\partial T}=\frac{i}{2}\Omega_{23}^{*}%
+\rho_{32}-\frac{i}{2}\Omega_{23}\rho_{23}+\frac{\Gamma_{3}}{2}\rho_{33}</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+              <formula notation="mathml" xml:id="S3.E13.x1">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{\partial\rho_{33}}{\partial T}=-\frac{i}{2}\Omega_{13}^{*}%&#10;\rho_{31}+\frac{i}{2}\Omega_{13}\rho_{13}-\frac{i}{2}\Omega_{23}^{*}\rho_{32}+%&#10;\frac{i}{2}\Omega_{23}\rho_{23}" display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>33</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:mi>T</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mrow>
+                                <m:mstyle displaystyle="true">
+                                  <m:mfrac>
+                                    <m:mi>i</m:mi>
+                                    <m:mn>2</m:mn>
+                                  </m:mfrac>
+                                </m:mstyle>
+                                <m:mo>⁢</m:mo>
+                                <m:msubsup>
+                                  <m:mi mathvariant="normal">Ω</m:mi>
+                                  <m:mn>13</m:mn>
+                                  <m:mo>*</m:mo>
+                                </m:msubsup>
+                                <m:mo>⁢</m:mo>
+                                <m:msub>
+                                  <m:mi>ρ</m:mi>
+                                  <m:mn>31</m:mn>
+                                </m:msub>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo>+</m:mo>
+                            <m:mrow>
+                              <m:mstyle displaystyle="true">
+                                <m:mfrac>
+                                  <m:mi>i</m:mi>
+                                  <m:mn>2</m:mn>
+                                </m:mfrac>
+                              </m:mstyle>
+                              <m:mo>⁢</m:mo>
+                              <m:msub>
+                                <m:mi mathvariant="normal">Ω</m:mi>
+                                <m:mn>13</m:mn>
+                              </m:msub>
+                              <m:mo>⁢</m:mo>
+                              <m:msub>
+                                <m:mi>ρ</m:mi>
+                                <m:mn>13</m:mn>
+                              </m:msub>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo>−</m:mo>
+                          <m:mrow>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mi>i</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:mfrac>
+                            </m:mstyle>
+                            <m:mo>⁢</m:mo>
+                            <m:msubsup>
+                              <m:mi mathvariant="normal">Ω</m:mi>
+                              <m:mn>23</m:mn>
+                              <m:mo>*</m:mo>
+                            </m:msubsup>
+                            <m:mo>⁢</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>32</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>+</m:mo>
+                        <m:mrow>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:mi>i</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi mathvariant="normal">Ω</m:mi>
+                            <m:mn>23</m:mn>
+                          </m:msub>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>ρ</m:mi>
+                            <m:mn>23</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle\frac{\partial\rho_{33}}{\partial T}=-\frac{i}{2}\Omega_{13}^{*}%
+\rho_{31}+\frac{i}{2}\Omega_{13}\rho_{13}-\frac{i}{2}\Omega_{23}^{*}\rho_{32}+%
+\frac{i}{2}\Omega_{23}\rho_{23}</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+              <formula notation="mathml" xml:id="S3.E13.3">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle-\Gamma_{3}\rho_{33}" display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mo>−</m:mo>
+                      <m:mrow>
+                        <m:msub>
+                          <m:mi mathvariant="normal">Γ</m:mi>
+                          <m:mn>3</m:mn>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>ρ</m:mi>
+                          <m:mn>33</m:mn>
+                        </m:msub>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle-\Gamma_{3}\rho_{33}</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+              <formula notation="mathml" xml:id="S3.E13.4">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{\partial\rho_{12}}{\partial T}=\frac{i}{2}\Omega_{13}^{*}%&#10;\rho_{32}-\frac{i}{2}\Omega_{23}\rho_{13}" display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>12</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:mi>T</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:mi>i</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>⁢</m:mo>
+                          <m:msubsup>
+                            <m:mi mathvariant="normal">Ω</m:mi>
+                            <m:mn>13</m:mn>
+                            <m:mo>*</m:mo>
+                          </m:msubsup>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>ρ</m:mi>
+                            <m:mn>32</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mrow>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:mi>i</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi mathvariant="normal">Ω</m:mi>
+                            <m:mn>23</m:mn>
+                          </m:msub>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>ρ</m:mi>
+                            <m:mn>13</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle\frac{\partial\rho_{12}}{\partial T}=\frac{i}{2}\Omega_{13}^{*}%
+\rho_{32}-\frac{i}{2}\Omega_{23}\rho_{13}</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+              <formula notation="mathml" xml:id="S3.E13.5">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{\partial\rho_{13}}{\partial T}=i\Delta\rho_{13}-\frac{i}{2}%&#10;\Omega_{23}^{*}\rho_{12}+\frac{i}{2}\Omega_{13}^{*}(\rho_{33}-\rho_{11})-\frac%&#10;{\Gamma_{3}}{2}\rho_{13}" display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>13</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:mi>T</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mi>i</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:mi mathvariant="normal">Δ</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:msub>
+                                <m:mi>ρ</m:mi>
+                                <m:mn>13</m:mn>
+                              </m:msub>
+                            </m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:mrow>
+                              <m:mstyle displaystyle="true">
+                                <m:mfrac>
+                                  <m:mi>i</m:mi>
+                                  <m:mn>2</m:mn>
+                                </m:mfrac>
+                              </m:mstyle>
+                              <m:mo>⁢</m:mo>
+                              <m:msubsup>
+                                <m:mi mathvariant="normal">Ω</m:mi>
+                                <m:mn>23</m:mn>
+                                <m:mo>*</m:mo>
+                              </m:msubsup>
+                              <m:mo>⁢</m:mo>
+                              <m:msub>
+                                <m:mi>ρ</m:mi>
+                                <m:mn>12</m:mn>
+                              </m:msub>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo>+</m:mo>
+                          <m:mrow>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mi>i</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:mfrac>
+                            </m:mstyle>
+                            <m:mo>⁢</m:mo>
+                            <m:msubsup>
+                              <m:mi mathvariant="normal">Ω</m:mi>
+                              <m:mn>13</m:mn>
+                              <m:mo>*</m:mo>
+                            </m:msubsup>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:msub>
+                                  <m:mi>ρ</m:mi>
+                                  <m:mn>33</m:mn>
+                                </m:msub>
+                                <m:mo>−</m:mo>
+                                <m:msub>
+                                  <m:mi>ρ</m:mi>
+                                  <m:mn>11</m:mn>
+                                </m:msub>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mrow>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:msub>
+                                <m:mi mathvariant="normal">Γ</m:mi>
+                                <m:mn>3</m:mn>
+                              </m:msub>
+                              <m:mn>2</m:mn>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>ρ</m:mi>
+                            <m:mn>13</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle\frac{\partial\rho_{13}}{\partial T}=i\Delta\rho_{13}-\frac{i}{2}%
+\Omega_{23}^{*}\rho_{12}+\frac{i}{2}\Omega_{13}^{*}(\rho_{33}-\rho_{11})-\frac%
+{\Gamma_{3}}{2}\rho_{13}</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+              <formula notation="mathml" xml:id="S3.E13.6">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{\partial\rho_{23}}{\partial T}=i\Delta\rho_{23}-\frac{i}{2}%&#10;\Omega_{13}^{*}\rho_{21}+\frac{i}{2}\Omega_{23}^{*}(\rho_{33}-\rho_{22})-\frac%&#10;{\Gamma_{3}}{2}\rho_{23}" display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:msub>
+                              <m:mi>ρ</m:mi>
+                              <m:mn>23</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:mi>T</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mi>i</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:mi mathvariant="normal">Δ</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:msub>
+                                <m:mi>ρ</m:mi>
+                                <m:mn>23</m:mn>
+                              </m:msub>
+                            </m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:mrow>
+                              <m:mstyle displaystyle="true">
+                                <m:mfrac>
+                                  <m:mi>i</m:mi>
+                                  <m:mn>2</m:mn>
+                                </m:mfrac>
+                              </m:mstyle>
+                              <m:mo>⁢</m:mo>
+                              <m:msubsup>
+                                <m:mi mathvariant="normal">Ω</m:mi>
+                                <m:mn>13</m:mn>
+                                <m:mo>*</m:mo>
+                              </m:msubsup>
+                              <m:mo>⁢</m:mo>
+                              <m:msub>
+                                <m:mi>ρ</m:mi>
+                                <m:mn>21</m:mn>
+                              </m:msub>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo>+</m:mo>
+                          <m:mrow>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mi>i</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:mfrac>
+                            </m:mstyle>
+                            <m:mo>⁢</m:mo>
+                            <m:msubsup>
+                              <m:mi mathvariant="normal">Ω</m:mi>
+                              <m:mn>23</m:mn>
+                              <m:mo>*</m:mo>
+                            </m:msubsup>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:msub>
+                                  <m:mi>ρ</m:mi>
+                                  <m:mn>33</m:mn>
+                                </m:msub>
+                                <m:mo>−</m:mo>
+                                <m:msub>
+                                  <m:mi>ρ</m:mi>
+                                  <m:mn>22</m:mn>
+                                </m:msub>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mrow>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:msub>
+                                <m:mi mathvariant="normal">Γ</m:mi>
+                                <m:mn>3</m:mn>
+                              </m:msub>
+                              <m:mn>2</m:mn>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>ρ</m:mi>
+                            <m:mn>23</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle\frac{\partial\rho_{23}}{\partial T}=i\Delta\rho_{23}-\frac{i}{2}%
+\Omega_{13}^{*}\rho_{21}+\frac{i}{2}\Omega_{23}^{*}(\rho_{33}-\rho_{22})-\frac%
+{\Gamma_{3}}{2}\rho_{23}</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+            </p>
+          </p>
+          <p xml:id="S3.SS1.p1">and for the field:</p>
+          <p xml:id="S3.E14">
+            <p xml:id="S4.EGx4">
+              <formula notation="mathml" xml:id="S3.E14.1">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{\partial\Omega_{13}}{\partial Z}=i\mu_{13}\rho_{31}" display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:msub>
+                              <m:mi mathvariant="normal">Ω</m:mi>
+                              <m:mn>13</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mo rspace="0em">∂</m:mo>
+                            <m:mi>Z</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mi>i</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>μ</m:mi>
+                          <m:mn>13</m:mn>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>ρ</m:mi>
+                          <m:mn>31</m:mn>
+                        </m:msub>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle\frac{\partial\Omega_{13}}{\partial Z}=i\mu_{13}\rho_{31}</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+              <formula notation="mathml" xml:id="S3.E14.2">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{\partial\Omega_{23}}{\partial Z}=i\mu_{23}\rho_{32}." display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mstyle displaystyle="true">
+                          <m:mfrac>
+                            <m:mrow>
+                              <m:mo rspace="0em">∂</m:mo>
+                              <m:msub>
+                                <m:mi mathvariant="normal">Ω</m:mi>
+                                <m:mn>23</m:mn>
+                              </m:msub>
+                            </m:mrow>
+                            <m:mrow>
+                              <m:mo rspace="0em">∂</m:mo>
+                              <m:mi>Z</m:mi>
+                            </m:mrow>
+                          </m:mfrac>
+                        </m:mstyle>
+                        <m:mo>=</m:mo>
+                        <m:mrow>
+                          <m:mi>i</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>μ</m:mi>
+                            <m:mn>23</m:mn>
+                          </m:msub>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>ρ</m:mi>
+                            <m:mn>32</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo lspace="0em">.</m:mo>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle\frac{\partial\Omega_{23}}{\partial Z}=i\mu_{23}\rho_{32}.</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+            </p>
+          </p>
+          <p xml:id="S3.SS1.p2">The time and length scales are respectively defined in terms of the duration
+and absorption coefficient associated with the first signal pulse. We abandon
+the idealized conditions of infinitely long media and pulses by considering a
+medium ten absorption lengths long (unless otherwise noted) and setting the
+Rabi frequencies to zero when <formula notation="mathml" rend="inline" xml:id="S3.SS1.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|\tau_{a}\Omega|&lt;10^{-5}" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:mi mathvariant="normal">Ω</m:mi></m:mrow><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>&lt;</m:mo><m:msup><m:mn>10</m:mn><m:mrow><m:mo>−</m:mo><m:mn>5</m:mn></m:mrow></m:msup></m:mrow><m:annotation encoding="application/x-tex">|\tau_{a}\Omega|&lt;10^{-5}</m:annotation></m:semantics></m:math></formula>. For each simulation
+we will consider three cases: hyperbolic-secant-shaped pulses with no decay
+channels, Gaussian-shaped pulses with no decay channels, and hyperbolic-secant
+shaped pulses with decay channels. This allows the effects of shape and
+homogeneous broadening to be studied separately. The shape of the pulses we
+will use throughout are:</p>
+          <p xml:id="S3.E15">
+            <p xml:id="S4.EGx5">
+              <formula notation="mathml" xml:id="S3.E15.1">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Omega=\frac{\theta}{\pi\tau}\text{sech}\left(\frac{T}{\tau}\right)" display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mi mathvariant="normal">Ω</m:mi>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mstyle displaystyle="true">
+                          <m:mfrac>
+                            <m:mi>θ</m:mi>
+                            <m:mrow>
+                              <m:mi>π</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>τ</m:mi>
+                            </m:mrow>
+                          </m:mfrac>
+                        </m:mstyle>
+                        <m:mo>⁢</m:mo>
+                        <m:mtext>sech</m:mtext>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:mi>T</m:mi>
+                              <m:mi>τ</m:mi>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle\Omega=\frac{\theta}{\pi\tau}\text{sech}\left(\frac{T}{\tau}\right)</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+              <p>and</p>
+              <formula notation="mathml" xml:id="S3.E15.2">
+                <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Omega=\frac{\theta}{\sqrt{2\pi}\tau}e^{-\frac{T^{2}}{2\tau^{2}}}." display="inline">
+                  <m:semantics>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi mathvariant="normal">Ω</m:mi>
+                        <m:mo>=</m:mo>
+                        <m:mrow>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:mi>θ</m:mi>
+                              <m:mrow>
+                                <m:msqrt>
+                                  <m:mrow>
+                                    <m:mn>2</m:mn>
+                                    <m:mo>⁢</m:mo>
+                                    <m:mi>π</m:mi>
+                                  </m:mrow>
+                                </m:msqrt>
+                                <m:mo>⁢</m:mo>
+                                <m:mi>τ</m:mi>
+                              </m:mrow>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>⁢</m:mo>
+                          <m:msup>
+                            <m:mi>e</m:mi>
+                            <m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mfrac>
+                                <m:msup>
+                                  <m:mi>T</m:mi>
+                                  <m:mn>2</m:mn>
+                                </m:msup>
+                                <m:mrow>
+                                  <m:mn>2</m:mn>
+                                  <m:mo>⁢</m:mo>
+                                  <m:msup>
+                                    <m:mi>τ</m:mi>
+                                    <m:mn>2</m:mn>
+                                  </m:msup>
+                                </m:mrow>
+                              </m:mfrac>
+                            </m:mrow>
+                          </m:msup>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo lspace="0em">.</m:mo>
+                    </m:mrow>
+                    <m:annotation encoding="application/x-tex">\displaystyle\Omega=\frac{\theta}{\sqrt{2\pi}\tau}e^{-\frac{T^{2}}{2\tau^{2}}}.</m:annotation>
+                  </m:semantics>
+                </m:math>
+              </formula>
+            </p>
+          </p>
+          <p xml:id="S3.SS1.p3">For the simulations, we consider a sample of <formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{87}" display="inline"><m:semantics><m:msup><m:mi/><m:mn>87</m:mn></m:msup><m:annotation encoding="application/x-tex">{}^{87}</m:annotation></m:semantics></m:math></formula>Rb using the <formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D_{2}" display="inline"><m:semantics><m:msub><m:mi>D</m:mi><m:mn>2</m:mn></m:msub><m:annotation encoding="application/x-tex">D_{2}</m:annotation></m:semantics></m:math></formula> line
+and consider a pulse duration such that <formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{a}\Gamma_{3}=0.01" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi mathvariant="normal">Γ</m:mi><m:mn>3</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>0.01</m:mn></m:mrow><m:annotation encoding="application/x-tex">\tau_{a}\Gamma_{3}=0.01</m:annotation></m:semantics></m:math></formula>, so
+<formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{a}\approx 0.26\,\text{ns}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>≈</m:mo><m:mrow><m:mn>0.26</m:mn><m:mo lspace="0.170em">⁢</m:mo><m:mtext>ns</m:mtext></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\tau_{a}\approx 0.26\,\text{ns}</m:annotation></m:semantics></m:math></formula>. For the atom-field coupling parameters we
+have that <formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mu_{23}/\mu_{13}=0.99998" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>μ</m:mi><m:mn>23</m:mn></m:msub><m:mo>/</m:mo><m:msub><m:mi>μ</m:mi><m:mn>13</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>0.99998</m:mn></m:mrow><m:annotation encoding="application/x-tex">\mu_{23}/\mu_{13}=0.99998</m:annotation></m:semantics></m:math></formula>Steck (<ref target="#bib.bib22">2010a</ref>). From these
+estimates we clearly see that the approximations made in order to get the
+analytical solution were justified. Nonetheless we need to study their
+effects to determine whether these pulse dynamics are an experimentally
+realizable scenario. For simplicity the detuning is taken to be zero.
+Another thing worth noting is that we cannot choose an
+arbitrary pulse duration because we need to be able to resolve the hyperfine
+splitting of the ground state but not of the excited state in order to have a
+<formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\Lambda</m:annotation></m:semantics></m:math></formula>-system. For the case of Rb we have the condition that <formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="0.15\,\text{ns}&lt;\tau_{a}&lt;2\,\text{ns}" display="inline"><m:semantics><m:mrow><m:mrow><m:mn>0.15</m:mn><m:mo lspace="0.170em">⁢</m:mo><m:mtext>ns</m:mtext></m:mrow><m:mo>&lt;</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>&lt;</m:mo><m:mrow><m:mn>2</m:mn><m:mo lspace="0.170em">⁢</m:mo><m:mtext>ns</m:mtext></m:mrow></m:mrow><m:annotation encoding="application/x-tex">0.15\,\text{ns}&lt;\tau_{a}&lt;2\,\text{ns}</m:annotation></m:semantics></m:math></formula>. We could have considered Cs atoms to attain
+smaller values for <formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{a}\Gamma_{3}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi mathvariant="normal">Γ</m:mi><m:mn>3</m:mn></m:msub></m:mrow><m:annotation encoding="application/x-tex">\tau_{a}\Gamma_{3}</m:annotation></m:semantics></m:math></formula> by using shorter pulses, down to <formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="0.1\,\text{ns}" display="inline"><m:semantics><m:mrow><m:mn>0.1</m:mn><m:mo lspace="0.170em">⁢</m:mo><m:mtext>ns</m:mtext></m:mrow><m:annotation encoding="application/x-tex">0.1\,\text{ns}</m:annotation></m:semantics></m:math></formula>Steck (<ref target="#bib.bib23">2010b</ref>). Or if we want to use longer pulses, we
+could use K but with the compromise of a larger value for <formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{a}\Gamma_{3}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi mathvariant="normal">Γ</m:mi><m:mn>3</m:mn></m:msub></m:mrow><m:annotation encoding="application/x-tex">\tau_{a}\Gamma_{3}</m:annotation></m:semantics></m:math></formula>(<formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="&gt;0.03" display="inline"><m:semantics><m:mrow><m:mi/><m:mo>&gt;</m:mo><m:mn>0.03</m:mn></m:mrow><m:annotation encoding="application/x-tex">&gt;0.03</m:annotation></m:semantics></m:math></formula>) Tiecke (<ref target="#bib.bib24">2011</ref>). Note that the important
+quantity is <formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{a}\Gamma_{3}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi mathvariant="normal">Γ</m:mi><m:mn>3</m:mn></m:msub></m:mrow><m:annotation encoding="application/x-tex">\tau_{a}\Gamma_{3}</m:annotation></m:semantics></m:math></formula> and not just <formula notation="mathml" rend="inline" xml:id="S3.SS1.p3.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Gamma_{3}" display="inline"><m:semantics><m:msub><m:mi mathvariant="normal">Γ</m:mi><m:mn>3</m:mn></m:msub><m:annotation encoding="application/x-tex">\Gamma_{3}</m:annotation></m:semantics></m:math></formula>, because
+what matters here is
+how long the spontaneous decay time is with respect to the interaction time
+between the pulses and the atomic system.</p>
+        </div>
+        <div type="subsection" n="III.2" xml:id="S3.SS2">
+          <head>Location of initial imprint</head>
+          <figure xml:id="S3.F4">
+            <head> (Color online) Location of the initial imprint:
+(a) as a function of
+the control pulse area with a <formula notation="mathml" rend="inline" xml:id="S3.F4.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> signal pulse, (b) as a function of the
+total pulse area keeping the ratio of the pulses’ areas constant so that the
+predicted location is <formula notation="mathml" rend="inline" xml:id="S3.F4.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{1}=5" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>5</m:mn></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}x_{1}=5</m:annotation></m:semantics></m:math></formula>, and (c) as a function of the duration
+of the control pulse with a <formula notation="mathml" rend="inline" xml:id="S3.F4.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> signal pulse and a predicted location of
+<formula notation="mathml" rend="inline" xml:id="S3.F4.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{1}=5" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>5</m:mn></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}x_{1}=5</m:annotation></m:semantics></m:math></formula>. These plots compare the location of the initial imprint for
+four different cases. The black solid line is the formula given by the
+analytical solution, Eq. (<ref target="#S2.E11">11</ref>). The three plots with the markers
+represent the results of the numerical simulations for which we considered a
+medium ten absorption lengths long, finite pulses taking <formula notation="mathml" rend="inline" xml:id="S3.F4.m15"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Omega=0" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Ω</m:mi><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\Omega=0</m:annotation></m:semantics></m:math></formula> when
+<formula notation="mathml" rend="inline" xml:id="S3.F4.m16"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|\tau_{a}\Omega|&lt;10^{-5}" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:mi mathvariant="normal">Ω</m:mi></m:mrow><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>&lt;</m:mo><m:msup><m:mn>10</m:mn><m:mrow><m:mo>−</m:mo><m:mn>5</m:mn></m:mrow></m:msup></m:mrow><m:annotation encoding="application/x-tex">|\tau_{a}\Omega|&lt;10^{-5}</m:annotation></m:semantics></m:math></formula>, and an initial <formula notation="mathml" rend="inline" xml:id="S3.F4.m17"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> signal pulse. The plot with
+blue circle markers represents the case of a hyperbolic-secant pulse shape
+with <formula notation="mathml" rend="inline" xml:id="S3.F4.m18"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{a}\Gamma_{3}=0" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi mathvariant="normal">Γ</m:mi><m:mn>3</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\tau_{a}\Gamma_{3}=0</m:annotation></m:semantics></m:math></formula>, the one with green upside down
+triangle markers adds the effects
+of spontaneous emission to the previous one with <formula notation="mathml" rend="inline" xml:id="S3.F4.m19"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{a}\Gamma_{3}=0.01" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi mathvariant="normal">Γ</m:mi><m:mn>3</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>0.01</m:mn></m:mrow><m:annotation encoding="application/x-tex">\tau_{a}\Gamma_{3}=0.01</m:annotation></m:semantics></m:math></formula>, and
+finally the plot with red square markers considers a Gaussian-shaped pulse
+with <formula notation="mathml" rend="inline" xml:id="S3.F4.m20"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{a}\Gamma_{3}=0" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi mathvariant="normal">Γ</m:mi><m:mn>3</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\tau_{a}\Gamma_{3}=0</m:annotation></m:semantics></m:math></formula>.</head>
+            <graphic url="fig4"/>
+          </figure>
+          <p xml:id="S3.SS2.p1">First, we consider how the shape and finiteness of the pulses, as well as the
+effects of homogeneous relaxation, affect the location of the first imprint.
+The results of the numerical simulations are summarized in Fig. <ref target="#S3.F4">4</ref>.
+For the dependence on the control pulse area, Fig. <ref target="#S3.F4">4</ref>(a), we notice
+that the hyperbolic secant-shaped pulse completely overlaps the curve given
+by the theory. We see that the effect of spontaneous emission is to lower the
+curve very slightly while maintaining the same shape. The Gaussian-shaped
+pulse clearly deviates from the expected behavior, but keeps a predictable
+trend and in the grand scheme has the same dependence, i.e., the location of
+the imprint increases when the control pulse area decreases.
+The effects of spontaneous emission on the Gaussian-shaped pulse curve are
+analogous to those of the hyperbolic secant-shaped pulse, namely, to lower
+the curve while keeping the same type of dependence (the data for this case
+are not presented for the sake of clarity in the figures).</p>
+          <p xml:id="S3.SS2.p2">The analytical solution sets the total pulse area of each step of the process
+equal to <formula notation="mathml" rend="inline" xml:id="S3.SS2.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula>, but we are free to change that in the simulations. From an
+experimental point of view, it is important to know this dependence, since it
+might be difficult to control the area of the pulses with much precision.
+Setting the ratio of the signal to control pulse area such that
+Eq. (<ref target="#S2.E11">11</ref>) predicts an imprint location of <formula notation="mathml" rend="inline" xml:id="S3.SS2.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{1}=5" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>5</m:mn></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}x_{1}=5</m:annotation></m:semantics></m:math></formula>, we vary
+the total pulse area [see Fig. <ref target="#S3.F4">4</ref>(b)]. We find that for all three
+cases there appears to be a linear dependence with similar positive slope,
+<formula notation="mathml" rend="inline" xml:id="S3.SS2.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Delta(\kappa_{a}x_{1})/\Delta\theta_{\text{tot}}^{a}\approx 5/\pi" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:mrow><m:mi mathvariant="normal">Δ</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>/</m:mo><m:mi mathvariant="normal">Δ</m:mi></m:mrow><m:mo>⁢</m:mo><m:msubsup><m:mi>θ</m:mi><m:mtext>tot</m:mtext><m:mi>a</m:mi></m:msubsup></m:mrow><m:mo>≈</m:mo><m:mrow><m:mn>5</m:mn><m:mo>/</m:mo><m:mi>π</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\Delta(\kappa_{a}x_{1})/\Delta\theta_{\text{tot}}^{a}\approx 5/\pi</m:annotation></m:semantics></m:math></formula> for the
+hyperbolic secant shaped- and <formula notation="mathml" rend="inline" xml:id="S3.SS2.p2.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Delta(\kappa_{a}x_{1})/\Delta\theta_{\text{tot}}^{a}\approx 6.5/\pi" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:mrow><m:mi mathvariant="normal">Δ</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>/</m:mo><m:mi mathvariant="normal">Δ</m:mi></m:mrow><m:mo>⁢</m:mo><m:msubsup><m:mi>θ</m:mi><m:mtext>tot</m:mtext><m:mi>a</m:mi></m:msubsup></m:mrow><m:mo>≈</m:mo><m:mrow><m:mn>6.5</m:mn><m:mo>/</m:mo><m:mi>π</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\Delta(\kappa_{a}x_{1})/\Delta\theta_{\text{tot}}^{a}\approx 6.5/\pi</m:annotation></m:semantics></m:math></formula> for the Gaussian-shaped
+pulses. Here we only consider small variations inherent to any realistic
+experimental scenario and so this behavior cannot be extrapolated to
+arbitrarily large and small pulse areas. In particular, if we consider areas
+smaller than <formula notation="mathml" rend="inline" xml:id="S3.SS2.p2.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\pi" display="inline"><m:semantics><m:mi>π</m:mi><m:annotation encoding="application/x-tex">\pi</m:annotation></m:semantics></m:math></formula> then the pulses are not strong enough to promote the
+necessary population transfer for the initial SIT propagation and then the
+transfer from signal to control pulses. For pulse areas larger than <formula notation="mathml" rend="inline" xml:id="S3.SS2.p2.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="3\pi" display="inline"><m:semantics><m:mrow><m:mn>3</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">3\pi</m:annotation></m:semantics></m:math></formula> we
+would get pulse breakup and thus a different kind of interaction.</p>
+          <p xml:id="S3.SS2.p3">Another restriction
+from the solution is that signal and control pulses are time matched (this
+might not be ideal for an experiment because one would have to change the duration
+of the control pulses between consecutive steps). Relaxing this condition we
+find a behavior similar to the previous case [see Fig. <ref target="#S3.F4">4</ref>(c)]: the
+imprint location increases with the duration of the control pulse. Once again
+all three cases seem to have similar positive slopes, <formula notation="mathml" rend="inline" xml:id="S3.SS2.p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Delta(\kappa_{a}x_{1})/\Delta(\tau_{c}/\tau_{s})\approx 0.5" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:mrow><m:mi mathvariant="normal">Δ</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>/</m:mo><m:mi mathvariant="normal">Δ</m:mi></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>c</m:mi></m:msub><m:mo>/</m:mo><m:msub><m:mi>τ</m:mi><m:mi>s</m:mi></m:msub></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>≈</m:mo><m:mn>0.5</m:mn></m:mrow><m:annotation encoding="application/x-tex">\Delta(\kappa_{a}x_{1})/\Delta(\tau_{c}/\tau_{s})\approx 0.5</m:annotation></m:semantics></m:math></formula> for the hyperbolic
+secants and <formula notation="mathml" rend="inline" xml:id="S3.SS2.p3.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Delta(\kappa_{a}x_{1})/\Delta(\tau_{c}/\tau_{s})\approx 0.73" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:mrow><m:mi mathvariant="normal">Δ</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>/</m:mo><m:mi mathvariant="normal">Δ</m:mi></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>c</m:mi></m:msub><m:mo>/</m:mo><m:msub><m:mi>τ</m:mi><m:mi>s</m:mi></m:msub></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>≈</m:mo><m:mn>0.73</m:mn></m:mrow><m:annotation encoding="application/x-tex">\Delta(\kappa_{a}x_{1})/\Delta(\tau_{c}/\tau_{s})\approx 0.73</m:annotation></m:semantics></m:math></formula> for
+the Gaussian. It is also worth mentioning that the shape of the imprint is
+the same as the one predicted theoretically (Fig. <ref target="#S2.F3">3</ref>) for the two
+cases where the pulses are hyperbolic secants, but for the Gaussian-shaped
+pulse it is approximately <formula notation="mathml" rend="inline" xml:id="S3.SS2.p3.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="1.4" display="inline"><m:semantics><m:mn>1.4</m:mn><m:annotation encoding="application/x-tex">1.4</m:annotation></m:semantics></m:math></formula> times wider. This is a consequence of the
+reshaping of the Gaussian pulse to a corresponding hyperbolic-secant-shaped
+pulse with slightly different time duration.</p>
+          <figure xml:id="S3.F5">
+            <head> (Color online) Displacement of the
+imprint as a function of: (a) the
+duration of the second control pulse, (b) the control pulse area, and (c) the
+location of the initial imprint. We consider the same three cases as those
+described in Fig. <ref target="#S3.F4">4</ref>, represented by the same markers. For (a) and
+(b) we considered an initial <formula notation="mathml" rend="inline" xml:id="S3.F5.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> signal pulse with the necessary pulse
+area of the corresponding control pulse so that the location of the first
+imprint is at <formula notation="mathml" rend="inline" xml:id="S3.F5.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{1}=3" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>3</m:mn></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}x_{1}=3</m:annotation></m:semantics></m:math></formula>. Then for (a) we kept the area of the second
+control pulse equal to <formula notation="mathml" rend="inline" xml:id="S3.F5.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula>. The dashed light gray line
+marks the end of the medium
+and the black solid line is the result predicted by Eq. (<ref target="#S2.E12">12</ref>). For (c)
+we considered a longer medium, 15 absorption lengths long, and we chose the
+control pulse duration so that we had a displacement of <formula notation="mathml" rend="inline" xml:id="S3.F5.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\delta^{ab}=3" display="inline"><m:semantics><m:mrow><m:msup><m:mi>δ</m:mi><m:mrow><m:mi>a</m:mi><m:mo>⁢</m:mo><m:mi>b</m:mi></m:mrow></m:msup><m:mo>=</m:mo><m:mn>3</m:mn></m:mrow><m:annotation encoding="application/x-tex">\delta^{ab}=3</m:annotation></m:semantics></m:math></formula> when
+the initial imprint was at <formula notation="mathml" rend="inline" xml:id="S3.F5.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{1}=3" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>3</m:mn></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}x_{1}=3</m:annotation></m:semantics></m:math></formula>. </head>
+            <graphic url="fig5"/>
+          </figure>
+        </div>
+        <div type="subsection" n="III.3" xml:id="S3.SS3">
+          <head> Displacement of the imprint</head>
+          <p xml:id="S3.SS3.p1">Now that we know we can imprint the information of the signal pulse into the
+atomic system given non-idealized conditions, we have to study the next step
+of the pulse sequence: the displacement of the imprint. To do this,
+we select the initial pulse area of the control pulse for each case using the
+results from the previous section, so that the initial imprint is made at
+<formula notation="mathml" rend="inline" xml:id="S3.SS3.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{1}=3" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>3</m:mn></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}x_{1}=3</m:annotation></m:semantics></m:math></formula> combined with a <formula notation="mathml" rend="inline" xml:id="S3.SS3.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> signal pulse. Then we vary the
+control pulse duration and find the new position of the imprint. The results
+are summarized in Fig. <ref target="#S3.F5">5</ref>(a).</p>
+          <p xml:id="S3.SS3.p2">As predicted by the theory, the closer <formula notation="mathml" rend="inline" xml:id="S3.SS3.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{b}" display="inline"><m:semantics><m:msub><m:mi>τ</m:mi><m:mi>b</m:mi></m:msub><m:annotation encoding="application/x-tex">\tau_{b}</m:annotation></m:semantics></m:math></formula> is to <formula notation="mathml" rend="inline" xml:id="S3.SS3.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{a}" display="inline"><m:semantics><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub><m:annotation encoding="application/x-tex">\tau_{a}</m:annotation></m:semantics></m:math></formula>, the more the
+imprint is displaced. Additionally, the new imprint is identical to the
+initial one except for a <formula notation="mathml" rend="inline" xml:id="S3.SS3.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\pi" display="inline"><m:semantics><m:mi>π</m:mi><m:annotation encoding="application/x-tex">\pi</m:annotation></m:semantics></m:math></formula> phase shift when the control pulse duration is
+smaller than the signal pulse. We also notice that the different parameters
+affect the displacement in a similar way regarding the location of the
+initial imprint.
+The hyperbolic-secant-shaped pulse closely follows the behavior dictated by
+Eq. (<ref target="#S2.E12">12</ref>), while the addition of decay causes a decrease in the
+displacement. However, the Gaussian-shaped pulse causes a displacement that
+is typically larger than that given by the analytical solution (here again
+the effects of spontaneous emission for the Gaussian-shaped pulse are
+analogous to those of the hyperbolic-secant-shaped pulse). The biggest
+difference from the theoretical prediction is that there is an upper limit in
+how much the imprint can be moved (this is true for all three cases). This
+will define how close the imprint must be to the end face so that the signal
+pulse can be retrieved. Another
+feature is that if we consider the case <formula notation="mathml" rend="inline" xml:id="S3.SS3.p2.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau_{b}&gt;\tau_{a}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>τ</m:mi><m:mi>b</m:mi></m:msub><m:mo>&gt;</m:mo><m:msub><m:mi>τ</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:annotation encoding="application/x-tex">\tau_{b}&gt;\tau_{a}</m:annotation></m:semantics></m:math></formula> we get similar
+results but the imprint does not present the <formula notation="mathml" rend="inline" xml:id="S3.SS3.p2.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\pi" display="inline"><m:semantics><m:mi>π</m:mi><m:annotation encoding="application/x-tex">\pi</m:annotation></m:semantics></m:math></formula> phase shift. This might be
+desirable if we want the retrieved signal pulse to have the same phase as the
+original (as we will see in the next section), but one must be careful
+because homogeneous relaxation will affect the displacement even more if the
+pulses interact with the medium for a longer time.</p>
+          <p xml:id="S3.SS3.p3">We also explore the dependence of the displacement with respect to the
+control pulse area <formula notation="mathml" rend="inline" xml:id="S3.SS3.p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\theta_{23}^{b}" display="inline"><m:semantics><m:msubsup><m:mi>θ</m:mi><m:mn>23</m:mn><m:mi>b</m:mi></m:msubsup><m:annotation encoding="application/x-tex">\theta_{23}^{b}</m:annotation></m:semantics></m:math></formula> as noted before, a parameter not
+accessible from the analytical solution. As shown in Fig. <ref target="#S3.F5">5</ref>(b), the
+results are quite surprising. We find that the displacement increases as we
+decrease the pulse area, until it reaches a maximum (these are hidden by the
+plateaus which represent that the imprint has been pushed outside the medium)
+and then starts decreasing again. For all three cases, the “optimal” pulse
+area is actually less than the <formula notation="mathml" rend="inline" xml:id="S3.SS3.p3.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> predicted by the theory, and not only
+do we have maxima for these smaller areas but also the
+displacement can be much
+greater than the one predicted in Eq. (<ref target="#S2.E12">12</ref>).</p>
+          <p xml:id="S3.SS3.p4">There is also some dependence on the first imprint location, and there are two
+possible tendencies as shown in Fig. <ref target="#S3.F5">5</ref>(c). The first is an increase
+in the displacement as we increase <formula notation="mathml" rend="inline" xml:id="S3.SS3.p4.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="x_{1}" display="inline"><m:semantics><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub><m:annotation encoding="application/x-tex">x_{1}</m:annotation></m:semantics></m:math></formula> until it reaches a steady value.
+This behavior is obtained when there are no decay channels and is due to the
+finiteness of the medium which cuts off part of the information deposited by
+the signal pulse, so the closer we get to the center of the medium the more
+room there is for the imprint to be made. As for the Gaussian-shaped pulse,
+it is affected the most because the imprint is wider. When we consider
+spontaneous emission, another process takes over: The further into the medium
+the first imprint is made, the less it will be displaced by the second
+control pulse. This can be understood by the fact that the longer it takes to
+deposit the information of the signal pulse, the longer the decay is
+effective, provoking some information loss and this ultimately leads to less
+displacement.</p>
+        </div>
+        <div type="subsection" n="III.4" xml:id="S3.SS4">
+          <head>Retrieval of the signal pulse</head>
+          <p xml:id="S3.SS4.p1">One of the most important effects of the boundaries in the medium is to cut
+off the pulse transfer process of the analytical solution, thus providing a
+way to retrieve the initial signal pulse. To quantify the accuracy
+of the retrieval process we define the retrieval efficiency as</p>
+          <p>
+            <formula notation="mathml" xml:id="S3.E16">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\eta=\frac{I_{13}^{\text{out}}}{I_{13}^{\text{in}}}=\frac{\int|\Omega_{13}^{%&#10;\text{out}}|^{2}dt}{\int|\Omega_{13}^{\text{in}}|^{2}dt}." display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mi>η</m:mi>
+                      <m:mo>=</m:mo>
+                      <m:mfrac>
+                        <m:msubsup>
+                          <m:mi>I</m:mi>
+                          <m:mn>13</m:mn>
+                          <m:mtext>out</m:mtext>
+                        </m:msubsup>
+                        <m:msubsup>
+                          <m:mi>I</m:mi>
+                          <m:mn>13</m:mn>
+                          <m:mtext>in</m:mtext>
+                        </m:msubsup>
+                      </m:mfrac>
+                      <m:mo>=</m:mo>
+                      <m:mfrac>
+                        <m:mrow>
+                          <m:mo rspace="0em">∫</m:mo>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mrow>
+                                <m:mo stretchy="false">|</m:mo>
+                                <m:msubsup>
+                                  <m:mi mathvariant="normal">Ω</m:mi>
+                                  <m:mn>13</m:mn>
+                                  <m:mtext>out</m:mtext>
+                                </m:msubsup>
+                                <m:mo stretchy="false">|</m:mo>
+                              </m:mrow>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                            <m:mo lspace="0em">⁢</m:mo>
+                            <m:mrow>
+                              <m:mo rspace="0em">𝑑</m:mo>
+                              <m:mi>t</m:mi>
+                            </m:mrow>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mrow>
+                          <m:mo rspace="0em">∫</m:mo>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mrow>
+                                <m:mo stretchy="false">|</m:mo>
+                                <m:msubsup>
+                                  <m:mi mathvariant="normal">Ω</m:mi>
+                                  <m:mn>13</m:mn>
+                                  <m:mtext>in</m:mtext>
+                                </m:msubsup>
+                                <m:mo stretchy="false">|</m:mo>
+                              </m:mrow>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                            <m:mo lspace="0em">⁢</m:mo>
+                            <m:mrow>
+                              <m:mo rspace="0em">𝑑</m:mo>
+                              <m:mi>t</m:mi>
+                            </m:mrow>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mfrac>
+                    </m:mrow>
+                    <m:mo lspace="0em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\eta=\frac{I_{13}^{\text{out}}}{I_{13}^{\text{in}}}=\frac{\int|\Omega_{13}^{%
+\text{out}}|^{2}dt}{\int|\Omega_{13}^{\text{in}}|^{2}dt}.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S3.SS4.p1">Clearly this quantity only gives information about the output signal pulse
+intensity but does not take into account any possible reshaping of the pulse.
+To account for this we calculate the correlation coefficient <formula notation="mathml" rend="inline" xml:id="S3.SS4.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="r" display="inline"><m:semantics><m:mi>r</m:mi><m:annotation encoding="application/x-tex">r</m:annotation></m:semantics></m:math></formula> between the
+input and output signal pulses.
+This is particularly important for the Gaussian-shaped pulses which are
+reshaped into hyperbolic secants as they propagate through the medium. This
+has already been noted in the case of atomic vapors at room temperature
+Clader and Eberly (<ref target="#bib.bib17">2007</ref>, <ref target="#bib.bib25">2008</ref>). From the previous sections it should be
+clear that the retrieval process can take place in any number of steps, but
+for the sake of clarity we will treat only two cases: two- and three-step
+retrieval. Additionally, we will only consider control pulses of areas equal
+to <formula notation="mathml" rend="inline" xml:id="S3.SS4.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> and of duration times equal to or smaller than that of the initial
+signal pulse for the displacement and retrieval steps.</p>
+          <table xml:id="S3.T1">
+            <head> Retrieval efficiency and correlation coefficient for one-
+and two-step processes.</head>
+            <row>
+              <cell>Case</cell>
+              <cell>1 step</cell>
+              <cell>2 steps</cell>
+            </row>
+            <row>
+              <cell/>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m1">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\eta" display="inline">
+                    <m:semantics>
+                      <m:mi>η</m:mi>
+                      <m:annotation encoding="application/x-tex">\eta</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m2">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="r" display="inline">
+                    <m:semantics>
+                      <m:mi>r</m:mi>
+                      <m:annotation encoding="application/x-tex">r</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m3">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\eta" display="inline">
+                    <m:semantics>
+                      <m:mi>η</m:mi>
+                      <m:annotation encoding="application/x-tex">\eta</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m4">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="r" display="inline">
+                    <m:semantics>
+                      <m:mi>r</m:mi>
+                      <m:annotation encoding="application/x-tex">r</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+            </row>
+            <row>
+              <cell>Sech</cell>
+              <cell>98%</cell>
+              <cell>1.0000</cell>
+              <cell>98%</cell>
+              <cell>1.0000</cell>
+            </row>
+            <row>
+              <cell>Decay</cell>
+              <cell>65%</cell>
+              <cell>0.9998</cell>
+              <cell>66%</cell>
+              <cell>0.9998</cell>
+            </row>
+            <row>
+              <cell>Gaussian</cell>
+              <cell>94%</cell>
+              <cell>0.9940</cell>
+              <cell>94%</cell>
+              <cell>0.9941</cell>
+            </row>
+          </table>
+          <p xml:id="S3.SS4.p2">Let us first consider the one-step process. Here we want to make the imprint
+somewhere in the medium such that it can be retrieved without having to move
+it closer to the boundary (this limit is set by the case where we consider
+homogeneous relaxation). For this we consider the necessary pulse areas for
+each case so that the initial imprint is made at <formula notation="mathml" rend="inline" xml:id="S3.SS4.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{1}=8" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>8</m:mn></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}x_{1}=8</m:annotation></m:semantics></m:math></formula>, and for
+the second step we consider a control pulse with the same duration as the
+signal pulse, giving us the maximum displacement. For the two-step process we
+will make the initial imprint at <formula notation="mathml" rend="inline" xml:id="S3.SS4.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\kappa_{a}x_{1}=5" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>κ</m:mi><m:mi>a</m:mi></m:msub><m:mo>⁢</m:mo><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub></m:mrow><m:mo>=</m:mo><m:mn>5</m:mn></m:mrow><m:annotation encoding="application/x-tex">\kappa_{a}x_{1}=5</m:annotation></m:semantics></m:math></formula>, then tailor the time
+duration of the following control pulse so that we displace the imprint by
+<formula notation="mathml" rend="inline" xml:id="S3.SS4.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\delta^{ab}=3" display="inline"><m:semantics><m:mrow><m:msup><m:mi>δ</m:mi><m:mrow><m:mi>a</m:mi><m:mo>⁢</m:mo><m:mi>b</m:mi></m:mrow></m:msup><m:mo>=</m:mo><m:mn>3</m:mn></m:mrow><m:annotation encoding="application/x-tex">\delta^{ab}=3</m:annotation></m:semantics></m:math></formula> and finally push the imprint outside the medium by means of
+another control pulse of duration equal to the original signal pulse. The
+results are summarized in Table <ref target="#S3.T1">1</ref>. We notice that, when no decay is
+present, the efficiency is high (larger than 90%) but as soon as homogeneous
+relaxation is added it drops to 65% for one-step and 66%
+for two-step processes. As
+for the correlation coefficient, it is fairly close to unity in all cases,
+indicating that the shape of the pulse is mostly preserved throughout the
+storage and retrieval procedure. The Gaussian-shaped pulses are the ones that
+have the lowest <formula notation="mathml" rend="inline" xml:id="S3.SS4.p2.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="r" display="inline"><m:semantics><m:mi>r</m:mi><m:annotation encoding="application/x-tex">r</m:annotation></m:semantics></m:math></formula> values as could have been expected because of the
+reshaping during propagation. In
+any case, we are able to retrieve a good portion of the initial signal pulse
+and see that this does not depend on the number of steps involved. In the
+one-step case, the retrieved signal pulse has a <formula notation="mathml" rend="inline" xml:id="S3.SS4.p2.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\pi" display="inline"><m:semantics><m:mi>π</m:mi><m:annotation encoding="application/x-tex">\pi</m:annotation></m:semantics></m:math></formula> phase shift with
+respect to the original. The correct phase can be obtained by inverting the
+initial storing control pulse or by increasing the duration of the second
+control pulse as discussed in Sec. <ref target="#S3.SS3">III.3</ref>. In the two-step process, the
+signal pulse comes out with the same phase due to the <formula notation="mathml" rend="inline" xml:id="S3.SS4.p2.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\pi" display="inline"><m:semantics><m:mi>π</m:mi><m:annotation encoding="application/x-tex">\pi</m:annotation></m:semantics></m:math></formula>-phase shift in
+the displacement step.</p>
+        </div>
+      </div>
+      <div type="section" n="IV" xml:id="S4">
+        <head>Conclusions</head>
+        <p xml:id="S4.p1">In this report we have shown that previously predicted memory manipulation by
+means of idealized atomic pulse dynamics is plausible even in non-idealized
+conditions. The shape of the pulse and the effects of spontaneous emission
+have an impact on the quantitative results but the storage and retrieval of
+the signal pulse are achieved in all cases. We have quantified the deviations
+in each case and even shown some features that could add more control to
+the process and lift some restrictions. The length of the medium has no
+effect on the memory manipulation, but should be chosen so that most of the
+information can be deposited into the medium. This may no longer be true if
+we consider the reflection of the pulses at the end face.</p>
+        <p xml:id="S4.p2">Another aspect that we noticed throughout this work, and that has been noted
+elsewhere, is the stability against the total pulse area. When considering
+pulses of different area than <formula notation="mathml" rend="inline" xml:id="S4.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula>, be it bigger or smaller, the pulses are
+reshaped as they propagate in an effort to obtain a <formula notation="mathml" rend="inline" xml:id="S4.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2\pi" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:annotation encoding="application/x-tex">2\pi</m:annotation></m:semantics></m:math></formula> total area. This
+is completely analogous to the predictions of the area theorem
+McCall and Hahn (<ref target="#bib.bib1">1967</ref>, <ref target="#bib.bib2">1969</ref>) for a homogeneously broadened two-level
+atom. Additionally, we can ask which is the appropriate extension of the
+total pulse area for higher order solutions, particularly when the two first-
+order solutions overlap.</p>
+        <p xml:id="S4.p3">We can also think of extending this analysis to more complicated pulse
+sequences. This would be the same as simulating higher-order solutions of the
+Maxwell-Bloch equations obtained by further applications of the nonlinear
+superposition rule. This could possibly pave the way for making multiple
+imprints belonging to different signal pulses and then manipulating them by
+means of control pulses.</p>
+        <div type="acknowledgements">
+          <p>
+This work was supported by NSF grant PHY-1203931, and and R.G.-C. acknowledges support as a
+CONACYT Fellow.
+</p>
+        </div>
+      </div>
+      <head>Manipulation of optical-pulse-imprinted memory in a Λ system</head>
+    </body>
+    <back>
+      <div type="references">
+        <listBibl>
+          <head>References</head>
+          <bibl xml:id="bib.bib1"><author>McCall and Hahn</author>S. L. McCall and E. L. Hahn, Phys. Rev. Lett. <hi rend="bold">18</hi>, 908 (1967). </bibl>
+          <bibl xml:id="bib.bib2"><author>McCall and Hahn</author>S. L. McCall and E. L. Hahn, Phys. Rev. <hi rend="bold">183</hi>, 457 (1969). </bibl>
+          <bibl xml:id="bib.bib3"><author>Gray <hi rend="italic">et al.</hi></author>H. R. Gray, R. M. Whitley,  and C. R. Stroud, Opt. Lett. <hi rend="bold">3</hi>, 218 (1978). </bibl>
+          <bibl xml:id="bib.bib4"><author>Kasapi <hi rend="italic">et al.</hi></author>A. Kasapi, M. Jain,
+G. Y. Yin,  and S. E. Harris, Phys. Rev. Lett. <hi rend="bold">74</hi>, 2447 (1995). </bibl>
+          <bibl xml:id="bib.bib5"><author>Harris</author>S. E. Harris, Phys.
+Today <hi rend="bold">50</hi>, 36 (1997). </bibl>
+          <bibl xml:id="bib.bib6"><author>Garrett and McCumber</author>C. G. B. Garrett and D. E. McCumber, Phys. Rev. A <hi rend="bold">1</hi>, 305 (1970). </bibl>
+          <bibl xml:id="bib.bib7"><author>Boyd and Gauthier</author>R. W. Boyd and D. J. Gauthier, Prog. Opt. <hi rend="bold">43</hi>, 497 (2002). </bibl>
+          <bibl xml:id="bib.bib8"><author>Milonni</author>P. W. Milonni, <hi rend="italic">Fast Light, Slow Light
+and Left-Handed Light</hi> (Institute of Physics, Bristol, 2005). </bibl>
+          <bibl xml:id="bib.bib9"><author>Milonni</author>P. W. Milonni, Phys. Rep. <hi rend="bold">25</hi>, 1 (1976). </bibl>
+          <bibl xml:id="bib.bib10"><author>Grobe <hi rend="italic">et al.</hi></author>R. Grobe, F. T. Hioe,  and J. H. Eberly, Phys. Rev. Lett. <hi rend="bold">73</hi>, 3183 (1994). </bibl>
+          <bibl xml:id="bib.bib11"><author>Fleischhauer and Lukin</author>M. Fleischhauer and M. D. Lukin, Phys. Rev. Lett. <hi rend="bold">84</hi>, 5094 (2000). </bibl>
+          <bibl xml:id="bib.bib12"><author>Liu <hi rend="italic">et al.</hi></author>C. Liu, Z. Dutton,
+C. H. Behroozi,  and L. V. Hau, Nature (London) <hi rend="bold">409</hi>, 490 (2001). </bibl>
+          <bibl xml:id="bib.bib13"><author>Camacho <hi rend="italic">et al.</hi></author>R. M. Camacho, P. K. Vudyasetu,  and J. C. Howell, Nature
+Photonics <hi rend="bold">3</hi>, 103
+(2009). </bibl>
+          <bibl xml:id="bib.bib14"><author>Groves <hi rend="italic">et al.</hi></author>E. Groves, B. D. Clader,
+ and J. H. Eberly, J. Phys. B: At.
+Mol. Opt. Phys. <hi rend="bold">46</hi>, 224005 (2013). </bibl>
+          <bibl xml:id="bib.bib15"><author>Allen and Eberly</author>L. Allen and J. H. Eberly, <hi rend="italic">Optical Resonance and
+Two-Level Atoms</hi> (Dover, New
+York, 1987). </bibl>
+          <bibl xml:id="bib.bib16"><author>Park and Shin</author>Q. Han Park and H. J. Shin, Phys. Rev. A <hi rend="bold">57</hi>, 4643 (1998). </bibl>
+          <bibl xml:id="bib.bib17"><author>Clader and Eberly</author>B. D. Clader and J. H. Eberly, Phys. Rev. A <hi rend="bold">76</hi>, 053812 (2007). </bibl>
+          <bibl xml:id="bib.bib18"><author>Lamb</author>G. L. Lamb, <hi rend="italic">Elements of Soliton
+Theory</hi> (Wiley, New York, 1980). </bibl>
+          <bibl xml:id="bib.bib19"><author>Miura</author>R. M. Miura, <hi rend="italic">Backlund
+Transformations</hi> (Springer-Verlag, Berlin, 1976). </bibl>
+          <bibl xml:id="bib.bib20"><author>Gu <hi rend="italic">et al.</hi></author>C. Gu, H. Hu,  and Z. Zhou, <hi rend="italic">Darboux Transformations in Integrable Systems</hi> (Springer, Dordrecht, 2005). </bibl>
+          <bibl xml:id="bib.bib21"><author>Cieśliński</author>J. L. Cieśliński, J. Phys. A: Math. Theor. <hi rend="bold">42</hi>, 404003 (2009). </bibl>
+          <bibl xml:id="bib.bib22"><author>Steck</author>D. A. Steck, “Rubidium 87 D Line
+Data,” available online at
+http://steck.us/alkalidata (revision 2.1.4, 23
+December 2010a). </bibl>
+          <bibl xml:id="bib.bib23"><author>Steck</author>D. A. Steck, “Cesium D Line
+Data,” available online at
+http://steck.us/alkalidata (revision 2.1.4, 23
+December 2010b). </bibl>
+          <bibl xml:id="bib.bib24"><author>Tiecke</author>T. G. Tiecke, “Properties of Potassium,” available online at
+http://www.tobiastiecke.nl/archive/PotassiumProperties.pdf (v1.02, May 2011). </bibl>
+          <bibl xml:id="bib.bib25"><author>Clader and Eberly</author>B. D. Clader and J. H. Eberly, Phys. Rev. A <hi rend="bold">78</hi>, 033803 (2008). </bibl>
+        </listBibl>
+      </div>
+    </back>
+  </text>
+</TEI>

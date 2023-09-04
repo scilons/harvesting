@@ -1,0 +1,305 @@
+Transcriptome-wide analysis of alternative mRNA splicing signature in the diagnosis and prognosis of stomach adenocarcinoma
+
+Shi Yu 
+
+Chen Zuhua 
+
+Gao Juanjuan 
+
+Wu Si 
+
+Gao Haer 
+
+Feng Guoshuang 
+email: glxfgsh@163.com
+
+Journal: Oncology Reports
+
+
+Alternative mRNA splicing (AS) contributes greatly to expanding the diversity and function of the proteome. Increasing evidence has suggested that dysregulation of mRNA splicing may be associated with various types of cancer. In the present study, RNA sequencing data were used to investigate alterations to the global mRNA splicing landscape of cellular genes from 452 stomach adenocarcinoma (STAD) tissues available in The Cancer Genome Atlas. Seven types of AS events, including the profiles of exon skipping events, were analyzed using SpliceSeq software. A total of 60,754 AS events in 10,611 genes were detected, more than half of which were exon skipping events. The AS events were compared between 415 STAD tissues and 37 normal tissues, and 3,895 differentially spliced cancer-specific events were identified. In addition, the association of the AS events with the overall survival of 373 STAD patients was analyzed. Multivariate Cox regression analysis revealed that prognosis prediction models based on the AS events with clinical parameters had an excellent performance in predicting the survival of STAD patients. This study provides a comprehensive portrait of global changes in mRNA splicing signatures that occur in gastric cancer. These results allowed the identification of a core set of AS in gastric cancer and indicated that AS events may serve as prognostic indicators.
+
+Keywords: Articles
+Keywords: alternative mRNA splicing, gastric cancer, cancer-specific, survival, prognosis
+Introduction
+
+Protein diversity is essential for yielding the remarkable regulatory and functional multiformity observed in human cells. A prevalent mechanism for protein diversity is the alternative processing and modification of precursor mRNA (1). Alternative mRNA splicing (AS) is a regulated process that occurs in >95% of multi-exon human genes (2,3), resulting in an enormous amount of flexibility in the regulation of gene function and protein diversity. Recent extensive genomic and functional studies have firmly established the critical role of AS in cancer (4–6). The major mechanism may be the involvement of AS in a full spectrum of oncogenic processes, including cell proliferation, apoptosis, hypoxia, angiogenesis, immune escape and metastasis (6,7). In addition, a transcriptome-wide change in AS programming during epithelial-mesenchymal transition also serves an important role in cancer cell invasion and metastasis (8,9).
+
+Gastric cancer (GC) is a major global health threat and the third leading cause of cancer-associated mortality worldwide (10). In addition to DNA sequence alterations (11,12), epigenetic alterations have also been extensively studied as major players in GC pathogenesis, including DNA methylation (13), histone modifications (acetylation and methylation) (14), expression of GC-associated microRNAs (15) and long non-coding RNAs (16). However, there have been relatively limited efforts to explore the mechanism of AS involved in the pathogenesis and progression of GC.
+
+). To date, systematic analyses have been performed to reveal the associations of the copy number variation, DNA methylation, gene expression and microRNA expression profiles with the survival of cancer patient (17,18). However, the majority of RNA sequencing studies focus on identifying cancer-specific AS events (19,20). A recent analysis of TCGA RNA sequencing data identified 163 cancer-specific AS events for three cancer types, among which five were found to be potentially associated with survival in breast cancer (21). There has been a lack of studies, however, that comprehensively analyze systematic cancer survival associated with AS at individual exon resolution, particularly in GC.
+
+Recently, Armero et al (22) provided the first comprehensive portrait of global modifications in the cellular RNA splicing signatures that occur in Epstein-Barr virus (EBV)-associated GC. Since EBV infection is associated with only 10% of all GC cases reported worldwide (23), the present study aimed to systematically analyze the unclassified GC-specific AS events in the TCGA-stomach adenocarcinoma (STAD) cohort. Furthermore, survival-associated AS events were identified, and gene models with clinical parameters were constructed as prognosis predictors for GC patients.
+
+
+Materials and methods
+
+
+
+TCGA RNA sequencing data and processing
+
+). The TCGA dataset provided the number of RNA sequencing read counts on the splice junctions as part of the level 3 RNA sequencing data. As shown in Fig. 1, there are seven types of splice events, as follows: Exon skipping (ES), mutually exclusive exons (ME), retained intron (RI), alternative promoter (AP), alternative terminator (AT), alternative donor site (AD) and alternative acceptor site (AA). For each ES event defined in the Ensembl annotations, the read counts were identified for exon-inclusion and skipping splice junctions.
+
+
+Cancer specific mRNA splice variations analysis
+
+) was applied to analyze the mRNA splicing patterns of TCGA-STAD samples (24), which started with a reference model for each gene constructed from all the protein-coding transcripts in the Ensembl database. The percent spliced in (PSI) index indicates how efficiently sequences of interest are spliced into transcripts, with values ranging between 0 and 1 (25). The PSI values were calculated for the seven types of AS events.
+
+To identify possibly abnormal AS events in GC, comparisons of the PSI values were conducted between GC and normal samples (415 STAD tumors vs. 37 normal controls). Student's t-test, followed by an adjustment of the P-value (Benjamini-Hochberg method for multiple comparisons), was applied, and P<0.001 was considered to denote a statistically significant difference.
+
+UpSet plot, a novel visualization technique for the quantitative analysis of interactive sets (26), was also used to analyze the intersections between seven types of AS in GC.
+
+
+Survival analysis
+
+Only 373 GC patients with an overall survival (OS) of ≥30 days were enrolled in the survival analysis. Clinical covariates contained age, sex and the pathologic T stage, N stage, M stage and TNM stage (27), as characterized by TCGA consortium (summarized in Table I). For each AS events, GC patients were divided into two groups using the median as a cutoff value. The association between AS events and OS were evaluated by univariate Cox regression analysis. In addition, multivariate Cox regression was conducted to remove any genes that may not be independent factors in the prognostic models. Following the construction of each multivariate model, a high-risk status for GC-related death was defined when the right side of the Cox regression equation was >0, while low risk was defined when the value in the right side of the equation was <0. Based on the definition of high and low risk, survival curves were constructed to evaluate the performance of prognostic models.
+
+
+Gene Ontology (GO) analysis
+
+) was used to assess the potential functions of these target genes in pathways. Fisher's exact test was used to determine the GO category and GO annotation list.
+
+
+Statistical analysis
+
+). All statistical tests were two-sided, and P=0.05 was considered as the threshold for a statistically significant difference, unless otherwise stated.
+
+
+
+
+Results
+
+
+
+Integrated mRNA splice variant profile in the TCGA-STAD cohort
+
+Integrated mRNA splice variant profiles were explored in depth for 452 tissues in the STAD cohort. In total, 60,754 mRNA splice variants were detected in 10,611 genes, comprised of 31,730 ES events in 6,973 genes, 226 ME events in 219 genes, 2,944 RI events in 1,956 genes, 10,005 AP events in 4,025 genes, 8,393 AT events in 3,666 genes, 3,450 AD events in 2,401 genes and 4,006 AA events in 2,799 genes (Fig. 2). The findings of the current study indicated that AS may be universal in human multi-exon genes. Furthermore, the results demonstrated that over half of the mRNA splice variants were ES variants.
+
+
+Analysis of cancer-specific mRNA splice variants
+
+To discern any differences in mRNA splice variants, the PSI values of mRNA splice variants in STAD tumor tissues were compared with those in normal tissues (Fig. 2). Since only 7 ME variants in 7 genes were detected to be differentially spliced in GC tissues compared with normal tissues, the study focused on the other six modes of AS for a more detailed analysis. For instance, 2,717 ES variants that belong to 402 genes were found to be differentially spliced (P<0.001; fold change >2). Thus, on average, a gene may have more than one cancer-specific ES event, indicating a diverse involvement of ES in GC.
+
+The top ranked GC-specific splice genes were labeled in the volcano plots, with the exception of ME with only 7 variants (Fig. 3). Furthermore, it was observed that there were a few genes that had more than one type of mRNA splice variant and were differentially spliced in GC. The intersection of gene sets is visualized in Fig. 4. For instance, RPS6 and UBE2C had four types of variants (ES, RI, AD and AA) that were differentially spliced in GC. In addition, the ES, AT, AD and AA variants in gene RPS3A were also differentially spliced.
+
+
+GO and KEGG pathway analysis of cancer-specific differentially spliced genes
+
+Through GO analysis, genes were organized into hierarchical categories to uncover gene regulatory networks on the basis of biological process (excluding the ME events). It was observed that, among these differentially spliced genes, 1,320 are involved in biological processes, 1,380 in cellular components and 1,149 in molecular functions (Fig 5A-C).
+
+To further specify and identify target mRNAs (excluding the ME events), significant pathways of differentially spliced mRNAs were analyzed using the KEGG database (Fig. 5D). This analysis revealed that GC-specific ES genes were focused in six pathways, including Salmonella infection, bacterial invasion of epithelial cells, shigellosis, pathogenic Escherichia coli infection, ribosome and adrenergic signaling in cardiomyocytes. Ribosome was the only significantly enriched network for AA, AD, AT, ES and RI variants.
+
+
+Association of OS with mRNA splice variants in the TCGA-STAD cohort
+
+Univariate survival tests were first conducted to assess the correlation between clinical parameters and OS in the STAD cohort. The age, T stage, N stage, M stage and TNM stage were significantly associated with OS. Next, univariate survival analysis for OS was conducted using the integrated mRNA splice variants profiles in the STAD cohort. The univariate survival analyses identified that 1,168 ES, 16 ME, 138 RI, 675 AP, 434 AT, 186 AD and 170 AA events were statistically associated with OS. The top 20 genes that were most significantly associated with survival in the six types of AS are presented in Fig. 6 (excluding the ME events).
+
+
+Integrated STAD risk predictor: Prognostic gene sets
+
+Subsequent to determining the candidate genes across the seven types of mRNA splice variants, multivariate Cox regression was separately applied to the candidate gene sets for each of the six types of AS (Fig. 2). The ES variants in 25 genes were found to be independent prognostic factors in the survival of STAD patients. Notably, MAPKBP1 was one of the most significant independent prognostic factors [hazard ratio (HR), 116.77; 95% confidence interval (95% CI), 15.66–870.87; P<0.001]. The age, T stage, N stage and M stage were also independent prognostic factors in the models. Similarly, numerous genes were identified as independent prognostic factors in the other six types of mRNA splice variants. The specific AS events of genes involved in the final models are listed in Table II.
+
+Based on the aforementioned prognostic models, Kaplan-Meier survival plots were generated to test the performance of these models as shown in Fig. 7 (excluding ME). All six mRNA splice variant prognostic models were significantly associated with the OS of GC patients (all P<0.05). Furthermore, the prediction models constructed for the splice variants ES, AP, AT, AD and AA were good, since evident gaps between the curves of high-risk and low-risk patients were observed.
+
+
+
+
+Discussion
+
+AS generally allows cells to generate substantial mRNA and protein isoforms with diverse regulatory and functional properties, which may also facilitate the survival, proliferation and metastasis of cancer cells (6,7). The present study reported a comprehensive transcriptome-wide analysis of the AS profiling landscape for GC, and identified a significant association between AS and the GC clinical outcome. Through an analysis of the RNA-Seq data of individuals in the TCGA-STAD cohort, a total of 60,754 mRNA splice variants were detected in 10,611 genes. Recently, Tsai et al (21) reported that there were individually 65,152, 70,342 and 70,637 AS events in breast, liver and lung cancer, respectively, all of which have a slightly higher number of AS events compared with that reported for GC in the present study.
+
+Systematic identification and analysis of cancer-specific AS events was also performed in the current study, using TCGA-STAD data. The results revealed that there are thousands of AS events significantly associated with GC, involving multiple genes whose splicing is known to serve a critical role in cancer development, such as CD44 (28). Several studies have demonstrated that polymorphisms in CD44 are associated with a risk for several types of cancer, including breast cancer (29), colorectal cancer (30) and GC (31). In the present study, CD44 was differentially spliced between GC and normal tissues, and the main splicing modes were ES and AA. It was also observed that one type of ES events for CD44 was negatively associated with the survival in GC. However, the AS mechanisms for CD44 have yet to be explicitly defined, and the role of different CD44 spliced isoforms in the development and metastasis of GC should be more clearly elucidated in future studies. Conversely, several AS events of genes with well-known roles in cancer development were not identified by our procedure, possibly due to the highly stringent inclusion criteria applied in the present study. For instance, GC-specific AS genes in the present study did not include Bcl-xL, whose splicing is known to control cell apoptosis in multiple tumors (32). In addition, CDH1 was also not identified as a GC-specific AS gene, yet CDH1 exon 11 skipping has been reported in leukemia cells, and head and neck cancer cells (33,34), while a fragment lacking the final 83 base pairs of exon 8 in CDH1 was frequently detected in Chinese GC patients (35). The fold change of Bcl-xL and CDH1 was not, however, large enough to pass the significance thresholds in the present analysis. It is expected that additional cancer-specific genes could be identified if these criteria are relaxed. Furthermore, the P-value of AS events was required to be <0.001, which may cause certain uncommon events to be omitted in the current study.
+
+Notably, RPS6 and UBE2C were found to have four splicing modes (ES, RI, AD and AA) of variants that were differentially spliced in GC. RPS6, a component of the 40S ribosomal subunit, is regarded to be involved in the translation of specific mRNAs, as well as a regulator of cellular metabolisms, survival and proliferation (36). Several studies have reported the overexpression and activation of RPS6 in esophageal squamous cell carcinoma (37), lung cancer (38) and breast cancer (39). Furthermore, the present study demonstrated that increased ES events in RPS6 were associated with poor prognosis. UBE2C encodes a member of the E2 ubiquitin-conjugating enzyme family, which is involved in the destruction of mitotic cyclins and cell cycle progression (40). Overexpression of UBE2C is associated with worse clinical outcomes in a number of cancer types, including GC (41). MAPKBP1, acting as a scaffold protein, facilitates the polyubiquitination of TNF-receptor associated factor 2, leading to the TGF-β-activated kinase 1-mediated activation of nuclear factor-κB (42,43). The results of the current study also revealed that MAPKBP1 was one of the most significant independent prognostic factors. Fu et al (44) reported the prognostic relevance of MAPKBP1 expression in cytogenetically normal acute myeloid leukemia. This evidence probably suggests the functional and clinical relevance of these genes in the survival-associated AS events. While certain of these events may reflect a correlation but may not have a causal effect on the survival of GC patients, others may serve an active role in regulating the cancer cell phenotypes, cancer development and cancer prognosis. Therefore, AS events for these marked genes should be investigated further to elucidate their impact on the development and prognosis of GC.
+
+Currently, AS has been considered to be generally regulated by multiple cis-acting splicing regulatory elements that are specifically bound by trans-acting splicing factors to enhance or inhibit the use of nearby splice sites (45,46). AS events can respond not only to various signaling pathways that target splicing mechanisms, but can also be influenced by transcription factors and chromatin structure (47). Small interfering RNAs have been reported to trigger AS events in human cells through transcriptional gene silencing pathways (48). MicroRNAs can also serve an important role in the regulation of AS. For instance, miR-124 promotes neuronal differentiation by targeting the PTBP1 splicing repressor (49). Shukla et al (50) reported that DNA methylation can regulate AS in CD45 exon 5. Furthermore, the expression of numerous cellular splicing factors has been reported to be dysregulated in various human diseases. Armero et al (22) detected several changes in the expression levels and/or splicing patterns of cellular splicing factors in EBV-negative GC tissues, including CDK10, MBNL1 and RBFOX2. Notably, recent data demonstrated a key role for RBFOX2 and MBNL1, which seem to account for numerous splicing alterations in breast, lung and prostate cancer (51). The current study also identified that ES events in RBFOX2 and MBNL1 were significantly different in GC samples. Although a few known factors regulating AS events can be listed, it is likely that there are numerous other regulators awaiting identification and validation.
+
+In conclusion, the present study generated a common set of cancer-specific and survival-associated AS events in GC. Furthermore, the results demonstrated that a core set of AS events can be potentially applied to build predictive models for the survival of GC patients with a higher accuracy. This further demonstrates the potential biological relevance and clinical utility of these identified AS events. Ultimately, certain RNA splicing isoforms may eventually be used as diagnostic or prognostic biomarkers, and even as novel therapeutic targets.
+
+
+Figure 1.
+
+Illustration of the seven types of alternative splicing in the present study, including: (A) Exon skipping; (B) mutually exclusive exons; (C) retained intron; (D) alternative promoter; (E) alternative terminator; (F) alternative donor site; and (G) alternative acceptor site.
+
+Figure 2.
+
+Flow chart of the study design. AA, alternativee acceptor site; AD, alternative donor site; AP, alternativee promoter; AT, alternative terminator; ES, exon skipping; ME, mutually exclusive exons; RI, retained intron; TCGA, The Cancer Genome Atlas; STAD, stomach adenocarcinoma.
+
+Figure 3.
+
+Volcano plots for the six types of alternative splicing with top ranked cancer-specific splice genes. (A) ES, (B) RI, (C) AP, (D) AT, (E) AD and (F) AA event plots are shown. The y-axis represents the negative log10 P-values, while the x-axis represents the log2 of the fold change for every type of alternative splicing. The red dots indicate that alternative splicing variants were found to be significantly differentially spliced between GC tissues and normal tissues. The gene names of top ranked cancer-specific splice variants are shown. AA, alternative acceptor site; AD, alternative donor site; AP, alternative promoter; AT, alternative terminator; ES, exon skipping; RI, retained intron.
+
+Figure 4.
+
+UpSet plots in STAD, showing the interactions between the seven types of GC-specific alternative splicing events in STAD. One gene may have up to four types of alternative splicing that are differentially spliced in STAD. AA, alternative acceptor site; AD, alternative donor site; AP, alternative promoter; AT, alternative terminator; ES, exon skipping; ME, mutually exclusive exons; RI, retained intron; STAD, stomach adenocarcinoma.
+
+Figure 5.
+
+Go and KEGG analysis of differentially spliced genes. (A) Biological process. (B) Cellular components. (C) Molecular functions. (D) KEGG pathway.
+
+Figure 6.
+
+Forrest plots of hazard ratios for survival-associated alternative events in stomach adenocarcinoma. Hazard ratios of the top 20 genes with survival-associated (A) ES, (B) RI, (C) AP, (D) AT, (E) AD and (F) AA events. AA, alternative acceptor site; AD, alternative donor site; AP, alternative promoter; AT, alternative terminator; ES, exon skipping; ME, mutually exclusive exons; RI, retained intron.
+
+Figure 7.
+
+Kaplan-Meier prognostic predictors for gastric cancer. Prognostic predictor models were constructed according to the (A) ES, (B) RI, (C) AP, (D) AT, (E) AD and (F) AA events in stomach adenocarcinoma. AA, alternative acceptor site; AD, alternative donor site; AP, alternative promoter; AT, alternative terminator; ES, exon skipping; ME, mutually exclusive exons; RI, retained intron.
+
+
+Table: Table I.
+
+
+Table: Clinical parameters of patients in the stomach adenocarcinoma cohort obtained from The Cancer Genome Atlas (n=373).
+
+	Parameter	Value
+Age (years)a		67 (30–90)
+	Sex (male)	245
+	T stage	
+	 T1	18
+	 T2	82
+	 T3	169
+	 T4	100
+	 TX	4
+N stageb		
+	 N0	111
+	 N1	105
+	 N2	72
+	 N3	75
+	 NX	9
+	M stage	
+	 M0	338
+	 M1	22
+	 MX	13
+TNM stagec		
+	 I	50
+	 II	118
+	 III	157
+	 IV	36
+aAge data were not available for 6 individuals
+
+bpathologic N stage was not available in 1 case
+
+cpathologic TNM stage was not available for 12 individuals. Age is reported as the median (range).
+
+
+Table: Table II.
+
+
+Table: List of survival-associated splicing factors of genes in multivariate Cox analysis.
+
+	Alternative splicing	Genes
+	AA	CBX7, DHPS, DYNLL1, LMO7, MORF4L2, RPS21, SCYL1, SHQ1, SMUG1, SUN2, TCTN1, TNIP1
+	AD	BMP4, C1QC, DAGLB, E2F5, GK5, IRF9, LYRM9, MARVELD3, MGME1, MT1F, NFATC1, NOB1, RALGPS1, TAF1D, TXNDC9, WDR20
+	AP	ALDOA, CCDC64B, CCND3, CLIP3, CTBP2, DALRD3, DCTN1, HOXB3, IL1R1, KDM2B, KIAA1671, MICAL2, NEDD1, NFATC2, NNT, NR2F2, PKM, PLAGL1, RTN4, SGIP1, TCF4, TNFAIP8L1, ZNF544
+	AT	ABCB5, ABCC5, ACAD9, C1orf52, CD300LG, CPED1, DYNLL1, EDA, GHR, IL7R, MRPL30, NOX4, PRTG, REXO2, RMDN2, SLC35G1, SMG8, SPINK5, TSTD2, UQCC1, WNT9B, ZBTB8OS, ZNF407, ZNF680, ZNF846
+	ES	ABI1, ARHGAP4, C14orf80, CD44, EML2, FSTL1, GGA3, GRIPAP1, HPGD, LDB2, MAP4, MAPKBP1, MEF2B, NCOA7, NFATC3, P4HA2, PLAGL1, RHOT1, RQCD1, SAE1, SEC16A, SEC31A, SLC27A2, UBA52, WWP2
+	ME	G3BP1, GRB10, H2AFY, ZDHHC16, ZNF140
+	RI	BICD2, BRWD1, C18orf21, COPZ1, CYHR1, FAU, FOS, METTL3, SMUG1, UBE2V1
+AA, alternative acceptor site; AD, alternative donor site; AP, alternative promoter; AT, alternative terminator; ES, exon skipping; ME, mutually exclusive exons; RI, retained intron.
+
+
+Acknowledgements
+
+Not applicable.
+
+
+Funding
+
+No funding was received.
+
+
+Availability of data and materials
+
+The datasets used or analysed during the current study are available from the corresponding author on reasonable request.
+
+
+Authors' contributions
+
+YS and GF were involved in the design of the study. YS, JG, SW and HG conducted the statistical analysis and compiled the figures. ZC collected the original data. All authors read and approved the final manuscript and agreed to be accountable for all aspects of the work in ensuring that questions related to the accuracy or integrity of any part of the work are appropriately investigated and resolved.
+
+
+Ethics approval and consent to participate
+
+Not applicable.
+
+
+Patient consent for publication
+
+Not applicable.
+
+
+Competing interests
+
+The authors declare that they have no conflict of interest.
+
+
+Abbreviations
+
+, AA- 
+, AD- 
+, AP- 
+, AS- 
+, AT- 
+, ES- 
+, GC- 
+, GO- 
+, ME- 
+, OS- 
+, PSI- 
+, RI- 
+, STAD- 
+, TCGA- 
+
+References
+
+Expansion of the eukaryotic proteome by alternative splicing. Nilsen TW, Graveley BR,  doi: 10.1038/nature08909.  pmid: 20110989. Nature. 2010. 463, 457, 463, 
+Alternative isoform regulation in human tissue transcriptomes. Wang ET, Sandberg R, Luo S, Khrebtukova I, Zhang L, Mayr C, Kingsmore SF, Schroth GP, Burge CB,  doi: 10.1038/nature07509.  pmid: 18978772. Nature. 2008. 456, 470, 476, 
+Deep surveying of alternative splicing complexity in the human transcriptome by high-throughput sequencing. Pan Q, Shai O, Lee LJ, Frey BJ, Blencowe BJ,  doi: 10.1038/ng.259.  pmid: 18978789. Nat Genet. 2008. 40, 1413, 1415, 
+Aberrant and alternative splicing in cancer. Venables JP,  doi: 10.1158/0008-5472.CAN-04-1910.  pmid: 15520162. Cancer Res. 2004. 64, 7647, 7654, 
+Insights into the connection between cancer and alternative splicing. Kim E, Goren A, Ast G,  doi: 10.1016/j.tig.2007.10.001.  pmid: 18054115. Trends Genet. 2008. 24, 7, 10, 
+Hallmarks of alternative splicing in cancer. Oltean S, Bates DO,  doi: 10.1038/onc.2013.533.  pmid: 24336324. Oncogene. 2014. 33, 5311, 5318, 
+Alternative RNA splicing and cancer. Liu S, Cheng C,  doi: 10.1002/wrna.1178.  pmid: 23765697. Wiley Interdiscip Rev RNA. 2013. 4, 547, 566, 
+Regulatory networks defining EMT during cancer initiation and progression. De Craene B, Berx G,  doi: 10.1038/nrc3447.  pmid: 23344542. Nat Rev Cancer. 2013. 13, 97, 110, 
+An ESRP-regulated splicing programme is abrogated during the epithelial-mesenchymal transition. Warzecha CC, Jiang P, Amirikian K, Dittmar KA, Lu H, Shen S, Guo W, Xing Y, Carstens RP,  doi: 10.1038/emboj.2010.195.  pmid: 20711167. EMBO J. 2010. 29, 3286, 3300, 
+Global cancer statistics, 2012. Torre LA, Bray F, Siegel RL, Ferlay J, Lortet-Tieulent J, Jemal A,  doi: 10.3322/caac.21262.  pmid: 25651787. CA Cancer J Clin. 2015. 65, 87, 108, 
+Genetic aspects of gastric cancer instability. Hudler P,  doi: 10.1100/2012/761909. Sci World J. 2012. 2012, 761909, 
+CD44-SLC1A2 gene fusions in gastric cancer. Tao J, Deng NT, Ramnarayanan K, Huang B, Oh HK, Leong SH, Lim SS, Tan IB, Ooi CH, Wu J, ,  doi: 10.1126/scitranslmed.3001423.  pmid: 21471434. Sci Transl Med. 2011. 3, 77ra30, 
+Methylation subtypes and large-scale epigenetic alterations in gastric cancer. Zouridis H, Deng N, Ivanova T, Zhu Y, Wong B, Huang D, Wu YH, Wu Y, Tan IB, Liem N, ,  doi: 10.1126/scitranslmed.3004504.  pmid: 23076357. Sci Transl Med. 2012. 4, 156ra140, 
+DNA and histone methylation in gastric carcinogenesis. Calcagno DQ, Gigek CO, Chen ES, Burbano RR, Smith MA,  doi: 10.3748/wjg.v19.i8.1182.  pmid: 23482412. World J Gastroenterol. 2013. 19, 1182, 1192, 
+MicroRNA dysregulation in gastric cancer: A new player enters the game. Wu WK, Lee CW, Cho CH, Fan D, Wu K, Yu J, Sung JJ,  doi: 10.1038/onc.2010.352.  pmid: 20802530. Oncogene. 2010. 29, 5761, 5771, 
+Molecular mechanisms of long noncoding RNAs on gastric cancer. Li T, Mo X, Fu L, Xiao B, Guo J,  pmid: 26788991. Oncotarget. 2016. 7, 8601, 8612, 
+Biomarkers in cancer staging, prognosis and treatment selection. Ludwig JA, Weinstein JN,  doi: 10.1038/nrc1739.  pmid: 16239904. Nat Rev Cancer. 2005. 5, 845, 856, 
+Assessing the clinical utility of cancer genomic and proteomic data across tumor types. Yuan Y, Van Allen EM, Omberg L, Wagle N, Amin-Mansour A, Sokolov A, Byers LA, Xu Y, Hess KR, Diao L, ,  doi: 10.1038/nbt.2940.  pmid: 24952901. Nat Biotechnol. 2014. 32, 644, 652, 
+Epigenetic regulation of CDH1 exon 8 alternative splicing in gastric cancer. Li XW, Shi BY, Yang QL, Wu J, Wu HM, Wang YF, Wu ZJ, Fan YM, Wang YP,  doi: 10.1186/s12885-015-1983-5.  pmid: 26674321. BMC Cancer. 2015. 15, 954, 
+Increased expression of two alternative spliced variants of CD1d molecule in human gastric cancer. Hafezi N, Ajami A, Farazmandfar T, Hosseini V, Alizadeh-Navaei R, Tehrani M,  pmid: 26119195. Iran J Immunol. 2015. 12, 129, 140, 
+Transcriptome-wide identification and study of cancer-specific splicing events across multiple tumors. Tsai YS, Dominguez D, Gomez SM, Wang Z,  doi: 10.18632/oncotarget.3145.  pmid: 25749525. Oncotarget. 2015. 6, 6825, 6839, 
+Transcriptome-wide analysis of alternative RNA splicing events in Epstein-Barr virus-associated gastric carcinomas. Armero VE, Tremblay MP, Allaire A, Boudreault S, Martenon-Brodeur C, Duval C, Durand M, Lapointe E, Thibault P, Tremblay-Létourneau M, ,  doi: 10.1371/journal.pone.0176880.  pmid: 28493890. PLoS One. 2017. 12, e0176880, 
+Epstein-Barr virus and gastric carcinoma - viral carcinogenesis through epigenetic mechanisms. Uozaki H, Fukayama M,  pmid: 18784828. Int J Clin Exp Pathol. 2008. 1, 198, 216, 
+TCGASpliceSeq a compendium of alternative mRNA splicing in cancer. Ryan M, Wong WC, Brown R, Akbani R, Su X, Broom B, Melott J, Weinstein J,  doi: 10.1093/nar/gkv1288.  pmid: 26602693. Nucleic Acids Res. 2016. 44, D1018, D1022, 
+SpliceSeq: A resource for analysis and visualization of RNA-Seq data on alternative splicing and its functional impacts. Ryan MC, Cleland J, Kim R, Wong WC, Weinstein JN,  doi: 10.1093/bioinformatics/bts452.  pmid: 22820202. Bioinformatics. 2012. 28, 2385, 2387, 
+UpSet: Visualization of intersecting sets. Lex A, Gehlenborg N, Strobelt H, Vuillemot R, Pfister H,  doi: 10.1109/TVCG.2014.2346248.  pmid: 26356912. IEEE Trans Vis Comput Graph. 2014. 20, 1983, 1992, 
+Sobin LH Gospodarowicz MK Wittekind C TNM classification of malignant tumours. 2009. 310, 
+CD44 splice isoform switching in human and mouse epithelium is essential for epithelial-mesenchymal transition and breast cancer progression. Brown RL, Reinke LM, Damerow MS, Perez D, Chodosh LA, Yang J, Cheng C,  doi: 10.1172/JCI44540.  pmid: 21393860. J Clin Invest. 2011. 121, 1064, 1074, 
+CD44 rs13347 C>T polymorphism predicts breast cancer risk and prognosis in Chinese populations. Jiang L, Deng J, Zhu X, Zheng J, You Y, Li N, Wu H, Lu J, Zhou Y,  doi: 10.1186/bcr3225.  pmid: 22788972. Breast Cancer Res. 2012. 14, R105, 
+Functional genetic variations at the microRNA binding-site in the CD44 gene are associated with risk of colorectal cancer in Chinese populations. Wu XM, Yang HG, Zheng BA, Cao HF, Hu ZM, Wu WD,  doi: 10.1371/journal.pone.0127557.  pmid: 26010608. PLoS One. 2015. 10, e0127557, 
+CD44 single nucleotide polymorphism and isoform switching may predict gastric cancer recurrence. Suenaga M, Yamada S, Fuchs BC, Fujii T, Kanda M, Tanaka C, Kobayashi D, Fujiwara M, Tanabe KK, Kodera Y,  doi: 10.1002/jso.24056.  pmid: 26416034. J Surg Oncol. 2015. 112, 622, 628, 
+The Bcl-2 apoptotic switch in cancer development and therapy. Adams JM, Cory S,  doi: 10.1038/sj.onc.1210220.  pmid: 17322918. Oncogene. 2007. 26, 1324, 1337, 
+Aberrant splicing of the E-cadherin transcript is a novel mechanism of gene silencing in chronic lymphocytic leukemia cells. Sharma S, Lichtenstein A,  doi: 10.1182/blood-2009-03-206482.  pmid: 19745069. Blood. 2009. 114, 4179, 4185, 
+Exon 11 skipping of E-cadherin RNA downregulates its expression in head and neck cancer cells. Sharma S, Liao W, Zhou X, Wong DT, Lichtenstein A,  doi: 10.1158/1535-7163.MCT-11-0248.  pmid: 21764905. Mol Cancer Ther. 2011. 10, 1751, 1759, 
+Mutation screen and RNA analysis disclose the changed splicing of the E-cadherin transcription in gastric cancer. Li X, Gao Y, Pan Y, Pan Y, Wang L, Xiao N, He Q, Fan Y, Wang Y,  doi: 10.1007/s10689-013-9619-x.  pmid: 23435907. Fam Cancer. 2013. 12, 547, 554, 
+Ribosomal protein S6 phosphorylation: From protein synthesis to cell size. Ruvinsky I, Meyuhas O,  doi: 10.1016/j.tibs.2006.04.003.  pmid: 16679021. Trends Biochem Sci. 2006. 31, 342, 348, 
+Prognostic significance and function of phosphorylated ribosomal protein S6 in esophageal squamous cell carcinoma. Kim SH, Jang YH, Chau GC, Pyo S, Um SH,  doi: 10.1038/modpathol.2012.161.  pmid: 22996377. Mod Pathol. 2013. 26, 327, 335, 
+Hyperphosphorylation of ribosomal protein S6 predicts unfavorable clinical survival in non-small cell lung cancer. Chen B, Tan Z, Gao J, Wu W, Liu L, Jin W, Cao Y, Zhao S, Zhang W, Qiu Z, ,  doi: 10.1186/s13046-015-0239-1.  pmid: 26490682. J Exp Clin Cancer Res. 2015. 34, 126, 
+Targeting p70S6K prevented lung metastasis in a breast cancer xenograft model. Akar U, Ozpolat B, Mehta K, Lopez-Berestein G, Zhang D, Ueno NT, Hortobagyi GN, Arun B,  doi: 10.1158/1535-7163.MCT-09-1025.  pmid: 20423989. Mol Cancer Ther. 2010. 9, 1180, 1187, 
+Cell cycle regulation by the ubiquitin pathway. Pagano M,  doi: 10.1096/fasebj.11.13.9367342.  pmid: 9367342. FASEB J. 1997. 11, 1067, 1075, 
+Ubiquitin-conjugating enzyme E2C: A potential cancer biomarker. Xie C, Powell C, Yao M, Wu J, Dong Q,  doi: 10.1016/j.biocel.2013.11.023.  pmid: 24361302. Int J Biochem Cell Biol. 2014. 47, 113, 117, 
+TAK1-dependent activation of AP-1 and c-Jun N-terminal kinase by receptor activator of NF-kappaB. Lee SW, Han SI, Kim HH, Lee ZH,  pmid: 12296995. J Biochem Mol Biol. 2002. 35, 371, 376, 
+JNK-binding protein 1 regulates NF-kappaB activation through TRAF2 and TAK1. Yamaguchi T, Miyashita C, Koyano S, Kanda H, Yoshioka K, Shiba T, Takamatsu N, Ito M,  doi: 10.1016/j.cellbi.2009.01.003.  pmid: 19385034. Cell Biol Int. 2009. 33, 364, 368, 
+Mitogen-activated protein kinase binding protein 1 (MAPKBP1) is an unfavorable prognostic biomarker in cytogenetically normal acute myeloid leukemia. Fu L, Shi J, Hu K, Wang J, Wang W, Ke X,  doi: 10.18632/oncotarget.3519.  pmid: 25924238. Oncotarget. 2015. 6, 8144, 8154, 
+A day in the life of the spliceosome. Matera AG, Wang Z,  doi: 10.1038/nrm3742.  pmid: 24452469. Nat Rev Mol Cell Biol. 2014. 15, 108, 121, 
+Understanding alternative splicing: Towards a cellular code. Matlin AJ, Clark F, Smith CW,  doi: 10.1038/nrm1645.  pmid: 15956978. Nat Rev Mol Cell Biol. 2005. 6, 386, 398, 
+Regulation of alternative splicing through coupling with transcription and chromatin structure. Naftelberg S, Schor IE, Ast G, Kornblihtt AR,  doi: 10.1146/annurev-biochem-060614-034242.  pmid: 26034889. Annu Rev Biochem. 2015. 84, 165, 198, 
+Control of alternative splicing through siRNA-mediated transcriptional gene silencing. Alló M, Buggiano V, Fededa JP, Petrillo E, Schor I, de la Mata M, Agirre E, Plass M, Eyras E, Elela SA, ,  doi: 10.1038/nsmb.1620.  pmid: 19543290. Nat Struct Mol Biol. 2009. 16, 717, 724, 
+The MicroRNA miR-124 promotes neuronal differentiation by triggering brain-specific alternative pre-mRNA splicing. Makeyev EV, Zhang J, Carrasco MA, Maniatis T,  doi: 10.1016/j.molcel.2007.07.015.  pmid: 17679093. Mol Cell. 2007. 27, 435, 448, 
+CTCF-promoted RNA polymerase II pausing links DNA methylation to splicing. Shukla S, Kavak E, Gregory M, Imashimizu M, Shutinoski B, Kashlev M, Oberdoerffer P, Sandberg R, Oberdoerffer S,  doi: 10.1038/nature10442.  pmid: 21964334. Nature. 2011. 479, 74, 79, 
+Identification of recurrent regulated alternative splicing events across human solid tumors. Danan-Gotthold M, Golan-Gerstl R, Eisenberg E, Meir K, Karni R, Levanon EY,  doi: 10.1093/nar/gkv210.  pmid: 25908786. Nucleic Acids Res. 2015. 43, 5130, 5144, 
+

@@ -1,0 +1,2105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title level="a" type="main">A sharp Bernstein–type inequality and application to the Carleson embedding theorem with matrix weights</title>
+        <author>
+          <persName>
+            <surname>Kraus</surname>
+            <forename>Daniela</forename>
+          </persName>
+          <address>
+            <addrLine>D. Kraus: Department of Mathematics, University of Würzburg, Emil Fischer Strasse 40, 97074, Würzburg, Germany.</addrLine>
+          </address>
+          <email>dakraus@mathematik.uni-wuerzburg.de</email>
+        </author>
+        <author>
+          <persName>
+            <surname>Moucha</surname>
+            <forename>Annika</forename>
+          </persName>
+          <address>
+            <addrLine>A. Moucha: Department of Mathematics, University of Würzburg, Emil Fischer Strasse 40, 97074, Würzburg, Germany.</addrLine>
+          </address>
+          <email>annika.moucha@mathematik.uni-wuerzburg.de</email>
+        </author>
+        <author>
+          <persName>
+            <surname>Roth</surname>
+            <forename>Oliver</forename>
+          </persName>
+          <address>
+            <addrLine>O. Roth: Department of Mathematics, University of Würzburg, Emil Fischer Strasse 40, 97074, Würzburg, Germany.</addrLine>
+          </address>
+          <email>roth@mathematik.uni-wuerzburg.de</email>
+        </author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher/>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <author>
+              <persName>
+                <surname>Kraus</surname>
+                <forename>Daniela</forename>
+              </persName>
+              <address>
+                <addrLine>D. Kraus: Department of Mathematics, University of Würzburg, Emil Fischer Strasse 40, 97074, Würzburg, Germany.</addrLine>
+              </address>
+              <email>dakraus@mathematik.uni-wuerzburg.de</email>
+            </author>
+            <author>
+              <persName>
+                <surname>Moucha</surname>
+                <forename>Annika</forename>
+              </persName>
+              <address>
+                <addrLine>A. Moucha: Department of Mathematics, University of Würzburg, Emil Fischer Strasse 40, 97074, Würzburg, Germany.</addrLine>
+              </address>
+              <email>annika.moucha@mathematik.uni-wuerzburg.de</email>
+            </author>
+            <author>
+              <persName>
+                <surname>Roth</surname>
+                <forename>Oliver</forename>
+              </persName>
+              <address>
+                <addrLine>O. Roth: Department of Mathematics, University of Würzburg, Emil Fischer Strasse 40, 97074, Würzburg, Germany.</addrLine>
+              </address>
+              <email>roth@mathematik.uni-wuerzburg.de</email>
+            </author>
+            <title level="a" type="main">A sharp Bernstein–type inequality and application to the Carleson embedding theorem with matrix weights</title>
+          </analytic>
+          <monogr>
+            <imprint>
+              <date type="published" when="2023"/>
+            </imprint>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <abstract>
+        <p>We prove a sharp Bernstein–type inequality for complex polynomials which are positive and satisfy a polynomial growth condition on the positive real axis. This leads to an improved upper estimate in the recent work of Culiuc and Treil [<ref target="#bib.bib1">1</ref>] on the weighted martingale Carleson embedding theorem with matrix weights. In the scalar case this new upper bound is optimal.</p>
+      </abstract>
+      <textClass>
+        <keywords>
+          <list>
+            <item>Carleson embedding theorem</item>
+            <item> Bernstein–type inequality</item>
+          </list>
+        </keywords>
+        <classCode scheme="2010 Mathematics Subject Classification">Primary 42B35, Secondary 30C10</classCode>
+      </textClass>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="section" n="1" xml:id="S1">
+        <head>Result</head>
+        <note xml:id="S1.Thmtheorem1">
+          <title>
+            <hi rend="bold">.</hi>
+          </title>
+          <p xml:id="S1.Thmtheorem1.p1">
+            <hi rend="italic">Let <formula notation="mathml" rend="inline" xml:id="S1.Thmtheorem1.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="n" display="inline"><m:semantics><m:mi>n</m:mi><m:annotation encoding="application/x-tex">n</m:annotation></m:semantics></m:math></formula> be a positive integer and <formula notation="mathml" rend="inline" xml:id="S1.Thmtheorem1.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p:\mathbb{C}\to\mathbb{C}" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo lspace="0.278em" mathvariant="normal" rspace="0.278em">:</m:mo><m:mrow><m:mi>ℂ</m:mi><m:mo mathvariant="normal" stretchy="false">→</m:mo><m:mi>ℂ</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p:\mathbb{C}\to\mathbb{C}</m:annotation></m:semantics></m:math></formula> a polynomial such that <formula notation="mathml" rend="inline" xml:id="S1.Thmtheorem1.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(s)\geq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>p</m:mi><m:mo mathvariant="italic">⁢</m:mo><m:mrow><m:mo mathvariant="normal" stretchy="false">(</m:mo><m:mi>s</m:mi><m:mo mathvariant="normal" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo mathvariant="normal">≥</m:mo><m:mn mathvariant="normal">0</m:mn></m:mrow><m:annotation encoding="application/x-tex">p(s)\geq 0</m:annotation></m:semantics></m:math></formula> for all <formula notation="mathml" rend="inline" xml:id="S1.Thmtheorem1.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="s\geq 0" display="inline"><m:semantics><m:mrow><m:mi>s</m:mi><m:mo mathvariant="normal">≥</m:mo><m:mn mathvariant="normal">0</m:mn></m:mrow><m:annotation encoding="application/x-tex">s\geq 0</m:annotation></m:semantics></m:math></formula> and</hi>
+          </p>
+          <p>
+            <formula notation="mathml" xml:id="S1.E1">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|p(s)|\leq s^{-1}(1+s)^{n}\,\qquad\text{ for all }s&gt;0\,." display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                          <m:mrow>
+                            <m:mi>p</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mi>s</m:mi>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                        </m:mrow>
+                        <m:mo>≤</m:mo>
+                        <m:mrow>
+                          <m:msup>
+                            <m:mi>s</m:mi>
+                            <m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mn>1</m:mn>
+                            </m:mrow>
+                          </m:msup>
+                          <m:mo>⁢</m:mo>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mn>1</m:mn>
+                                <m:mo>+</m:mo>
+                                <m:mi>s</m:mi>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                            <m:mi>n</m:mi>
+                          </m:msup>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mspace width="2.16666666666667em"/>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mtext mathvariant="italic"> for all </m:mtext>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>s</m:mi>
+                        </m:mrow>
+                        <m:mo>&gt;</m:mo>
+                        <m:mn>0</m:mn>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo lspace="0.170em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">|p(s)|\leq s^{-1}(1+s)^{n}\,\qquad\text{ for all }s&gt;0\,.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S1.Thmtheorem1.p1">
+            <hi rend="italic">Then</hi>
+          </p>
+          <p>
+            <formula notation="mathml" xml:id="S1.E2">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|p(0)|\leq n^{2}\,," display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                        <m:mrow>
+                          <m:mi>p</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mn>0</m:mn>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                      </m:mrow>
+                      <m:mo>≤</m:mo>
+                      <m:msup>
+                        <m:mi>n</m:mi>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                    </m:mrow>
+                    <m:mo>,</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">|p(0)|\leq n^{2}\,,</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S1.Thmtheorem1.p1">
+            <hi rend="italic">with equality if</hi>
+          </p>
+          <p>
+            <formula notation="mathml" xml:id="S1.E3">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(s)=p_{n}(s):=\frac{1}{2}\frac{(s+1)^{n}}{s}\left(1-T_{n}\left(\frac{1-s}{1+s%&#10;}\right)\right)\,." display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi>p</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>s</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:msub>
+                          <m:mi>p</m:mi>
+                          <m:mi>n</m:mi>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>s</m:mi>
+                          <m:mo rspace="0.278em" stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo rspace="0.278em">:=</m:mo>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:mn>1</m:mn>
+                          <m:mn>2</m:mn>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:mfrac>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mi>s</m:mi>
+                                <m:mo>+</m:mo>
+                                <m:mn>1</m:mn>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                            <m:mi>n</m:mi>
+                          </m:msup>
+                          <m:mi>s</m:mi>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mrow>
+                            <m:mn>1</m:mn>
+                            <m:mo>−</m:mo>
+                            <m:mrow>
+                              <m:msub>
+                                <m:mi>T</m:mi>
+                                <m:mi>n</m:mi>
+                              </m:msub>
+                              <m:mo>⁢</m:mo>
+                              <m:mrow>
+                                <m:mo>(</m:mo>
+                                <m:mfrac>
+                                  <m:mrow>
+                                    <m:mn>1</m:mn>
+                                    <m:mo>−</m:mo>
+                                    <m:mi>s</m:mi>
+                                  </m:mrow>
+                                  <m:mrow>
+                                    <m:mn>1</m:mn>
+                                    <m:mo>+</m:mo>
+                                    <m:mi>s</m:mi>
+                                  </m:mrow>
+                                </m:mfrac>
+                                <m:mo>)</m:mo>
+                              </m:mrow>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo lspace="0.170em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">p(s)=p_{n}(s):=\frac{1}{2}\frac{(s+1)^{n}}{s}\left(1-T_{n}\left(\frac{1-s}{1+s%
+}\right)\right)\,.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S1.Thmtheorem1.p1">
+            <hi rend="italic">Here, <formula notation="mathml" rend="inline" xml:id="S1.Thmtheorem1.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="T_{n}(x)=\cos(n\arccos x)" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>T</m:mi><m:mi>n</m:mi></m:msub><m:mo mathvariant="italic">⁢</m:mo><m:mrow><m:mo mathvariant="normal" stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo mathvariant="normal" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo mathvariant="normal">=</m:mo><m:mrow><m:mi mathvariant="normal">cos</m:mi><m:mo mathvariant="italic">⁡</m:mo><m:mrow><m:mo mathvariant="normal" stretchy="false">(</m:mo><m:mrow><m:mi>n</m:mi><m:mo lspace="0.167em" mathvariant="italic">⁢</m:mo><m:mrow><m:mi mathvariant="normal">arccos</m:mi><m:mo lspace="0.167em" mathvariant="italic">⁡</m:mo><m:mi>x</m:mi></m:mrow></m:mrow><m:mo mathvariant="normal" stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">T_{n}(x)=\cos(n\arccos x)</m:annotation></m:semantics></m:math></formula> is the <formula notation="mathml" rend="inline" xml:id="S1.Thmtheorem1.p1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="n" display="inline"><m:semantics><m:mi>n</m:mi><m:annotation encoding="application/x-tex">n</m:annotation></m:semantics></m:math></formula>-th Chebyshev polynomial of the first kind.</hi>
+          </p>
+        </note>
+        <p xml:id="S1.p1">The source of motivation for Lemma <ref target="#S1.Thmtheorem1">1.1</ref> has been the recent work of Culiuc and Treil [<ref target="#bib.bib1">1</ref>] on the Carleson embedding theorem with matrix weights. In fact, Lemma 2.2 in [<ref target="#bib.bib1">1</ref>], which they attribute to F. Nazarov and M. Sodin, provides the (weaker) estimate</p>
+        <p>
+          <formula notation="mathml" xml:id="S1.E4">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|p(0)|\leq e^{2}n^{2}\," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mo stretchy="false">|</m:mo>
+                    <m:mrow>
+                      <m:mi>p</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mn>0</m:mn>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo stretchy="false">|</m:mo>
+                  </m:mrow>
+                  <m:mo>≤</m:mo>
+                  <m:mrow>
+                    <m:msup>
+                      <m:mi>e</m:mi>
+                      <m:mn>2</m:mn>
+                    </m:msup>
+                    <m:mo>⁢</m:mo>
+                    <m:msup>
+                      <m:mi>n</m:mi>
+                      <m:mn>2</m:mn>
+                    </m:msup>
+                  </m:mrow>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">|p(0)|\leq e^{2}n^{2}\,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S1.p1">for any polynom <formula notation="mathml" rend="inline" xml:id="S1.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p:\mathbb{C}\to\mathbb{C}" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo lspace="0.278em" rspace="0.278em">:</m:mo><m:mrow><m:mi>ℂ</m:mi><m:mo stretchy="false">→</m:mo><m:mi>ℂ</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p:\mathbb{C}\to\mathbb{C}</m:annotation></m:semantics></m:math></formula> satisfying (<ref target="#S1.E1">1.1</ref>). Developing a sophisticated Bellman function technique and making use of estimate (<ref target="#S1.E4">1.4</ref>), Culiuc and Treil [<ref target="#bib.bib1">1</ref>] proved the following result ([<ref target="#bib.bib1">1</ref>, Theorem 1.2]). We refer
+to [<ref target="#bib.bib1">1</ref>] for the relevant terminology and notation.</p>
+        <note xml:id="Thmsatz1">
+          <title><hi rend="bold"/>(Carleson embedding theorem for matrix weights)<hi rend="bold">.</hi></title>
+          <p xml:id="Thmsatz1.p1">
+            <hi rend="italic">Let <formula notation="mathml" rend="inline" xml:id="Thmsatz1.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="W" display="inline"><m:semantics><m:mi>W</m:mi><m:annotation encoding="application/x-tex">W</m:annotation></m:semantics></m:math></formula> be a <formula notation="mathml" rend="inline" xml:id="Thmsatz1.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="d\times d" display="inline"><m:semantics><m:mrow><m:mi>d</m:mi><m:mo lspace="0.222em" mathvariant="normal" rspace="0.222em">×</m:mo><m:mi>d</m:mi></m:mrow><m:annotation encoding="application/x-tex">d\times d</m:annotation></m:semantics></m:math></formula> matrix–valued measure and let <formula notation="mathml" rend="inline" xml:id="Thmsatz1.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="A_{I}" display="inline"><m:semantics><m:msub><m:mi>A</m:mi><m:mi>I</m:mi></m:msub><m:annotation encoding="application/x-tex">A_{I}</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="Thmsatz1.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="I\in\mathcal{D}" display="inline"><m:semantics><m:mrow><m:mi>I</m:mi><m:mo mathvariant="normal">∈</m:mo><m:mi class="ltx_font_mathcaligraphic">𝒟</m:mi></m:mrow><m:annotation encoding="application/x-tex">I\in\mathcal{D}</m:annotation></m:semantics></m:math></formula> be a sequence of
+positive semidefinite <formula notation="mathml" rend="inline" xml:id="Thmsatz1.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="d\times d" display="inline"><m:semantics><m:mrow><m:mi>d</m:mi><m:mo lspace="0.222em" mathvariant="normal" rspace="0.222em">×</m:mo><m:mi>d</m:mi></m:mrow><m:annotation encoding="application/x-tex">d\times d</m:annotation></m:semantics></m:math></formula> matrices. Then the following are equivalent:</hi>
+          </p>
+          <p>
+            <list rend="bulleted" xml:id="S1.I1">
+              <label>(i)</label>
+              <item xml:id="S1.I1.ix1">
+                <p xml:id="S1.I1.ix1.p1">
+                  <formula notation="mathml" rend="inline" xml:id="S1.I1.ix1.p1.m1">
+                    <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sum\limits_{I\in\mathcal{D}}\left|\left|A_{I}^{1/2}\langle(W^{1/%&#10;2}f\rangle_{I}\right|\right|^{2}\,|I|\leq A||f||^{2}_{L^{2}}\,." class="ltx_math_unparsed" display="inline">
+                      <m:semantics>
+                        <m:mrow>
+                          <m:mstyle displaystyle="true">
+                            <m:munder>
+                              <m:mo movablelimits="false">∑</m:mo>
+                              <m:mrow>
+                                <m:mi>I</m:mi>
+                                <m:mo>∈</m:mo>
+                                <m:mi class="ltx_font_mathcaligraphic">𝒟</m:mi>
+                              </m:mrow>
+                            </m:munder>
+                          </m:mstyle>
+                          <m:mo fence="false" rspace="0.167em">|</m:mo>
+                          <m:mo fence="false" rspace="0.167em">|</m:mo>
+                          <m:msubsup>
+                            <m:mi>A</m:mi>
+                            <m:mi>I</m:mi>
+                            <m:mrow>
+                              <m:mn>1</m:mn>
+                              <m:mo>/</m:mo>
+                              <m:mn>2</m:mn>
+                            </m:mrow>
+                          </m:msubsup>
+                          <m:mrow>
+                            <m:mo stretchy="false">⟨</m:mo>
+                            <m:msub>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:msup>
+                                  <m:mi>W</m:mi>
+                                  <m:mrow>
+                                    <m:mn>1</m:mn>
+                                    <m:mo>/</m:mo>
+                                    <m:mn>2</m:mn>
+                                  </m:mrow>
+                                </m:msup>
+                                <m:mi>f</m:mi>
+                                <m:mo stretchy="false">⟩</m:mo>
+                              </m:mrow>
+                              <m:mi>I</m:mi>
+                            </m:msub>
+                            <m:mo fence="false" rspace="0.167em">|</m:mo>
+                            <m:msup>
+                              <m:mo fence="false" rspace="0.167em">|</m:mo>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                            <m:mo fence="false" rspace="0.167em" stretchy="false">|</m:mo>
+                            <m:mi>I</m:mi>
+                            <m:mo fence="false" stretchy="false">|</m:mo>
+                            <m:mo lspace="0.167em">≤</m:mo>
+                            <m:mi>A</m:mi>
+                            <m:mo fence="false" rspace="0.167em" stretchy="false">|</m:mo>
+                            <m:mo fence="false" rspace="0.167em" stretchy="false">|</m:mo>
+                            <m:mi>f</m:mi>
+                            <m:mo fence="false" rspace="0.167em" stretchy="false">|</m:mo>
+                            <m:msubsup>
+                              <m:mo fence="false" stretchy="false">|</m:mo>
+                              <m:msup>
+                                <m:mi>L</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:msup>
+                              <m:mn>2</m:mn>
+                            </m:msubsup>
+                            <m:mo lspace="0.167em">.</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:annotation encoding="application/x-tex">\displaystyle\sum\limits_{I\in\mathcal{D}}\left|\left|A_{I}^{1/2}\langle(W^{1/%
+2}f\rangle_{I}\right|\right|^{2}\,|I|\leq A||f||^{2}_{L^{2}}\,.</m:annotation>
+                      </m:semantics>
+                    </m:math>
+                  </formula>
+                  <hi rend="italic"/>
+                </p>
+              </item>
+              <label>(ii)</label>
+              <item xml:id="S1.I1.ix2">
+                <p xml:id="S1.I1.ix2.p1">
+                  <formula notation="mathml" rend="inline" xml:id="S1.I1.ix2.p1.m1">
+                    <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sum\limits_{I\in\mathcal{D}}\left|\left|A_{I}^{1/2}\langle Wf%&#10;\rangle_{I}\right|\right|^{2}\,|I|\leq A||f||^{2}_{L^{2}}\,." display="inline">
+                      <m:semantics>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mstyle displaystyle="true">
+                                <m:munder>
+                                  <m:mo movablelimits="false">∑</m:mo>
+                                  <m:mrow>
+                                    <m:mi>I</m:mi>
+                                    <m:mo>∈</m:mo>
+                                    <m:mi class="ltx_font_mathcaligraphic">𝒟</m:mi>
+                                  </m:mrow>
+                                </m:munder>
+                              </m:mstyle>
+                              <m:mrow>
+                                <m:msup>
+                                  <m:mrow>
+                                    <m:mo stretchy="false">‖</m:mo>
+                                    <m:mrow>
+                                      <m:msubsup>
+                                        <m:mi>A</m:mi>
+                                        <m:mi>I</m:mi>
+                                        <m:mrow>
+                                          <m:mn>1</m:mn>
+                                          <m:mo>/</m:mo>
+                                          <m:mn>2</m:mn>
+                                        </m:mrow>
+                                      </m:msubsup>
+                                      <m:mo>⁢</m:mo>
+                                      <m:msub>
+                                        <m:mrow>
+                                          <m:mo stretchy="false">⟨</m:mo>
+                                          <m:mrow>
+                                            <m:mi>W</m:mi>
+                                            <m:mo>⁢</m:mo>
+                                            <m:mi>f</m:mi>
+                                          </m:mrow>
+                                          <m:mo stretchy="false">⟩</m:mo>
+                                        </m:mrow>
+                                        <m:mi>I</m:mi>
+                                      </m:msub>
+                                    </m:mrow>
+                                    <m:mo stretchy="false">‖</m:mo>
+                                  </m:mrow>
+                                  <m:mn>2</m:mn>
+                                </m:msup>
+                                <m:mo>⁢</m:mo>
+                                <m:mrow>
+                                  <m:mo stretchy="false">|</m:mo>
+                                  <m:mi>I</m:mi>
+                                  <m:mo stretchy="false">|</m:mo>
+                                </m:mrow>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo>≤</m:mo>
+                            <m:mrow>
+                              <m:mi>A</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:msubsup>
+                                <m:mrow>
+                                  <m:mo stretchy="false">‖</m:mo>
+                                  <m:mi>f</m:mi>
+                                  <m:mo stretchy="false">‖</m:mo>
+                                </m:mrow>
+                                <m:msup>
+                                  <m:mi>L</m:mi>
+                                  <m:mn>2</m:mn>
+                                </m:msup>
+                                <m:mn>2</m:mn>
+                              </m:msubsup>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo lspace="0em">.</m:mo>
+                        </m:mrow>
+                        <m:annotation encoding="application/x-tex">\displaystyle\sum\limits_{I\in\mathcal{D}}\left|\left|A_{I}^{1/2}\langle Wf%
+\rangle_{I}\right|\right|^{2}\,|I|\leq A||f||^{2}_{L^{2}}\,.</m:annotation>
+                      </m:semantics>
+                    </m:math>
+                  </formula>
+                  <hi rend="italic"/>
+                </p>
+              </item>
+              <label>(iii)</label>
+              <item xml:id="S1.I1.ix3">
+                <p xml:id="S1.I1.ix3.p1">
+                  <formula notation="mathml" rend="inline" xml:id="S1.I1.ix3.p1.m1">
+                    <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{1}{|I_{0}|}\sum\limits_{I\in\mathcal{D},I\subset I_{0}}%&#10;\langle W\rangle_{I}A_{I}\langle W\rangle_{I}\,|I|\leq B\langle W\rangle_{I_{0}}" display="inline">
+                      <m:semantics>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mstyle displaystyle="true">
+                              <m:mfrac>
+                                <m:mn>1</m:mn>
+                                <m:mrow>
+                                  <m:mo stretchy="false">|</m:mo>
+                                  <m:msub>
+                                    <m:mi>I</m:mi>
+                                    <m:mn>0</m:mn>
+                                  </m:msub>
+                                  <m:mo stretchy="false">|</m:mo>
+                                </m:mrow>
+                              </m:mfrac>
+                            </m:mstyle>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mstyle displaystyle="true">
+                                <m:munder>
+                                  <m:mo movablelimits="false">∑</m:mo>
+                                  <m:mrow>
+                                    <m:mrow>
+                                      <m:mi>I</m:mi>
+                                      <m:mo>∈</m:mo>
+                                      <m:mi class="ltx_font_mathcaligraphic">𝒟</m:mi>
+                                    </m:mrow>
+                                    <m:mo>,</m:mo>
+                                    <m:mrow>
+                                      <m:mi>I</m:mi>
+                                      <m:mo>⊂</m:mo>
+                                      <m:msub>
+                                        <m:mi>I</m:mi>
+                                        <m:mn>0</m:mn>
+                                      </m:msub>
+                                    </m:mrow>
+                                  </m:mrow>
+                                </m:munder>
+                              </m:mstyle>
+                              <m:mrow>
+                                <m:msub>
+                                  <m:mrow>
+                                    <m:mo stretchy="false">⟨</m:mo>
+                                    <m:mi>W</m:mi>
+                                    <m:mo stretchy="false">⟩</m:mo>
+                                  </m:mrow>
+                                  <m:mi>I</m:mi>
+                                </m:msub>
+                                <m:mo>⁢</m:mo>
+                                <m:msub>
+                                  <m:mi>A</m:mi>
+                                  <m:mi>I</m:mi>
+                                </m:msub>
+                                <m:mo>⁢</m:mo>
+                                <m:msub>
+                                  <m:mrow>
+                                    <m:mo stretchy="false">⟨</m:mo>
+                                    <m:mi>W</m:mi>
+                                    <m:mo stretchy="false">⟩</m:mo>
+                                  </m:mrow>
+                                  <m:mi>I</m:mi>
+                                </m:msub>
+                                <m:mo>⁢</m:mo>
+                                <m:mrow>
+                                  <m:mo stretchy="false">|</m:mo>
+                                  <m:mi>I</m:mi>
+                                  <m:mo stretchy="false">|</m:mo>
+                                </m:mrow>
+                              </m:mrow>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo>≤</m:mo>
+                          <m:mrow>
+                            <m:mi>B</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:msub>
+                              <m:mrow>
+                                <m:mo stretchy="false">⟨</m:mo>
+                                <m:mi>W</m:mi>
+                                <m:mo stretchy="false">⟩</m:mo>
+                              </m:mrow>
+                              <m:msub>
+                                <m:mi>I</m:mi>
+                                <m:mn>0</m:mn>
+                              </m:msub>
+                            </m:msub>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:annotation encoding="application/x-tex">\displaystyle\frac{1}{|I_{0}|}\sum\limits_{I\in\mathcal{D},I\subset I_{0}}%
+\langle W\rangle_{I}A_{I}\langle W\rangle_{I}\,|I|\leq B\langle W\rangle_{I_{0}}</m:annotation>
+                      </m:semantics>
+                    </m:math>
+                  </formula>
+                  <hi rend="italic"> for all </hi>
+                  <formula notation="mathml" rend="inline" xml:id="S1.I1.ix3.p1.m2">
+                    <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="I_{0}\in\mathcal{D}" display="inline">
+                      <m:semantics>
+                        <m:mrow>
+                          <m:msub>
+                            <m:mi>I</m:mi>
+                            <m:mn>0</m:mn>
+                          </m:msub>
+                          <m:mo>∈</m:mo>
+                          <m:mi class="ltx_font_mathcaligraphic">𝒟</m:mi>
+                        </m:mrow>
+                        <m:annotation encoding="application/x-tex">I_{0}\in\mathcal{D}</m:annotation>
+                      </m:semantics>
+                    </m:math>
+                  </formula>
+                  <hi rend="italic">.</hi>
+                </p>
+              </item>
+            </list>
+          </p>
+          <p xml:id="Thmsatz1.p2">
+            <hi rend="italic">Moreover, the best constants <formula notation="mathml" rend="inline" xml:id="Thmsatz1.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="A" display="inline"><m:semantics><m:mi>A</m:mi><m:annotation encoding="application/x-tex">A</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="Thmsatz1.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="B" display="inline"><m:semantics><m:mi>B</m:mi><m:annotation encoding="application/x-tex">B</m:annotation></m:semantics></m:math></formula> satisfy <formula notation="mathml" rend="inline" xml:id="Thmsatz1.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="B\leq A\leq CB" display="inline"><m:semantics><m:mrow><m:mi>B</m:mi><m:mo mathvariant="normal">≤</m:mo><m:mi>A</m:mi><m:mo mathvariant="normal">≤</m:mo><m:mrow><m:mi>C</m:mi><m:mo mathvariant="italic">⁢</m:mo><m:mi>B</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">B\leq A\leq CB</m:annotation></m:semantics></m:math></formula>, where <formula notation="mathml" rend="inline" xml:id="Thmsatz1.p2.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="C=C(d)=4e^{2}d^{2}" display="inline"><m:semantics><m:mrow><m:mi>C</m:mi><m:mo mathvariant="normal">=</m:mo><m:mrow><m:mi>C</m:mi><m:mo mathvariant="italic">⁢</m:mo><m:mrow><m:mo mathvariant="normal" stretchy="false">(</m:mo><m:mi>d</m:mi><m:mo mathvariant="normal" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo mathvariant="normal">=</m:mo><m:mrow><m:mn mathvariant="normal">4</m:mn><m:mo mathvariant="italic">⁢</m:mo><m:msup><m:mi>e</m:mi><m:mn mathvariant="normal">2</m:mn></m:msup><m:mo mathvariant="italic">⁢</m:mo><m:msup><m:mi>d</m:mi><m:mn mathvariant="normal">2</m:mn></m:msup></m:mrow></m:mrow><m:annotation encoding="application/x-tex">C=C(d)=4e^{2}d^{2}</m:annotation></m:semantics></m:math></formula>.</hi>
+          </p>
+        </note>
+        <p xml:id="S1.p2">In fact, the proof of Theorem <ref target="#Thmsatz1">A</ref> in [<ref target="#bib.bib1">1</ref>] requires the estimate (<ref target="#S1.E4">1.4</ref>) only for polynomials <formula notation="mathml" rend="inline" xml:id="S1.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p:\mathbb{C}\to\mathbb{C}" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo lspace="0.278em" rspace="0.278em">:</m:mo><m:mrow><m:mi>ℂ</m:mi><m:mo stretchy="false">→</m:mo><m:mi>ℂ</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p:\mathbb{C}\to\mathbb{C}</m:annotation></m:semantics></m:math></formula> with degree <formula notation="mathml" rend="inline" xml:id="S1.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="n=2d" display="inline"><m:semantics><m:mrow><m:mi>n</m:mi><m:mo>=</m:mo><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>d</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">n=2d</m:annotation></m:semantics></m:math></formula>, which satisfy (<ref target="#S1.E1">1.1</ref>) and are <hi rend="italic">real and positive on the positive real axis</hi>. Therefore Lemma <ref target="#S1.Thmtheorem1">1.1</ref> implies
+that one can take</p>
+        <p>
+          <formula notation="mathml" xml:id="S1.Ex1">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="C(d)=4d^{2}" display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mi>C</m:mi>
+                    <m:mo>⁢</m:mo>
+                    <m:mrow>
+                      <m:mo stretchy="false">(</m:mo>
+                      <m:mi>d</m:mi>
+                      <m:mo stretchy="false">)</m:mo>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>=</m:mo>
+                  <m:mrow>
+                    <m:mn>4</m:mn>
+                    <m:mo>⁢</m:mo>
+                    <m:msup>
+                      <m:mi>d</m:mi>
+                      <m:mn>2</m:mn>
+                    </m:msup>
+                  </m:mrow>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">C(d)=4d^{2}</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S1.p2">instead of <formula notation="mathml" rend="inline" xml:id="S1.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="C(d)=4e^{2}d^{2}" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>C</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>d</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:msup><m:mi>e</m:mi><m:mn>2</m:mn></m:msup><m:mo>⁢</m:mo><m:msup><m:mi>d</m:mi><m:mn>2</m:mn></m:msup></m:mrow></m:mrow><m:annotation encoding="application/x-tex">C(d)=4e^{2}d^{2}</m:annotation></m:semantics></m:math></formula> in Theorem <ref target="#Thmsatz1">A</ref>. In the scalar case (<formula notation="mathml" rend="inline" xml:id="S1.p2.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="d=1" display="inline"><m:semantics><m:mrow><m:mi>d</m:mi><m:mo>=</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">d=1</m:annotation></m:semantics></m:math></formula>) this new upper bound produces the upper estimate <formula notation="mathml" rend="inline" xml:id="S1.p2.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="A\leq 4B" display="inline"><m:semantics><m:mrow><m:mi>A</m:mi><m:mo>≤</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>B</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">A\leq 4B</m:annotation></m:semantics></m:math></formula>, which is known to be optimal [<ref target="#bib.bib4">4</ref>, Theorem 3.3].</p>
+        <note xml:id="Thmremark1">
+          <title>
+            <hi rend="italic">.</hi>
+          </title>
+          <p xml:id="Thmremark1.p1">The method we use for the proof of Lemma <ref target="#S1.Thmtheorem1">1.1</ref> can also be used to improve the bound (<ref target="#S1.E4">1.4</ref>) given by [<ref target="#bib.bib1">1</ref>, Lemma 2.2], which holds for any polynomial <formula notation="mathml" rend="inline" xml:id="Thmremark1.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p:\mathbb{C}\to\mathbb{C}" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo lspace="0.278em" rspace="0.278em">:</m:mo><m:mrow><m:mi>ℂ</m:mi><m:mo stretchy="false">→</m:mo><m:mi>ℂ</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p:\mathbb{C}\to\mathbb{C}</m:annotation></m:semantics></m:math></formula> satisfying (<ref target="#S1.E1">1.1</ref>). This leads to</p>
+          <p>
+            <formula notation="mathml" xml:id="S1.E5">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|p(0)|\leq 2n^{2}-n\,," display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                        <m:mrow>
+                          <m:mi>p</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mn>0</m:mn>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                      </m:mrow>
+                      <m:mo>≤</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:msup>
+                            <m:mi>n</m:mi>
+                            <m:mn>2</m:mn>
+                          </m:msup>
+                        </m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mi>n</m:mi>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo lspace="0.170em">,</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">|p(0)|\leq 2n^{2}-n\,,</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="Thmremark1.p1">see the next section for the proof. The estimate (<ref target="#S1.E5">1.5</ref>) is presumably not best possible.</p>
+        </note>
+      </div>
+      <div type="section" n="2" xml:id="S2">
+        <head>Proofs</head>
+        <p xml:id="S2.p1">The idea is to view both estimates, (<ref target="#S1.E2">1.2</ref>) and (<ref target="#S1.E5">1.5</ref>), as Bernstein–type estimates. Recall that for a polynomial <formula notation="mathml" rend="inline" xml:id="S2.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="h" display="inline"><m:semantics><m:mi>h</m:mi><m:annotation encoding="application/x-tex">h</m:annotation></m:semantics></m:math></formula> of degree <formula notation="mathml" rend="inline" xml:id="S2.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="N" display="inline"><m:semantics><m:mi>N</m:mi><m:annotation encoding="application/x-tex">N</m:annotation></m:semantics></m:math></formula> the classical Bernstein inequality says that</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.Ex1">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\max\limits_{|z|=1}|h^{\prime}(z)|\leq N\cdot\max\limits_{|z|=1}|h(z)|\,." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:munder>
+                        <m:mi>max</m:mi>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                            <m:mi>z</m:mi>
+                            <m:mo stretchy="false">|</m:mo>
+                          </m:mrow>
+                          <m:mo>=</m:mo>
+                          <m:mn>1</m:mn>
+                        </m:mrow>
+                      </m:munder>
+                      <m:mo>⁡</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                        <m:mrow>
+                          <m:msup>
+                            <m:mi>h</m:mi>
+                            <m:mo>′</m:mo>
+                          </m:msup>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mi>z</m:mi>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>≤</m:mo>
+                    <m:mrow>
+                      <m:mi>N</m:mi>
+                      <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                      <m:mrow>
+                        <m:munder>
+                          <m:mi>max</m:mi>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mo stretchy="false">|</m:mo>
+                              <m:mi>z</m:mi>
+                              <m:mo stretchy="false">|</m:mo>
+                            </m:mrow>
+                            <m:mo>=</m:mo>
+                            <m:mn>1</m:mn>
+                          </m:mrow>
+                        </m:munder>
+                        <m:mo>⁡</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                          <m:mrow>
+                            <m:mi>h</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mi>z</m:mi>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\max\limits_{|z|=1}|h^{\prime}(z)|\leq N\cdot\max\limits_{|z|=1}|h(z)|\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <note>
+          <title>Proof of Lemma <ref target="#S1.Thmtheorem1">1.1</ref>.</title>
+          <p xml:id="S2.p2">By assumption, <formula notation="mathml" rend="inline" xml:id="S2.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p:\mathbb{C}\to\mathbb{C}" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo lspace="0.278em" rspace="0.278em">:</m:mo><m:mrow><m:mi>ℂ</m:mi><m:mo stretchy="false">→</m:mo><m:mi>ℂ</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p:\mathbb{C}\to\mathbb{C}</m:annotation></m:semantics></m:math></formula> is a polynomial satisfying (<ref target="#S1.E1">1.1</ref>) and
+<formula notation="mathml" rend="inline" xml:id="S2.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(s)\geq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>p</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>s</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>≥</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">p(s)\geq 0</m:annotation></m:semantics></m:math></formula> for all <formula notation="mathml" rend="inline" xml:id="S2.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="s\geq 0" display="inline"><m:semantics><m:mrow><m:mi>s</m:mi><m:mo>≥</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">s\geq 0</m:annotation></m:semantics></m:math></formula>. Then <formula notation="mathml" rend="inline" xml:id="S2.p2.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="q(z):=zp(z)" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo rspace="0.278em" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo rspace="0.278em">:=</m:mo><m:mrow><m:mi>z</m:mi><m:mo>⁢</m:mo><m:mi>p</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">q(z):=zp(z)</m:annotation></m:semantics></m:math></formula> is polynomial of degree at most <formula notation="mathml" rend="inline" xml:id="S2.p2.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="n" display="inline"><m:semantics><m:mi>n</m:mi><m:annotation encoding="application/x-tex">n</m:annotation></m:semantics></m:math></formula> with <formula notation="mathml" rend="inline" xml:id="S2.p2.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="q(0)=0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>0</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">q(0)=0</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S2.p2.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(0)=q^{\prime}(0)" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>p</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>0</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mrow><m:msup><m:mi>q</m:mi><m:mo>′</m:mo></m:msup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>0</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p(0)=q^{\prime}(0)</m:annotation></m:semantics></m:math></formula>, and <formula notation="mathml" rend="inline" xml:id="S2.p2.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="q(s)\geq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>s</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>≥</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">q(s)\geq 0</m:annotation></m:semantics></m:math></formula> for all <formula notation="mathml" rend="inline" xml:id="S2.p2.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="s\geq 0" display="inline"><m:semantics><m:mrow><m:mi>s</m:mi><m:mo>≥</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">s\geq 0</m:annotation></m:semantics></m:math></formula>.
+We define the auxiliary function</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex2">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f(z):=\frac{(1+z)^{2n}}{(4z)^{n}}q\left(-\left(\frac{1-z}{1+z}\right)^{2}%&#10;\right)=\sum\limits_{k=-n}^{n}a_{k}z^{k}\,," display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi>f</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>z</m:mi>
+                          <m:mo rspace="0.278em" stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo rspace="0.278em">:=</m:mo>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mn>1</m:mn>
+                                <m:mo>+</m:mo>
+                                <m:mi>z</m:mi>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                            <m:mrow>
+                              <m:mn>2</m:mn>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>n</m:mi>
+                            </m:mrow>
+                          </m:msup>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mn>4</m:mn>
+                                <m:mo>⁢</m:mo>
+                                <m:mi>z</m:mi>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                            <m:mi>n</m:mi>
+                          </m:msup>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>q</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:msup>
+                              <m:mrow>
+                                <m:mo>(</m:mo>
+                                <m:mfrac>
+                                  <m:mrow>
+                                    <m:mn>1</m:mn>
+                                    <m:mo>−</m:mo>
+                                    <m:mi>z</m:mi>
+                                  </m:mrow>
+                                  <m:mrow>
+                                    <m:mn>1</m:mn>
+                                    <m:mo>+</m:mo>
+                                    <m:mi>z</m:mi>
+                                  </m:mrow>
+                                </m:mfrac>
+                                <m:mo>)</m:mo>
+                              </m:mrow>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo rspace="0.111em">=</m:mo>
+                      <m:mrow>
+                        <m:munderover>
+                          <m:mo movablelimits="false">∑</m:mo>
+                          <m:mrow>
+                            <m:mi>k</m:mi>
+                            <m:mo>=</m:mo>
+                            <m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mi>n</m:mi>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mi>n</m:mi>
+                        </m:munderover>
+                        <m:mrow>
+                          <m:msub>
+                            <m:mi>a</m:mi>
+                            <m:mi>k</m:mi>
+                          </m:msub>
+                          <m:mo>⁢</m:mo>
+                          <m:msup>
+                            <m:mi>z</m:mi>
+                            <m:mi>k</m:mi>
+                          </m:msup>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>,</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">f(z):=\frac{(1+z)^{2n}}{(4z)^{n}}q\left(-\left(\frac{1-z}{1+z}\right)^{2}%
+\right)=\sum\limits_{k=-n}^{n}a_{k}z^{k}\,,</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p2">a Laurent polynomial of degree <formula notation="mathml" rend="inline" xml:id="S2.p2.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\leq n" display="inline"><m:semantics><m:mrow><m:mi/><m:mo>≤</m:mo><m:mi>n</m:mi></m:mrow><m:annotation encoding="application/x-tex">\leq n</m:annotation></m:semantics></m:math></formula>. It is not difficult to see that the growth condition (<ref target="#S1.E1">1.1</ref>) for <formula notation="mathml" rend="inline" xml:id="S2.p2.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p" display="inline"><m:semantics><m:mi>p</m:mi><m:annotation encoding="application/x-tex">p</m:annotation></m:semantics></m:math></formula> implies the uniform bound</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex3">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|f(z)|\leq 1\quad\text{ for all }|z|=1\,." display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                          <m:mrow>
+                            <m:mi>f</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mi>z</m:mi>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                        </m:mrow>
+                        <m:mo>≤</m:mo>
+                        <m:mn>1</m:mn>
+                      </m:mrow>
+                      <m:mspace width="1em"/>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mtext> for all </m:mtext>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                            <m:mi>z</m:mi>
+                            <m:mo stretchy="false">|</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>=</m:mo>
+                        <m:mn>1</m:mn>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo lspace="0.170em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">|f(z)|\leq 1\quad\text{ for all }|z|=1\,.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p2">We also note that</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex4">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(0)=q^{\prime}(0)=-2f^{\prime\prime}(1)\,," display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi>p</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mn>0</m:mn>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:msup>
+                          <m:mi>q</m:mi>
+                          <m:mo>′</m:mo>
+                        </m:msup>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mn>0</m:mn>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:msup>
+                            <m:mi>f</m:mi>
+                            <m:mo>′′</m:mo>
+                          </m:msup>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mn>1</m:mn>
+                            <m:mo rspace="0.170em" stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>,</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">p(0)=q^{\prime}(0)=-2f^{\prime\prime}(1)\,,</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p2">so our task is to find the best upper bound for <formula notation="mathml" rend="inline" xml:id="S2.p2.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|f^{\prime\prime}(1)|" display="inline"><m:semantics><m:mrow><m:mo stretchy="false">|</m:mo><m:mrow><m:msup><m:mi>f</m:mi><m:mo>′′</m:mo></m:msup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>1</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo stretchy="false">|</m:mo></m:mrow><m:annotation encoding="application/x-tex">|f^{\prime\prime}(1)|</m:annotation></m:semantics></m:math></formula>.</p>
+          <p xml:id="S2.p3">In order to find such an estimate, it turns out to be essential that
+the auxiliary function <formula notation="mathml" rend="inline" xml:id="S2.p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f" display="inline"><m:semantics><m:mi>f</m:mi><m:annotation encoding="application/x-tex">f</m:annotation></m:semantics></m:math></formula> is <hi rend="italic">real and positive (i.e., <formula notation="mathml" rend="inline" xml:id="S2.p3.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\geq 0" display="inline"><m:semantics><m:mrow><m:mi/><m:mo mathvariant="normal">≥</m:mo><m:mn mathvariant="normal">0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\geq 0</m:annotation></m:semantics></m:math></formula>)</hi> on <formula notation="mathml" rend="inline" xml:id="S2.p3.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|z|=1" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mi>z</m:mi><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>=</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">|z|=1</m:annotation></m:semantics></m:math></formula>. To see this just note that</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex5">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="k(z)=\frac{z}{(1+z)^{2}}=\frac{1}{4}\left(1-\left(\frac{1-z}{1+z}\right)^{2}%&#10;\right)\," display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mi>k</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>z</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mfrac>
+                      <m:mi>z</m:mi>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mn>1</m:mn>
+                            <m:mo>+</m:mo>
+                            <m:mi>z</m:mi>
+                          </m:mrow>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                    </m:mfrac>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mfrac>
+                        <m:mn>1</m:mn>
+                        <m:mn>4</m:mn>
+                      </m:mfrac>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo>(</m:mo>
+                        <m:mrow>
+                          <m:mn>1</m:mn>
+                          <m:mo>−</m:mo>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo>(</m:mo>
+                              <m:mfrac>
+                                <m:mrow>
+                                  <m:mn>1</m:mn>
+                                  <m:mo>−</m:mo>
+                                  <m:mi>z</m:mi>
+                                </m:mrow>
+                                <m:mrow>
+                                  <m:mn>1</m:mn>
+                                  <m:mo>+</m:mo>
+                                  <m:mi>z</m:mi>
+                                </m:mrow>
+                              </m:mfrac>
+                              <m:mo>)</m:mo>
+                            </m:mrow>
+                            <m:mn>2</m:mn>
+                          </m:msup>
+                        </m:mrow>
+                        <m:mo>)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">k(z)=\frac{z}{(1+z)^{2}}=\frac{1}{4}\left(1-\left(\frac{1-z}{1+z}\right)^{2}%
+\right)\,</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p3">is the Koebe function, familiar from the classical theory of univalent functions, which maps the unit circle <formula notation="mathml" rend="inline" xml:id="S2.p3.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|z|=1" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mi>z</m:mi><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>=</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">|z|=1</m:annotation></m:semantics></m:math></formula>
+onto the half–line <formula notation="mathml" rend="inline" xml:id="S2.p3.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="[1/4,+\infty)" display="inline"><m:semantics><m:mrow><m:mo stretchy="false">[</m:mo><m:mrow><m:mn>1</m:mn><m:mo>/</m:mo><m:mn>4</m:mn></m:mrow><m:mo>,</m:mo><m:mrow><m:mo>+</m:mo><m:mi mathvariant="normal">∞</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow><m:annotation encoding="application/x-tex">[1/4,+\infty)</m:annotation></m:semantics></m:math></formula>. Hence, on <formula notation="mathml" rend="inline" xml:id="S2.p3.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|z|=1" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mi>z</m:mi><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>=</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">|z|=1</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S2.p3.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f(z)" display="inline"><m:semantics><m:mrow><m:mi>f</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">f(z)</m:annotation></m:semantics></m:math></formula> is the product of two real and positive functions.</p>
+          <p xml:id="S2.p4">We are thus in a position to apply the Fejér–Riesz theorem [<ref target="#bib.bib2">2</ref>] for the Laurent polynomial <formula notation="mathml" rend="inline" xml:id="S2.p4.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f" display="inline"><m:semantics><m:mi>f</m:mi><m:annotation encoding="application/x-tex">f</m:annotation></m:semantics></m:math></formula>. This gives us a complex polynomial <formula notation="mathml" rend="inline" xml:id="S2.p4.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P" display="inline"><m:semantics><m:mi>P</m:mi><m:annotation encoding="application/x-tex">P</m:annotation></m:semantics></m:math></formula> of degree <formula notation="mathml" rend="inline" xml:id="S2.p4.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\leq n" display="inline"><m:semantics><m:mrow><m:mi/><m:mo>≤</m:mo><m:mi>n</m:mi></m:mrow><m:annotation encoding="application/x-tex">\leq n</m:annotation></m:semantics></m:math></formula> with no zeros in <formula notation="mathml" rend="inline" xml:id="S2.p4.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|z|&lt;1" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mi>z</m:mi><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>&lt;</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">|z|&lt;1</m:annotation></m:semantics></m:math></formula> such that</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex6">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f(z)=P(z)\overline{P(1/\overline{z})}\,,\qquad z\in\mathbb{C}\setminus\{0\}\,." display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mi>f</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mi>z</m:mi>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>=</m:mo>
+                        <m:mrow>
+                          <m:mi>P</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mi>z</m:mi>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                          <m:mo>⁢</m:mo>
+                          <m:mover accent="true">
+                            <m:mrow>
+                              <m:mi>P</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mrow>
+                                  <m:mn>1</m:mn>
+                                  <m:mo>/</m:mo>
+                                  <m:mover accent="true">
+                                    <m:mi>z</m:mi>
+                                    <m:mo>¯</m:mo>
+                                  </m:mover>
+                                </m:mrow>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo>¯</m:mo>
+                          </m:mover>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo rspace="2.167em">,</m:mo>
+                      <m:mrow>
+                        <m:mi>z</m:mi>
+                        <m:mo>∈</m:mo>
+                        <m:mrow>
+                          <m:mi>ℂ</m:mi>
+                          <m:mo>∖</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">{</m:mo>
+                            <m:mn>0</m:mn>
+                            <m:mo stretchy="false">}</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo lspace="0.170em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">f(z)=P(z)\overline{P(1/\overline{z})}\,,\qquad z\in\mathbb{C}\setminus\{0\}\,.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p4">Clearly, <formula notation="mathml" rend="inline" xml:id="S2.p4.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|P(z)|\leq 1" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mrow><m:mi>P</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>≤</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">|P(z)|\leq 1</m:annotation></m:semantics></m:math></formula> for all <formula notation="mathml" rend="inline" xml:id="S2.p4.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|z|=1" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mi>z</m:mi><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>=</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">|z|=1</m:annotation></m:semantics></m:math></formula>. We can therefore apply a sharpening of Bernstein’s inequality due to P. Lax [<ref target="#bib.bib3">3</ref>] (confirming an earlier conjecture of Erdös) which asserts that</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex7">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\max\limits_{|z|=1}|P^{\prime}(z)|\leq\frac{n}{2}\cdot\max\limits_{|z|=1}|P(z)%&#10;|\leq\frac{n}{2}\,." display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:munder>
+                          <m:mi>max</m:mi>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mo stretchy="false">|</m:mo>
+                              <m:mi>z</m:mi>
+                              <m:mo stretchy="false">|</m:mo>
+                            </m:mrow>
+                            <m:mo>=</m:mo>
+                            <m:mn>1</m:mn>
+                          </m:mrow>
+                        </m:munder>
+                        <m:mo>⁡</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mi>P</m:mi>
+                              <m:mo>′</m:mo>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mi>z</m:mi>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>≤</m:mo>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:mi>n</m:mi>
+                          <m:mn>2</m:mn>
+                        </m:mfrac>
+                        <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                        <m:mrow>
+                          <m:munder>
+                            <m:mi>max</m:mi>
+                            <m:mrow>
+                              <m:mrow>
+                                <m:mo stretchy="false">|</m:mo>
+                                <m:mi>z</m:mi>
+                                <m:mo stretchy="false">|</m:mo>
+                              </m:mrow>
+                              <m:mo>=</m:mo>
+                              <m:mn>1</m:mn>
+                            </m:mrow>
+                          </m:munder>
+                          <m:mo>⁡</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                            <m:mrow>
+                              <m:mi>P</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mi>z</m:mi>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>≤</m:mo>
+                      <m:mfrac>
+                        <m:mi>n</m:mi>
+                        <m:mn>2</m:mn>
+                      </m:mfrac>
+                    </m:mrow>
+                    <m:mo lspace="0.170em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\max\limits_{|z|=1}|P^{\prime}(z)|\leq\frac{n}{2}\cdot\max\limits_{|z|=1}|P(z)%
+|\leq\frac{n}{2}\,.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p4">In particular,</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex8">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|p(0)|=|q^{\prime}(0)|=2|f^{\prime\prime}(1)|=4|P^{\prime}(1)|^{2}\leq n^{2}\,," display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                        <m:mrow>
+                          <m:mi>p</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mn>0</m:mn>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                        <m:mrow>
+                          <m:msup>
+                            <m:mi>q</m:mi>
+                            <m:mo>′</m:mo>
+                          </m:msup>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mn>0</m:mn>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mn>2</m:mn>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mi>f</m:mi>
+                              <m:mo>′′</m:mo>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mn>1</m:mn>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mn>4</m:mn>
+                        <m:mo>⁢</m:mo>
+                        <m:msup>
+                          <m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                            <m:mrow>
+                              <m:msup>
+                                <m:mi>P</m:mi>
+                                <m:mo>′</m:mo>
+                              </m:msup>
+                              <m:mo>⁢</m:mo>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mn>1</m:mn>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                          </m:mrow>
+                          <m:mn>2</m:mn>
+                        </m:msup>
+                      </m:mrow>
+                      <m:mo>≤</m:mo>
+                      <m:msup>
+                        <m:mi>n</m:mi>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                    </m:mrow>
+                    <m:mo>,</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">|p(0)|=|q^{\prime}(0)|=2|f^{\prime\prime}(1)|=4|P^{\prime}(1)|^{2}\leq n^{2}\,,</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p4">proving (<ref target="#S1.E2">1.2</ref>).
+Clearly, the polynomial <formula notation="mathml" rend="inline" xml:id="S2.p4.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{n}(z)=(z^{n}-1)/2" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>P</m:mi><m:mi>n</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mrow><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:msup><m:mi>z</m:mi><m:mi>n</m:mi></m:msup><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow><m:mo>/</m:mo><m:mn>2</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">P_{n}(z)=(z^{n}-1)/2</m:annotation></m:semantics></m:math></formula> has the property <formula notation="mathml" rend="inline" xml:id="S2.p4.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|P^{\prime}_{n}(1)|=n/2" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mrow><m:msubsup><m:mi>P</m:mi><m:mi>n</m:mi><m:mo>′</m:mo></m:msubsup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>1</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>=</m:mo><m:mrow><m:mi>n</m:mi><m:mo>/</m:mo><m:mn>2</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">|P^{\prime}_{n}(1)|=n/2</m:annotation></m:semantics></m:math></formula>, so <formula notation="mathml" rend="inline" xml:id="S2.p4.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|f_{n}^{\prime\prime}(1)|=n^{2}/2" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mrow><m:msubsup><m:mi>f</m:mi><m:mi>n</m:mi><m:mo>′′</m:mo></m:msubsup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>1</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>=</m:mo><m:mrow><m:msup><m:mi>n</m:mi><m:mn>2</m:mn></m:msup><m:mo>/</m:mo><m:mn>2</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">|f_{n}^{\prime\prime}(1)|=n^{2}/2</m:annotation></m:semantics></m:math></formula> for <formula notation="mathml" rend="inline" xml:id="S2.p4.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f_{n}(z):=P_{n}(z)\overline{P_{n}(1/\overline{z})}" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>f</m:mi><m:mi>n</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo rspace="0.278em" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo rspace="0.278em">:=</m:mo><m:mrow><m:msub><m:mi>P</m:mi><m:mi>n</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo stretchy="false">)</m:mo></m:mrow><m:mo>⁢</m:mo><m:mover accent="true"><m:mrow><m:msub><m:mi>P</m:mi><m:mi>n</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>1</m:mn><m:mo>/</m:mo><m:mover accent="true"><m:mi>z</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>¯</m:mo></m:mover></m:mrow></m:mrow><m:annotation encoding="application/x-tex">f_{n}(z):=P_{n}(z)\overline{P_{n}(1/\overline{z})}</m:annotation></m:semantics></m:math></formula>. It is easy to see that</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex9">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f_{n}(z)=\frac{(1+z)^{2n}}{(4z)^{n}}q_{n}\left(-\left(\frac{1-z}{1+z}\right)^{%&#10;2}\right)" display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi>f</m:mi>
+                        <m:mi>n</m:mi>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>z</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mfrac>
+                        <m:msup>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mrow>
+                              <m:mn>1</m:mn>
+                              <m:mo>+</m:mo>
+                              <m:mi>z</m:mi>
+                            </m:mrow>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mn>2</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>n</m:mi>
+                          </m:mrow>
+                        </m:msup>
+                        <m:msup>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mrow>
+                              <m:mn>4</m:mn>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>z</m:mi>
+                            </m:mrow>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                          <m:mi>n</m:mi>
+                        </m:msup>
+                      </m:mfrac>
+                      <m:mo>⁢</m:mo>
+                      <m:msub>
+                        <m:mi>q</m:mi>
+                        <m:mi>n</m:mi>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo>(</m:mo>
+                        <m:mrow>
+                          <m:mo>−</m:mo>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo>(</m:mo>
+                              <m:mfrac>
+                                <m:mrow>
+                                  <m:mn>1</m:mn>
+                                  <m:mo>−</m:mo>
+                                  <m:mi>z</m:mi>
+                                </m:mrow>
+                                <m:mrow>
+                                  <m:mn>1</m:mn>
+                                  <m:mo>+</m:mo>
+                                  <m:mi>z</m:mi>
+                                </m:mrow>
+                              </m:mfrac>
+                              <m:mo>)</m:mo>
+                            </m:mrow>
+                            <m:mn>2</m:mn>
+                          </m:msup>
+                        </m:mrow>
+                        <m:mo>)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">f_{n}(z)=\frac{(1+z)^{2n}}{(4z)^{n}}q_{n}\left(-\left(\frac{1-z}{1+z}\right)^{%
+2}\right)</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p4">for a polynomial <formula notation="mathml" rend="inline" xml:id="S2.p4.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="q_{n}" display="inline"><m:semantics><m:msub><m:mi>q</m:mi><m:mi>n</m:mi></m:msub><m:annotation encoding="application/x-tex">q_{n}</m:annotation></m:semantics></m:math></formula> of degree at most <formula notation="mathml" rend="inline" xml:id="S2.p4.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="n" display="inline"><m:semantics><m:mi>n</m:mi><m:annotation encoding="application/x-tex">n</m:annotation></m:semantics></m:math></formula> with <formula notation="mathml" rend="inline" xml:id="S2.p4.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="q_{n}(0)=0" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>q</m:mi><m:mi>n</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>0</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">q_{n}(0)=0</m:annotation></m:semantics></m:math></formula>, and it is straightforward to check that <formula notation="mathml" rend="inline" xml:id="S2.p4.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p_{n}(z):=q_{n}(z)/z" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>p</m:mi><m:mi>n</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo rspace="0.278em" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo rspace="0.278em">:=</m:mo><m:mrow><m:mrow><m:msub><m:mi>q</m:mi><m:mi>n</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>/</m:mo><m:mi>z</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p_{n}(z):=q_{n}(z)/z</m:annotation></m:semantics></m:math></formula> has the form (<ref target="#S1.E3">1.3</ref>).
+∎</p>
+        </note>
+        <note>
+          <title>Proof of (<ref target="#S1.E5">1.5</ref>).</title>
+          <p xml:id="S2.p5">By assumption, <formula notation="mathml" rend="inline" xml:id="S2.p5.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p:\mathbb{C}\to\mathbb{C}" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo lspace="0.278em" rspace="0.278em">:</m:mo><m:mrow><m:mi>ℂ</m:mi><m:mo stretchy="false">→</m:mo><m:mi>ℂ</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p:\mathbb{C}\to\mathbb{C}</m:annotation></m:semantics></m:math></formula> is a polynomial satisfying (<ref target="#S1.E1">1.1</ref>).
+Then <formula notation="mathml" rend="inline" xml:id="S2.p5.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="q(z):=zp(z)" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo rspace="0.278em" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo rspace="0.278em">:=</m:mo><m:mrow><m:mi>z</m:mi><m:mo>⁢</m:mo><m:mi>p</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">q(z):=zp(z)</m:annotation></m:semantics></m:math></formula> is polynomial of degree at most <formula notation="mathml" rend="inline" xml:id="S2.p5.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="n" display="inline"><m:semantics><m:mi>n</m:mi><m:annotation encoding="application/x-tex">n</m:annotation></m:semantics></m:math></formula> with <formula notation="mathml" rend="inline" xml:id="S2.p5.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="q(0)=0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>0</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">q(0)=0</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p5.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(0)=q^{\prime}(0)" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>p</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>0</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mrow><m:msup><m:mi>q</m:mi><m:mo>′</m:mo></m:msup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>0</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p(0)=q^{\prime}(0)</m:annotation></m:semantics></m:math></formula>.
+We define, closely following the proof of [<ref target="#bib.bib1">1</ref>, Lemma 2.2], the auxiliary function</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex10">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="g(z):=\frac{(1+z)^{2n}}{4^{n}}q\left(-\left(\frac{1-z}{1+z}\right)^{2}\right)\,," display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi>g</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>z</m:mi>
+                          <m:mo rspace="0.278em" stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo rspace="0.278em">:=</m:mo>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mn>1</m:mn>
+                                <m:mo>+</m:mo>
+                                <m:mi>z</m:mi>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                            <m:mrow>
+                              <m:mn>2</m:mn>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>n</m:mi>
+                            </m:mrow>
+                          </m:msup>
+                          <m:msup>
+                            <m:mn>4</m:mn>
+                            <m:mi>n</m:mi>
+                          </m:msup>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>q</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:msup>
+                              <m:mrow>
+                                <m:mo>(</m:mo>
+                                <m:mfrac>
+                                  <m:mrow>
+                                    <m:mn>1</m:mn>
+                                    <m:mo>−</m:mo>
+                                    <m:mi>z</m:mi>
+                                  </m:mrow>
+                                  <m:mrow>
+                                    <m:mn>1</m:mn>
+                                    <m:mo>+</m:mo>
+                                    <m:mi>z</m:mi>
+                                  </m:mrow>
+                                </m:mfrac>
+                                <m:mo>)</m:mo>
+                              </m:mrow>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                          <m:mo rspace="0.170em">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>,</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">g(z):=\frac{(1+z)^{2n}}{4^{n}}q\left(-\left(\frac{1-z}{1+z}\right)^{2}\right)\,,</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p5">a polynomial of degree <formula notation="mathml" rend="inline" xml:id="S2.p5.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="N\leq 2n" display="inline"><m:semantics><m:mrow><m:mi>N</m:mi><m:mo>≤</m:mo><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>n</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">N\leq 2n</m:annotation></m:semantics></m:math></formula>.
+As before, the polynomial <formula notation="mathml" rend="inline" xml:id="S2.p5.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="g" display="inline"><m:semantics><m:mi>g</m:mi><m:annotation encoding="application/x-tex">g</m:annotation></m:semantics></m:math></formula> has the property that</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex11">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|g(z)|\leq 1\quad\text{ for all }|z|=1\,." display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                          <m:mrow>
+                            <m:mi>g</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mi>z</m:mi>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                        </m:mrow>
+                        <m:mo>≤</m:mo>
+                        <m:mn>1</m:mn>
+                      </m:mrow>
+                      <m:mspace width="1em"/>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mtext> for all </m:mtext>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                            <m:mi>z</m:mi>
+                            <m:mo stretchy="false">|</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>=</m:mo>
+                        <m:mn>1</m:mn>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo lspace="0.170em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">|g(z)|\leq 1\quad\text{ for all }|z|=1\,.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p5">Now note that</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex12">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(0)=-2g^{\prime\prime}(1)\,." display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi>p</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mn>0</m:mn>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:msup>
+                            <m:mi>g</m:mi>
+                            <m:mo>′′</m:mo>
+                          </m:msup>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mn>1</m:mn>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo lspace="0.170em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">p(0)=-2g^{\prime\prime}(1)\,.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p5">Hence, we could apply the classical Bernstein inequality twice, first for <formula notation="mathml" rend="inline" xml:id="S2.p5.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="g^{\prime}" display="inline"><m:semantics><m:msup><m:mi>g</m:mi><m:mo>′</m:mo></m:msup><m:annotation encoding="application/x-tex">g^{\prime}</m:annotation></m:semantics></m:math></formula> and then for <formula notation="mathml" rend="inline" xml:id="S2.p5.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="g^{\prime\prime}" display="inline"><m:semantics><m:msup><m:mi>g</m:mi><m:mo>′′</m:mo></m:msup><m:annotation encoding="application/x-tex">g^{\prime\prime}</m:annotation></m:semantics></m:math></formula>, but this would result
+in</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex13">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|p(0)|=2|g^{\prime\prime}(1)|\leq 2N(N-1)\leq 4n(2n-1)\,," display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                        <m:mrow>
+                          <m:mi>p</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mn>0</m:mn>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo stretchy="false">|</m:mo>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mn>2</m:mn>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mi>g</m:mi>
+                              <m:mo>′′</m:mo>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mn>1</m:mn>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>≤</m:mo>
+                      <m:mrow>
+                        <m:mn>2</m:mn>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>N</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mi>N</m:mi>
+                            <m:mo>−</m:mo>
+                            <m:mn>1</m:mn>
+                          </m:mrow>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>≤</m:mo>
+                      <m:mrow>
+                        <m:mn>4</m:mn>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>n</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mn>2</m:mn>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>n</m:mi>
+                            </m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:mn>1</m:mn>
+                          </m:mrow>
+                          <m:mo rspace="0.170em" stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>,</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">|p(0)|=2|g^{\prime\prime}(1)|\leq 2N(N-1)\leq 4n(2n-1)\,,</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p5">which is not particularly good.
+However, as observed in [<ref target="#bib.bib1">1</ref>, Proof of Lemma 2.2] we can assume without loss of generality that <formula notation="mathml" rend="inline" xml:id="S2.p5.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="g" display="inline"><m:semantics><m:mi>g</m:mi><m:annotation encoding="application/x-tex">g</m:annotation></m:semantics></m:math></formula> has no zeros in <formula notation="mathml" rend="inline" xml:id="S2.p5.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|z|&lt;1" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">|</m:mo><m:mi>z</m:mi><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>&lt;</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">|z|&lt;1</m:annotation></m:semantics></m:math></formula>. We can therefore apply as above the inequality of Lax which leads to</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex14">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\max\limits_{|z|=1}|g^{\prime}(z)|\leq\frac{N}{2}\cdot\max\limits_{|z|=1}|g(z)%&#10;|\leq n\,." display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:munder>
+                          <m:mi>max</m:mi>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mo stretchy="false">|</m:mo>
+                              <m:mi>z</m:mi>
+                              <m:mo stretchy="false">|</m:mo>
+                            </m:mrow>
+                            <m:mo>=</m:mo>
+                            <m:mn>1</m:mn>
+                          </m:mrow>
+                        </m:munder>
+                        <m:mo>⁡</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mi>g</m:mi>
+                              <m:mo>′</m:mo>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mi>z</m:mi>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>≤</m:mo>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:mi>N</m:mi>
+                          <m:mn>2</m:mn>
+                        </m:mfrac>
+                        <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                        <m:mrow>
+                          <m:munder>
+                            <m:mi>max</m:mi>
+                            <m:mrow>
+                              <m:mrow>
+                                <m:mo stretchy="false">|</m:mo>
+                                <m:mi>z</m:mi>
+                                <m:mo stretchy="false">|</m:mo>
+                              </m:mrow>
+                              <m:mo>=</m:mo>
+                              <m:mn>1</m:mn>
+                            </m:mrow>
+                          </m:munder>
+                          <m:mo>⁡</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                            <m:mrow>
+                              <m:mi>g</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mi>z</m:mi>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>≤</m:mo>
+                      <m:mi>n</m:mi>
+                    </m:mrow>
+                    <m:mo lspace="0.170em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\max\limits_{|z|=1}|g^{\prime}(z)|\leq\frac{N}{2}\cdot\max\limits_{|z|=1}|g(z)%
+|\leq n\,.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p5">This brings us in a position to apply Corollary 14.2.8 in [<ref target="#bib.bib5">5</ref>] for the polynomial <formula notation="mathml" rend="inline" xml:id="S2.p5.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="g^{\prime}" display="inline"><m:semantics><m:msup><m:mi>g</m:mi><m:mo>′</m:mo></m:msup><m:annotation encoding="application/x-tex">g^{\prime}</m:annotation></m:semantics></m:math></formula> which has degree <formula notation="mathml" rend="inline" xml:id="S2.p5.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\leq 2n-1" display="inline"><m:semantics><m:mrow><m:mi/><m:mo>≤</m:mo><m:mrow><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>n</m:mi></m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\leq 2n-1</m:annotation></m:semantics></m:math></formula>. Hence</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex15">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="|g^{\prime\prime}(z)|+|(2n-1)g^{\prime}(z)-zg^{\prime\prime}(z)|\leq n(2n-1)\,%&#10;,\qquad|z|\leq 1\,." display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                            <m:mrow>
+                              <m:msup>
+                                <m:mi>g</m:mi>
+                                <m:mo>′′</m:mo>
+                              </m:msup>
+                              <m:mo>⁢</m:mo>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mi>z</m:mi>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                          </m:mrow>
+                          <m:mo>+</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                            <m:mrow>
+                              <m:mrow>
+                                <m:mrow>
+                                  <m:mo stretchy="false">(</m:mo>
+                                  <m:mrow>
+                                    <m:mrow>
+                                      <m:mn>2</m:mn>
+                                      <m:mo>⁢</m:mo>
+                                      <m:mi>n</m:mi>
+                                    </m:mrow>
+                                    <m:mo>−</m:mo>
+                                    <m:mn>1</m:mn>
+                                  </m:mrow>
+                                  <m:mo stretchy="false">)</m:mo>
+                                </m:mrow>
+                                <m:mo>⁢</m:mo>
+                                <m:msup>
+                                  <m:mi>g</m:mi>
+                                  <m:mo>′</m:mo>
+                                </m:msup>
+                                <m:mo>⁢</m:mo>
+                                <m:mrow>
+                                  <m:mo stretchy="false">(</m:mo>
+                                  <m:mi>z</m:mi>
+                                  <m:mo stretchy="false">)</m:mo>
+                                </m:mrow>
+                              </m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mrow>
+                                <m:mi>z</m:mi>
+                                <m:mo>⁢</m:mo>
+                                <m:msup>
+                                  <m:mi>g</m:mi>
+                                  <m:mo>′′</m:mo>
+                                </m:msup>
+                                <m:mo>⁢</m:mo>
+                                <m:mrow>
+                                  <m:mo stretchy="false">(</m:mo>
+                                  <m:mi>z</m:mi>
+                                  <m:mo stretchy="false">)</m:mo>
+                                </m:mrow>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo stretchy="false">|</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>≤</m:mo>
+                        <m:mrow>
+                          <m:mi>n</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mrow>
+                              <m:mrow>
+                                <m:mn>2</m:mn>
+                                <m:mo>⁢</m:mo>
+                                <m:mi>n</m:mi>
+                              </m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mn>1</m:mn>
+                            </m:mrow>
+                            <m:mo rspace="0.170em" stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo rspace="2.167em">,</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                          <m:mi>z</m:mi>
+                          <m:mo stretchy="false">|</m:mo>
+                        </m:mrow>
+                        <m:mo>≤</m:mo>
+                        <m:mn>1</m:mn>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo lspace="0.170em">.</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">|g^{\prime\prime}(z)|+|(2n-1)g^{\prime}(z)-zg^{\prime\prime}(z)|\leq n(2n-1)\,%
+,\qquad|z|\leq 1\,.</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.p5">Taking <formula notation="mathml" rend="inline" xml:id="S2.p5.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="z=1" display="inline"><m:semantics><m:mrow><m:mi>z</m:mi><m:mo>=</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">z=1</m:annotation></m:semantics></m:math></formula> and noting that <formula notation="mathml" rend="inline" xml:id="S2.p5.m15"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="g^{\prime}(1)=nq(0)=0" display="inline"><m:semantics><m:mrow><m:mrow><m:msup><m:mi>g</m:mi><m:mo>′</m:mo></m:msup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>1</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mrow><m:mi>n</m:mi><m:mo>⁢</m:mo><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>0</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">g^{\prime}(1)=nq(0)=0</m:annotation></m:semantics></m:math></formula>, gives <formula notation="mathml" rend="inline" xml:id="S2.p5.m16"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2|g^{\prime\prime}(1)|\leq n(2n-1)" display="inline"><m:semantics><m:mrow><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">|</m:mo><m:mrow><m:msup><m:mi>g</m:mi><m:mo>′′</m:mo></m:msup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>1</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo stretchy="false">|</m:mo></m:mrow></m:mrow><m:mo>≤</m:mo><m:mrow><m:mi>n</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>n</m:mi></m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">2|g^{\prime\prime}(1)|\leq n(2n-1)</m:annotation></m:semantics></m:math></formula>, as required.
+∎</p>
+        </note>
+      </div>
+      <div type="section" n="3" xml:id="S3">
+        <head>Remark</head>
+        <p xml:id="S3.p1">The polynomials <formula notation="mathml" rend="inline" xml:id="S3.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p" display="inline"><m:semantics><m:mi>p</m:mi><m:annotation encoding="application/x-tex">p</m:annotation></m:semantics></m:math></formula> which occur in the proof of Theorem <ref target="#Thmsatz1">A</ref> in [<ref target="#bib.bib1">1</ref>] are of the form</p>
+        <p>
+          <formula notation="mathml" xml:id="S3.Ex1">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(s)=\sum\limits_{I\in\mathcal{D}}p_{I}(s)|I|\,," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mi>p</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>s</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo rspace="0.111em">=</m:mo>
+                    <m:mrow>
+                      <m:munder>
+                        <m:mo movablelimits="false">∑</m:mo>
+                        <m:mrow>
+                          <m:mi>I</m:mi>
+                          <m:mo>∈</m:mo>
+                          <m:mi class="ltx_font_mathcaligraphic">𝒟</m:mi>
+                        </m:mrow>
+                      </m:munder>
+                      <m:mrow>
+                        <m:msub>
+                          <m:mi>p</m:mi>
+                          <m:mi>I</m:mi>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>s</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">|</m:mo>
+                          <m:mi>I</m:mi>
+                          <m:mo rspace="0.170em" stretchy="false">|</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">p(s)=\sum\limits_{I\in\mathcal{D}}p_{I}(s)|I|\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S3.p1">with <formula notation="mathml" rend="inline" xml:id="S3.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p_{I}(s)\geq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>p</m:mi><m:mi>I</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>s</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>≥</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">p_{I}(s)\geq 0</m:annotation></m:semantics></m:math></formula> for all <formula notation="mathml" rend="inline" xml:id="S3.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="s\geq 0" display="inline"><m:semantics><m:mrow><m:mi>s</m:mi><m:mo>≥</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">s\geq 0</m:annotation></m:semantics></m:math></formula> and each <formula notation="mathml" rend="inline" xml:id="S3.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p_{I}" display="inline"><m:semantics><m:msub><m:mi>p</m:mi><m:mi>I</m:mi></m:msub><m:annotation encoding="application/x-tex">p_{I}</m:annotation></m:semantics></m:math></formula> a polynomial of degree at most <formula notation="mathml" rend="inline" xml:id="S3.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2(d-1)" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mi>d</m:mi><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">2(d-1)</m:annotation></m:semantics></m:math></formula>.
+The extremal polynomial <formula notation="mathml" rend="inline" xml:id="S3.p1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p_{2d}" display="inline"><m:semantics><m:msub><m:mi>p</m:mi><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>d</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">p_{2d}</m:annotation></m:semantics></m:math></formula> in Lemma <ref target="#S1.Thmtheorem1">1.1</ref> has degree <formula notation="mathml" rend="inline" xml:id="S3.p1.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2(d-1)" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mi>d</m:mi><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">2(d-1)</m:annotation></m:semantics></m:math></formula> and <hi rend="italic">all its <formula notation="mathml" rend="inline" xml:id="S3.p1.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2(d-1)" display="inline"><m:semantics><m:mrow><m:mn mathvariant="normal">2</m:mn><m:mo mathvariant="italic">⁢</m:mo><m:mrow><m:mo mathvariant="normal" stretchy="false">(</m:mo><m:mrow><m:mi>d</m:mi><m:mo mathvariant="normal">−</m:mo><m:mn mathvariant="normal">1</m:mn></m:mrow><m:mo mathvariant="normal" stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">2(d-1)</m:annotation></m:semantics></m:math></formula> zeros are on the positive real axis and are double zeros</hi>. This implies that</p>
+        <p>
+          <formula notation="mathml" xml:id="S3.Ex2">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(s)=p_{2d}(s)\quad\Longleftrightarrow\quad\forall_{I\in\mathcal{D}}\exists_{c%&#10;(I)\geq 0}\,p_{I}|I|=c(I)p_{2d}\,." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi>p</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>s</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:msub>
+                            <m:mi>p</m:mi>
+                            <m:mrow>
+                              <m:mn>2</m:mn>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>d</m:mi>
+                            </m:mrow>
+                          </m:msub>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mi>s</m:mi>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mspace width="1em"/>
+                        <m:mo stretchy="false">⟺</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mspace width="1.167em"/>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:msub>
+                          <m:mo rspace="0.167em">∀</m:mo>
+                          <m:mrow>
+                            <m:mi>I</m:mi>
+                            <m:mo>∈</m:mo>
+                            <m:mi class="ltx_font_mathcaligraphic">𝒟</m:mi>
+                          </m:mrow>
+                        </m:msub>
+                        <m:mrow>
+                          <m:msub>
+                            <m:mo rspace="0.167em">∃</m:mo>
+                            <m:mrow>
+                              <m:mrow>
+                                <m:mi>c</m:mi>
+                                <m:mo>⁢</m:mo>
+                                <m:mrow>
+                                  <m:mo stretchy="false">(</m:mo>
+                                  <m:mi>I</m:mi>
+                                  <m:mo stretchy="false">)</m:mo>
+                                </m:mrow>
+                              </m:mrow>
+                              <m:mo>≥</m:mo>
+                              <m:mn>0</m:mn>
+                            </m:mrow>
+                          </m:msub>
+                          <m:mrow>
+                            <m:msub>
+                              <m:mi>p</m:mi>
+                              <m:mi>I</m:mi>
+                            </m:msub>
+                            <m:mo>⁢</m:mo>
+                            <m:mrow>
+                              <m:mo stretchy="false">|</m:mo>
+                              <m:mi>I</m:mi>
+                              <m:mo stretchy="false">|</m:mo>
+                            </m:mrow>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mi>c</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>I</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>p</m:mi>
+                          <m:mrow>
+                            <m:mn>2</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>d</m:mi>
+                          </m:mrow>
+                        </m:msub>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">p(s)=p_{2d}(s)\quad\Longleftrightarrow\quad\forall_{I\in\mathcal{D}}\exists_{c%
+(I)\geq 0}\,p_{I}|I|=c(I)p_{2d}\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S3.p1">Hence the extremal polynomial <formula notation="mathml" rend="inline" xml:id="S3.p1.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p_{2d}" display="inline"><m:semantics><m:msub><m:mi>p</m:mi><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>d</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">p_{2d}</m:annotation></m:semantics></m:math></formula> of Lemma <ref target="#S1.Thmtheorem1">1.1</ref> shows up in the proof of Theorem <ref target="#Thmsatz1">A</ref> only if each <formula notation="mathml" rend="inline" xml:id="S3.p1.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p_{I}" display="inline"><m:semantics><m:msub><m:mi>p</m:mi><m:mi>I</m:mi></m:msub><m:annotation encoding="application/x-tex">p_{I}</m:annotation></m:semantics></m:math></formula> is a multiple of <formula notation="mathml" rend="inline" xml:id="S3.p1.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p_{2d}" display="inline"><m:semantics><m:msub><m:mi>p</m:mi><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>d</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">p_{2d}</m:annotation></m:semantics></m:math></formula>.</p>
+        <p xml:id="S3.p2">It is not clear whether there exist extremal polynomials in Lemma <ref target="#S1.Thmtheorem1">1.1</ref> other than <formula notation="mathml" rend="inline" xml:id="S3.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p_{n}" display="inline"><m:semantics><m:msub><m:mi>p</m:mi><m:mi>n</m:mi></m:msub><m:annotation encoding="application/x-tex">p_{n}</m:annotation></m:semantics></m:math></formula>.</p>
+      </div>
+      <div type="section" n="4" xml:id="S4">
+        <head>Acknowledgement</head>
+        <p xml:id="S4.p1">The authors would like to thank Stefanie Petermichl for various helpful discussions and remarks.</p>
+      </div>
+      <head>A sharp Bernstein–type inequality and application to the Carleson embedding theorem with matrix weights</head>
+    </body>
+    <back>
+      <div type="acknowledgements">
+        <p><formula notation="mathml" rend="inline" xml:id="m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{\S}\," display="inline"><m:semantics><m:msup><m:mi/><m:mi mathvariant="normal">§</m:mi></m:msup><m:annotation encoding="application/x-tex">{}^{\S}\,</m:annotation></m:semantics></m:math></formula>Partially supported by the Alexander von Humboldt Stiftung</p>
+      </div>
+      <div type="references">
+        <listBibl>
+          <head>References</head>
+          <bibl xml:id="bib.bib1"> A. Culiuc and S. Treil,
+The Carleson embedding theorem with matrix weights,
+<hi rend="italic">Int. Math. Res. Not.</hi><hi rend="bold">2019</hi>, No. 11, 3301-3312 (2019).
+</bibl>
+          <bibl xml:id="bib.bib2"> L. Fejér, Über trigonometrische Polynome, <hi rend="italic">J. Reine Angew. Math</hi>. <hi rend="bold">146</hi>, 53–82 (1916).
+</bibl>
+          <bibl xml:id="bib.bib3"> P.D. Lax, Proof of a conjecture of P. Erdös on the derivative of a polynomial,
+<hi rend="italic"> Bull. Amer. Math. Soc</hi>. <hi rend="bold">50</hi>, (8), 509-513 (1944).
+</bibl>
+          <bibl xml:id="bib.bib4"> F. Nazarov F., S. Treil and A. Volberg, Bellman function in stochastic control and harmonic analysis,
+in <hi rend="italic"> ystems, approximation, singular integral operators, and related topics. Proceedings of the 11th international workshop on operator theory and applications, IWOTA 2000, Bordeaux, France, June 13–16, 2000</hi>, 393–423 (2001).
+</bibl>
+          <bibl xml:id="bib.bib5"> Q.I. Rahman and G. Schmeisser,
+<hi rend="italic">Analytic theory of polynomials</hi>, Oxford Univ. Press (2002).
+</bibl>
+        </listBibl>
+      </div>
+    </back>
+  </text>
+</TEI>

@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title level="a" type="main">Perspectives for inclusive quarkonium production in photon-photon
+collisions at the LHC</title>
+        <author>
+          <persName>
+            <surname>M. Klasen,
+J.P. Lansberg</surname>
+            <forename/>
+          </persName>
+          <address>
+            <addrLine>Laboratoire de Physique Subatomique et de Cosmologie,
+Université Joseph Fourier / CNRS-IN2P3 / INPG, 53 Avenue des Martyrs, F-38026
+Grenoble, France</addrLine>
+          </address>
+          <address>
+            <addrLine>Institut für Theoretische Physik, Universität
+Heidelberg, Philosophenweg 19, D-69120 Heidelberg, Germany</addrLine>
+          </address>
+        </author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher/>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <author>
+              <persName>
+                <surname>M. Klasen,
+J.P. Lansberg</surname>
+                <forename/>
+              </persName>
+              <address>
+                <addrLine>Laboratoire de Physique Subatomique et de Cosmologie,
+Université Joseph Fourier / CNRS-IN2P3 / INPG, 53 Avenue des Martyrs, F-38026
+Grenoble, France</addrLine>
+              </address>
+              <address>
+                <addrLine>Institut für Theoretische Physik, Universität
+Heidelberg, Philosophenweg 19, D-69120 Heidelberg, Germany</addrLine>
+              </address>
+            </author>
+            <title level="a" type="main">Perspectives for inclusive quarkonium production in photon-photon
+collisions at the LHC</title>
+          </analytic>
+          <monogr>
+            <imprint/>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <abstract>
+        <p>We report on the current status of knowledge on inclusive quarkonium production
+in high-energy photon-photon collisions. As a perspective for the LHC, we compute
+various production cross sections via direct photon-photon fusion in
+ultra-peripheral pp, pA and AA collisions at the LHC using the tree-level
+quarkonium amplitude generator MadOnia.</p>
+      </abstract>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+    An error in the conversion from LaTeX to XML has occurred here.
+  <p xml:id="p1">Perspectives for inclusive quarkonium production in photon-photon
+collisions at the LHC
+
+    An error in the conversion from LaTeX to XML has occurred here.
+  M. Klasen and J.P. Lansberg</p><p xml:id="p2">LPSC 08-068</p><div type="section" n="1" xml:id="S1"><head>Introduction</head><p xml:id="S1.p1">In a few months the LHC will start operating and provide physicists with a
+tremendous amount of new experimental information on the fundamental particles
+and their interactions. In this context, much is expected from the LHC to
+elucidate the still ill-understood quarkonium production mechanism (see
+[<ref target="#bib.bib1">1</ref>, <ref target="#bib.bib2">2</ref>, <ref target="#bib.bib3">3</ref>] for recent reviews). This
+is of particular importance in view of the possible suppression of quarkonium
+production after quark-gluon plasma formation in heavy-ion collisions. One of the
+questions which remains to be answered is in particular the relevance of
+color-octet transitions in different production regimes or equivalently of the
+<formula notation="mathml" rend="inline" xml:id="S1.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{\cal O}(v)" display="inline"><m:semantics><m:mrow><m:mi class="ltx_font_mathcaligraphic">𝒪</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>v</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">{\cal O}(v)</m:annotation></m:semantics></m:math></formula> corrections in Non-Relativistic Quantum Chromodynamics (NRQCD)
+[<ref target="#bib.bib4">4</ref>, <ref target="#bib.bib5">5</ref>].</p><p xml:id="S1.p2">The large amount of quarkonia that will be produced in the pp, pA and AA
+modes at the LHC will allow for even more precise analyses than those performed
+recently at Run II of the Tevatron [<ref target="#bib.bib6">6</ref>, <ref target="#bib.bib7">7</ref>]. We expect
+cross section and polarization measurements of inclusive, prompt and (hopefully)
+direct yields of the <formula notation="mathml" rend="inline" xml:id="S1.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S1.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\psi^{\prime}" display="inline"><m:semantics><m:msup><m:mi>ψ</m:mi><m:mo>′</m:mo></m:msup><m:annotation encoding="application/x-tex">\psi^{\prime}</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S1.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Upsilon" display="inline"><m:semantics><m:mi mathvariant="normal">Υ</m:mi><m:annotation encoding="application/x-tex">\Upsilon</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S1.p2.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Upsilon^{\prime}" display="inline"><m:semantics><m:msup><m:mi mathvariant="normal">Υ</m:mi><m:mo>′</m:mo></m:msup><m:annotation encoding="application/x-tex">\Upsilon^{\prime}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S1.p2.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Upsilon^{\prime\prime}" display="inline"><m:semantics><m:msup><m:mi mathvariant="normal">Υ</m:mi><m:mo>′′</m:mo></m:msup><m:annotation encoding="application/x-tex">\Upsilon^{\prime\prime}</m:annotation></m:semantics></m:math></formula>
+mesons. In addition, analyses of their associated production with a heavy-quark
+pair [<ref target="#bib.bib8">8</ref>, <ref target="#bib.bib9">9</ref>] or of other channels would
+certainly be as interesting and in some cases better suited to disentangle the
+color-singlet and color-octet transitions and to assess the importance of
+<formula notation="mathml" rend="inline" xml:id="S1.p2.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="s" display="inline"><m:semantics><m:mi>s</m:mi><m:annotation encoding="application/x-tex">s</m:annotation></m:semantics></m:math></formula>-channel cuts [<ref target="#bib.bib10">10</ref>, <ref target="#bib.bib11">11</ref>] and of the rescattering
+with comovers [<ref target="#bib.bib12">12</ref>, <ref target="#bib.bib13">13</ref>].
+
+Recently, several quarkonium production cross sections have been evaluated at
+next-to-leading order (NLO) of perturbative QCD [<ref target="#bib.bib14">14</ref>, <ref target="#bib.bib15">15</ref>, <ref target="#bib.bib16">16</ref>], complementing the pioneering
+work for color-singlet production in direct <formula notation="mathml" rend="inline" xml:id="S1.p2.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\gamma p" display="inline"><m:semantics><m:mrow><m:mi>γ</m:mi><m:mo>⁢</m:mo><m:mi>p</m:mi></m:mrow><m:annotation encoding="application/x-tex">\gamma p</m:annotation></m:semantics></m:math></formula> collisions
+[<ref target="#bib.bib17">17</ref>]. The common feature of these calculations is the significant
+size of the NLO corrections, in particular for large transverse momenta of the
+quarkonia. The color-singlet prediction can thus be brought considerably closer to
+the data. As of today, only the color-octet contributions to direct
+<formula notation="mathml" rend="inline" xml:id="S1.p2.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\gamma\gamma" display="inline"><m:semantics><m:mrow><m:mi>γ</m:mi><m:mo>⁢</m:mo><m:mi>γ</m:mi></m:mrow><m:annotation encoding="application/x-tex">\gamma\gamma</m:annotation></m:semantics></m:math></formula> collisions have been evaluated at NLO [<ref target="#bib.bib14">14</ref>, <ref target="#bib.bib15">15</ref>].<note place="bottom"><p xml:id="footnote1">Note, however, the recent preprint [<ref target="#bib.bib18">18</ref>].</p></note></p><p xml:id="S1.p3">Very little is known yet about NLO effects on the polarization of the produced
+quarkonia. However, the leading order (LO) NRQCD prediction including sizable
+color-octet contributions is known to be in conflict with the measurements e.g. in hadroproduction [<ref target="#bib.bib19">19</ref>, <ref target="#bib.bib20">20</ref>]. A recent NLO evaluation
+for <formula notation="mathml" rend="inline" xml:id="S1.p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula> mesons produced directly as color-singlet states in gluon-gluon
+fusion changes the LO prediction from almost purely transverse to rather
+longitudinal polarization at NLO [<ref target="#bib.bib21">21</ref>]. However, the corresponding
+unpolarized differential cross section still falls short of the data, preventing
+any conclusive interpretation of this result [<ref target="#bib.bib16">16</ref>]. A forthcoming
+study of both the differential cross section and the polarization at NLO
+complemented by dominant NNLO corrections might help to elucidate the situation
+further, at least for hadroproduction [<ref target="#bib.bib22">22</ref>].</p><p xml:id="S1.p4">In the absence of an International Linear Collider (ILC), the LHC will, at least
+in the short term, present an almost unique environment for high-energy
+photon-photon collisions [<ref target="#bib.bib23">23</ref>]. These tend to produce much cleaner
+events than those produced in inelastic hadron collisions. They may also help to
+validate the only experimental analysis of quarkonium production in photon-photon
+collisions to date [<ref target="#bib.bib24">24</ref>], which clearly required important
+color-octet contributions [<ref target="#bib.bib25">25</ref>].
+We therefore focus here on quarkonium production in photon-photon collisions at
+the LHC. First, we recall the theoretical status along with more specific results
+related to the LEP II analysis. We then present original results for
+ultra-peripheral <formula notation="mathml" rend="inline" xml:id="S1.p4.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="pp" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo>⁢</m:mo><m:mi>p</m:mi></m:mrow><m:annotation encoding="application/x-tex">pp</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S1.p4.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="pA" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo>⁢</m:mo><m:mi>A</m:mi></m:mrow><m:annotation encoding="application/x-tex">pA</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S1.p4.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="AA" display="inline"><m:semantics><m:mrow><m:mi>A</m:mi><m:mo>⁢</m:mo><m:mi>A</m:mi></m:mrow><m:annotation encoding="application/x-tex">AA</m:annotation></m:semantics></m:math></formula> collisions obtained with the tree-level
+quarkonium amplitude generator MadOnia [<ref target="#bib.bib27">27</ref>], before we
+present our conclusions and an outlook.</p></div><div type="section" n="2" xml:id="S2"><head>Inclusive quarkonium production in photon-photon collisions</head><p xml:id="S2.p1">Photons can interact either directly with the quarks participating in the
+hard-scattering process (direct photoproduction) or via their quark and gluon
+content (resolved photoproduction). Thus, inclusive quarkonium production in
+photon-photon collisions receives contributions from the direct, single-resolved,
+and double-resolved channels. All three contributions are formally of the same
+order in the perturbative expansion and must be included. The <formula notation="mathml" rend="inline" xml:id="S2.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula> mesons can
+be produced directly, or via radiative or hadronic decays of heavier charmonia,
+such as <formula notation="mathml" rend="inline" xml:id="S2.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\chi_{cJ}" display="inline"><m:semantics><m:msub><m:mi>χ</m:mi><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mi>J</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\chi_{cJ}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\psi^{\prime}" display="inline"><m:semantics><m:msup><m:mi>ψ</m:mi><m:mo>′</m:mo></m:msup><m:annotation encoding="application/x-tex">\psi^{\prime}</m:annotation></m:semantics></m:math></formula> mesons, or via weak decays of <formula notation="mathml" rend="inline" xml:id="S2.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="B" display="inline"><m:semantics><m:mi>B</m:mi><m:annotation encoding="application/x-tex">B</m:annotation></m:semantics></m:math></formula> hadrons,
+where the latter can often be safely neglected. The cross sections of the four
+residual indirect production channels may be approximated by multiplying the
+direct-production cross sections of the respective intermediate charmonia with
+their decay branching fractions to <formula notation="mathml" rend="inline" xml:id="S2.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula> mesons.</p><p xml:id="S2.p2">Invoking the Equivalent Photon Approximation and the factorization theorems
+of the QCD parton model and NRQCD, the differential cross section can be written
+as</p><p xml:id="Sx1.EGx1"><formula notation="mathml" xml:id="S2.E1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle d\sigma(AB\to AB+H+X)=\int dx_{A}f_{\gamma/A}(x_{A}){}\times\int&#10;dx%&#10;_{B}f_{\gamma/B}(x_{B})\sum_{a,b,d}\int dx_{a}f_{a/\gamma}(x_{a},M){}\times%&#10;\int dx_{b}f_{b/\gamma}(x_{b},M)\sum_{n}\langle{\cal O}^{H}[n]\rangle{}\times d%&#10;\sigma(ab\to c\overline{c}[n]+d)," display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:mi>d</m:mi><m:mo>⁢</m:mo><m:mi>σ</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mrow><m:mi>A</m:mi><m:mo>⁢</m:mo><m:mi>B</m:mi></m:mrow><m:mo stretchy="false">→</m:mo><m:mrow><m:mrow><m:mi>A</m:mi><m:mo>⁢</m:mo><m:mi>B</m:mi></m:mrow><m:mo>+</m:mo><m:mi>H</m:mi><m:mo>+</m:mo><m:mi>X</m:mi></m:mrow></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mstyle displaystyle="true"><m:mrow><m:mo>∫</m:mo><m:mrow><m:mrow><m:mrow><m:mo lspace="0em" rspace="0em">𝑑</m:mo><m:msub><m:mi>x</m:mi><m:mi>A</m:mi></m:msub></m:mrow><m:mo>⁢</m:mo><m:msub><m:mi>f</m:mi><m:mrow><m:mi>γ</m:mi><m:mo>/</m:mo><m:mi>A</m:mi></m:mrow></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>x</m:mi><m:mi>A</m:mi></m:msub><m:mo rspace="0.055em" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo rspace="0.055em">×</m:mo><m:mrow><m:mo>∫</m:mo><m:mrow><m:mrow><m:mo lspace="0em" rspace="0em">𝑑</m:mo><m:msub><m:mi>x</m:mi><m:mi>B</m:mi></m:msub></m:mrow><m:mo>⁢</m:mo><m:msub><m:mi>f</m:mi><m:mrow><m:mi>γ</m:mi><m:mo>/</m:mo><m:mi>B</m:mi></m:mrow></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>x</m:mi><m:mi>B</m:mi></m:msub><m:mo stretchy="false">)</m:mo></m:mrow><m:mo>⁢</m:mo><m:mrow><m:munder><m:mo movablelimits="false" rspace="0em">∑</m:mo><m:mrow><m:mi>a</m:mi><m:mo>,</m:mo><m:mi>b</m:mi><m:mo>,</m:mo><m:mi>d</m:mi></m:mrow></m:munder><m:mrow><m:mo>∫</m:mo><m:mrow><m:mrow><m:mrow><m:mo lspace="0em" rspace="0em">𝑑</m:mo><m:msub><m:mi>x</m:mi><m:mi>a</m:mi></m:msub></m:mrow><m:mo>⁢</m:mo><m:msub><m:mi>f</m:mi><m:mrow><m:mi>a</m:mi><m:mo>/</m:mo><m:mi>γ</m:mi></m:mrow></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>x</m:mi><m:mi>a</m:mi></m:msub><m:mo>,</m:mo><m:mi>M</m:mi><m:mo rspace="0.055em" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo rspace="0.055em">×</m:mo><m:mrow><m:mo>∫</m:mo><m:mrow><m:mrow><m:mo lspace="0em" rspace="0em">𝑑</m:mo><m:msub><m:mi>x</m:mi><m:mi>b</m:mi></m:msub></m:mrow><m:mo>⁢</m:mo><m:msub><m:mi>f</m:mi><m:mrow><m:mi>b</m:mi><m:mo>/</m:mo><m:mi>γ</m:mi></m:mrow></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>x</m:mi><m:mi>b</m:mi></m:msub><m:mo>,</m:mo><m:mi>M</m:mi><m:mo stretchy="false">)</m:mo></m:mrow><m:mo>⁢</m:mo><m:mrow><m:munder><m:mo movablelimits="false" rspace="0em">∑</m:mo><m:mi>n</m:mi></m:munder><m:mrow><m:mrow><m:mrow><m:mo stretchy="false">⟨</m:mo><m:mrow><m:msup><m:mi class="ltx_font_mathcaligraphic">𝒪</m:mi><m:mi>H</m:mi></m:msup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">[</m:mo><m:mi>n</m:mi><m:mo stretchy="false">]</m:mo></m:mrow></m:mrow><m:mo rspace="0.055em" stretchy="false">⟩</m:mo></m:mrow><m:mo rspace="0.222em">×</m:mo><m:mi>d</m:mi></m:mrow><m:mo>⁢</m:mo><m:mi>σ</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mrow><m:mi>a</m:mi><m:mo>⁢</m:mo><m:mi>b</m:mi></m:mrow><m:mo stretchy="false">→</m:mo><m:mrow><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>c</m:mi><m:mo>¯</m:mo></m:mover><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">[</m:mo><m:mi>n</m:mi><m:mo stretchy="false">]</m:mo></m:mrow></m:mrow><m:mo>+</m:mo><m:mi>d</m:mi></m:mrow></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow></m:mrow></m:mrow></m:mrow></m:mrow></m:mrow></m:mrow></m:mrow></m:mrow></m:mrow></m:mstyle></m:mrow><m:mo>,</m:mo></m:mrow><m:annotation encoding="application/x-tex">\displaystyle d\sigma(AB\to AB+H+X)=\int dx_{A}f_{\gamma/A}(x_{A}){}\times\int
+dx%
+_{B}f_{\gamma/B}(x_{B})\sum_{a,b,d}\int dx_{a}f_{a/\gamma}(x_{a},M){}\times%
+\int dx_{b}f_{b/\gamma}(x_{b},M)\sum_{n}\langle{\cal O}^{H}[n]\rangle{}\times d%
+\sigma(ab\to c\overline{c}[n]+d),</m:annotation></m:semantics></m:math></formula></p><p xml:id="S2.p2">where <formula notation="mathml" rend="inline" xml:id="S2.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f_{\gamma/A,B}(x_{A,B})" display="inline"><m:semantics><m:mrow><m:msub><m:mi>f</m:mi><m:mrow><m:mrow><m:mi>γ</m:mi><m:mo>/</m:mo><m:mi>A</m:mi></m:mrow><m:mo>,</m:mo><m:mi>B</m:mi></m:mrow></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>x</m:mi><m:mrow><m:mi>A</m:mi><m:mo>,</m:mo><m:mi>B</m:mi></m:mrow></m:msub><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">f_{\gamma/A,B}(x_{A,B})</m:annotation></m:semantics></m:math></formula> is the equivalent number of transverse photons
+radiated by the initial-state particles <formula notation="mathml" rend="inline" xml:id="S2.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="A" display="inline"><m:semantics><m:mi>A</m:mi><m:annotation encoding="application/x-tex">A</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="B" display="inline"><m:semantics><m:mi>B</m:mi><m:annotation encoding="application/x-tex">B</m:annotation></m:semantics></m:math></formula>,
+<formula notation="mathml" rend="inline" xml:id="S2.p2.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f_{a,b/\gamma}(x_{a,b},M)" display="inline"><m:semantics><m:mrow><m:msub><m:mi>f</m:mi><m:mrow><m:mi>a</m:mi><m:mo>,</m:mo><m:mrow><m:mi>b</m:mi><m:mo>/</m:mo><m:mi>γ</m:mi></m:mrow></m:mrow></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>x</m:mi><m:mrow><m:mi>a</m:mi><m:mo>,</m:mo><m:mi>b</m:mi></m:mrow></m:msub><m:mo>,</m:mo><m:mi>M</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">f_{a,b/\gamma}(x_{a,b},M)</m:annotation></m:semantics></m:math></formula> are the parton densities of the photon,
+<formula notation="mathml" rend="inline" xml:id="S2.p2.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\langle{\cal O}^{H}[n]\rangle" display="inline"><m:semantics><m:mrow><m:mo stretchy="false">⟨</m:mo><m:mrow><m:msup><m:mi class="ltx_font_mathcaligraphic">𝒪</m:mi><m:mi>H</m:mi></m:msup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">[</m:mo><m:mi>n</m:mi><m:mo stretchy="false">]</m:mo></m:mrow></m:mrow><m:mo stretchy="false">⟩</m:mo></m:mrow><m:annotation encoding="application/x-tex">\langle{\cal O}^{H}[n]\rangle</m:annotation></m:semantics></m:math></formula> are the operator matrix elements of the <formula notation="mathml" rend="inline" xml:id="S2.p2.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="H" display="inline"><m:semantics><m:mi>H</m:mi><m:annotation encoding="application/x-tex">H</m:annotation></m:semantics></m:math></formula> meson,
+<formula notation="mathml" rend="inline" xml:id="S2.p2.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="d\sigma(ab\to c\overline{c}[n]+d)" display="inline"><m:semantics><m:mrow><m:mi>d</m:mi><m:mo>⁢</m:mo><m:mi>σ</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mrow><m:mi>a</m:mi><m:mo>⁢</m:mo><m:mi>b</m:mi></m:mrow><m:mo stretchy="false">→</m:mo><m:mrow><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>c</m:mi><m:mo>¯</m:mo></m:mover><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">[</m:mo><m:mi>n</m:mi><m:mo stretchy="false">]</m:mo></m:mrow></m:mrow><m:mo>+</m:mo><m:mi>d</m:mi></m:mrow></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">d\sigma(ab\to c\overline{c}[n]+d)</m:annotation></m:semantics></m:math></formula> are the differential partonic cross
+sections,
+the integrals are over the longitudinal-momentum fractions of the emitted
+particles w.r.t. the emitting ones, and it is summed over
+<formula notation="mathml" rend="inline" xml:id="S2.p2.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="a,b=\gamma,g,q,\overline{q}" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:mi>a</m:mi><m:mo>,</m:mo><m:mi>b</m:mi></m:mrow><m:mo>=</m:mo><m:mi>γ</m:mi></m:mrow><m:mo>,</m:mo><m:mrow><m:mi>g</m:mi><m:mo>,</m:mo><m:mi>q</m:mi><m:mo>,</m:mo><m:mover accent="true"><m:mi>q</m:mi><m:mo>¯</m:mo></m:mover></m:mrow></m:mrow><m:annotation encoding="application/x-tex">a,b=\gamma,g,q,\overline{q}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p2.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="d=g,q,\overline{q}" display="inline"><m:semantics><m:mrow><m:mi>d</m:mi><m:mo>=</m:mo><m:mrow><m:mi>g</m:mi><m:mo>,</m:mo><m:mi>q</m:mi><m:mo>,</m:mo><m:mover accent="true"><m:mi>q</m:mi><m:mo>¯</m:mo></m:mover></m:mrow></m:mrow><m:annotation encoding="application/x-tex">d=g,q,\overline{q}</m:annotation></m:semantics></m:math></formula>, with <formula notation="mathml" rend="inline" xml:id="S2.p2.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="q=u,d,s" display="inline"><m:semantics><m:mrow><m:mi>q</m:mi><m:mo>=</m:mo><m:mrow><m:mi>u</m:mi><m:mo>,</m:mo><m:mi>d</m:mi><m:mo>,</m:mo><m:mi>s</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">q=u,d,s</m:annotation></m:semantics></m:math></formula>.
+To leading order in <formula notation="mathml" rend="inline" xml:id="S2.p2.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="v" display="inline"><m:semantics><m:mi>v</m:mi><m:annotation encoding="application/x-tex">v</m:annotation></m:semantics></m:math></formula>, we need to include the <formula notation="mathml" rend="inline" xml:id="S2.p2.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="c\overline{c}" display="inline"><m:semantics><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>c</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">c\overline{c}</m:annotation></m:semantics></m:math></formula> Fock states
+<formula notation="mathml" rend="inline" xml:id="S2.p2.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="n={}^{3}\!S_{1}^{(1)},{}^{1}\!S_{0}^{(8)},{}^{3}\!S_{1}^{(8)},{}^{3}\!P_{J}^{(%&#10;8)}" display="inline"><m:semantics><m:mrow><m:mi>n</m:mi><m:mo>=</m:mo><m:mrow><m:mmultiscripts><m:mi>S</m:mi><m:mn>1</m:mn><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>1</m:mn><m:mo stretchy="false">)</m:mo></m:mrow><m:mprescripts/><m:mrow/><m:mn>3</m:mn></m:mmultiscripts><m:mo>,</m:mo><m:mmultiscripts><m:mi>S</m:mi><m:mn>0</m:mn><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>8</m:mn><m:mo stretchy="false">)</m:mo></m:mrow><m:mprescripts/><m:mrow/><m:mn>1</m:mn></m:mmultiscripts><m:mo>,</m:mo><m:mmultiscripts><m:mi>S</m:mi><m:mn>1</m:mn><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>8</m:mn><m:mo stretchy="false">)</m:mo></m:mrow><m:mprescripts/><m:mrow/><m:mn>3</m:mn></m:mmultiscripts><m:mo>,</m:mo><m:mmultiscripts><m:mi>P</m:mi><m:mi>J</m:mi><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>8</m:mn><m:mo stretchy="false">)</m:mo></m:mrow><m:mprescripts/><m:mrow/><m:mn>3</m:mn></m:mmultiscripts></m:mrow></m:mrow><m:annotation encoding="application/x-tex">n={}^{3}\!S_{1}^{(1)},{}^{1}\!S_{0}^{(8)},{}^{3}\!S_{1}^{(8)},{}^{3}\!P_{J}^{(%
+8)}</m:annotation></m:semantics></m:math></formula> if
+<formula notation="mathml" rend="inline" xml:id="S2.p2.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="H=J/\psi,\psi^{\prime}" display="inline"><m:semantics><m:mrow><m:mi>H</m:mi><m:mo>=</m:mo><m:mrow><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:mo>,</m:mo><m:msup><m:mi>ψ</m:mi><m:mo>′</m:mo></m:msup></m:mrow></m:mrow><m:annotation encoding="application/x-tex">H=J/\psi,\psi^{\prime}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p2.m15"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="n={}^{3}\!P_{J}^{(1)},{}^{3}\!S_{1}^{(8)}" display="inline"><m:semantics><m:mrow><m:mi>n</m:mi><m:mo>=</m:mo><m:mrow><m:mmultiscripts><m:mi>P</m:mi><m:mi>J</m:mi><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>1</m:mn><m:mo stretchy="false">)</m:mo></m:mrow><m:mprescripts/><m:mrow/><m:mn>3</m:mn></m:mmultiscripts><m:mo>,</m:mo><m:mmultiscripts><m:mi>S</m:mi><m:mn>1</m:mn><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>8</m:mn><m:mo stretchy="false">)</m:mo></m:mrow><m:mprescripts/><m:mrow/><m:mn>3</m:mn></m:mmultiscripts></m:mrow></m:mrow><m:annotation encoding="application/x-tex">n={}^{3}\!P_{J}^{(1)},{}^{3}\!S_{1}^{(8)}</m:annotation></m:semantics></m:math></formula> if
+<formula notation="mathml" rend="inline" xml:id="S2.p2.m16"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="H=\chi_{cJ}" display="inline"><m:semantics><m:mrow><m:mi>H</m:mi><m:mo>=</m:mo><m:msub><m:mi>χ</m:mi><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mi>J</m:mi></m:mrow></m:msub></m:mrow><m:annotation encoding="application/x-tex">H=\chi_{cJ}</m:annotation></m:semantics></m:math></formula>, where <formula notation="mathml" rend="inline" xml:id="S2.p2.m17"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J=0,1,2" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>=</m:mo><m:mrow><m:mn>0</m:mn><m:mo>,</m:mo><m:mn>1</m:mn><m:mo>,</m:mo><m:mn>2</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">J=0,1,2</m:annotation></m:semantics></m:math></formula>.
+With the definition <formula notation="mathml" rend="inline" xml:id="S2.p2.m18"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f_{\gamma/\gamma}(x_{\gamma},M)=\delta(1-x_{\gamma})" display="inline"><m:semantics><m:mrow><m:mrow><m:msub><m:mi>f</m:mi><m:mrow><m:mi>γ</m:mi><m:mo>/</m:mo><m:mi>γ</m:mi></m:mrow></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>x</m:mi><m:mi>γ</m:mi></m:msub><m:mo>,</m:mo><m:mi>M</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mrow><m:mi>δ</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>1</m:mn><m:mo>−</m:mo><m:msub><m:mi>x</m:mi><m:mi>γ</m:mi></m:msub></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">f_{\gamma/\gamma}(x_{\gamma},M)=\delta(1-x_{\gamma})</m:annotation></m:semantics></m:math></formula>,
+Eq. (<ref target="#S2.E1">1</ref>) accommodates the direct, single-resolved, and double-resolved
+channels.
+The presence of parton <formula notation="mathml" rend="inline" xml:id="S2.p2.m19"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="d" display="inline"><m:semantics><m:mi>d</m:mi><m:annotation encoding="application/x-tex">d</m:annotation></m:semantics></m:math></formula> is to ensure that <formula notation="mathml" rend="inline" xml:id="S2.p2.m20"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}" display="inline"><m:semantics><m:msub><m:mi>P</m:mi><m:mi>T</m:mi></m:msub><m:annotation encoding="application/x-tex">P_{T}</m:annotation></m:semantics></m:math></formula> can take finite values.</p><p xml:id="S2.p3">In Fig. <ref target="#S2.F1">1</ref>, the <formula notation="mathml" rend="inline" xml:id="S2.p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}^{2}" display="inline"><m:semantics><m:msubsup><m:mi>P</m:mi><m:mi>T</m:mi><m:mn>2</m:mn></m:msubsup><m:annotation encoding="application/x-tex">P_{T}^{2}</m:annotation></m:semantics></m:math></formula> distribution of</p><figure xml:id="S2.F1"><head>
+The cross section <formula notation="mathml" rend="inline" xml:id="S2.F1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="d\sigma/dP_{T}^{2}" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:mi>d</m:mi><m:mo>⁢</m:mo><m:mi>σ</m:mi></m:mrow><m:mo>/</m:mo><m:mi>d</m:mi></m:mrow><m:mo>⁢</m:mo><m:msubsup><m:mi>P</m:mi><m:mi>T</m:mi><m:mn>2</m:mn></m:msubsup></m:mrow><m:annotation encoding="application/x-tex">d\sigma/dP_{T}^{2}</m:annotation></m:semantics></m:math></formula> of <formula notation="mathml" rend="inline" xml:id="S2.F1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="e^{+}e^{-}\to e^{+}e^{-}+J/\psi+X" display="inline"><m:semantics><m:mrow><m:mrow><m:msup><m:mi>e</m:mi><m:mo>+</m:mo></m:msup><m:mo>⁢</m:mo><m:msup><m:mi>e</m:mi><m:mo>−</m:mo></m:msup></m:mrow><m:mo stretchy="false">→</m:mo><m:mrow><m:mrow><m:msup><m:mi>e</m:mi><m:mo>+</m:mo></m:msup><m:mo>⁢</m:mo><m:msup><m:mi>e</m:mi><m:mo>−</m:mo></m:msup></m:mrow><m:mo>+</m:mo><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:mo>+</m:mo><m:mi>X</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">e^{+}e^{-}\to e^{+}e^{-}+J/\psi+X</m:annotation></m:semantics></m:math></formula>
+measured by DELPHI [<ref target="#bib.bib24">24</ref>] as a function of <formula notation="mathml" rend="inline" xml:id="S2.F1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}^{2}" display="inline"><m:semantics><m:msubsup><m:mi>P</m:mi><m:mi>T</m:mi><m:mn>2</m:mn></m:msubsup><m:annotation encoding="application/x-tex">P_{T}^{2}</m:annotation></m:semantics></m:math></formula> is compared
+with the theoretical predictions of NRQCD and the CSM.
+The solid and dashed lines represent the central predictions obtained with the
+ME sets referring to the MRST98LO (default) and CTEQ5L
+PDFs, respectively, while the shaded bands indicate the
+theoretical uncertainties on the default predictions.</head><graphic url="fig1"/></figure><p xml:id="S2.p4"><formula notation="mathml" rend="inline" xml:id="S2.p4.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="e^{+}e^{-}\to e^{+}e^{-}+J/\psi+X" display="inline"><m:semantics><m:mrow><m:mrow><m:msup><m:mi>e</m:mi><m:mo>+</m:mo></m:msup><m:mo>⁢</m:mo><m:msup><m:mi>e</m:mi><m:mo>−</m:mo></m:msup></m:mrow><m:mo stretchy="false">→</m:mo><m:mrow><m:mrow><m:msup><m:mi>e</m:mi><m:mo>+</m:mo></m:msup><m:mo>⁢</m:mo><m:msup><m:mi>e</m:mi><m:mo>−</m:mo></m:msup></m:mrow><m:mo>+</m:mo><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:mo>+</m:mo><m:mi>X</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">e^{+}e^{-}\to e^{+}e^{-}+J/\psi+X</m:annotation></m:semantics></m:math></formula> measured by DELPHI [<ref target="#bib.bib24">24</ref>] is compared
+with LO NRQCD and color-singlet predictions [<ref target="#bib.bib25">25</ref>]. The solid lines
+and shaded bands represent the central results with MRST98LO parton densities and
+their uncertainties, respectively, while the dashed lines represent the results
+obtained with CTEQ5L parton densities. It is clear that at LO the DELPHI data
+favor the NRQCD prediction, while they significantly overshoot the CSM one.
+Note, however, that the associated production of <formula notation="mathml" rend="inline" xml:id="S2.p4.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula> mesons
+with additional <formula notation="mathml" rend="inline" xml:id="S2.p4.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="c\bar{c}" display="inline"><m:semantics><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>c</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">c\bar{c}</m:annotation></m:semantics></m:math></formula> pairs can be numerically important
+[<ref target="#bib.bib26">26</ref>].</p><p xml:id="S2.p5">At NLO, the inclusive production of <formula notation="mathml" rend="inline" xml:id="S2.p5.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula> mesons with finite values of <formula notation="mathml" rend="inline" xml:id="S2.p5.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}" display="inline"><m:semantics><m:msub><m:mi>P</m:mi><m:mi>T</m:mi></m:msub><m:annotation encoding="application/x-tex">P_{T}</m:annotation></m:semantics></m:math></formula>
+has so far only been studied in the color-singlet channel in direct photon-proton
+[<ref target="#bib.bib17">17</ref>] and proton-proton [<ref target="#bib.bib8">8</ref>, <ref target="#bib.bib16">16</ref>]
+collisions and in
+the color-octet channel only in direct photon-photon collisions
+[<ref target="#bib.bib14">14</ref>, <ref target="#bib.bib15">15</ref>]. The technical difficulties that need to be
+tackled in these calculations include the treatment of UV, collinear, soft, and
+Coulomb singularities, the NRQCD operator renormalization, the mass factorization,
+and the analytic evaluation of five-point one-loop integrals with UV, soft, and
+Coulomb singularities.
+As for the real corrections, the phase-space slicing method can be employed to
+demarcate the regions of phase space containing soft and collinear
+singularities from the hard regions, where the phase-space integrations can be
+carried out numerically. One must, of course, verify that the combined result is,
+to very good approximation, independent of the choices of the cut-off parameters
+over an extended range of values.
+One usually works in dimensional regularization in connection with the
+<formula notation="mathml" rend="inline" xml:id="S2.p5.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\overline{\rm MS}" display="inline"><m:semantics><m:mover accent="true"><m:mi>MS</m:mi><m:mo>¯</m:mo></m:mover><m:annotation encoding="application/x-tex">\overline{\rm MS}</m:annotation></m:semantics></m:math></formula> renormalization and factorization schemes, so that the NLO
+result depends on the QCD and NRQCD renormalization scales <formula notation="mathml" rend="inline" xml:id="S2.p5.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mu" display="inline"><m:semantics><m:mi>μ</m:mi><m:annotation encoding="application/x-tex">\mu</m:annotation></m:semantics></m:math></formula> and
+<formula notation="mathml" rend="inline" xml:id="S2.p5.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\lambda" display="inline"><m:semantics><m:mi>λ</m:mi><m:annotation encoding="application/x-tex">\lambda</m:annotation></m:semantics></m:math></formula>, respectively, and on the factorization scale <formula notation="mathml" rend="inline" xml:id="S2.p5.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="M" display="inline"><m:semantics><m:mi>M</m:mi><m:annotation encoding="application/x-tex">M</m:annotation></m:semantics></m:math></formula> connected with the
+collinear splitting of the incoming photons into massless <formula notation="mathml" rend="inline" xml:id="S2.p5.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="q\overline{q}" display="inline"><m:semantics><m:mrow><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>q</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">q\overline{q}</m:annotation></m:semantics></m:math></formula>
+pairs.
+While the <formula notation="mathml" rend="inline" xml:id="S2.p5.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mu" display="inline"><m:semantics><m:mi>μ</m:mi><m:annotation encoding="application/x-tex">\mu</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p5.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\lambda" display="inline"><m:semantics><m:mi>λ</m:mi><m:annotation encoding="application/x-tex">\lambda</m:annotation></m:semantics></m:math></formula> dependences are formally canceled up to terms
+beyond NLO within direct photoproduction, the <formula notation="mathml" rend="inline" xml:id="S2.p5.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="M" display="inline"><m:semantics><m:mi>M</m:mi><m:annotation encoding="application/x-tex">M</m:annotation></m:semantics></m:math></formula> dependence is only
+compensated by the LO cross section of single-resolved photoproduction.
+By the same token, the strong <formula notation="mathml" rend="inline" xml:id="S2.p5.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="M" display="inline"><m:semantics><m:mi>M</m:mi><m:annotation encoding="application/x-tex">M</m:annotation></m:semantics></m:math></formula> dependence of the latter is considerably
+reduced.
+This is of crucial phenomenological importance, as may be appreciated by
+observing that, at LO, the overwhelming bulk of the cross section of prompt
+<formula notation="mathml" rend="inline" xml:id="S2.p5.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula> production in two-photon collisions is due to single-resolved
+photoproduction.
+The naive <formula notation="mathml" rend="inline" xml:id="S2.p5.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="K" display="inline"><m:semantics><m:mi>K</m:mi><m:annotation encoding="application/x-tex">K</m:annotation></m:semantics></m:math></formula> factor of direct photoproduction, defined as the NLO to LO
+ratio, turns out to be very substantial at large values of <formula notation="mathml" rend="inline" xml:id="S2.p5.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}" display="inline"><m:semantics><m:msub><m:mi>P</m:mi><m:mi>T</m:mi></m:msub><m:annotation encoding="application/x-tex">P_{T}</m:annotation></m:semantics></m:math></formula> because
+fragmentation-prone channels start to open up at NLO.
+In fact, at <formula notation="mathml" rend="inline" xml:id="S2.p5.m15"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}\gg 2m" display="inline"><m:semantics><m:mrow><m:msub><m:mi>P</m:mi><m:mi>T</m:mi></m:msub><m:mo>≫</m:mo><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>m</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">P_{T}\gg 2m</m:annotation></m:semantics></m:math></formula>, the <formula notation="mathml" rend="inline" xml:id="S2.p5.m16"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}" display="inline"><m:semantics><m:msub><m:mi>P</m:mi><m:mi>T</m:mi></m:msub><m:annotation encoding="application/x-tex">P_{T}</m:annotation></m:semantics></m:math></formula> distribution of direct photoproduction at
+NLO is rather similar to the LO result of single-resolved photoproduction both
+in shape and normalization.</p></div><div type="section" n="3" xml:id="S3"><head>Inclusive quarkonium production in ultra-peripheral collisions at the
+LHC</head><p xml:id="S3.p1">We now turn to the calculation of quarkonium production through photon-photon
+collisions in ultra-peripheral collisions of protons and heavy ions at the LHC.
+We focus on the production of quarkonia with direct photons, as only these
+processes have so far been implemented in the tree-level
+quarkonium amplitude generator MadOnia[<ref target="#bib.bib27">27</ref>].
+This Monte Carlo generator uses a simple method to automatically evaluate
+arbitrary tree-level amplitudes involving the production or decay of a heavy
+quark pair <formula notation="mathml" rend="inline" xml:id="S3.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="Q\bar{Q}" display="inline"><m:semantics><m:mrow><m:mi>Q</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>Q</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">Q\bar{Q}</m:annotation></m:semantics></m:math></formula> in a generic <formula notation="mathml" rend="inline" xml:id="S3.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{2S+1}L_{J}^{[1,8]}" display="inline"><m:semantics><m:mmultiscripts><m:mi>L</m:mi><m:mi>J</m:mi><m:mrow><m:mo stretchy="false">[</m:mo><m:mn>1</m:mn><m:mo>,</m:mo><m:mn>8</m:mn><m:mo stretchy="false">]</m:mo></m:mrow><m:mprescripts/><m:mrow/><m:mrow><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>S</m:mi></m:mrow><m:mo>+</m:mo><m:mn>1</m:mn></m:mrow></m:mmultiscripts><m:annotation encoding="application/x-tex">{}^{2S+1}L_{J}^{[1,8]}</m:annotation></m:semantics></m:math></formula> state, i.e. the short
+distance coefficients appearing in the NRQCD factorization formalism. The
+approach is based on extracting the relevant contributions from the open heavy
+quark-antiquark amplitudes through an expansion with respect to the
+quark-antiquark relative momentum and the application of suitable color and spin
+projectors. Several checks are performed to validate the calculation,
+including those of gauge invariance and numerical cancellation of contributions
+bound to vanish due to symmetry conditions. As a typical set for our numerical
+input, we use a <formula notation="mathml" rend="inline" xml:id="S3.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula>-meson mass of <formula notation="mathml" rend="inline" xml:id="S3.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="m_{J/\psi}=2m_{c}=3" display="inline"><m:semantics><m:mrow><m:msub><m:mi>m</m:mi><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow></m:msub><m:mo>=</m:mo><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:msub><m:mi>m</m:mi><m:mi>c</m:mi></m:msub></m:mrow><m:mo>=</m:mo><m:mn>3</m:mn></m:mrow><m:annotation encoding="application/x-tex">m_{J/\psi}=2m_{c}=3</m:annotation></m:semantics></m:math></formula> GeV,
+electromagnetic and strong coupling constants of <formula notation="mathml" rend="inline" xml:id="S3.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\alpha=1/137" display="inline"><m:semantics><m:mrow><m:mi>α</m:mi><m:mo>=</m:mo><m:mrow><m:mn>1</m:mn><m:mo>/</m:mo><m:mn>137</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\alpha=1/137</m:annotation></m:semantics></m:math></formula> and
+<formula notation="mathml" rend="inline" xml:id="S3.p1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\alpha_{s}(\mu_{r})" display="inline"><m:semantics><m:mrow><m:msub><m:mi>α</m:mi><m:mi>s</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>μ</m:mi><m:mi>r</m:mi></m:msub><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\alpha_{s}(\mu_{r})</m:annotation></m:semantics></m:math></formula> with <formula notation="mathml" rend="inline" xml:id="S3.p1.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mu_{r}=\sqrt{m_{\psi}^{2}+P_{T}^{2}}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>μ</m:mi><m:mi>r</m:mi></m:msub><m:mo>=</m:mo><m:msqrt><m:mrow><m:msubsup><m:mi>m</m:mi><m:mi>ψ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>+</m:mo><m:msubsup><m:mi>P</m:mi><m:mi>T</m:mi><m:mn>2</m:mn></m:msubsup></m:mrow></m:msqrt></m:mrow><m:annotation encoding="application/x-tex">\mu_{r}=\sqrt{m_{\psi}^{2}+P_{T}^{2}}</m:annotation></m:semantics></m:math></formula>,
+and color-singlet and color-octet operator expectation values of
+<formula notation="mathml" rend="inline" xml:id="S3.p1.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\langle O\left({}^{3}S_{1}^{[1]}\right)\rangle=1.16" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">⟨</m:mo><m:mrow><m:mi>O</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo>(</m:mo><m:mmultiscripts><m:mi>S</m:mi><m:mn>1</m:mn><m:mrow><m:mo stretchy="false">[</m:mo><m:mn>1</m:mn><m:mo stretchy="false">]</m:mo></m:mrow><m:mprescripts/><m:mrow/><m:mn>3</m:mn></m:mmultiscripts><m:mo>)</m:mo></m:mrow></m:mrow><m:mo stretchy="false">⟩</m:mo></m:mrow><m:mo>=</m:mo><m:mn>1.16</m:mn></m:mrow><m:annotation encoding="application/x-tex">\langle O\left({}^{3}S_{1}^{[1]}\right)\rangle=1.16</m:annotation></m:semantics></m:math></formula> GeV<formula notation="mathml" rend="inline" xml:id="S3.p1.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{3}" display="inline"><m:semantics><m:msup><m:mi/><m:mn>3</m:mn></m:msup><m:annotation encoding="application/x-tex">{}^{3}</m:annotation></m:semantics></m:math></formula> and
+<formula notation="mathml" rend="inline" xml:id="S3.p1.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\langle O\left({}^{3}S_{1}^{[8]}\right)\rangle=1.06\cdot 10^{-2}" display="inline"><m:semantics><m:mrow><m:mrow><m:mo stretchy="false">⟨</m:mo><m:mrow><m:mi>O</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo>(</m:mo><m:mmultiscripts><m:mi>S</m:mi><m:mn>1</m:mn><m:mrow><m:mo stretchy="false">[</m:mo><m:mn>8</m:mn><m:mo stretchy="false">]</m:mo></m:mrow><m:mprescripts/><m:mrow/><m:mn>3</m:mn></m:mmultiscripts><m:mo>)</m:mo></m:mrow></m:mrow><m:mo stretchy="false">⟩</m:mo></m:mrow><m:mo>=</m:mo><m:mrow><m:mn>1.06</m:mn><m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo><m:msup><m:mn>10</m:mn><m:mrow><m:mo>−</m:mo><m:mn>2</m:mn></m:mrow></m:msup></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\langle O\left({}^{3}S_{1}^{[8]}\right)\rangle=1.06\cdot 10^{-2}</m:annotation></m:semantics></m:math></formula> GeV<formula notation="mathml" rend="inline" xml:id="S3.p1.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{3}" display="inline"><m:semantics><m:msup><m:mi/><m:mn>3</m:mn></m:msup><m:annotation encoding="application/x-tex">{}^{3}</m:annotation></m:semantics></m:math></formula>.</p><div type="subsection" n="3.1" xml:id="S3.SS1"><head>Photon flux</head><p xml:id="S3.SS1.p1">A reasonable analytic approximation for the photon flux in ultra-peripheral
+collisions of protons and/or heavy ions <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="A" display="inline"><m:semantics><m:mi>A</m:mi><m:annotation encoding="application/x-tex">A</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="B" display="inline"><m:semantics><m:mi>B</m:mi><m:annotation encoding="application/x-tex">B</m:annotation></m:semantics></m:math></formula> is obtained by integrating
+the differential flux in impact parameter space over radii larger than <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="R_{A}+R_{B}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>R</m:mi><m:mi>A</m:mi></m:msub><m:mo>+</m:mo><m:msub><m:mi>R</m:mi><m:mi>B</m:mi></m:msub></m:mrow><m:annotation encoding="application/x-tex">R_{A}+R_{B}</m:annotation></m:semantics></m:math></formula>,
+where the proton radius is <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="R_{\rm p}=0.6" display="inline"><m:semantics><m:mrow><m:msub><m:mi>R</m:mi><m:mi mathvariant="normal">p</m:mi></m:msub><m:mo>=</m:mo><m:mn>0.6</m:mn></m:mrow><m:annotation encoding="application/x-tex">R_{\rm p}=0.6</m:annotation></m:semantics></m:math></formula> fm and the radii of heavier nuclei are
+<formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="R_{A,B}\simeq R_{0}(A,B)^{1/3}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>R</m:mi><m:mrow><m:mi>A</m:mi><m:mo>,</m:mo><m:mi>B</m:mi></m:mrow></m:msub><m:mo>≃</m:mo><m:mrow><m:msub><m:mi>R</m:mi><m:mn>0</m:mn></m:msub><m:mo>⁢</m:mo><m:msup><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>A</m:mi><m:mo>,</m:mo><m:mi>B</m:mi><m:mo stretchy="false">)</m:mo></m:mrow><m:mrow><m:mn>1</m:mn><m:mo>/</m:mo><m:mn>3</m:mn></m:mrow></m:msup></m:mrow></m:mrow><m:annotation encoding="application/x-tex">R_{A,B}\simeq R_{0}(A,B)^{1/3}</m:annotation></m:semantics></m:math></formula> with <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="R_{0}=1.2" display="inline"><m:semantics><m:mrow><m:msub><m:mi>R</m:mi><m:mn>0</m:mn></m:msub><m:mo>=</m:mo><m:mn>1.2</m:mn></m:mrow><m:annotation encoding="application/x-tex">R_{0}=1.2</m:annotation></m:semantics></m:math></formula> fm and <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="A,B" display="inline"><m:semantics><m:mrow><m:mi>A</m:mi><m:mo>,</m:mo><m:mi>B</m:mi></m:mrow><m:annotation encoding="application/x-tex">A,B</m:annotation></m:semantics></m:math></formula> the nucleon numbers.
+The integrated flux is then given by</p><p xml:id="Sx1.EGx2"><formula notation="mathml" xml:id="S3.Ex4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle f_{\gamma/A}(x)=\frac{2Z^{2}\alpha}{\pi x}\Big{[}\omega K_{0}(%&#10;\omega)K_{1}(\omega)\hskip 25.60747pt-\frac{\omega^{2}}{2}\left(K_{1}^{2}(%&#10;\omega)-K_{0}^{2}(\omega)\right)\Big{]}." display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:msub><m:mi>f</m:mi><m:mrow><m:mi>γ</m:mi><m:mo>/</m:mo><m:mi>A</m:mi></m:mrow></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mrow><m:mstyle displaystyle="true"><m:mfrac><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:msup><m:mi>Z</m:mi><m:mn>2</m:mn></m:msup><m:mo>⁢</m:mo><m:mi>α</m:mi></m:mrow><m:mrow><m:mi>π</m:mi><m:mo>⁢</m:mo><m:mi>x</m:mi></m:mrow></m:mfrac></m:mstyle><m:mo>⁢</m:mo><m:mrow><m:mo maxsize="160%" minsize="160%">[</m:mo><m:mrow><m:mi>ω</m:mi><m:mo>⁢</m:mo><m:msub><m:mi>K</m:mi><m:mn>0</m:mn></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>ω</m:mi><m:mo stretchy="false">)</m:mo></m:mrow><m:mo>⁢</m:mo><m:msub><m:mi>K</m:mi><m:mn>1</m:mn></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>ω</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mspace width="2.56em"/><m:mrow><m:mo>−</m:mo><m:mrow><m:mstyle displaystyle="true"><m:mfrac><m:msup><m:mi>ω</m:mi><m:mn>2</m:mn></m:msup><m:mn>2</m:mn></m:mfrac></m:mstyle><m:mo>⁢</m:mo><m:mrow><m:mo>(</m:mo><m:mrow><m:mrow><m:msubsup><m:mi>K</m:mi><m:mn>1</m:mn><m:mn>2</m:mn></m:msubsup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>ω</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>−</m:mo><m:mrow><m:msubsup><m:mi>K</m:mi><m:mn>0</m:mn><m:mn>2</m:mn></m:msubsup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>ω</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:mo>)</m:mo></m:mrow></m:mrow></m:mrow><m:mo maxsize="160%" minsize="160%">]</m:mo></m:mrow></m:mrow></m:mrow><m:mo lspace="0em">.</m:mo></m:mrow><m:annotation encoding="application/x-tex">\displaystyle f_{\gamma/A}(x)=\frac{2Z^{2}\alpha}{\pi x}\Big{[}\omega K_{0}(%
+\omega)K_{1}(\omega)\hskip 25.60747pt-\frac{\omega^{2}}{2}\left(K_{1}^{2}(%
+\omega)-K_{0}^{2}(\omega)\right)\Big{]}.</m:annotation></m:semantics></m:math></formula></p><p xml:id="S3.SS1.p1">Here <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="Z" display="inline"><m:semantics><m:mi>Z</m:mi><m:annotation encoding="application/x-tex">Z</m:annotation></m:semantics></m:math></formula> is the proton or nuclear charge,
+<formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="x=k/E" display="inline"><m:semantics><m:mrow><m:mi>x</m:mi><m:mo>=</m:mo><m:mrow><m:mi>k</m:mi><m:mo>/</m:mo><m:mi>E</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">x=k/E</m:annotation></m:semantics></m:math></formula> is the fraction of the beam energy <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="E" display="inline"><m:semantics><m:mi>E</m:mi><m:annotation encoding="application/x-tex">E</m:annotation></m:semantics></m:math></formula> of the protons or heavy ions
+with mass <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="m" display="inline"><m:semantics><m:mi>m</m:mi><m:annotation encoding="application/x-tex">m</m:annotation></m:semantics></m:math></formula> carried by the almost real photon with energy <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="k" display="inline"><m:semantics><m:mi>k</m:mi><m:annotation encoding="application/x-tex">k</m:annotation></m:semantics></m:math></formula> and virtuality
+<formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="-q^{2}&lt;1/R_{A,B}^{2}" display="inline"><m:semantics><m:mrow><m:mrow><m:mo>−</m:mo><m:msup><m:mi>q</m:mi><m:mn>2</m:mn></m:msup></m:mrow><m:mo>&lt;</m:mo><m:mrow><m:mn>1</m:mn><m:mo>/</m:mo><m:msubsup><m:mi>R</m:mi><m:mrow><m:mi>A</m:mi><m:mo>,</m:mo><m:mi>B</m:mi></m:mrow><m:mn>2</m:mn></m:msubsup></m:mrow></m:mrow><m:annotation encoding="application/x-tex">-q^{2}&lt;1/R_{A,B}^{2}</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="K_{(0,1)}" display="inline"><m:semantics><m:msub><m:mi>K</m:mi><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>0</m:mn><m:mo>,</m:mo><m:mn>1</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:msub><m:annotation encoding="application/x-tex">K_{(0,1)}</m:annotation></m:semantics></m:math></formula> are the <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m15"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="0^{\rm th}" display="inline"><m:semantics><m:msup><m:mn>0</m:mn><m:mi>th</m:mi></m:msup><m:annotation encoding="application/x-tex">0^{\rm th}</m:annotation></m:semantics></m:math></formula>- and <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m16"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="1^{\rm st}" display="inline"><m:semantics><m:msup><m:mn>1</m:mn><m:mi>st</m:mi></m:msup><m:annotation encoding="application/x-tex">1^{\rm st}</m:annotation></m:semantics></m:math></formula>-order
+modified Bessel functions of the third kind, and <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m17"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\omega=xm(R_{A}+R_{B})" display="inline"><m:semantics><m:mrow><m:mi>ω</m:mi><m:mo>=</m:mo><m:mrow><m:mi>x</m:mi><m:mo>⁢</m:mo><m:mi>m</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:msub><m:mi>R</m:mi><m:mi>A</m:mi></m:msub><m:mo>+</m:mo><m:msub><m:mi>R</m:mi><m:mi>B</m:mi></m:msub></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\omega=xm(R_{A}+R_{B})</m:annotation></m:semantics></m:math></formula>.
+The beam energies and corresponding expected luminosities for the LHC can be
+found in Tab. 1 of [<ref target="#bib.bib23">23</ref>]. Note, however, that for protons we do
+not use the spectrum above but rather the one in Eq. (D.7) of
+[<ref target="#bib.bib28">28</ref>], both for pp and pPb collisions. In the latter case, this
+gives us a first reasonable approximation of the photon flux,
+but the difference in the minimum value of the impact parameter (<formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m18"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2R_{\rm p}" display="inline"><m:semantics><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:msub><m:mi>R</m:mi><m:mi mathvariant="normal">p</m:mi></m:msub></m:mrow><m:annotation encoding="application/x-tex">2R_{\rm p}</m:annotation></m:semantics></m:math></formula>
+vs. <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m19"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="R_{\rm p}+R_{\rm Pb}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>R</m:mi><m:mi mathvariant="normal">p</m:mi></m:msub><m:mo>+</m:mo><m:msub><m:mi>R</m:mi><m:mi>Pb</m:mi></m:msub></m:mrow><m:annotation encoding="application/x-tex">R_{\rm p}+R_{\rm Pb}</m:annotation></m:semantics></m:math></formula>) should be taken into account in the future.</p></div><div type="subsection" n="3.2" xml:id="S3.SS2"><head>Numerical results</head><p xml:id="S3.SS2.p1">We present here our numerical results for <formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula>-production in direct
+photon-photon collisions for three different hadron-beam combinations:
+proton-proton (pp) collisions at a center-of-mass energy of <formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\sqrt{s}=14" display="inline"><m:semantics><m:mrow><m:msqrt><m:mi>s</m:mi></m:msqrt><m:mo>=</m:mo><m:mn>14</m:mn></m:mrow><m:annotation encoding="application/x-tex">\sqrt{s}=14</m:annotation></m:semantics></m:math></formula> TeV,
+proton-lead (pPb) collisions at a nucleon-nucleon center-of-mass energy of
+<formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\sqrt{s}=8.8" display="inline"><m:semantics><m:mrow><m:msqrt><m:mi>s</m:mi></m:msqrt><m:mo>=</m:mo><m:mn>8.8</m:mn></m:mrow><m:annotation encoding="application/x-tex">\sqrt{s}=8.8</m:annotation></m:semantics></m:math></formula> TeV, and lead-lead (PbPb) collisions at a nucleon-nucleon
+center-of-mass energy of <formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\sqrt{s}=5.5" display="inline"><m:semantics><m:mrow><m:msqrt><m:mi>s</m:mi></m:msqrt><m:mo>=</m:mo><m:mn>5.5</m:mn></m:mrow><m:annotation encoding="application/x-tex">\sqrt{s}=5.5</m:annotation></m:semantics></m:math></formula> TeV. The expected luminosities listed
+in Tab. 1 of [<ref target="#bib.bib23">23</ref>] are <formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="10^{7}" display="inline"><m:semantics><m:msup><m:mn>10</m:mn><m:mn>7</m:mn></m:msup><m:annotation encoding="application/x-tex">10^{7}</m:annotation></m:semantics></m:math></formula> mb<formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{-1}" display="inline"><m:semantics><m:msup><m:mi/><m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:msup><m:annotation encoding="application/x-tex">{}^{-1}</m:annotation></m:semantics></m:math></formula> s<formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{-1}" display="inline"><m:semantics><m:msup><m:mi/><m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:msup><m:annotation encoding="application/x-tex">{}^{-1}</m:annotation></m:semantics></m:math></formula>, 420 mb<formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{-1}" display="inline"><m:semantics><m:msup><m:mi/><m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:msup><m:annotation encoding="application/x-tex">{}^{-1}</m:annotation></m:semantics></m:math></formula>
+s<formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{-1}" display="inline"><m:semantics><m:msup><m:mi/><m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:msup><m:annotation encoding="application/x-tex">{}^{-1}</m:annotation></m:semantics></m:math></formula> and 0.42 mb<formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{-1}" display="inline"><m:semantics><m:msup><m:mi/><m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:msup><m:annotation encoding="application/x-tex">{}^{-1}</m:annotation></m:semantics></m:math></formula> s<formula notation="mathml" rend="inline" xml:id="S3.SS2.p1.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}^{-1}" display="inline"><m:semantics><m:msup><m:mi/><m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:msup><m:annotation encoding="application/x-tex">{}^{-1}</m:annotation></m:semantics></m:math></formula>.</p><p xml:id="S3.SS2.p2">In order for the transverse momentum of the produced <formula notation="mathml" rend="inline" xml:id="S3.SS2.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula> mesons to be
+balanced, it must be produced in association with at least one other particle.
+The direct production of a color-singlet with one or two gluons is forbidden
+by color conservation and charge conjugation. The same holds for light <formula notation="mathml" rend="inline" xml:id="S3.SS2.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="q\bar{q}" display="inline"><m:semantics><m:mrow><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>q</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">q\bar{q}</m:annotation></m:semantics></m:math></formula>
+pairs, which originate from gluon splitting. The dominant channels are thus
+the associated production of a color singlet with a photon or an additional
+<formula notation="mathml" rend="inline" xml:id="S3.SS2.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="c\bar{c}" display="inline"><m:semantics><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>c</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">c\bar{c}</m:annotation></m:semantics></m:math></formula> pair or the associated production of a color octet with a gluon.
+Note that in principle these final states are experimentally distinguishable.</p><p xml:id="S3.SS2.p3">The transverse-momentum spectra for <formula notation="mathml" rend="inline" xml:id="S3.SS2.p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula> mesons produced in pp, pPb, and PbPb
+collisions are shown in Fig. 2 (top, center, and bottom) for central rapidity</p><figure xml:id="S3.F2"><head>Transverse-momentum spectra of <formula notation="mathml" rend="inline" xml:id="S3.F2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula>-mesons produced
+in association with photons (dotted), <formula notation="mathml" rend="inline" xml:id="S3.F2.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="c\bar{c}" display="inline"><m:semantics><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>c</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">c\bar{c}</m:annotation></m:semantics></m:math></formula> pairs (full) and gluons (dashed)
+in pp (top), pPb (center) and PbPb (bottom) collisions. While the first two
+processes produce directly a color-singlet, the latter produces necessarily an
+intermediate color-octet state due to color conservation.
+</head><graphic url="fig2a"/><graphic url="fig2b"/><graphic url="fig2c"/></figure><p xml:id="S3.SS2.p4"><formula notation="mathml" rend="inline" xml:id="S3.SS2.p4.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="y=0" display="inline"><m:semantics><m:mrow><m:mi>y</m:mi><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">y=0</m:annotation></m:semantics></m:math></formula>. All cross sections have been multiplied by the branching ratio of 5.88 %
+for <formula notation="mathml" rend="inline" xml:id="S3.SS2.p4.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi\to\mu^{+}\mu^{-}" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:mo stretchy="false">→</m:mo><m:mrow><m:msup><m:mi>μ</m:mi><m:mo>+</m:mo></m:msup><m:mo>⁢</m:mo><m:msup><m:mi>μ</m:mi><m:mo>−</m:mo></m:msup></m:mrow></m:mrow><m:annotation encoding="application/x-tex">J/\psi\to\mu^{+}\mu^{-}</m:annotation></m:semantics></m:math></formula>. As one can see, the
+cross sections for PbPb collisions are more than three orders of magnitude larger than
+the ones for pPb, and six orders of magnitude larger than those for pp. Indeed,
+the two-photon spectra for heavy ions are enhanced by factors of <formula notation="mathml" rend="inline" xml:id="S3.SS2.p4.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="Z^{2}" display="inline"><m:semantics><m:msup><m:mi>Z</m:mi><m:mn>2</m:mn></m:msup><m:annotation encoding="application/x-tex">Z^{2}</m:annotation></m:semantics></m:math></formula> for pPb and <formula notation="mathml" rend="inline" xml:id="S3.SS2.p4.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="Z^{4}" display="inline"><m:semantics><m:msup><m:mi>Z</m:mi><m:mn>4</m:mn></m:msup><m:annotation encoding="application/x-tex">Z^{4}</m:annotation></m:semantics></m:math></formula> for PbPb
+up to corrections due to different minimum impact parameters for an ultra-peripheral collisions.
+Note also that for instance the cross section for <formula notation="mathml" rend="inline" xml:id="S3.SS2.p4.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi c\bar{c}" display="inline"><m:semantics><m:mrow><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:mo>⁢</m:mo><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>c</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">J/\psi c\bar{c}</m:annotation></m:semantics></m:math></formula> decreases faster as a function of
+<formula notation="mathml" rend="inline" xml:id="S3.SS2.p4.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}" display="inline"><m:semantics><m:msub><m:mi>P</m:mi><m:mi>T</m:mi></m:msub><m:annotation encoding="application/x-tex">P_{T}</m:annotation></m:semantics></m:math></formula> for PbPb than for pp. This can be traced back to the harder spectrum of <formula notation="mathml" rend="inline" xml:id="S3.SS2.p4.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\gamma" display="inline"><m:semantics><m:mi>γ</m:mi><m:annotation encoding="application/x-tex">\gamma</m:annotation></m:semantics></m:math></formula> from p than for Pb.</p><p xml:id="S3.SS2.p5">As we have seen above, the expected luminosities for heavy-ion runs are also much
+smaller and scale, in fact, like <formula notation="mathml" rend="inline" xml:id="S3.SS2.p5.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="Z^{2}" display="inline"><m:semantics><m:msup><m:mi>Z</m:mi><m:mn>2</m:mn></m:msup><m:annotation encoding="application/x-tex">Z^{2}</m:annotation></m:semantics></m:math></formula>. Taking into account the run duration
+(<formula notation="mathml" rend="inline" xml:id="S3.SS2.p5.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="10^{7}" display="inline"><m:semantics><m:msup><m:mn>10</m:mn><m:mn>7</m:mn></m:msup><m:annotation encoding="application/x-tex">10^{7}</m:annotation></m:semantics></m:math></formula> sec for pp and <formula notation="mathml" rend="inline" xml:id="S3.SS2.p5.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="10^{6}" display="inline"><m:semantics><m:msup><m:mn>10</m:mn><m:mn>6</m:mn></m:msup><m:annotation encoding="application/x-tex">10^{6}</m:annotation></m:semantics></m:math></formula> sec for pPb and PbPb), the number of events will be
+comparable to, if not a bit larger than in the pp runs. Note that ultraperipheral
+collisions of lead ions can be triggered on by requiring the detection of a
+forward neutron emitted by a lead ion, that was excited during the collision [<ref target="#bib.bib23">23</ref>].</p><p xml:id="S3.SS2.p6">In each plot, we show three curves corresponding to the associated production
+of <formula notation="mathml" rend="inline" xml:id="S3.SS2.p6.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula> mesons with photons (dotted) and <formula notation="mathml" rend="inline" xml:id="S3.SS2.p6.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="c\bar{c}" display="inline"><m:semantics><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>c</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">c\bar{c}</m:annotation></m:semantics></m:math></formula> pairs (full) directly
+through an <formula notation="mathml" rend="inline" xml:id="S3.SS2.p6.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="S" display="inline"><m:semantics><m:mi>S</m:mi><m:annotation encoding="application/x-tex">S</m:annotation></m:semantics></m:math></formula>-wave color-singlet state and with gluons (dashed) through an
+intermediate color-octet <formula notation="mathml" rend="inline" xml:id="S3.SS2.p6.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="S" display="inline"><m:semantics><m:mi>S</m:mi><m:annotation encoding="application/x-tex">S</m:annotation></m:semantics></m:math></formula>-wave state. The associated production with photons
+and gluons receives contributions from exactly the same Feynman diagrams, so that
+the two curves show nearly the same shape. They differ only in normalization
+due to different couplings (electromagnetic vs. strong) and operator matrix
+elements (singlet vs. octet), the former difference being slightly <formula notation="mathml" rend="inline" xml:id="S3.SS2.p6.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}" display="inline"><m:semantics><m:msub><m:mi>P</m:mi><m:mi>T</m:mi></m:msub><m:annotation encoding="application/x-tex">P_{T}</m:annotation></m:semantics></m:math></formula>
+dependent due to the running of <formula notation="mathml" rend="inline" xml:id="S3.SS2.p6.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\alpha_{s}" display="inline"><m:semantics><m:msub><m:mi>α</m:mi><m:mi>s</m:mi></m:msub><m:annotation encoding="application/x-tex">\alpha_{s}</m:annotation></m:semantics></m:math></formula> that we took into account. The
+associated production of <formula notation="mathml" rend="inline" xml:id="S3.SS2.p6.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula> mesons with an additional <formula notation="mathml" rend="inline" xml:id="S3.SS2.p6.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="c\bar{c}" display="inline"><m:semantics><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>c</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">c\bar{c}</m:annotation></m:semantics></m:math></formula> pair
+allows, however, for different recombinations
+of the intermediate charm quarks, leading to a very different and visibly
+much flatter <formula notation="mathml" rend="inline" xml:id="S3.SS2.p6.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}" display="inline"><m:semantics><m:msub><m:mi>P</m:mi><m:mi>T</m:mi></m:msub><m:annotation encoding="application/x-tex">P_{T}</m:annotation></m:semantics></m:math></formula>-distribution than in the other two cases. In particular, this
+channel becomes dominant already for <formula notation="mathml" rend="inline" xml:id="S3.SS2.p6.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{T}&gt;2" display="inline"><m:semantics><m:mrow><m:msub><m:mi>P</m:mi><m:mi>T</m:mi></m:msub><m:mo>&gt;</m:mo><m:mn>2</m:mn></m:mrow><m:annotation encoding="application/x-tex">P_{T}&gt;2</m:annotation></m:semantics></m:math></formula> GeV.</p></div></div><div type="section" n="4" xml:id="S4"><head>Conclusion</head><p xml:id="S4.p1">As we have seen, the mechanism of inclusive production of heavy quark-antiquark
+bound states (quarkonia) is still far from being understood. Leading-order
+calculations seem to indicate a large contribution from intermediate color-octet
+states in agreement with the effective field theory of NRQCD, but this leads to
+contradictions with the observed quarkonium polarization. Next-to-leading order
+corrections are known to be very important, but are so far only available for a
+restricted number of partonic processes.</p><p xml:id="S4.p2">Proton-proton and heavy-ion collisions at the LHC will soon allow for studies
+of very high-energy photon collisions. We have demonstrated that the production of
+quarkonia in these collisions will have observable rates at least in pp, but
+possibly also in pPb and PbPb scattering. The associated production of <formula notation="mathml" rend="inline" xml:id="S4.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="J/\psi" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>/</m:mo><m:mi>ψ</m:mi></m:mrow><m:annotation encoding="application/x-tex">J/\psi</m:annotation></m:semantics></m:math></formula>
+mesons with photons, gluons and <formula notation="mathml" rend="inline" xml:id="S4.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="c\bar{c}" display="inline"><m:semantics><m:mrow><m:mi>c</m:mi><m:mo>⁢</m:mo><m:mover accent="true"><m:mi>c</m:mi><m:mo>¯</m:mo></m:mover></m:mrow><m:annotation encoding="application/x-tex">c\bar{c}</m:annotation></m:semantics></m:math></formula> pairs will lead to experimentally
+distinguishable final states,
+which are sensitive to different intermediate color states. Together with their
+discriminating transverse-momentum spectra, this will hopefully provide crucial
+new experimental information on this longstanding issue.</p></div><div type="section" xml:id="Sx1"><head>Acknowledgments</head><p xml:id="Sx1.p1">We thank P. Artoisenet and F. Maltoni for sharing their results for
+pp-collisions at 14 TeV with us and D. d’Enterria and T. Pierzchala for useful
+discussions.</p></div><head>Perspectives for inclusive quarkonium production in photon-photon collisions at the LHC</head></body>
+    <back>
+      <div type="references">
+        <listBibl>
+          <head>References</head>
+          <bibl xml:id="bib.bib1">
+J. P. Lansberg,
+Int. J. Mod. Phys.  A <hi rend="bold">21</hi> (2006) 3857.
+</bibl>
+          <bibl xml:id="bib.bib2">
+N. Brambilla <hi rend="italic">et al.</hi> [Quarkonium Working Group],
+CERN Report No. 2005-005,
+arXiv:hep-ph/0412158.
+</bibl>
+          <bibl xml:id="bib.bib3">
+M. Krämer,
+Prog. Part. Nucl. Phys.  <hi rend="bold">47</hi> (2001) 141.
+</bibl>
+          <bibl xml:id="bib.bib4">
+G. T. Bodwin, E. Braaten and G. P. Lepage,
+Phys. Rev.  D <hi rend="bold">51</hi> (1995) 1125
+[Erratum-ibid.  D <hi rend="bold">55</hi> (1997) 5853].
+</bibl>
+          <bibl xml:id="bib.bib5">
+G. C. Nayak, J. W. Qiu and G. Sterman,
+Phys. Rev.  D <hi rend="bold">74</hi> (2006) 074007;
+ibid. <hi rend="bold">72</hi> (2005) 114012;
+Phys. Lett.  B <hi rend="bold">613</hi> (2005) 45.
+</bibl>
+          <bibl xml:id="bib.bib6">
+D. E. Acosta <hi rend="italic">et al.</hi> [CDF Collaboration],
+Phys. Rev.  D <hi rend="bold">71</hi> (2005) 032001.
+</bibl>
+          <bibl xml:id="bib.bib7">
+V. M. Abazov <hi rend="italic">et al.</hi> [D0 Collaboration],
+Phys. Rev. Lett.  <hi rend="bold">94</hi> (2005) 232001.
+</bibl>
+          <bibl xml:id="bib.bib8">
+P. Artoisenet, J. P. Lansberg and F. Maltoni,
+Phys. Lett.  B <hi rend="bold">653</hi> (2007) 60.
+</bibl>
+          <bibl xml:id="bib.bib9">
+P. Artoisenet,
+arXiv:0804.2975 [hep-ph].
+</bibl>
+          <bibl xml:id="bib.bib10">
+H. Haberzettl and J. P. Lansberg,
+Phys. Rev. Lett.  <hi rend="bold">100</hi> (2008) 032006.
+</bibl>
+          <bibl xml:id="bib.bib11">
+J. P. Lansberg, J. R. Cudell and Yu. L. Kalinovsky,
+Phys. Lett.  B <hi rend="bold">633</hi> (2006) 301.
+</bibl>
+          <bibl xml:id="bib.bib12">
+P. Hoyer and S. Peigne,
+Phys. Rev.  D <hi rend="bold">59</hi> (1999) 034011.
+</bibl>
+          <bibl xml:id="bib.bib13">
+N. Marchal, S. Peigne and P. Hoyer,
+Phys. Rev.  D <hi rend="bold">62</hi> (2000) 114001.
+</bibl>
+          <bibl xml:id="bib.bib14">
+M. Klasen, B. A. Kniehl, L. N. Mihaila and M. Steinhauser,
+Phys. Rev.  D <hi rend="bold">71</hi> (2005) 014016.
+</bibl>
+          <bibl xml:id="bib.bib15">
+M. Klasen, B. A. Kniehl, L. N. Mihaila and M. Steinhauser,
+Nucl. Phys.  B <hi rend="bold">713</hi> (2005) 487.
+</bibl>
+          <bibl xml:id="bib.bib16">
+J. Campbell, F. Maltoni and F. Tramontano,
+Phys. Rev. Lett.  <hi rend="bold">98</hi> (2007) 252002.
+</bibl>
+          <bibl xml:id="bib.bib17">
+M. Krämer,
+Nucl. Phys.  B <hi rend="bold">459</hi> (1996) 3.
+</bibl>
+          <bibl xml:id="bib.bib18">
+B. Gong, X. Q. Li and J. X. Wang,
+arXiv:0805.4751 [hep-ph].
+</bibl>
+          <bibl xml:id="bib.bib19">
+A. Abulencia <hi rend="italic">et al.</hi> [CDF Collaboration],
+Phys. Rev. Lett.  <hi rend="bold">99</hi> (2007) 132001.
+</bibl>
+          <bibl xml:id="bib.bib20">
+D. E. Acosta <hi rend="italic">et al.</hi> [CDF Collaboration],
+Phys. Rev. Lett.  <hi rend="bold">88</hi> (2002) 161802.
+</bibl>
+          <bibl xml:id="bib.bib21">
+B. Gong and J. X. Wang,
+arXiv:0802.3727 [hep-ph].
+</bibl>
+          <bibl xml:id="bib.bib22">
+P. Artoisenet, J. Campbell, J. P. Lansberg, F. Maltoni and F. Tramontano,
+arXiv:0806.3282 [hep-ph].
+</bibl>
+          <bibl xml:id="bib.bib23">
+K. Hencken <hi rend="italic">et al.</hi>,
+Phys. Rept.  <hi rend="bold">458</hi> (2008) 1.
+</bibl>
+          <bibl xml:id="bib.bib24">
+J. Abdallah <hi rend="italic">et al.</hi> [DELPHI Collaboration],
+Phys. Lett.  B <hi rend="bold">565</hi> (2003) 76.
+</bibl>
+          <bibl xml:id="bib.bib25">
+M. Klasen, B. A. Kniehl, L. N. Mihaila and M. Steinhauser,
+Phys. Rev. Lett.  <hi rend="bold">89</hi> (2002) 032001.
+</bibl>
+          <bibl xml:id="bib.bib26">
+C. F. Qiao and J. X. Wang,
+Phys. Rev.  D <hi rend="bold">69</hi> (2004) 014015.
+</bibl>
+          <bibl xml:id="bib.bib27">
+P. Artoisenet, F. Maltoni and T. Stelzer,
+JHEP <hi rend="bold">0802</hi> (2008) 102
+[arXiv:0712.2770 [hep-ph]].
+</bibl>
+          <bibl xml:id="bib.bib28">
+V. M. Budnev, I. F. Ginzburg, G. V. Meledin and V. G. Serbo,
+Phys. Rept.  <hi rend="bold">15</hi> (1974) 181.
+</bibl>
+        </listBibl>
+      </div>
+    </back>
+  </text>
+</TEI>

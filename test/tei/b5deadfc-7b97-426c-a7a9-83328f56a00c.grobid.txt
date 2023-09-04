@@ -6,7 +6,7 @@ email: aburnett@hollows.org
  2  School of Optometry and Vision Science, University of New South Wales, Sydney, Australia.
  1  The Fred Hollows Foundation, Melbourne, Australia.
  2  School of Optometry and Vision Science, University of New South Wales, Sydney, Australia.
- 						
+  
 PhD Ling Lee 
 email: linglee@hollows.org
  1  The Fred Hollows Foundation, Melbourne, Australia.
@@ -21,77 +21,77 @@ email: linglee@hollows.org
  2  School of Optometry and Vision Science, University of New South Wales, Sydney, Australia.
  3  Department of Paediatrics, University of Melbourne, Melbourne, Australia
  4  Murdoch Children's Research Institute, Melbourne, Australia
- 						
+  
 PhD Myra B Mcguinness 
 email: myra.mcguinness@unimelb.edu.au
  1  The Fred Hollows Foundation, Melbourne, Australia.
  1  The Fred Hollows Foundation, Melbourne, Australia.
  1  The Fred Hollows Foundation, Melbourne, Australia.
- 						
+  
 Yadira Perez 
 email: yperez@hollows.org
- 						
+  
 Hazel Phd 
  1  The Fred Hollows Foundation, Melbourne, Australia.
  1  The Fred Hollows Foundation, Melbourne, Australia.
  1  The Fred Hollows Foundation, Melbourne, Australia.
- 						
+  
 PhD Suit May Ho 
- 						
+  
 Perez Hazel 
- 						
+  
 Anthea; Fred Hollows Foundation;
- 						
+  
 University of New South Wales Lee, Ling;
- 						
+  
 Fred Hollows Foundation; University of New South Wales Varga, Beatrice;
- 						
+  
 Fred Hollows Foundation Perez Hazel, Yadira ;
- 						
+  
 Fred Hollows Foundation Ho, Suit May;
- 						
+  
 Fred Hollows Foundation McGuinness, Myra;
- 						
+  
 University of Melbourne Institute, Centre for Epidemiology and Biostatistics ; Centre for Eye Research Australia ,
- 						
+  
  5  Centre for Eye Research Australia, Royal Victorian Eye and Ear Hospital, Melbourne, Australia
- 						
+  
  6  Melbourne School of Population and Global Health, University of Melbourne, Melbourne, Australia
- 						
+  
 The Fred Hollows Foundation 52 Barry Street Carlton. VIC. 3053
- 						
+  
 Anthea; Fred Hollows Foundation;
- 						
+  
 University of New South Wales Lee, Ling;
- 						
+  
 Fred Hollows Foundation; University of New South Wales McGuinness, Myra;
- 						
+  
 University of Melbourne Institute, Centre for Epidemiology and Biostatistics ; Centre for Eye Research Australia , Varga, Beatrice;
- 						
+  
 Fred Hollows Foundation
- 						
+  
  5  Centre for Eye Research Australia, Royal Victorian Eye and Ear Hospital, Melbourne, Australia
- 						
+  
  6  Melbourne School of Population and Global Health, University of Melbourne, Melbourne, Australia
- 						
+  
 The Fred Hollows Foundation 52 Barry Street Carlton. VIC. 3053
- 						
+  
 Anthea; Fred Hollows Foundation;
- 						
+  
 University of New South Wales Lee, Ling;
- 						
+  
 Fred Hollows Foundation; University of New South Wales McGuinness, Myra;
- 						
+  
 University of Melbourne Institute, Centre for Epidemiology and Biostatistics ; Centre for Eye Research Australia , Varga, Beatrice;
- 						
+  
 Fred Hollows Foundation
- 						
+  
  5  Centre for Eye Research Australia, Royal Victorian Eye and Ear Hospital, Melbourne, Australia
- 						
+  
  6  Melbourne School of Population and Global Health, University of Melbourne, Melbourne, Australia
- 						
+  
 The Fred Hollows Foundation 52 Barry Street Carlton. VIC. 3053
- 						
+  
 Quality of Refractive Error Care (Q.REC) in Cambodia, Malaysia and Pakistan: A cross-sectional unannounced standardised patient study protocol
 
 Keywords: Quality, optometry, public health Quality, optometry, public health Quality, optometry, public health
@@ -497,54 +497,137 @@ Table 1 :
  1 Parameters for sample size estimates 
 
 
+	Total number required
 Table 2 :
 
  2 Criteria for Optimally Prescribed Spectacles 
 
 
+	Spectacle component	Tolerance limits
+	Spherical power (most plus power)	±0.50D
+	Cylindrical power	±0.50D
+	Cylindrical axis (if baseline cylinder power ≤ -0.50DC)	± 7 degrees
+	Cylindrical axis (if baseline > -0.50DC -≤ -1.50DC)	± 5 degrees
+	Cylindrical axis (if baseline > -1.50DC)	± 2 degrees
+	Horizontal prism	<1 prism dioptre (in/out
+		direction)
+	Vertical prism	<0.50 prism diopter (up/down
+		direction)
 Quality of Refractive Error Care (Q.REC) in Cambodia, Malaysia and Pakistan: protocol for a cross-sectional unannounced standardised patient study
 
   
+	Abstract	
+	Introduction: There are 161 million people living with vision impairment, due to uncorrected
+	refractive errors. A further 510 million people are living with near vision impairment. There is a
+	need for clearly defined indicators that capture the quality of refractive error service outputs
+	Authors: Anthea M Burnett PhD (aburnett@hollows.org) 1,2 , Ling Lee PhD and outcomes and provide insights to shape, change and stimulate action. This study aims to
+	(linglee@hollows.org) 1,2,3,4 , Myra B. McGuinness PhD MBiostat evaluate the quality of refractive error care in Cambodia, Malaysia and Pakistan, by using
+	(myra.mcguinness@unimelb.edu.au ) 5,6 , Beatrice Varga MPH (bvarga@hollows.org ) 1 , Yadira Perez Hazel PhD (yperez@hollows.org) 1 , Suit May Ho PhD (sho@hollows.org ) 1 Unannounced Standardised Patients (USPs) to identify the proportion of prescribed and
+	F F F F dispensed spectacles appropriate forpeople's refractive error needs and pinpoint/detail F
+	o r o r o r o r o r opportunities for quality improvement. o r	
+	p e e r p e e r p e e r p e e r p e e r Method and Analysis: Across-sectional Q.REC study will be conducted in randomly selected p optical services in Cambodia (180 services, 900 USP visits), the Klang Valley in Malaysia (66 e services, 198 USP visits) and in Jhang, Sahiwal and Khanewal districts of Punjab region/state in Pakistan (64 services, 256 USP visits). USPs will receive baseline refractions by three skilled e r
+	r e v i e w r e v i e w r e v i e w r e v i e w r e v i e w study optometrists/refractionists trained in the Q.REC protocol. USPs will then visit individual r e optical services, undergo a refraction, purchase spectacles or lenses (if recommended) and v record observations about which elements of a refraction and dispensing were conducted. The i e study optometrist/refractionist will assess each pair of dispensed spectacles by examining the USP's aided visual acuity, visual comfort at distance and/or near, and compare the lens w
+	prescription to the averaged baseline refraction.	o o o o o o
+		n n n n n n
+		l y l y l y l y l y l y
 Article Summary Strengths and limitations of this study
 
   
+	 This multi-site study evaluates the 'real-world' quality of refractive error care and
+	identifies specific opportunities for quality improvement.
 Table 1 :
 
  1 Parameters for sample size estimates 
 
 
+	Total number required
 Table 2 :
 
  2 Criteria for Optimally Prescribed Spectacles 
 
 
+	Spectacle component	Tolerance limits*
+	Spherical power (most plus power)	±0.50D
+	Cylindrical power	±0.50D
+	Cylindrical axis (if baseline cylinder power ≤ -0.50DC)	± 7 degrees
+	Cylindrical axis (if baseline > -0.50DC -≤ -1.50DC)	± 5 degrees
+	Cylindrical axis (if baseline > -1.50DC)	± 2 degrees
+	Horizontal prism	<1 prism dioptre (in/out
+		direction)
+	Vertical prism	<0.50 prism diopter (up/down
+		direction)
 * Development and testing of the tolerance limits is described inLee et al, 2021. 
 
 
   This study will produce a set of validated tools for assessing the quality of spectacles obtained from optical services, resulting in solution-focused contextually relevant research that will encourage high quality and universal eye health for all. Dudeja S, Duggal M, et al. Compliance to spectacle use in children with refractive errors-a systematic review and meta-analysis. BMC Ophthalmology 2020;20:71. doi:10.1186/s12886-020-01345-9 
 
 
+	o r F o r F o r Dhirar N, F Optometrist or 15 Checklist o Refractionist name: USP ID: o F	Yes, recorded or observed	Additional training needs
+	p e e r r e v i e w o n l y p e e r r e v i e w o n l y r r p e e r r p e e r Right lens Left lens p e e r e v i e w o n r e v i e w o r e v i Monocular distance VA* USP Gender: USP Age: Sph Cyl Axis Binocular distance VA* Near addition e w Monocular near VA* Binocular near VA* o l y n l y Pupillary distance in mm (dist/near) n * Visual acuity (VA) should be in 6/6 or 20/20 format including incomplete lines, e.g. 6/7.5 +2 l y
+	With the amount of refractive error, would you prescribe spectacles?		
+	☐ Yes		
+	☐ No		
+	What types of spectacles would be suitable for this USP? (tick all that apply)	
+	☐ Distance		
+	☐ Near		
+	☐ Bifocal		
+	☐ Multifocal / Progressive		
 Q.REC Study: Record FormsForm A:Baseline USP Data Record FormThis form is to be filled out by the research optometrist / refractionist.Form B: Post-training AssessmentThis form is to be filled out by the research optometrist / refractionist.1.Conduct a refraction with the USP including a spectacle recommendation Or Attend an optical service with a USP to observe.2. Observe the USP completing the 'Optical service visit checklist' immediately after the visit. 
 Table 1 :
 
  1 Parameters for sample size estimates 
 
 
+	Total number required
 Table 2 :
 
  2 Criteria for Optimally Prescribed Spectacles 
 
 
+	Spectacle component	Tolerance limits*
+	Spherical power (most plus power)	±0.50D
+	Cylindrical power	±0.50D
+	Cylindrical axis (if baseline cylinder power ≤ -0.50DC)	± 7 degrees
+	Cylindrical axis (if baseline > -0.50DC -≤ -1.50DC)	± 5 degrees
+	Cylindrical axis (if baseline > -1.50DC)	± 2 degrees
+	Horizontal prism	<1 prism dioptre (in/out
+		direction)
+	Vertical prism	<0.50 prism diopter (up/down
+		direction)
+	* Development and testing of the tolerance limits are described in Lee et al, 2021.
 
 
   provides clearly defined indicators that capture refractive error service outputs and outcomes, along with 'insights to shape change and stimulate action'.3In addition, a Q.REC study includes broader dimensions of refractive error quality. Using visual acuity alone as the indicator of refractive error quality, does not take into account components of spectacle quality that can exacerbate binocular vision disorders or contribute to visual discomfort. Nor does visual acuity alone take into account timeliness, visual comfort, effectiveness, safety (e.g. spectacle prescriptions that result in unnecessarily reduced vision) or any assessment of the extent to which services are people-centred. These additional aspects of quality care are a core component of advancing universal health coverage through eye care. 
 
 
+	F
+	o r
+	p
+	e
+	e r
+	r e
+	v
+	i e
+	w
+	o
+	n
+	l y
+	A Q.REC study
 REC Study: Record Forms Form A:
 
   This study will produce a set of validated tools for assessing the quality of spectacles obtained from optical services, resulting in solution-focused contextually relevant research that will encourage high quality and universal eye health for all.Baseline USP Data Record FormThis form is to be filled out by the research optometrist / refractionist. This form is to be filled out by the USP immediately after each optical service visit. 
 
 
+		BMJ Open	Page 18 of 24
+	15	Dhirar N, Dudeja S, Duggal M, et al. Compliance to spectacle use in children with
+		refractive errors-a systematic review and meta-analysis. BMC Ophthalmology
+		2020;20:71. doi:10.1186/s12886-020-01345-9
+	USP ID: _______________
+	Optical Service ID: _______________
+	F o r p e e r r e v i e w o n l y F o r p e e r r e v i e w o n l y F o r p e e r r F o r p e e r Yes, Refractionist name: Checklist Optometrist or USP ID: USP Gender: USP Age: Right lens Left lens F o r p e e r recorded or observed Was the USP able to correctly identify and record if focimetry was or was not performed? Was the USP able to correctly identify and record if distance visual acuity was or was not measured? Was the USP able to correctly identify and record if pinhole visual acuity was or was not measured? Was the USP able to correctly identify and record if near visual F o r p e e r Q No. Question Response (Code) Go to Additional training needs 1 Do you feel the optical service has identified you as an unannounced standardised patient (USP)? o Yes (1) o No (0) o Unsure (88) If yes: Q2 If no or F o unsure: r Q4 2 When do you think you were identified? o Before the eye test (1) o During the eye test (2) o At the end of the eye test (3) Q3 p e e r e v i e w o n l y r e v i e w o n l y Sph Cyl Axis Monocular distance VA* Binocular distance VA* Near addition Monocular near VA* Binocular near VA* Pupillary distance in mm (dist/near) * Visual acuity (VA) should be in 6/6 or 20/20 format including incomplete lines, e.g. 6/7.5 +2 With the amount of refractive error, would you prescribe spectacles? ☐ Yes ☐ No What types of spectacles would be suitable for this USP? (tick all that apply) ☐ Distance r e v i e w o n l y acuity was or was not measured? Was the USP able to correctly identify and record if retinoscopy was or was not performed? Was the USP able to correctly identify and record if auto-refraction was or was not performed? Was the USP able to correctly identify and record what type of subjective refraction was or was not performed? Was the USP able to correctly identify and record if the spherical component of subjective refraction was or was not performed? Was the USP able to correctly identify and record if the cylindrical component of subjective refraction was or was not performed? check distance visual o No (0) Did the USP request a written prescription? 7 Did the clinician o Yes, (1) Q8 distance was or was not measured? refraction? Was the USP able to correctly identify and record if the pupillary acuity before o Unsure (88) near refraction was or was not performed? check distance visual o No (0) Was the USP able to correctly identify and record if the subjective r e v i e w o n l y o When I went to pick up the glasses (4) 3 Why do you think you were or might [Open comment] Q4 r e v i have been identified as a USP? 4 Did you bring your glasses with you? o Yes, I wore them (1) o Yes, I had them with me (2) o No (0) If yes: Q5 e w If no: Q6 5 Did any of the staff perform focimetry on your glasses? o Yes (1) o Q6 n o No (0) o Unsure (88) 6 Did the clinician o Yes (1) Q7 l y
+	☐ Near ☐ Bifocal Did the USP assess the visual acuity chart distance? acuity with a pinhole? o Unsure (88)
+	☐ Multifocal / Progressive
+	Did the USP stick to the script?
 Q.Form B:Post-training AssessmentThis form is to be filled out by the research optometrist / refractionist.1.Conduct a refraction with the USP including a spectacle recommendation Or Attend an optical service with a USP to observe.2.Observe the USP completing the 'Optical service visit checklist' immediately after the visit.Form C: USP Optical service visit checklistFor peer review only -http://bmjopen.bmj.com/site/about/guidelines.xhtml 
 For peer review only -http://bmjopen.bmj.com/site/about/guidelines.xhtml BMJ Open 
 

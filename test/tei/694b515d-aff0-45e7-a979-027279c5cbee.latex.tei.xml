@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title level="a" type="main">TIB-VA at SemEval-2022 Task 5: A Multimodal Architecture for the Detection and Classification of Misogynous Memes</title>
+        <author>
+          <persName>
+            <surname>Hakimov</surname>
+            <forename>Sherzod</forename>
+          </persName>
+        </author>
+        <author>
+          <persName>
+            <surname>Ewerth</surname>
+            <forename>Ralph</forename>
+          </persName>
+        </author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher/>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <author>
+              <persName>
+                <surname>Hakimov</surname>
+                <forename>Sherzod</forename>
+              </persName>
+            </author>
+            <author>
+              <persName>
+                <surname>Ewerth</surname>
+                <forename>Ralph</forename>
+              </persName>
+            </author>
+            <title level="a" type="main">TIB-VA at SemEval-2022 Task 5: A Multimodal Architecture for the Detection and Classification of Misogynous Memes</title>
+          </analytic>
+          <monogr>
+            <imprint/>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <abstract>
+        <p>The detection of offensive, hateful content on social media is a challenging problem that affects many online users on a daily basis. Hateful content is often used to target a group of people based on ethnicity, gender, religion and other factors. The hate or contempt towards women has been increasing on social platforms. Misogynous content detection is especially challenging when textual and visual modalities are combined to form a single context, e.g., an overlay text embedded on top of an image, also known as <hi rend="italic">meme</hi>. In this paper, we present a multimodal architecture that combines textual and visual features
+in order to detect misogynous meme content. The proposed architecture is evaluated in the <hi rend="italic">SemEval-2022 Task 5: MAMI - Multimedia Automatic Misogyny Identification</hi> challenge under the team name <hi rend="italic">TIB-VA</hi>. Our
+solution obtained the best result in the <hi rend="italic">Task-B</hi> where the challenge is to classify whether a given document is misogynous and further identify the main sub-classes of <hi rend="italic">shaming</hi>, <hi rend="italic">stereotype</hi>, <hi rend="italic">objectification</hi>, and <hi rend="italic">violence</hi>.</p>
+      </abstract>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="section" n="1" xml:id="S1">
+        <head>Introduction</head>
+        <p xml:id="S1.p1">Detection of hate speech has become a fundamental problem for many social media platforms such as Twitter, Facebook, and Instagram. There have been many efforts by the research community and companies to identify the applicability of advanced solutions. In general, hate speech is defined as <hi rend="italic">a hateful language targeted at a group or individuals based on specific characteristics such as religion, ethnicity, origin, sexual orientation, gender, physical appearance, disability or disease</hi>. The hatred or contempt expressed towards women has been drastically increasing, as reported by Plan International (<ref target="#bib.bib5">2020</ref>) and Vogels (<ref target="#bib.bib4">2021</ref>). Detection of such misogynous content requires large-scale automatic solutions Gasparini et al. (<ref target="#bib.bib2">2018</ref>); Suryawanshi et al. (<ref target="#bib.bib10">2020</ref>); Menini et al. (<ref target="#bib.bib11">2020</ref>) and comprehensive annotation processes such as those defined by Zeinert et al. (<ref target="#bib.bib3">2021</ref>).</p>
+        <p xml:id="S1.p2">The detection of hateful content has been mainly studied from the textual perspective based on the Computational Linguistics and Natural Language Processing (NLP) fields. However, hateful content on social media can be found in other forms, such as videos, a combination of text and images, or emoticons. Misogynous content detection is especially challenging when textual and visual modalities are combined in a single context, e.g., an overlay text embedded on top of an image, also known as <hi rend="italic">meme</hi>. Recent efforts in multimodal representation learning Lu et al. (<ref target="#bib.bib14">2019</ref>); Radford et al. (<ref target="#bib.bib13">2021</ref>) pushed the boundaries of solving such problems by combining visual and textual representations of the given content. Several datasets have been proposed using multimodal data Gomez et al. (<ref target="#bib.bib7">2020</ref>); Kiela et al. (<ref target="#bib.bib12">2020b</ref>); Sharma et al. (<ref target="#bib.bib8">2020</ref>); Pramanick et al. (<ref target="#bib.bib9">2021</ref>); Suryawanshi et al. (<ref target="#bib.bib10">2020</ref>); Menini et al. (<ref target="#bib.bib11">2020</ref>) for various tasks related to hate speech. Each dataset includes an image and corresponding text, which is either an overlay text embedded on an image or a separate accompanying text such as tweet text. Differently from existing datasets based on memes (Kiela et al., <ref target="#bib.bib12">2020b</ref>; Sharma et al., <ref target="#bib.bib8">2020</ref>; Pramanick et al., <ref target="#bib.bib9">2021</ref>; Suryawanshi et al., <ref target="#bib.bib10">2020</ref>) the addressed task aims to identify misogyny in memes specifically. Among the previously mentioned work, only the dataset by Menini et al. (<ref target="#bib.bib11">2020</ref>) intended for the detection of misogyny, in which the text is in the Italian language. In terms of the size of the mentioned datasets, the dataset by Gomez et al. (<ref target="#bib.bib7">2020</ref>) contains 150K image-text pairs, while other datasets have moderate sizes that range between 2K-10K image-text pairs. Moreover, existing model architectures that are evaluated on such benchmark datasets use a combination of various textual and visual features extracted from pre-trained models Kiela et al. (<ref target="#bib.bib6">2020a</ref>).</p>
+        <figure xml:id="S1.F1">
+          <head>Four data samples from <hi rend="italic">MAMI - Multimedia Automatic Misogyny Identification</hi> with their corresponding class labels. Misogynous samples have additional sub-classes from <hi rend="italic">stereotype</hi>, <hi rend="italic">shaming</hi>, <hi rend="italic">objectification</hi>, and <hi rend="italic">violence</hi>.</head>
+          <graphic url="figures/sample1.png"/>
+          <graphic url="figures/sample2.png"/>
+        </figure>
+        <p xml:id="S1.p3">The <hi rend="italic">SemEval-2022 Task 5: MAMI - Multimedia Automatic Misogyny Identification</hi> (Fersini et al., <ref target="#bib.bib1">2022</ref>)<note place="bottom"><p xml:id="footnote1"><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="">https://competitions.codalab.org/competitions/34175</ext-link></p></note> is a new challenge dataset that focuses on identifying misogynous memes. The memes in this dataset are composed of an image with an overlay text. Some samples from the dataset with their corresponding class labels are provided in Figure <ref target="#S1.F1">1</ref>. The dataset includes two sub-tasks as described below.</p>
+        <p>
+          <list rend="bulleted" xml:id="S1.I1">
+            <label>•</label>
+            <item xml:id="S1.I1.i1">
+              <p xml:id="S1.I1.i1.p1">Task-A: a basic task about misogynous meme identification, where a meme should be categorized either as misogynous or not misogynous</p>
+            </item>
+            <label>•</label>
+            <item xml:id="S1.I1.i2">
+              <p xml:id="S1.I1.i2.p1">Task-B: an advanced task, where the type of misogyny should be recognized among potential overlapping categories such as stereotype, shaming, objectification and violence.</p>
+            </item>
+          </list>
+        </p>
+        <p xml:id="S1.p5">In this paper, we present our participating model architecture under the team name <hi rend="italic">TIB-VA</hi>. The model architecture is based on a neural model that uses pre-trained multimodal features to encode visual and textual content and combines them with an LSTM (Long-short Term Memory) layer. Our proposed solution obtained the best result (together with two other teams) on the <hi rend="italic">Task-B</hi>.</p>
+        <p xml:id="S1.p6">The remainder of the paper is structured as follows. In Section <ref target="#S2">2</ref>, we describe the proposed model architecture. In Section <ref target="#S3">3</ref>, the experimental setup, dataset details, as well as evaluations of the model architecture are described in detail. Finally, Section <ref target="#S4">4</ref> concludes the paper and outlines areas of future work.</p>
+      </div>
+      <div type="section" n="2" xml:id="S2">
+        <head>Multimodal Architecture</head>
+        <figure xml:id="S2.F2">
+          <head>The model architecture that combines textual and visual features to output probabilities for Task-A (misogynous) and Task-B (stereotype, shaming, objectification, violence). FC: Fully connected layer, <formula notation="mathml" rend="inline" xml:id="S2.F2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\sigma</m:annotation></m:semantics></m:math></formula>: sigmoid function.</head>
+          <graphic url="figures/model.pdf"/>
+        </figure>
+        <p xml:id="S2.p1">Our model architecture is a neural model that uses a pre-trained CLIP Radford et al. (<ref target="#bib.bib13">2021</ref>) model to extract textual and visual feature representations. The main reason behind the proposed architecture is the usage of the CLIP model that is pre-trained on over 400 million image-text pairs. We used recently available <hi rend="italic">ViT-L/14</hi> variant of CLIP. The tokens in the overlay text and the image are fed into <hi rend="italic">CLIP Text Encoder</hi> and <hi rend="italic">CLIP Image Encoder</hi> respectively. The text encoder outputs a sequence of <formula notation="mathml" rend="inline" xml:id="S2.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="768" display="inline"><m:semantics><m:mn>768</m:mn><m:annotation encoding="application/x-tex">768</m:annotation></m:semantics></m:math></formula>-dimensional vectors for each input token. These token vectors are then fed into an LSTM layer with a size of <formula notation="mathml" rend="inline" xml:id="S2.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="256" display="inline"><m:semantics><m:mn>256</m:mn><m:annotation encoding="application/x-tex">256</m:annotation></m:semantics></m:math></formula>. This layer is another essential part of the proposed architecture. It learns the contextual relatedness among tokens in the text by combining all token representations extracted from the CLIP text encoder branch. The output from the image encoder is fed into a fully-connected layer with a size of <formula notation="mathml" rend="inline" xml:id="S2.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="256" display="inline"><m:semantics><m:mn>256</m:mn><m:annotation encoding="application/x-tex">256</m:annotation></m:semantics></m:math></formula>. The output from an LSTM layer for text and output from the fully-connected layer for the image are fed into separate dropout layers (dropout rate of <formula notation="mathml" rend="inline" xml:id="S2.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="0.2" display="inline"><m:semantics><m:mn>0.2</m:mn><m:annotation encoding="application/x-tex">0.2</m:annotation></m:semantics></m:math></formula>), the outputs are concatenated, and then fed into another fully connected layer with a size of <formula notation="mathml" rend="inline" xml:id="S2.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="256" display="inline"><m:semantics><m:mn>256</m:mn><m:annotation encoding="application/x-tex">256</m:annotation></m:semantics></m:math></formula>. The final vector representation is then fed into separate sigmoid functions for each task. For Task-A, the sigmoid outputs a single value that indicates the probability of misogyny. For Task-B, each sub-class of misogyny (stereotype, shaming, violence, objectification) has a separate sigmoid function that outputs a probability value for the corresponding class. The model architecture is shown in Figure <ref target="#S2.F2">2</ref>. The source code of the described model is shared publicly with the community<note place="bottom"><p xml:id="footnote2"><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="">https://github.com/TIBHannover/multimodal-misogyny-detection-mami-2022</ext-link></p></note>.</p>
+      </div>
+      <div type="section" n="3" xml:id="S3">
+        <head>Experimental Setup and Results</head>
+        <div type="subsection" n="3.1" xml:id="S3.SS1">
+          <head>Dataset</head>
+          <p xml:id="S3.SS1.p1">The <hi rend="italic">SemEval-2022 Task 5: MAMI - Multimedia Automatic Misogyny Identification</hi> (Fersini et al., <ref target="#bib.bib1">2022</ref>) aims at identifying misogynous memes by taking into account both textual and visual content. Samples from the dataset are given in Figure <ref target="#S1.F1">1</ref>. The dataset includes the overlay text extracted from an image. The challenge is composed of two sub-tasks. Task-A is about predicting whether a given meme is misogynous or not. Task-B requires models to identify sub-classes of misogyny (stereotype, shaming, violence, objectification) in cases where a given meme is misogynous. The samples in Task-B can have multiple labels where a meme can have a single or all of the above sub-classes of misogyny. The train and test splits have <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="10\,000" display="inline"><m:semantics><m:mn>10 000</m:mn><m:annotation encoding="application/x-tex">10\,000</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S3.SS1.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="1000" display="inline"><m:semantics><m:mn>1000</m:mn><m:annotation encoding="application/x-tex">1000</m:annotation></m:semantics></m:math></formula> samples, respectively. The distribution of samples for the corresponding two sub-tasks are given in Table <ref target="#S3.T1">1</ref>.</p>
+          <table xml:id="S3.T1">
+            <head>Distribution of samples in Task-A and Task-B for train and test splits in the <hi rend="italic">MAMI - Multimedia Automatic Misogyny Identification</hi> dataset.</head>
+            <row>
+              <cell>
+                <hi rend="bold">Splits</hi>
+              </cell>
+              <cell>
+                <hi rend="bold">Task-A</hi>
+              </cell>
+              <cell>
+                <hi rend="bold">Task-B</hi>
+              </cell>
+              <cell>
+                <hi rend="bold">Total</hi>
+              </cell>
+            </row>
+            <row>
+              <cell>Misogynous</cell>
+              <cell>NOT</cell>
+              <cell>Shaming</cell>
+              <cell>Objectification</cell>
+              <cell>Violence</cell>
+              <cell>Stereotype</cell>
+              <cell/>
+            </row>
+            <row>
+              <cell>
+                <hi rend="bold">Train</hi>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m1">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="5000" display="inline">
+                    <m:semantics>
+                      <m:mn>5000</m:mn>
+                      <m:annotation encoding="application/x-tex">5000</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m2">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="5000" display="inline">
+                    <m:semantics>
+                      <m:mn>5000</m:mn>
+                      <m:annotation encoding="application/x-tex">5000</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m3">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="1274" display="inline">
+                    <m:semantics>
+                      <m:mn>1274</m:mn>
+                      <m:annotation encoding="application/x-tex">1274</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m4">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2202" display="inline">
+                    <m:semantics>
+                      <m:mn>2202</m:mn>
+                      <m:annotation encoding="application/x-tex">2202</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m5">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="953" display="inline">
+                    <m:semantics>
+                      <m:mn>953</m:mn>
+                      <m:annotation encoding="application/x-tex">953</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m6">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="2810" display="inline">
+                    <m:semantics>
+                      <m:mn>2810</m:mn>
+                      <m:annotation encoding="application/x-tex">2810</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m7">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="10\,000" display="inline">
+                    <m:semantics>
+                      <m:mn>10 000</m:mn>
+                      <m:annotation encoding="application/x-tex">10\,000</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+            </row>
+            <row>
+              <cell>
+                <hi rend="bold">Test</hi>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m8">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="500" display="inline">
+                    <m:semantics>
+                      <m:mn>500</m:mn>
+                      <m:annotation encoding="application/x-tex">500</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m9">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="500" display="inline">
+                    <m:semantics>
+                      <m:mn>500</m:mn>
+                      <m:annotation encoding="application/x-tex">500</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m10">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="146" display="inline">
+                    <m:semantics>
+                      <m:mn>146</m:mn>
+                      <m:annotation encoding="application/x-tex">146</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m11">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="348" display="inline">
+                    <m:semantics>
+                      <m:mn>348</m:mn>
+                      <m:annotation encoding="application/x-tex">348</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m12">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="153" display="inline">
+                    <m:semantics>
+                      <m:mn>153</m:mn>
+                      <m:annotation encoding="application/x-tex">153</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m13">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="350" display="inline">
+                    <m:semantics>
+                      <m:mn>350</m:mn>
+                      <m:annotation encoding="application/x-tex">350</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+              <cell>
+                <formula notation="mathml" rend="inline" xml:id="S3.T1.m14">
+                  <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="1000" display="inline">
+                    <m:semantics>
+                      <m:mn>1000</m:mn>
+                      <m:annotation encoding="application/x-tex">1000</m:annotation>
+                    </m:semantics>
+                  </m:math>
+                </formula>
+              </cell>
+            </row>
+          </table>
+        </div>
+        <div type="subsection" n="3.2" xml:id="S3.SS2">
+          <head>Experimental Setup</head>
+          <p xml:id="S3.SS2.p1"><hi rend="bold">Training Process</hi>: The model architecture is trained using Adam optimizer Kingma and Ba (<ref target="#bib.bib15">2015</ref>) with a learning rate of <hi rend="italic">1e-4</hi>, a batch size of <hi rend="italic">64</hi> for maximum of <hi rend="italic">20</hi> epochs. We decrease the learning by half after every five epochs. We use 10% of the training split for validation to find the optimal hyper-parameters.</p>
+          <p xml:id="S3.SS2.p2"><hi rend="bold">Implementation</hi>: The model architecture is implemented in Python using the PyTorch library.</p>
+          <table xml:id="S3.T2">
+            <head>Experimental results for the selected top-performing teams on the <hi rend="italic">MAMI</hi> dataset. The results on Task-A and Task-B are Macro-F1 and Weighted F1 measures, respectively.</head>
+            <row>
+              <cell>
+                <hi rend="bold">Team</hi>
+              </cell>
+              <cell>
+                <hi rend="bold">Task-A</hi>
+              </cell>
+              <cell>
+                <hi rend="bold">Task-B</hi>
+              </cell>
+            </row>
+            <row>
+              <cell>Ours (TIB-VA)</cell>
+              <cell>0.734</cell>
+              <cell>
+                <hi rend="bold">0.731</hi>
+              </cell>
+            </row>
+            <row>
+              <cell>SRC-B</cell>
+              <cell>
+                <hi rend="bold">0.834</hi>
+              </cell>
+              <cell>
+                <hi rend="bold">0.731</hi>
+              </cell>
+            </row>
+            <row>
+              <cell>PAFC</cell>
+              <cell>0.755</cell>
+              <cell>
+                <hi rend="bold">0.731</hi>
+              </cell>
+            </row>
+            <row>
+              <cell>DD-TIG</cell>
+              <cell>0.794</cell>
+              <cell>0.728</cell>
+            </row>
+            <row>
+              <cell>NLPros</cell>
+              <cell>0.771</cell>
+              <cell>0.720</cell>
+            </row>
+            <row>
+              <cell>R2D2</cell>
+              <cell>0.757</cell>
+              <cell>0.690</cell>
+            </row>
+          </table>
+        </div>
+        <div type="subsection" n="3.3" xml:id="S3.SS3">
+          <head>Results</head>
+          <p xml:id="S3.SS3.p1">The official evaluation results<note place="bottom"><p xml:id="footnote3"><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="">https://competitions.codalab.org/competitions/34175#results</ext-link></p></note> for the top-performing teams are presented in Table <ref target="#S3.T2">2</ref>. The results on Task-A and Task-B are macro-averaged F1 and weighted-averaged F1 measures, respectively. Our model architecture (team <hi rend="italic">TIB-VA</hi>) achieves the best result (<formula notation="mathml" rend="inline" xml:id="S3.SS3.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="0.731" display="inline"><m:semantics><m:mn>0.731</m:mn><m:annotation encoding="application/x-tex">0.731</m:annotation></m:semantics></m:math></formula>) on Task-B along with other two teams: <hi rend="italic">SRC-B</hi> and <hi rend="italic">PAFC</hi>. The <hi rend="italic">SRC-B</hi> team has the highest performance on Task-A.</p>
+        </div>
+      </div>
+      <div type="section" n="4" xml:id="S4">
+        <head>Conclusion</head>
+        <p xml:id="S4.p1">In this paper, we have presented a multimodal model architecture that uses image and text features to detect misogynous memes. The proposed solution is built on the pre-trained CLIP model to extract features for encoding textual and visual content. While the presented solution does not yield top results on Task-A, it achieves the best performance in Task-B for identifying sub-classes of misogyny such as stereotype, shaming, objectification, violence. In future work, we will explore the combination of multiple multimodal features that measure different aspects in visual content such as violence, nudity or specific objects and scene-specific content.</p>
+      </div>
+      <div type="section" xml:id="Sx1">
+        <head>Acknowledgements</head>
+        <p xml:id="Sx1.p1">This work has received funding from the European Union’s Horizon 2020 research and innovation program under the Marie Skłodowska-Curie grant agreement No. 812997 (CLEOPATRA ITN).</p>
+      </div>
+      <head>TIB-VA at SemEval-2022 Task 5: A Multimodal Architecture for the Detection and Classification of Misogynous Memes</head>
+    </body>
+    <back>
+      <div type="references">
+        <listBibl>
+          <head>References</head>
+          <bibl xml:id="bib.bib1"><author>Fersini et al.</author><title>SemEval-2022 Task 5: multimedia automatic misogyny identification</title>SemEval-2022 Task 5: multimedia automatic misogyny identification.In Proceedings of the 16th International Workshop on Semantic Evaluation (SemEval-2022),Cited by: <ref target="#S1.p3">§1</ref>,
+<ref target="#S3.SS1.p1">§3.1</ref>.</bibl>
+          <bibl xml:id="bib.bib2"><author>Gasparini et al.</author><title>Multimodal classification of sexist advertisements</title>Multimodal classification of sexist advertisements.In Proceedings of the 15th International Joint Conference on e-Business
+and Telecommunications, ICETE 2018 - Volume 1: DCNET, ICE-B, OPTICS,
+SIGMAP and WINSYS, Porto, Portugal, July 26-28, 2018,  C. Callegari, M. van Sinderen, P. Novais, P. G. Sarigiannidis, S. Battiato, Á. S. S. de León, P. Lorenz, and M. S. Obaidat (Eds.), pp. <page-range>565–572</page-range>.External Links: Link,
+DocumentCited by: <ref target="#S1.p1">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib7"><author>Gomez et al.</author><title>Exploring hate speech detection in multimodal publications</title>Exploring hate speech detection in multimodal publications.In IEEE Winter Conference on Applications of Computer Vision, WACV
+2020, Snowmass Village, CO, USA, March 1-5, 2020, pp. <page-range>1459–1467</page-range>.External Links: Link,
+DocumentCited by: <ref target="#S1.p2">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib6"><author>Kiela et al.</author><title>The hateful memes challenge: competition report</title>The hateful memes challenge: competition report.In NeurIPS 2020 Competition and Demonstration Track, 6-12 December 2020,
+Virtual Event / Vancouver, BC, Canada,  H. J. Escalante and K. Hofmann (Eds.),Proceedings of Machine Learning Research, Vol. <volume>133</volume>,  pp. <page-range>344–360</page-range>.External Links: LinkCited by: <ref target="#S1.p2">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib12"><author>Kiela et al.</author><title>The hateful memes challenge: detecting hate speech in multimodal memes</title>The hateful memes challenge: detecting hate speech in multimodal memes.In Advances in Neural Information Processing Systems 33: Annual Conference
+on Neural Information Processing Systems 2020, NeurIPS 2020, December
+6-12, 2020, virtual,  H. Larochelle, M. Ranzato, R. Hadsell, M. Balcan, and H. Lin (Eds.),External Links: LinkCited by: <ref target="#S1.p2">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib15"><author>Kingma and Ba</author><title>Adam: A method for stochastic optimization</title>Adam: A method for stochastic optimization.In 3rd International Conference on Learning Representations, ICLR 2015,
+San Diego, CA, USA, May 7-9, 2015, Conference Track Proceedings,  Y. Bengio and Y. LeCun (Eds.),External Links: LinkCited by: <ref target="#S3.SS2.p1">§3.2</ref>.</bibl>
+          <bibl xml:id="bib.bib14"><author>Lu et al.</author><title>ViLBERT: pretraining task-agnostic visiolinguistic representations for vision-and-language tasks</title>ViLBERT: pretraining task-agnostic visiolinguistic representations for vision-and-language tasks.In Advances in Neural Information Processing Systems 32: Annual Conference
+on Neural Information Processing Systems 2019, NeurIPS 2019, December
+8-14, 2019, Vancouver, BC, Canada,  H. M. Wallach, H. Larochelle, A. Beygelzimer, F. d’Alché-Buc, E. B. Fox, and R. Garnett (Eds.), pp. <page-range>13–23</page-range>.External Links: LinkCited by: <ref target="#S1.p2">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib11"><author>Menini et al.</author><title>A multimodal dataset of images and text to study abusive language</title>A multimodal dataset of images and text to study abusive language.In Proceedings of the Seventh Italian Conference on Computational Linguistics,
+CLiC-it 2020, Bologna, Italy, March 1-3, 2021,  J. Monti, F. Dell’Orletta, and F. Tamburini (Eds.),CEUR Workshop Proceedings, Vol. <volume>2769</volume>.External Links: LinkCited by: <ref target="#S1.p1">§1</ref>,
+<ref target="#S1.p2">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib5"><author>Plan International</author><title>Free to be online?</title>Free to be online?.Note: Online; accessed February 2022External Links: LinkCited by: <ref target="#S1.p1">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib9"><author>Pramanick et al.</author><title>Detecting harmful memes and their targets</title>Detecting harmful memes and their targets.In Findings of the Association for Computational Linguistics: ACL/IJCNLP
+2021, Online Event, August 1-6, 2021,  C. Zong, F. Xia, W. Li, and R. Navigli (Eds.),Findings of ACL, Vol. <volume>ACL/IJCNLP 2021</volume>,  pp. <page-range>2783–2796</page-range>.External Links: Link,
+DocumentCited by: <ref target="#S1.p2">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib13"><author>Radford et al.</author><title>Learning transferable visual models from natural language supervision</title>Learning transferable visual models from natural language supervision.In Proceedings of the 38th International Conference on Machine Learning,
+ICML 2021, 18-24 July 2021, Virtual Event,  M. Meila and T. Zhang (Eds.),Proceedings of Machine Learning Research, Vol. <volume>139</volume>,  pp. <page-range>8748–8763</page-range>.External Links: LinkCited by: <ref target="#S1.p2">§1</ref>,
+<ref target="#S2.p1">§2</ref>.</bibl>
+          <bibl xml:id="bib.bib8"><author>Sharma et al.</author><title>SemEval-2020 task 8: memotion analysis- the visuo-lingual metaphor!</title>SemEval-2020 task 8: memotion analysis- the visuo-lingual metaphor!.In Proceedings of the Fourteenth Workshop on Semantic Evaluation, SemEval@COLING
+2020, Barcelona (online), December 12-13, 2020,  A. Herbelot, X. Zhu, A. Palmer, N. Schneider, J. May, and E. Shutova (Eds.), pp. <page-range>759–773</page-range>.External Links: Link,
+DocumentCited by: <ref target="#S1.p2">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib10"><author>Suryawanshi et al.</author><title>Multimodal meme dataset (multioff) for identifying offensive content in image and text</title>Multimodal meme dataset (multioff) for identifying offensive content in image and text.In Proceedings of the Second Workshop on Trolling, Aggression and Cyberbullying,
+TRAC@LREC 2020, Marseille, France, May 2020,  R. Kumar, A. Kr. Ojha, B. Lahiri, M. Zampieri, S. Malmasi, V. Murdock, and D. Kadar (Eds.), pp. <page-range>32–41</page-range>.External Links: LinkCited by: <ref target="#S1.p1">§1</ref>,
+<ref target="#S1.p2">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib4"><author>Vogels</author><title>The State of Online Harassment</title>The State of Online Harassment.Note: Pew Research CenterOnline; accessed February 2022External Links: LinkCited by: <ref target="#S1.p1">§1</ref>.</bibl>
+          <bibl xml:id="bib.bib3"><author>Zeinert et al.</author><title>Annotating online misogyny</title>Annotating online misogyny.In Proceedings of the 59th Annual Meeting of the Association for Computational
+Linguistics and the 11th International Joint Conference on Natural
+Language Processing, ACL/IJCNLP 2021, (Volume 1: Long Papers), Virtual
+Event, August 1-6, 2021,  C. Zong, F. Xia, W. Li, and R. Navigli (Eds.), pp. <page-range>3181–3197</page-range>.External Links: Link,
+DocumentCited by: <ref target="#S1.p1">§1</ref>.</bibl>
+        </listBibl>
+      </div>
+    </back>
+  </text>
+</TEI>

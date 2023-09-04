@@ -83,19 +83,19 @@ Time Measurements
 
 We tested different timing functions that are easy to use and that allow measurements on any processing system, independent from the hardware and the operating system. The functions are the following:
 
- • C++ clock()-function: This function is part of the standard C++-library <time.h>[7] and commonly used to determine the processing time of algorithm implementations. The function returns the current date in seconds. By subtracting the value at the beginning of the process from the value at the end we obtain the time elapsed during the process.
+• C++ clock()-function: This function is part of the standard C++-library <time.h>[7] and commonly used to determine the processing time of algorithm implementations. The function returns the current date in seconds. By subtracting the value at the beginning of the process from the value at the end we obtain the time elapsed during the process.
 
-- 
+
 
 
 The UNIX specific command time allows for measuring different time values and can only be used on UNIX-based systems [8]. The tested values are the following:
 
- • real time: This value is the time that elapsed from the start until the end of the process. It is comparable to the value returned by the C++ clock() function.
+• real time: This value is the time that elapsed from the start until the end of the process. It is comparable to the value returned by the C++ clock() function.
 
-- 
- • user time: This value is the amount of CPU time attributed to the process. Hence, simultaneously running background processes do not influence this time. On multi-core systems, this function adds up the times of all CPUs that are involved in the process.
 
-- 
+• user time: This value is the amount of CPU time attributed to the process. Hence, simultaneously running background processes do not influence this time. On multi-core systems, this function adds up the times of all CPUs that are involved in the process.
+
+
 
 
 Note that the C++ clock() time and the UNIX real time may vary because background processes can interfere with this measurement. Hence, we also performed the statistical test explained in Section III for these values.
@@ -139,9 +139,19 @@ Decoder Configurations
 
 To evaluate the model we tested two hardware platforms: A Pandaboard [9] and an FPGA featuring a softcore processor. The Pandaboard has a smartphone-like architecture featuring an OMAP4430 SoC with an ARMv7 dual core processor. As an operating system we used Ubuntu 12.04 and switched off LEDs and unnecessary system processes. The board was controlled via RS232. The decoder configurations that were measured for this device (l1 to h3) are listed in Table I. The output of the decoding processes (the raw bit stream) was discarded by sending it to the null device (/dev/null) so that no stall occurs.
 
-Decoder configurations for the Pandaboard (ID l1 to h3) and the SPARC processor on the FPGA (ID h4). Column RL denotes the runlevel of the operating system and column Optim. denotes the gcc compiler optimization flag that was used to compile the decoder. 
 
-libde265 [10FFmpeg [11HM-13.0 [12The HM-software as well as libde265 were compiled on the Pandaboard while we used a static build for FFmpeg. Different runlevels and compiler optimization flags were tested to see if background processes and different processor loads, respectively, influence the measurements.
+Table: Decoder configurations for the Pandaboard (ID l1 to h3) and the SPARC processor on the FPGA (ID h4). Column RL denotes the runlevel of the operating system and column Optim. denotes the gcc compiler optimization flag that was used to compile the decoder. 
+
+	ID	Software	RL	Optim.	Cores	Timing method
+	l1libde265 [10	]	1	-o3	Single	C++ clock()
+	f1FFmpeg [11	]	1	-	Single	UNIX real time
+	f2	FFmpeg	1	-	Dual	UNIX real time
+	f3	FFmpeg	1	-	Dual	UNIX user time
+	h1HM-13.0 [12	]	1	-o3	Single	C++ clock()
+	h2	HM-13.0	2	-o3	Single	C++ clock()
+	h3	HM-13.0	1	-o0	Single	C++ clock()
+	h4	HM-11.0	-	-o3	Single	C++ clock()
+The HM-software as well as libde265 were compiled on the Pandaboard while we used a static build for FFmpeg. Different runlevels and compiler optimization flags were tested to see if background processes and different processor loads, respectively, influence the measurements.
 
 In a further measurement we tested whether the linear model is valid for a completely different hardware setup (ID h4). Therefore, we cross compiled the HM-11.0 software for a SPARC processor and executed the decoder on a Leon3 soft-IP core on an Altera Terasic DE2-115 FPGA board. The execution was performed bare-metal, i.e. without an underlying operating system. The board was controlled using GRMON debugging tools [13] and the time was measured using the C++ clock() function.
 
@@ -150,9 +160,21 @@ Video Bit Streams
 
 To show that the model is independent from the type of video bit stream we measured the decoding of $120$ different test video bit streams for each configuration. They were encoded using the HM-13.0 reference software using the four encoder configurations intra, lowdelay, lowdelay_P, and randomaccess. QP was set to $10$, $32$, and $45$. The ten source videos listed in Table II were taken from the HEVC test set. The frame number was chosen arbitrarily.
 
-Properties of evaluated videos. Videos were taken from the HEVC test set and were encoded with HM-13.0 using standard encoder configurations intra, lowdelay_P, lowdelay, and randomaccess. QP was set to 10, 32, and 45. 
 
-$2560\times 1600$$2560\times 1600$$1920\times 1080$$832\times 480$$416\times 240$$416\times 240$$416\times 240$$416\times 240$$1280\times 720$$1280\times 720$Unfortunately, due to the restricted size of the RAM on the FPGA, we had to check a different set of videos for configuration h4. For this case, we only tested $83$ different bit streams from class B to F with a lower number of frames but the same QPs and encoder configurations.
+Table: Properties of evaluated videos. Videos were taken from the HEVC test set and were encoded with HM-13.0 using standard encoder configurations intra, lowdelay_P, lowdelay, and randomaccess. QP was set to 10, 32, and 45. 
+
+	Name	Class	Resolution	No. frames
+	PeopleOnStreet	A$2560\times 1600$		16
+	Traffic	A$2560\times 1600$		16
+	Kimono	B$1920\times 1080$		16
+	RaceHorses	C$832\times 480$		16
+	BasketballPass	D$416\times 240$		40
+	BlowingBubbles	D$416\times 240$		40
+	BQSquare	D$416\times 240$		40
+	RaceHorses	D$416\times 240$		40
+	vidyo3	E$1280\times 720$		16
+	SlideEditing	F$1280\times 720$		30
+Unfortunately, due to the restricted size of the RAM on the FPGA, we had to check a different set of videos for configuration h4. For this case, we only tested $83$ different bit streams from class B to F with a lower number of frames but the same QPs and encoder configurations.
 
 
 Results
@@ -163,9 +185,19 @@ Distribution of time and energy for different video bit streams decoded with HM-
 
 We can see that all markers, where each marker depicts the decoding of one of the video bit streams, approximately lie on a straight line. To further prove this observation, we also plot the result of the linear regression (green line). As the other configurations show similar results, we summarize the correlation coefficient and the regression coefficients in Table III.
 
-Correlation coefficients and linear regression coefficients for all tested decoder configurations. 
 
-Correlation $r_{tE}$Slope $P$Offset $E_{\mathrm{0}}$$0.999946$$0.5130$$0.0534$$0.999931$$0.5236$$0.0342$$0.998315$$0.8964$$-0.1240$$0.999571$$0.5293$$0.0546$$0.999937$$0.5377$$0.0480$$0.999917$$1.0456$$-0.2186$$0.999922$$0.4732$$0.1040$$0.999660$$0.3351$$0.2619$We can see that all correlations are very close to one. Main differences can be found in the mean power $P$. An interesting observation is, for instance, that all processes on the Pandaboard in runlevel 1 (configurations h1, l1, f1) require approximately the same power. Only the o0-optimized configuration h3 requires less power which can be explained by a lower processor capacity utilization. In contrast, using dual core processing (configuration f2) the power rises significantly due to the second core that is active.
+Table: Correlation coefficients and linear regression coefficients for all tested decoder configurations. 
+
+	ConfigurationCorrelation $r_{tE}$	Slope $P$	 [W]Offset $E_{\mathrm{0}}$	 [J]
+	l1$0.999946$	$0.5130$	$0.0534$	
+	f1$0.999931$	$0.5236$	$0.0342$	
+	f2$0.998315$	$0.8964$	$-0.1240$	
+	f3$0.999571$	$0.5293$	$0.0546$	
+	h1$0.999937$	$0.5377$	$0.0480$	
+	h2$0.999917$	$1.0456$	$-0.2186$	
+	h3$0.999922$	$0.4732$	$0.1040$	
+	h4$0.999660$	$0.3351$	$0.2619$	
+We can see that all correlations are very close to one. Main differences can be found in the mean power $P$. An interesting observation is, for instance, that all processes on the Pandaboard in runlevel 1 (configurations h1, l1, f1) require approximately the same power. Only the o0-optimized configuration h3 requires less power which can be explained by a lower processor capacity utilization. In contrast, using dual core processing (configuration f2) the power rises significantly due to the second core that is active.
 
 As a third observation, the mean power using user time (configuration f3) in dual core processing is close to the power in runlevel 1 for single core processing which can be explained by the fact that both CPU times are added and the mean yields the average CPU processing power.
 

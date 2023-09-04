@@ -72,11 +72,19 @@ Leaf Area Estimation
 For each treatment, total leaf area (TLA) of vegetative shoots (VS), bourse shoots (BS) and rosettes (RO) was estimated using the models established by Baïram et al. (2017): these models consider the type of shoot (j = RO, BS, VS) and the genotype (G) and use two variables as input: the length of the biggest leaf (L max) of a shoot and its number of leaves (nl). Except for bourse shoots on Y0, which were half pruned (i.e., “2F-M,” “2F-L,” “3F-L” treatments), TLA was calculated using equation 3 with parameters ß and k, depending on shoot type and genotype ( Table 1 ). For non-fruiting spurs kept on Y1 and Y0, TLA was calculated as the sum of TLA obtained for RO and BS.
 
 
-Table 1
 
- ß and k parameters used in computing TLA for each shoot based on shoot type and genotype.
+Table: Table 1
 
- β k β k jTLA, total leaf area; RO, rosette; BS, bourse shoot; VS, vegetative shoot (Baïram et al., 2017).
+ ß and k
+Table:  parameters used in computing TLA for each shoot based on shoot type and genotype.
+
+			G
+			‘Fuji’	‘Ariane’
+		 β	  k	  β	  k	 
+ j	 	RO	0.69	0.74	0.69	0.75
+	BS	0.67	0.64	0.67	0.60
+	VS	0.48	0.56	0.48	0.56
+TLA, total leaf area; RO, rosette; BS, bourse shoot; VS, vegetative shoot (Baïram et al., 2017).
 
 In equation 3, nl [-] is the number of leaves on the shoot, Lmax [cm] is the length of the biggest leaf on the branch, kj,G [-] and βj,G [-] are both shoot type (j)- and genotype (G)-dependent dimensionless parameters of the model provided by Baïram et al., 2017.
 
@@ -149,11 +157,25 @@ In “Fuji,” initial fruit diameter measured at the onset of the experiments s
 
 Distance of a sink (fruit) to the source did not have any impact on either the asymptote (D max) or the slope (s) of the von Bertalanffy model used to describe fruit growth in diameter. Moreover, the distance of a fruit to the next source leaf had no effect, neither on fruit fresh and dry weight at harvest, nor on fruit dry matter content at harvest ( Table 2 ).
 
-Table 2
 
-Results of ANOVA tests of the impact of the rank of the sink and leaf area available per fruit, on model parameters D max and s, fruit fresh weight at harvest, fruit dry weight at harvest and fruit dry matter content at harvest.
+Table: Table 2
 
-parameter Dmaxparameter sparameter Dmaxparameter sDmax and s were parametrized for each fruit using the model by von Bertalanffy (equation 6). Two fruits, 3 fruits: branches bearing two and three fruits, respectively, with no fruit drop until harvest (n = 21 and 15 on branches with 2 fruits, of ‘Fuji’ and ‘Ariane’, respectively and n = 5 on branches with three fruits, of Fuji). *, ** and *** for P values < 0.05, 0.01, and 0.005.
+Results of ANOVA tests of the impact of the rank of the sink and leaf area available per fruit, on model parameters D max and s
+Table: , fruit fresh weight at harvest, fruit dry weight at harvest and fruit dry matter content at harvest.
+
+	Genotype	Variable	Sink ranking	Leaf area	Sink Ranking x Leaf area
+	2 fruits	3 fruits	2 fruits	3 fruits	2 fruits	3 fruits
+	Fujiparameter Dmax	 	ns	ns	***	ns	ns	ns
+	parameter s	 	ns	ns	ns	ns	ns	ns
+		Fresh weight	ns	ns	***	ns	ns	ns
+		Dry weight	ns	ns	***	ns	ns	ns
+		Dry matter content	ns	ns	***	ns	ns	ns
+	Arianeparameter Dmax	 	ns	–	***	–	*	–
+	parameter s	 	ns	–	ns	–	**	–
+		Fresh weight	ns	–	***	–	*	–
+		Dry weight	ns	–	***	–	*	–
+		Dry matter content	ns	–	***	–	ns	–
+Dmax and s were parametrized for each fruit using the model by von Bertalanffy (equation 6). Two fruits, 3 fruits: branches bearing two and three fruits, respectively, with no fruit drop until harvest (n = 21 and 15 on branches with 2 fruits, of ‘Fuji’ and ‘Ariane’, respectively and n = 5 on branches with three fruits, of Fuji). *, ** and *** for P values < 0.05, 0.01, and 0.005.
 
 Growth in fruit diameter, from the start of the experiment to harvest, showed distinct patterns among treatments for both genotypes, expressed in terms of D max and s ( Figure 4 ). In “Fuji,” the highest values of Dmax were observed in axillary fruits of treatments with “high” and “medium” leaf area (“1F_H,” “2F_H,” and “2F_M”) and in terminal fruits (“1F_T_WG”), whereas the lowest values were observed in axillary fruits on branches with no leaves (“2F_Z”). Treatments with axillary fruits with “high” leaf area showed the highest mean Dmax ( Figure 4A ). In “Ariane,” terminal fruits had the highest mean of Dmax, while axillary fruits on branches with no leaves exhibited the lowest Dmax ( Figure 4B ). These results indicate that in axillary fruits, Dmax was increasing with available leaf area. Parameter s is linked to the slope of the curve, which means that fruit growth rate increased with increasing s. In both genotypes, s was highest in terminal fruits. However, s was not different among treatments for axillary fruits in “Fuji” ( Figure 4C ). In addition, in “Ariane,” s was higher in axillary fruits with “high” and “zero” treatments compared to those with “medium” and “low” treatments ( Figure 4D ). However, these results might depend on the variability of leaf area available per fruit in each treatment and the fact that branches did not always exhibit differences in leaf area as a function of treatments.
 
@@ -177,11 +199,18 @@ Moreover, treatments with axillary fruits showed a logistic pattern for maximum 
 
 Regression models MFU,1, MFU,2, and MAR,2 established for dry weight at harvest DWH in “Fuji” (1 and 2 axillary fruit/branch), and “Ariane” (two axillary fruits per branch) as a function of leaf area available per fruit (ALA) showed coefficients of determination that indicate that in all three cases the increase in fruit dry weight at harvest was proportional to the increase in leaf area available per fruit. Moreover, the slopes of MFU,2 and MAR,2 were quite similar, whereas MFU,1 had a smaller slope coefficient ( Table 3 ). This indicates that treatments with two axillary fruits per branch exhibited the same rate of increase in DWH as a function of ALA, while in the treatment with one axillary fruit this rate was lower. Moreover, the ratio between pFU,2 and pFU,1 of the models MFU,2, MFU,1, respectively, was equal to 1.71, which suggests that in “Fuji,” the same leaf area per fruit in branches bearing two fruits provided 71% more dry matter to the fruit than in branches bearing only a single fruit, and this for a large range of leaf areas per branch.
 
-Table 3
 
-Output of regression models M FU,1, M FU,2, and M AR,2 for dry weight at harvest (DWH) in “Fuji,” 1 axillary fruit/branch; “Fuji,” 2 axillary fruits per branch; and ‘Ariane’, 2 axillary fruits per branch, respectively, as a function of leaf area available per fruit (ALA) (see Equation 7).
+Table: Table 3
 
-DW0G,n p G,n P PMFU,1MFU,2MAR,2ns, non-significant. *, **, and *** for P value < 0.05, 0.01, and 0.005.
+Output of regression models M FU,1, M FU,2, and M AR,2 for dry weight at harvest (DWH) in “Fuji,” 1 axillary fruit/branch; “Fuji,” 2 axillary fruits per branch; and ‘Ariane’, 2 axillary fruits per branch, respectively, as a function of leaf area available per fruit (ALA
+Table: ) (see Equation 7).
+
+	ModelDW0G,n	  p G,n	 		
+	Value P	-value		Value P	-value		R²	adj_R²
+MFU,1	 	13.38	0.06018	ns	0.049	0.00957	**	0.84	0.81
+MFU,2	 	7.51	0.000529	***	0.083	7.93e-10	***	0.72	0.71
+MAR,2	 	6.39	0.000317	***	0.074	2.74e-07	***	0.71	0.69
+ns, non-significant. *, **, and *** for P value < 0.05, 0.01, and 0.005.
 
 Therefore, to take into account the upregulation of the assimilation rate of a given leaf area compared to the one obtained when only a single sink was present on the branch, we introduced a coefficient λFU,n as well as a variable “adapted available leaf area” (AdALA) (Equation 8):
 

@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title level="a" type="main">Spiking Neural Network on Neuromorphic Hardware for Energy-Efficient Unidimensional SLAM
+</title>
+        <author>
+          <persName>
+            <surname>Michmizos</surname>
+            <forename>Guangzhi Tang, Arpit Shah, and Konstantinos P.</forename>
+          </persName>
+        </author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher/>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <author>
+              <persName>
+                <surname>Michmizos</surname>
+                <forename>Guangzhi Tang, Arpit Shah, and Konstantinos P.</forename>
+              </persName>
+            </author>
+            <title level="a" type="main">Spiking Neural Network on Neuromorphic Hardware for Energy-Efficient Unidimensional SLAM
+</title>
+          </analytic>
+          <monogr>
+            <imprint/>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <abstract>
+        <p>Energy-efficient simultaneous localization and mapping (SLAM) is crucial for mobile robots exploring unknown environments. The mammalian brain solves SLAM via a network of specialized neurons, exhibiting asynchronous computations and event-based communications, with very low energy consumption. We propose a brain-inspired spiking neural network (SNN) architecture that solves the unidimensional SLAM by introducing spike-based reference frame transformation, visual likelihood computation, and Bayesian inference. We integrated our neuromorphic algorithm to Intel’s Loihi neuromorphic processor, a non-Von Neumann hardware that mimics the brain’s computing paradigms. We performed comparative analyses for accuracy and energy-efficiency between our neuromorphic approach and the GMapping algorithm, which is widely used in small environments. Our Loihi-based SNN architecture consumes 100 times less energy than GMapping run on a CPU while having comparable accuracy in head direction localization and map-generation. These results pave the way for scaling our approach towards active-SLAM alternative solutions for Loihi-controlled autonomous robots.</p>
+      </abstract>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="section" n="I" xml:id="S1">
+        <head>Introduction</head>
+        <p xml:id="S1.p1">Localization, knowing one’s pose, and mapping, knowing the positions of surrounding landmarks, are essential skills for both humans and robots as they navigate in unknown environments. The main challenge is to produce accurate estimates from noisy, error-prone cues, with robustness, efficiency, and adaptivity. Graph-based [<ref target="#bib.bib12">14</ref>, <ref target="#bib.bib13">7</ref>] and filter-based approaches [<ref target="#bib.bib10">10</ref>, <ref target="#bib.bib11">24</ref>] have solved the simultaneous localization and mapping (SLAM) problem by either optimizing a constrained graph or performing recursive Bayesian estimation. As they are tackling SLAM in a growing number of real-world applications, these approaches face increasing challenges for minimizing energy consumption.</p>
+        <p xml:id="S1.p2">Interestingly, efficient and highly accurate localization and mapping are ”effortless” characteristics of mammalian brains [<ref target="#bib.bib8">20</ref>]. Over the last few decades, a number of specialized neurons, including border cells, head direction cells, place cells, grid cells, and speed cells, have been found to be part of a brain network that solves localization and mapping [<ref target="#bib.bib9">9</ref>] in an energy-efficient manner [<ref target="#bib.bib7">23</ref>].</p>
+        <p xml:id="S1.p3">Large-scale neuromorphic processors [<ref target="#bib.bib14">6</ref>, <ref target="#bib.bib15">16</ref>, <ref target="#bib.bib16">21</ref>, <ref target="#bib.bib17">8</ref>] have been proposed as a non-Von Neumann alternative to traditional computing hardware. These processors offer asynchronous event-based parallelism and relatively efficient solutions to many mobile robot applications [<ref target="#bib.bib19">15</ref>, <ref target="#bib.bib2">5</ref>, <ref target="#bib.bib30">11</ref>]. Particularly, Intel’s Loihi processor [<ref target="#bib.bib14">6</ref>] supports on-chip synaptic learning, multilayer dendritic trees, and other brain-inspired components such as synaptic delays, homeostasis, and reward-based learning.</p>
+        <p xml:id="S1.p4">To leverage the disruptive potential of neuromorphic computing, we need to develop new algorithms that call for a bottom-up rethinking of our already developed solutions. Neuromorphic processors are designed to run Spiking Neural Networks (SNN), a specialized brain-inspired architecture where simulated neurons emulate the learning and computing principles of their biological counterparts. SNNs can introduce an orthogonal dimension to neural processing by adhering to the structure of the biological networks associated with the targeted tasks. Specifically, the brain’s spatial navigation and sensorimotor systems have inspired the design of SNNs that solved a number of problems in robotics [<ref target="#bib.bib20">2</ref>, <ref target="#bib.bib28">3</ref>, <ref target="#bib.bib29">12</ref>] Of particular interest for this study is an SNN inspired by the brain’s navigational system that enables a mobile robot to correct its estimate of pose and map of a simple environment, by periodically using a ground-truth signal [<ref target="#bib.bib24">13</ref>].</p>
+        <p xml:id="S1.p5">In this paper, we present a biologically constrained SNN architecture which solves the unidimensional SLAM problem on Loihi, without depending on the external ground truth information. To do so, our proposed model determines the robot’s heading via spike-based recursive Bayesian inference of multisensory cues, namely visual and odometry information. We validated our implementation in both real-world and simulated environments, by comparing with the GMapping algorithm [<ref target="#bib.bib10">10</ref>]. The SNN generated representations of the robot’s heading and mapped the environment with comparable performance to the baseline while consuming less than 1% of dynamic power.</p>
+      </div>
+      <div type="section" n="II" xml:id="S2">
+        <head>Method</head>
+        <p xml:id="S2.p1">We developed a recursive SNN that suggests a cue-integration connectome performing head direction localization and mapping, and we integrated the network to Loihi. Inspired by the spatial navigation system found in the mammalian brain, the head direction and border cells in our network exhibited biologically realistic activity [<ref target="#bib.bib9">9</ref>]. Our model had intrinsic asynchronous parallelism by incorporating spiking neurons, multi-compartmental dendritic trees, and plastic synapses, all of which are supported by Loihi.</p>
+        <p xml:id="S2.p2">Our model had 2 sensory spike rate-encoders and 5 sub-networks (Fig. <ref target="#S2.F1">1</ref>). The odometry sensor and the RGB-Depth camera signals drove the neural activity of speed cells and sensory neurons encoding the angular speed and the distance to the nearest object, respectively. The Head Direction (HD) network received the input from the speed cells and represented the heading of the robot. The Reference Frame Transformation (RFT) network received the egocentric input from sensory neurons and generated allocentric distance representation in the world reference frame, as defined by the HD network. The Distance Mapping (DM) network learned the allocentric observations from the RFT network and formed the map of the robot’s surrounding environment. The Observation Likelihood (OL) network used the map from the DM network to compute the observation likelihood distribution of the robot’s heading based on the egocentric observation from sensory neurons. The Bayesian Inference (BI) network produced a near-optimal posterior of the robot’s heading and corrected the heading representation within the HD network. To do so, the BI network used the observation likelihood from the OL network and the odometry likelihood from the HD network. Each one of the networks is briefly described below.</p>
+        <div type="subsection" n="II-A" xml:id="S2.SS1">
+          <head>
+            <hi rend="italic">Head Direction Network</hi>
+          </head>
+          <p xml:id="S2.SS1.p1">Head direction cells in the HD network changed their spiking activity according to the robot’s heading, as follows. The HD network comprised of 75 neurons, each having a 5-degree resolution. We used the Continuous Attractor Model [<ref target="#bib.bib33">26</ref>] to integrate angular speed and form a stable representation of the robot’s heading (Fig. <ref target="#S2.F2">2</ref>a). The HD attractor state shifted either clockwise or counter-clockwise, depending on the robot’s rotation, with the help of transition neurons. There were two populations of such neurons to represent the two possible directions of rotation. Each transition neuron had a dendritic tree with one dendrite receiving spikes from the speed cell and the other from its corresponding head direction cell. The neuron fired when both dendrites were activated, thereby changing the HD attractor state.</p>
+        </div>
+        <div type="subsection" n="II-B" xml:id="S2.SS2">
+          <head>
+            <hi rend="italic">Reference Frame Transformation Network</hi>
+          </head>
+          <p xml:id="S2.SS2.p1">Border cells in the RFT network represented distance observations in the world reference frame (Fig. <ref target="#S2.F2">2</ref>b). The sensory neurons represented discretized distances between the observable objects and the robot, in an egocentric manner. Similarly to our previous work [<ref target="#bib.bib1">25</ref>], the RFT network used the HD activity to create an allocentric representation of the surrounding environment, therefore translating from egocentric observations to mapping. Other spike-based methods exist that perform reference frame transformation [<ref target="#bib.bib3">22</ref>, <ref target="#bib.bib2">5</ref>, <ref target="#bib.bib4">1</ref>].</p>
+          <p xml:id="S2.SS2.p2">To perform the transformation in the RFT network, we leveraged the concurrent activity of sensory neurons and HD cells, as follows. Sensory neurons encoded the depth signal at the robot’s heading, as represented by HD cells. We created a group of border cells with the same preferred headings as the HD cells, allowing the border cells and HD cells to be on the same reference frame and have a one-to-one correspondence on preferred headings. Each border cell had a dendritic tree receiving spikes from HD cells and sensory neurons. A border cell fired maximally when the HD cells and sensory neurons connected to its dendritic tree were activated at the same time.</p>
+          <figure xml:id="S2.F1">
+            <head>Structure of the SNN architecture. Each block is a sub-network.</head>
+            <graphic url="small_fig2.png"/>
+          </figure>
+          <figure xml:id="S2.F2">
+            <head>Connectome of each sub-network in the SNN architecture: a) Head direction network with one group of transition neurons; b) Reference frame transformation network with connections to a single border cell; c) Distance mapping network with connections to map neurons representing one of the three distances; d) Observation likelihood network with connections to one likelihood neuron; e) Bayesian inference network.</head>
+            <graphic url="iros19fig3.png"/>
+          </figure>
+        </div>
+        <div type="subsection" n="II-C" xml:id="S2.SS3">
+          <head>
+            <hi rend="italic">Distance Mapping Network</hi>
+          </head>
+          <p xml:id="S2.SS3.p1">The spike activity of map neurons in the DM network represented the mapping of the robot’s surrounding environment (Fig. <ref target="#S2.F2">2</ref>c). The map was stored in the synapses between a single place cell and all map neurons, using an unsupervised, Hebbian-type rule. When the map (post-synaptic) neuron fired, the synaptic weight, <formula notation="mathml" rend="inline" xml:id="S2.SS3.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="w" display="inline"><m:semantics><m:mi>w</m:mi><m:annotation encoding="application/x-tex">w</m:annotation></m:semantics></m:math></formula>, increased proportionally to the trace of the place cell’s (pre-synaptic) spikes, as follows:</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex1">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\delta w=A*x_{1}*y_{0}-B*u_{k}," display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi>δ</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>w</m:mi>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mi>A</m:mi>
+                          <m:mo lspace="0.222em" rspace="0.222em">*</m:mo>
+                          <m:msub>
+                            <m:mi>x</m:mi>
+                            <m:mn>1</m:mn>
+                          </m:msub>
+                          <m:mo lspace="0.222em" rspace="0.222em">*</m:mo>
+                          <m:msub>
+                            <m:mi>y</m:mi>
+                            <m:mn>0</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mrow>
+                          <m:mi>B</m:mi>
+                          <m:mo lspace="0.222em" rspace="0.222em">*</m:mo>
+                          <m:msub>
+                            <m:mi>u</m:mi>
+                            <m:mi>k</m:mi>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>,</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\delta w=A*x_{1}*y_{0}-B*u_{k},</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.SS3.p1">where the trace <formula notation="mathml" rend="inline" xml:id="S2.SS3.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="x_{1}" display="inline"><m:semantics><m:msub><m:mi>x</m:mi><m:mn>1</m:mn></m:msub><m:annotation encoding="application/x-tex">x_{1}</m:annotation></m:semantics></m:math></formula> was the convolution of the pre-synaptic neuron’s spikes with a decaying exponential function; <formula notation="mathml" rend="inline" xml:id="S2.SS3.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="y_{0}" display="inline"><m:semantics><m:msub><m:mi>y</m:mi><m:mn>0</m:mn></m:msub><m:annotation encoding="application/x-tex">y_{0}</m:annotation></m:semantics></m:math></formula> changes from 0 to 1 whenever a post-synaptic neuron fires; and <formula notation="mathml" rend="inline" xml:id="S2.SS3.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="u_{k}" display="inline"><m:semantics><m:msub><m:mi>u</m:mi><m:mi>k</m:mi></m:msub><m:annotation encoding="application/x-tex">u_{k}</m:annotation></m:semantics></m:math></formula> is a decay factor which changed from 0 to 1 every k time-steps and prevented overlearning in synapses with inconsistent pre-synaptic activity. That way, the network learned only the obstacles in the map that were observed with high certainty. During learning, map neurons were activated by border cells, and a single place cell was activated by the location of the robot. A winner-take-all (WTA) mechanism was implemented as an inhibition of the nearby map neurons and ensured that a single map neuron would be active at each location.</p>
+        </div>
+        <div type="subsection" n="II-D" xml:id="S2.SS4">
+          <head>
+            <hi rend="italic">Observation Likelihood Network</hi>
+          </head>
+          <p xml:id="S2.SS4.p1">Likelihood neurons in the OL network changed their spike activity based on the encoded distances and formed an observation likelihood distribution (Fig. <ref target="#S2.F2">2</ref>d). The network encoded the likelihoods of different headings based on the observed distance pattern. The distribution was multimodal when multiple similar distance patterns existed in the environment. This enabled the robot to estimate its heading without reference to its odometry sensor. The OL network is a spike-based alternative to the previously proposed scan matching methods [<ref target="#bib.bib31">17</ref>, <ref target="#bib.bib32">19</ref>], which compute observation likelihoods based on visual observations.</p>
+          <p xml:id="S2.SS4.p2">To generate the likelihood activity, we computed similarities between the depth signal and the map, by employing asynchronous dendritic processing, as follows. Synaptic connections from map neurons to OL neurons formed spatial windows in the learned representations of the environment. Since this pattern comparison considered only the excited neurons between the observation and the map, it could generate wrong likelihoods. To overcome this, we used a group of inverse sensory neurons to compute the similarity of the inverse distance pattern with the map. This second dendritic branch inhibited the likelihood, since it represented the non-active part of the environment. These two branches of the OL neurons, increased the contrast in inferring the heading.</p>
+        </div>
+        <div type="subsection" n="II-E" xml:id="S2.SS5">
+          <head>
+            <hi rend="italic">Bayesian Inference Network</hi>
+          </head>
+          <p xml:id="S2.SS5.p1">Bayesian neurons in the BI network generated a posterior distribution from the likelihood functions (Fig. <ref target="#S2.F2">2</ref>e), as defined in Equation 2:</p>
+          <p>
+            <formula notation="mathml" xml:id="S2.Ex2">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(s|d,o)\propto p(d|s)p(o|s)p(s)," display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi>p</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mi>s</m:mi>
+                            <m:mo fence="false">|</m:mo>
+                            <m:mrow>
+                              <m:mi>d</m:mi>
+                              <m:mo>,</m:mo>
+                              <m:mi>o</m:mi>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>∝</m:mo>
+                      <m:mrow>
+                        <m:mi>p</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mi>d</m:mi>
+                            <m:mo fence="false">|</m:mo>
+                            <m:mi>s</m:mi>
+                          </m:mrow>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>p</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mi>o</m:mi>
+                            <m:mo fence="false">|</m:mo>
+                            <m:mi>s</m:mi>
+                          </m:mrow>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>p</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>s</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>,</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">p(s|d,o)\propto p(d|s)p(o|s)p(s),</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S2.SS5.p1">where <formula notation="mathml" rend="inline" xml:id="S2.SS5.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="s" display="inline"><m:semantics><m:mi>s</m:mi><m:annotation encoding="application/x-tex">s</m:annotation></m:semantics></m:math></formula> is the heading of the robot, <formula notation="mathml" rend="inline" xml:id="S2.SS5.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="d" display="inline"><m:semantics><m:mi>d</m:mi><m:annotation encoding="application/x-tex">d</m:annotation></m:semantics></m:math></formula> is the distance observed, <formula notation="mathml" rend="inline" xml:id="S2.SS5.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="o" display="inline"><m:semantics><m:mi>o</m:mi><m:annotation encoding="application/x-tex">o</m:annotation></m:semantics></m:math></formula> is the odometry sensing. With a flat prior <formula notation="mathml" rend="inline" xml:id="S2.SS5.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(s)" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>s</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p(s)</m:annotation></m:semantics></m:math></formula>, the posterior distribution over the robot’s heading is proportional to the product of two likelihood functions, <formula notation="mathml" rend="inline" xml:id="S2.SS5.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(d|s)" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mi>d</m:mi><m:mo fence="false">|</m:mo><m:mi>s</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p(d|s)</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.SS5.p1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="p(o|s)" display="inline"><m:semantics><m:mrow><m:mi>p</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mi>o</m:mi><m:mo fence="false">|</m:mo><m:mi>s</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">p(o|s)</m:annotation></m:semantics></m:math></formula>, through Bayes’ theorem.</p>
+          <p xml:id="S2.SS5.p2">It is known that multiplying two Gaussian distributions produces another Gaussian distribution. This property enabled us to use dendritic trees to estimate the posterior distribution from likelihood distributions represented by the OL network and the HD network. Specifically, each Bayesian neuron had two dendritic compartments connected with its corresponding OL neuron and HD cell. The <hi rend="italic">PASS</hi> dendritic operation on Loihi integrated the OL neuron voltage into the Bayesian neuron voltage when the HD cell spiked. Through this operation, the Bayesian neuron estimated the product of activities from the OL neuron and the HD cell.</p>
+          <figure xml:id="S2.F3">
+            <head>(left column) Experimental environments; (middle column) Learned maps as represented by map neurons in our SNN architecture; (right column) Learned maps generated by the GMapping algorithm, with the lowest resolution that gave a stable solution.</head>
+            <graphic url="iros19fig4.png"/>
+          </figure>
+        </div>
+        <div type="subsection" n="II-F" xml:id="S2.SS6">
+          <head>
+            <hi rend="italic">Neuromorphic Realization in Loihi</hi>
+          </head>
+          <p xml:id="S2.SS6.p1">We implemented our SNN architecture in one Loihi research chip. With a mesh layout, Loihi supports 128 neuromorphic cores with 1,024 compartments (primitive spiking neural units) in each core. Overall, a single chip provides up to 128k neurons and 128M synapses for building large-scale SNNs [<ref target="#bib.bib14">6</ref>]. Our SNN architecture used 15,162 compartments and 31,935 synapses distributed over 82 neuromorphic cores, slightly more than ten percent of the resources in a single Loihi research chip. When encoding the input from the distance observation, the encoder transformed all values to 3 discrete distance levels. Additionally, all neurons with HD receptive fields had a resolution of 5 degrees. For example, each sensory neuron encoded a single distance level for representing objects observable within 5 degrees.</p>
+        </div>
+      </div>
+      <div type="section" n="III" xml:id="S3">
+        <head>Experiment and Results</head>
+        <div type="subsection" n="III-A" xml:id="S3.SS1">
+          <head>
+            <hi rend="italic">Experimental Setup</hi>
+          </head>
+          <p xml:id="S3.SS1.p1">We used a mobile robot equipped with an RGB-Depth camera, in both the real-world and Gazebo simulator, for validating our method. During all experiments, the robot rotated for 120 seconds with only angular velocity commands. We created 1 real-world and 3 simulated environments (Fig. <ref target="#S2.F3">3</ref>). Environments 1 and 2 provided continuous borders with environment 2 simulating the real-world environment. We also considered more simulated scenarios where non-continuous objects (Environments 3 and 4) left gaps between themselves. In the simulated environments, we retrieved the ground truth of the robot’s heading directly from Gazebo model states. In the real-world environment, we used the AprilTag detection system [<ref target="#bib.bib26">18</ref>] and 4 AprilTag tags to determine sufficiently the ground truth values.</p>
+          <figure xml:id="S3.F4">
+            <head>Mean and STD of localization error over 5 experiments for both methods in a) Environment 1 (real-world environment), b) Environment 2, c) Environment 3, and d) Environment 4.</head>
+            <graphic url="fig4.png"/>
+          </figure>
+        </div>
+        <div type="subsection" n="III-B" xml:id="S3.SS2">
+          <head>
+            <hi rend="italic">The Baseline Method</hi>
+          </head>
+          <p xml:id="S3.SS2.p1">We chose the GMapping algorithm [<ref target="#bib.bib10">10</ref>] as the baseline method solving the same unidimensional SLAM problem. To equally compare GMapping with our method, we limited GMapping to the lowest resolution that gave stable results. For the real-world environment, GMapping built the map using a resolution of 0.04 meters and did scan-matching using all distance data from each update with a minimum score parameter of 700. For the simulated environments, GMapping built maps using a resolution of 0.1 meters and did scan-matching using 15 evenly distributed distance observations with a minimum score parameter of 10.</p>
+        </div>
+        <div type="subsection" n="III-C" xml:id="S3.SS3">
+          <head>
+            <hi rend="italic">Localization and Mapping</hi>
+          </head>
+          <p xml:id="S3.SS3.p1">We compared the heading from the HD cells with the ground truth values (Fig. <ref target="#S3.F4">4</ref>). We conducted 5 experiments in the 4 environments and estimated the average error of headings to less than 15 degrees, for both our method and GMapping. Given the 5 degrees resolution of the HD cells, the error was in practice a 1 to 3 neuron-drift in the attractor model, which had up to 10 active neurons. We observed a higher variance in the errors for environments 3 and 4, which was due to the free space between the objects and the instability in correcting the activity of the attractor model. Indeed, when there was no object observed, the error increased temporarily until an object was within the range of the visual observation. Similarly to any filter-based approach on SLAM, as soon as an object was detected, there was a sharp correction resulting in error decrease (Figs. <ref target="#S3.F4">4</ref>c and d).</p>
+          <p xml:id="S3.SS3.p2">We decoded the activity of the map neurons into a 20x20 gridmap representing a 4mx4m environment. Environments 1 and 2 had a square shape, and the maps generated by the SNN (Fig. <ref target="#S2.F3">3</ref>a,b) successfully captured the repetitive distance pattern at the corners. Environments 3 and 4 had two objects with different shapes. The maps learned by our method (Fig <ref target="#S2.F3">3</ref>c,d) reflected the differences between the two objects as perceived by the robot. We further show how our SNN can scale to map a 2D environment by using more than one place cell in the DM network (Fig. <ref target="#S3.F5">5</ref>).</p>
+          <figure xml:id="S3.F5">
+            <head>Learned double T maze environment to demonstrate scalability using multiple unidimensional maps. A single place cell in the DM network corresponded to a location in the maze (blue dots). The learned 2D map was constructed by superimposing the maps from all place cells.</head>
+            <graphic url="big_map.png"/>
+          </figure>
+        </div>
+        <div type="subsection" n="III-D" xml:id="S3.SS4">
+          <head>
+            <hi rend="italic">Observation Likelihood and Bayesian Inference</hi>
+          </head>
+          <p xml:id="S3.SS4.p1">The activity of OL neurons captured the distinctive patterns in the learned environment. For instance, firing rates of OL neurons in Fig. <ref target="#S3.F6">6</ref>a formed a bimodal distribution representing two possible headings due to the repetitive objects in Environment 4. We evaluated the activity of the Bayesian neurons by decoding the spikes from HD cells and OL neurons within a range of head directions into two Gaussian distributions, <formula notation="mathml" rend="inline" xml:id="S3.SS4.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="N_{1}(\mu_{1},\sigma^{2}_{1})" display="inline"><m:semantics><m:mrow><m:msub><m:mi>N</m:mi><m:mn>1</m:mn></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>μ</m:mi><m:mn>1</m:mn></m:msub><m:mo>,</m:mo><m:msubsup><m:mi>σ</m:mi><m:mn>1</m:mn><m:mn>2</m:mn></m:msubsup><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">N_{1}(\mu_{1},\sigma^{2}_{1})</m:annotation></m:semantics></m:math></formula> (red) and <formula notation="mathml" rend="inline" xml:id="S3.SS4.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="N_{2}(\mu_{2},\sigma^{2}_{2})" display="inline"><m:semantics><m:mrow><m:msub><m:mi>N</m:mi><m:mn>2</m:mn></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>μ</m:mi><m:mn>2</m:mn></m:msub><m:mo>,</m:mo><m:msubsup><m:mi>σ</m:mi><m:mn>2</m:mn><m:mn>2</m:mn></m:msubsup><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">N_{2}(\mu_{2},\sigma^{2}_{2})</m:annotation></m:semantics></m:math></formula> (blue) respectively. Equations (3) and (4) give the optimal posterior distribution <formula notation="mathml" rend="inline" xml:id="S3.SS4.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="N_{3}(\mu_{3},\sigma^{2}_{3})" display="inline"><m:semantics><m:mrow><m:msub><m:mi>N</m:mi><m:mn>3</m:mn></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msub><m:mi>μ</m:mi><m:mn>3</m:mn></m:msub><m:mo>,</m:mo><m:msubsup><m:mi>σ</m:mi><m:mn>3</m:mn><m:mn>2</m:mn></m:msubsup><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">N_{3}(\mu_{3},\sigma^{2}_{3})</m:annotation></m:semantics></m:math></formula> (green) from these two likelihood distributions (Fig. <ref target="#S3.F6">6</ref>a):</p>
+          <p>
+            <formula notation="mathml" xml:id="S3.Ex3">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mu_{3}=\frac{\sigma^{2}_{2}}{\sigma^{2}_{1}+\sigma^{2}_{2}}\mu_{1}+\frac{%&#10;\sigma^{2}_{1}}{\sigma^{2}_{1}+\sigma^{2}_{2}}\mu_{2}" display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mi>μ</m:mi>
+                      <m:mn>3</m:mn>
+                    </m:msub>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:msubsup>
+                            <m:mi>σ</m:mi>
+                            <m:mn>2</m:mn>
+                            <m:mn>2</m:mn>
+                          </m:msubsup>
+                          <m:mrow>
+                            <m:msubsup>
+                              <m:mi>σ</m:mi>
+                              <m:mn>1</m:mn>
+                              <m:mn>2</m:mn>
+                            </m:msubsup>
+                            <m:mo>+</m:mo>
+                            <m:msubsup>
+                              <m:mi>σ</m:mi>
+                              <m:mn>2</m:mn>
+                              <m:mn>2</m:mn>
+                            </m:msubsup>
+                          </m:mrow>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>μ</m:mi>
+                          <m:mn>1</m:mn>
+                        </m:msub>
+                      </m:mrow>
+                      <m:mo>+</m:mo>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:msubsup>
+                            <m:mi>σ</m:mi>
+                            <m:mn>1</m:mn>
+                            <m:mn>2</m:mn>
+                          </m:msubsup>
+                          <m:mrow>
+                            <m:msubsup>
+                              <m:mi>σ</m:mi>
+                              <m:mn>1</m:mn>
+                              <m:mn>2</m:mn>
+                            </m:msubsup>
+                            <m:mo>+</m:mo>
+                            <m:msubsup>
+                              <m:mi>σ</m:mi>
+                              <m:mn>2</m:mn>
+                              <m:mn>2</m:mn>
+                            </m:msubsup>
+                          </m:mrow>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>μ</m:mi>
+                          <m:mn>2</m:mn>
+                        </m:msub>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\mu_{3}=\frac{\sigma^{2}_{2}}{\sigma^{2}_{1}+\sigma^{2}_{2}}\mu_{1}+\frac{%
+\sigma^{2}_{1}}{\sigma^{2}_{1}+\sigma^{2}_{2}}\mu_{2}</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p>
+            <formula notation="mathml" xml:id="S3.Ex4">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\sigma^{2}_{3}=\frac{1}{\frac{1}{\sigma^{2}_{1}}+\frac{1}{\sigma^{2}_{2}}}" display="block">
+                <m:semantics>
+                  <m:mrow>
+                    <m:msubsup>
+                      <m:mi>σ</m:mi>
+                      <m:mn>3</m:mn>
+                      <m:mn>2</m:mn>
+                    </m:msubsup>
+                    <m:mo>=</m:mo>
+                    <m:mfrac>
+                      <m:mn>1</m:mn>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:mn>1</m:mn>
+                          <m:msubsup>
+                            <m:mi>σ</m:mi>
+                            <m:mn>1</m:mn>
+                            <m:mn>2</m:mn>
+                          </m:msubsup>
+                        </m:mfrac>
+                        <m:mo>+</m:mo>
+                        <m:mfrac>
+                          <m:mn>1</m:mn>
+                          <m:msubsup>
+                            <m:mi>σ</m:mi>
+                            <m:mn>2</m:mn>
+                            <m:mn>2</m:mn>
+                          </m:msubsup>
+                        </m:mfrac>
+                      </m:mrow>
+                    </m:mfrac>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\sigma^{2}_{3}=\frac{1}{\frac{1}{\sigma^{2}_{1}}+\frac{1}{\sigma^{2}_{2}}}</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </p>
+          <p xml:id="S3.SS4.p1">We also computed the differences of the means and the standard deviations (STDs) between the decoded posterior distribution from Bayesian neurons and the optimal posterior distribution during runtime (Fig. <ref target="#S3.F6">6</ref>b). During the experiments, the difference of the mean and STD was always less than 5 degrees, which is, in fact, the resolution of the head direction in our SNN. The transient increase in the STD differences in Fig <ref target="#S3.F6">6</ref>b was caused by the small resolution, constrained to 2 or 3 neurons, for representing the posterior distribution. Overall, the BI network generated near-optimal posterior distribution by performing spike-based Bayesian inference.</p>
+          <figure xml:id="S3.F6">
+            <head>Spike-based Bayesian inference. a) (upper panel) Neuronal activities within the BI network for Environment 4 and (bottom panel) comparison between the decoded and the optimal Bayesian inference results. b) Mean and STD differences between the decoded and the optimal posterior distribution during a single run in Environment 4.</head>
+            <graphic url="iros19fig6.png"/>
+          </figure>
+          <figure xml:id="S3.F7">
+            <head>Power consumption of our SNN architecture ran on Loihi and GMapping ran on CPU, solving the same unidimensional SLAM problem.</head>
+            <graphic url="fig7.png"/>
+          </figure>
+        </div>
+        <div type="subsection" n="III-E" xml:id="S3.SS5">
+          <head>
+            <hi rend="italic">Energy Efficiency</hi>
+          </head>
+          <p xml:id="S3.SS5.p1">Our Loihi-run SNN was two orders of magnitude more energy efficient compared to the CPU-run GMapping solving the same unidimensional SLAM problem (Fig. <ref target="#S3.F7">7</ref>). We compared the power consumption of the SNN on a Nahuku board, an 8-chip Loihi system, with that of GMapping on an Intel i7-4850HQ CPU. To measure the idle power on Loihi, we set all compartments to non-updating state in multiple 10,000 time-step runs. The idle CPU power was measured by running only the operating system for ten minutes. The running power for both methods was averaged over six such experiments.</p>
+          <p xml:id="S3.SS5.p2">Similarly to GMapping, our SNN architecture performed real-time data processing by only using 0.3 seconds for execution per wall-clock second, on average. This allowed us to compare the Loihi power consumption and the CPU power consumption against the same wall-clock time of the running robot (Fig. <ref target="#S3.F7">7</ref>). We computed the dynamic power of each method by subtracting the idle power from the running power. An 8-chip Loihi board uses 4 times less power compared to a quad-core CPU in the idle state and our SNN running on Loihi was 100 times more energy efficient compared to GMapping running on a CPU in terms of dynamic power consumption. Since Loihi is at an early development stage, the power consumption, especially the idle power consumption, can be lowered further to 0.031 Watts in a more customized system [<ref target="#bib.bib27">4</ref>] compared to the Nahuku board we utilized.</p>
+        </div>
+      </div>
+      <div type="section" n="IV" xml:id="S4">
+        <head>Discussion and Conclusion</head>
+        <p xml:id="S4.p1">In this paper, we showed that an SNN architecture inspired by the brain’s spatial navigation system and run on a neuromorphic processor can have similar accuracy and much lower power consumption, compared to a widely used method for solving the unidimensional SLAM problem. Although the error in the sparse environments was larger than GMapping, our proof-of-concept results can be improved by increasing the resolution or the stability of the HD network, to further demonstrate the validity of our proposed method as similarly accurate and much more efficient in terms of power consumption SLAM method. Similar to other solutions running on neuromorphic processors addressing speech recognition [<ref target="#bib.bib27">4</ref>] and image processing [<ref target="#bib.bib14">6</ref>], our approach currently yields results that are only comparable to the state-of-the-art methods that have been well-tuned to run on traditional Von Neumann CPUs.</p>
+        <p xml:id="S4.p2">For applications such as planetary exploration and disaster rescue, where robots have limited recharging capabilities, minimizing energy consumption is crucial. Our proposed neuromorphic approach provides an energy efficient solution to the SLAM problem, which accounts for a large portion of the computational cost and its energy consumption.</p>
+        <p xml:id="S4.p3">Overall, this work points to the real-time neuromorphic control of robots as a strong alternative, complementing widely used solutions for foundational robotic problems. Although it probably requires a lot more small insights before it can scale to outperform a highly developed technology, the fact that our Loihi-run SNN compares in accuracy to a mainstream method while offering unparalleled energy efficiency, is an indication that end-to-end neuromorphic solutions for fully autonomous systems is a direction worth exploring.</p>
+      </div>
+      <head>Spiking Neural Network on Neuromorphic Hardware for Energy-Efficient Unidimensional SLAM</head>
+    </body>
+    <back>
+      <div type="references">
+        <listBibl>
+          <head>References</head>
+          <bibl xml:id="bib.bib4"><author>Bicanski and Burgess</author><title>A neural-level model of spatial memory and imagery</title>A. Bicanski and N. Burgess (<date>2018</date>)A neural-level model of spatial memory and imagery.eLife<volume>7</volume>,  pp. <page-range>e33752</page-range>.Cited by: <ref target="#S2.SS2.p1">§II-B</ref>.</bibl>
+          <bibl xml:id="bib.bib20"><author>Bing et al.</author><title>End to end learning of spiking neural network based on r-stdp for a lane keeping vehicle</title>Z. Bing, C. Meschede, K. Huang, G. Chen, F. Rohrbein, M. Akl, and A. Knoll (<date>2018</date>)End to end learning of spiking neural network based on r-stdp for a lane keeping vehicle.In 2018 IEEE International Conference on Robotics and Automation (ICRA),Cited by: <ref target="#S1.p4">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib28"><author>Bing et al.</author><title>A survey of robotics control based on learning-inspired spiking neural networks</title>Z. Bing, C. Meschede, F. Röhrbein, K. Huang, and A. C. Knoll (<date>2018</date>)A survey of robotics control based on learning-inspired spiking neural networks.Frontiers in neurorobotics<volume>12</volume>,  pp. <page-range>35</page-range>.Cited by: <ref target="#S1.p4">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib27"><author>Blouw et al.</author><title>Benchmarking keyword spotting efficiency on neuromorphic hardware</title>P. Blouw, X. Choo, E. Hunsberger, and C. Eliasmith (<date>2018</date>)Benchmarking keyword spotting efficiency on neuromorphic hardware.arXiv preprint arXiv:1812.01739.Cited by: <ref target="#S3.SS5.p2">§III-E</ref>,
+<ref target="#S4.p1">§IV</ref>.</bibl>
+          <bibl xml:id="bib.bib2"><author>Blum et al.</author><title>A neuromorphic controller for a robotic vehicle equipped with a dynamic vision sensor.</title>H. Blum, A. Dietmüller, M. B. Milde, J. Conradt, G. Indiveri, and Y. Sandamirskaya (<date>2017</date>)A neuromorphic controller for a robotic vehicle equipped with a dynamic vision sensor..In Robotics: Science and Systems,Cited by: <ref target="#S1.p3">§I</ref>,
+<ref target="#S2.SS2.p1">§II-B</ref>.</bibl>
+          <bibl xml:id="bib.bib14"><author>Davies et al.</author><title>Loihi: a neuromorphic manycore processor with on-chip learning</title>M. Davies, N. Srinivasa, T. Lin, G. Chinya, Y. Cao, S. H. Choday, G. Dimou, P. Joshi, N. Imam, S. Jain, et al. (<date>2018</date>)Loihi: a neuromorphic manycore processor with on-chip learning.IEEE Micro<volume>38</volume> (1),  pp. <page-range>82–99</page-range>.Cited by: <ref target="#S1.p3">§I</ref>,
+<ref target="#S2.SS6.p1">§II-F</ref>,
+<ref target="#S4.p1">§IV</ref>.</bibl>
+          <bibl xml:id="bib.bib13"><author>Dellaert et al.</author><title>Subgraph-preconditioned conjugate gradients for large scale slam</title>F. Dellaert, J. Carlson, V. Ila, K. Ni, and C. E. Thorpe (<date>2010</date>)Subgraph-preconditioned conjugate gradients for large scale slam.In Intelligent Robots and Systems (IROS), 2010 IEEE/RSJ International Conference on, pp. <page-range>2566–2571</page-range>.Cited by: <ref target="#S1.p1">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib17"><author>Furber et al.</author><title>The spinnaker project</title>S. B. Furber, F. Galluppi, S. Temple, and L. A. Plana (<date>2014</date>)The spinnaker project.Proceedings of the IEEE<volume>102</volume> (5),  pp. <page-range>652–665</page-range>.Cited by: <ref target="#S1.p3">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib9"><author>Grieves and Jeffery</author><title>The representation of space in the brain</title>R. M. Grieves and K. J. Jeffery (<date>2017</date>)The representation of space in the brain.Behavioural processes<volume>135</volume>,  pp. <page-range>113–131</page-range>.Cited by: <ref target="#S1.p2">§I</ref>,
+<ref target="#S2.p1">§II</ref>.</bibl>
+          <bibl xml:id="bib.bib10"><author>Grisetti et al.</author><title>Improved techniques for grid mapping with rao-blackwellized particle filters</title>G. Grisetti, C. Stachniss, and W. Burgard (<date>2007</date>)Improved techniques for grid mapping with rao-blackwellized particle filters.IEEE transactions on Robotics<volume>23</volume> (1),  pp. <page-range>34–46</page-range>.Cited by: <ref target="#S1.p1">§I</ref>,
+<ref target="#S1.p5">§I</ref>,
+<ref target="#S3.SS2.p1">§III-B</ref>.</bibl>
+          <bibl xml:id="bib.bib30"><author>Hwu et al.</author><title>A self-driving robot using deep convolutional neural networks on neuromorphic hardware</title>T. Hwu, J. Isbell, N. Oros, and J. Krichmar (<date>2017</date>)A self-driving robot using deep convolutional neural networks on neuromorphic hardware.In 2017 International Joint Conference on Neural Networks (IJCNN), pp. <page-range>635–641</page-range>.Cited by: <ref target="#S1.p3">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib29"><author>Hwu et al.</author><title>Adaptive robot path planning using a spiking neuron algorithm with axonal delays</title>T. Hwu, A. Y. Wang, N. Oros, and J. L. Krichmar (<date>2018</date>)Adaptive robot path planning using a spiking neuron algorithm with axonal delays.IEEE Transactions on Cognitive and Developmental Systems<volume>10</volume> (2),  pp. <page-range>126–137</page-range>.Cited by: <ref target="#S1.p4">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib24"><author>Kreiser et al.</author><title>Pose estimation and map formation with spiking neural networks: towards neuromorphic slam</title>R. Kreiser, A. Renner, Y. Sandamirskaya, and P. Pienroj (<date>2018</date>)Pose estimation and map formation with spiking neural networks: towards neuromorphic slam.In 2018 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. <page-range>2159–2166</page-range>.Cited by: <ref target="#S1.p4">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib12"><author>Kümmerle et al.</author><title>G 2 o: a general framework for graph optimization</title>R. Kümmerle, G. Grisetti, H. Strasdat, K. Konolige, and W. Burgard (<date>2011</date>)G 2 o: a general framework for graph optimization.In Robotics and Automation (ICRA), 2011 IEEE International Conference on, pp. <page-range>3607–3613</page-range>.Cited by: <ref target="#S1.p1">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib19"><author>Mei et al.</author><title>A case study of mobile robot’s energy consumption and conservation techniques</title>Y. Mei, Y. Lu, Y. C. Hu, and C. G. Lee (<date>2005</date>)A case study of mobile robot’s energy consumption and conservation techniques.In Advanced Robotics, 2005. ICAR’05. Proceedings., 12th International Conference on, pp. <page-range>492–497</page-range>.Cited by: <ref target="#S1.p3">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib15"><author>Merolla et al.</author><title>A million spiking-neuron integrated circuit with a scalable communication network and interface</title>P. A. Merolla, J. V. Arthur, R. Alvarez-Icaza, A. S. Cassidy, J. Sawada, F. Akopyan, B. L. Jackson, N. Imam, C. Guo, Y. Nakamura, et al. (<date>2014</date>)A million spiking-neuron integrated circuit with a scalable communication network and interface.Science<volume>345</volume> (6197),  pp. <page-range>668–673</page-range>.Cited by: <ref target="#S1.p3">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib31"><author>Olson</author><title>Real-time correlative scan matching</title>E. Olson (<date>2009</date>)Real-time correlative scan matching.In Robotics and Automation (ICRA), 2009 IEEE International Conference on, pp. <page-range>4387–4393</page-range>.Cited by: <ref target="#S2.SS4.p1">§II-D</ref>.</bibl>
+          <bibl xml:id="bib.bib26"><author>Olson</author><title>AprilTag: a robust and flexible visual fiducial system</title>E. Olson (<date>2011</date>)AprilTag: a robust and flexible visual fiducial system.In Robotics and Automation (ICRA), 2011 IEEE International Conference on, pp. <page-range>3400–3407</page-range>.Cited by: <ref target="#S3.SS1.p1">§III-A</ref>.</bibl>
+          <bibl xml:id="bib.bib32"><author>Olson</author><title>M3RSM: many-to-many multi-resolution scan matching</title>E. Olson (<date>2015</date>)M3RSM: many-to-many multi-resolution scan matching.In Robotics and Automation (ICRA), 2015 IEEE International Conference on, pp. <page-range>5815–5821</page-range>.Cited by: <ref target="#S2.SS4.p1">§II-D</ref>.</bibl>
+          <bibl xml:id="bib.bib8"><author>Poulter et al.</author><title>The neurobiology of mammalian navigation</title>S. Poulter, T. Hartley, and C. Lever (<date>2018</date>)The neurobiology of mammalian navigation.Current Biology<volume>28</volume> (17),  pp. <page-range>R1023–R1042</page-range>.Cited by: <ref target="#S1.p2">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib16"><author>Schemmel et al.</author><title>A wafer-scale neuromorphic hardware system for large-scale neural modeling</title>J. Schemmel, D. Briiderle, A. Griibl, M. Hock, K. Meier, and S. Millner (<date>2010</date>)A wafer-scale neuromorphic hardware system for large-scale neural modeling.In Circuits and systems (ISCAS), proceedings of 2010 IEEE international symposium on, pp. <page-range>1947–1950</page-range>.Cited by: <ref target="#S1.p3">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib3"><author>Schneegans and Schöner</author><title>A neural mechanism for coordinate transformation predicts pre-saccadic remapping</title>S. Schneegans and G. Schöner (<date>2012</date>)A neural mechanism for coordinate transformation predicts pre-saccadic remapping.Biological cybernetics<volume>106</volume> (2),  pp. <page-range>89–109</page-range>.Cited by: <ref target="#S2.SS2.p1">§II-B</ref>.</bibl>
+          <bibl xml:id="bib.bib7"><author>Sengupta and Stemmler</author><title>Power consumption during neuronal computation</title>B. Sengupta and M. B. Stemmler (<date>2014</date>)Power consumption during neuronal computation.Proceedings of the IEEE<volume>102</volume> (5),  pp. <page-range>738–750</page-range>.Cited by: <ref target="#S1.p2">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib11"><author>Strom and Olson</author><title>Occupancy grid rasterization in large environments for teams of robots</title>J. Strom and E. Olson (<date>2011</date>)Occupancy grid rasterization in large environments for teams of robots.In Intelligent Robots and Systems (IROS), 2011 IEEE/RSJ International Conference on, pp. <page-range>4271–4276</page-range>.Cited by: <ref target="#S1.p1">§I</ref>.</bibl>
+          <bibl xml:id="bib.bib1"><author>Tang and Michmizos</author><title>Gridbot: an autonomous robot controlled by a spiking neural network mimicking the brain’s navigational system</title>G. Tang and K. P. Michmizos (<date>2018</date>)Gridbot: an autonomous robot controlled by a spiking neural network mimicking the brain’s navigational system.In Proceedings of the International Conference on Neuromorphic Systems, pp. <page-range>4</page-range>.Cited by: <ref target="#S2.SS2.p1">§II-B</ref>.</bibl>
+          <bibl xml:id="bib.bib33"><author>Wu et al.</author><title>Continuous attractor neural networks: candidate of a canonical model for neural information representation</title>S. Wu, K. M. Wong, C. A. Fung, Y. Mi, and W. Zhang (<date>2016</date>)Continuous attractor neural networks: candidate of a canonical model for neural information representation.Vol. <volume>5</volume>.Cited by: <ref target="#S2.SS1.p1">§II-A</ref>.</bibl>
+        </listBibl>
+      </div>
+    </back>
+  </text>
+</TEI>

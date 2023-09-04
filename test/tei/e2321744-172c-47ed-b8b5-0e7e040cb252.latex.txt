@@ -1,0 +1,1198 @@
+Xu Qingxiang 
+  
+Chen Yonghao 
+  
+Song Chuanning 
+  
+Representations for weighted Moore-Penrose inverses of partitioned adjointable operators
+
+
+Abstract  
+
+For two positive definite adjointable operators $M$ and $N$, and an adjointable operator $A$ acting on a Hilbert $C^{*}$-module, some properties of the weighted Moore-Penrose inverse $A^{\dagger}_{MN}$ are established. If $A=(A_{ij})$ is $1\times 2$ or $2\times 2$ partitioned, then general representations for $A^{\dagger}_{MN}$ in terms of the individual blocks of $A_{ij}$ are studied. In the case when $A$ is $1\times 2$ partitioned, a unified representation for $A^{\dagger}_{MN}$ is presented. In the $2\times 2$ partitioned case, an approach to the construction of the Moore-Penrose inverse from the non-weighted case to the weighted case is provided. Some results known for matrices are extended to the general setting of operators on Hilbert $C^{*}$-modules.
+
+AMS classification: 15A09; 46L08
+
+Keywords: Hilbert $C^{*}$-module; Weighted Moore-Penrose inverse; Partitioned operator
+
+Introduction
+
+The weighted Moore-Penrose inverse of an arbitrary (singular and rectangular) matrix has many applications in the weighted linear least-squares problems, statistics, neural network, numerical analysis and so on. For a partitioned matrix $A=(A_{ij})$, it has been of interest to derive general expressions for the weighted Moore-Penrose inverse of $A$ in terms of the individual blocks of $A_{ij}$. If $A=(A_{11},A_{12})$ is a $1\times 2$ partitioned matrix, then some formulas for the (non-weighted) Moore-Penrose inverse $A^{\dagger}$, such as Cline [2] and Mihalyffy [8] are well-known. In the weighted case, a formula for $A^{\dagger}_{MN}$ of a $1\times 2$ partitioned matrix $A$ was given by Miao [6]. Later, this formula was reproved by Chen [1], Wang and Zheng [10] by using different methods. Recently, another formula for $A^{\dagger}_{MN}$ has been obtained by the first author [11]. In this paper, in the general context of Hilbert $C^{*}$-module operators, we will provide a unified representation for $A^{\dagger}_{MN}$ (see Theorem 3.4 below). As a result, the equivalence of the formulas for $A^{\dagger}_{MN}$ given respectively in [6] and [11] is derived.
+
+If $A=\Big{(}\begin{array}[]{cc}A_{11}&A_{12}\\
+A_{21}&A_{22}\\
+\end{array}\Big{)}$ is a $2\times 2$ partitioned matrix, then things may become much more complicated. Most works in literature concerning representations for $A^{\dagger}$ were carried out under certain restrictions on the blocks of $A_{ij}$. In 1991, a general expression for $A^{\dagger}$ without any restriction imposed on the blocks of $A_{ij}$, was given by Miao in [7]. Since then, more than twenty years has passed. However, due to the complexity revealed in [3, 5, 7], there has not been much progress concerning the generalization of Miao’s result [7] from the non-weighted case to the weighted case. In this paper, we make such an effort in the general setting of Hilbert $C^{*}$-module operators.
+
+The paper is organized as follows. In Section 1, in the general setting of Hilbert $C^{*}$-module operators, we will establish some properties on weighted Moore-Penrose inverses. Following the line initiated in [12], in Section 2 we will study the relationship between weighted Moore-Penrose inverses $A^{\dagger}_{MN}$, where $A$ is fixed, while $M$ and $N$ are variable. In Section 3 we will study unified representations for weighted Moore-Penrose inverses of $1\times 2$ partitioned adjointable operators. In Section 4, an approach, initiated in [11] for $1\times 2$ partitioned adjointable operators, is applied to study the general expressions for weighted Moore-Penrose inverses of $2\times 2$ partitioned adjointable operators. Our key point is the construction of a commutative diagram in page 4.2, through which the main results of [7] are generalized from the non-weighted case to the weighted case.
+
+
+Weighted Moore-Penrose inverses of adjointable operators
+
+In this section, in a general setting of adjointable operators on Hilbert $C^{*}$-modules, we establish some properties on weighted Moore-Penrose inverses, most of which are known for matrices. Throughout this paper, $\mathfrak{A}$ is a $C^{*}$-algebra, $\mathbb{C}$ is the complex field, and $\mathbb{C}^{m\times n}$ is the set of $m\times n$ complex matrices. By a projection, we mean an idempotent and a self-adjoint element in a certain $C^{*}$-algebra. For any Hilbert $\mathfrak{A}$-modules $H$ and $K$, let ${\cal L}(H,K)$ be the set of adjointable operators from $H$ to $K$. If $H=K$, then ${\cal L}(H,H)$, which we abbreviate to ${\cal L}(H)$, is a unital $C^{*}$-algebra, whose unit is denoted by $I_{H}$. For any $A\in{\cal L}(H,K)$, the range and the null space of $A$ are denoted by ${\cal R}(A)$ and ${\cal N}(A)$, respectively.
+
+Throughout, the notations of “$\oplus$” and “$\dotplus$” are used with different meanings. For any Hilbert $\mathfrak{A}$-modules $H_{1}$ and $H_{2}$, let
+
+$H_{1}\oplus H_{2}=\bigg{\{}\binom{h_{1}}{h_{2}}\,\bigg{|}\,h_{i}\in H_{i},i=1,%
+2\bigg{\}},$
+  
+
+which is also a Hilbert $\mathfrak{A}$-module whose $\mathfrak{A}$-valued inner product is given by
+
+$\bigg{<}\binom{x_{1}}{y_{1}},\binom{x_{2}}{y_{2}}\bigg{>}=\big{<}x_{1},x_{2}%
+\big{>}+\big{<}y_{1},y_{2}\big{>},\ \mbox{for any $x_{i}\in H_{1}$ and $y_{i}%
+\in H_{2},i=1,2.$}$
+  
+
+If both $H_{1}$ and $H_{2}$ are submodules of a Hilbert $\mathfrak{A}$-module $H$ such that $H_{1}\cap H_{2}=\{0\}$, then we define
+
+$H_{1}\dotplus H_{2}=\{h_{1}+h_{2}\big{|}\,h_{i}\in H_{i},i=1,2\}\subseteq H.$
+  
+
+If furthermore $H=H_{1}\dotplus H_{2}$, then we call $P_{H_{1},H_{2}}$ the oblique projector along $H_{2}$ onto $H_{1}$, where $P_{H_{1},H_{2}}$ is defined by
+
+$P_{H_{1},H_{2}}(h)=h_{1},\ \mbox{for any}\ h=h_{1}+h_{2}\in H\ \mbox{with}\ h_%
+{i}\in H_{i},i=1,2.$
+  
+
+  .(cf. [4, Theorem 3.2] and [13, Remark 1.1]) Let $H,K$ be two Hilbert $\mathfrak{A}$-modules and $A\in{\cal L}(H,K)$. Then the closeness of any one of the following sets implies the closeness of the remaining three sets:
+
+${\cal R}(A),\ {\cal R}(A^{*}),\ {\cal R}(AA^{*}),{\cal R}(A^{*}A).$
+  
+
+  Furthermore, if ${\cal R}(A)$ is closed, then ${\cal R}(A)={\cal R}(AA^{*})$, ${\cal R}(A^{*})={\cal R}(A^{*}A)$ and with respect to the $\mathfrak{A}$-valued inner product, the following orthogonal decompositions hold:  
+
+$H={\cal N}(A)\dotplus{\cal R}(A^{*}),\ K={\cal R}(A)\dotplus{\cal N}(A^{*}).$
+  
+
+Throughout the rest of this section, $H,K$ and $L$ are three Hilbert $\mathfrak{A}$-modules.
+
+  .An element $M$ of ${\cal L}(K)$ is said to be positive definite, if $M$ is positive and invertible in ${\cal L}(K)$.
+
+  .  Let $M\in{\cal L}(K)$ be positive definite. Then with the inner-product given by  
+
+$\big{<}x,y\big{>}_{M}=\big{<}x,My\big{>},\ \mbox{for any}\ x,y\in K,$
+  
+
+  $K$   also becomes a Hilbert $\mathfrak{A}$-module.  
+
+With respect to $\big{<}\cdot\,,\,\cdot\big{>}_{M}$, $K$ is clearly an inner-product $\mathfrak{A}$-module [4, P. 2]. We prove that $K$ is complete with respect to the norm induced by
+
+$\|x\|_{M}\stackrel{{\scriptstyle def}}{{=}}\|\big{<}x,x\big{>}_{M}\|^{\frac{1}%
+{2}}=\|M^{\frac{1}{2}}x\|,\ \mbox{for any $x\in K$.}$
+  
+
+In fact, if we let $C_{1}=\|M^{-\frac{1}{2}}\|^{-1}>0$ and $C_{2}=\|M^{\frac{1}{2}}\|>0$, then by (1.3) we can get
+
+$C_{1}\ \|x\|\leq\ \|x\|_{M}\ \leq C_{2}\ \|x\|,\ \mbox{for any}\ x\in K,$
+  
+
+which means that $\|\cdot\|$ and $\|\cdot\|_{M}$ are equivalent norms on $K$. Since $K$ is assumed to be complete with respect to the original norm $\|\cdot\|$, the completeness of $K$ with respect to the induced norm $\|\cdot\|_{M}$ follows. ∎
+
+  .We use the notation $K_{M}$ to denote the Hilbert $\mathfrak{A}$-module with the inner-product given by (1.2), and call $K_{M}$ the weighted space (with respect to $M$). Following the notation, for any positive definite element $N$ of ${\cal L}(H)$, $T\in{\cal L}(H,K)$, $x\in H$ and $y\in K$, we have
+
+$\displaystyle\big{<}Tx,y\big{>}_{M}=\big{<}Tx,My\big{>}=\big{<}x,T^{*}My\big{>%
+}=\big{<}x,N^{-1}T^{*}My\big{>}_{N}.$
+  
+
+So if we regard $T$ as an element of ${\cal L}(H_{N},K_{M})$ The reader should be aware that as sets, ${\cal L}(H,K)$ and ${\cal L}(H_{N},K_{M})$ are the same.
+
+, then
+
+$T^{\#}=N^{-1}\,T^{*}\,M,$
+  
+
+where $T^{\#}\in{\cal L}(K_{M},H_{N})$ is the adjoint operator of $T\in{\cal L}(H_{N},K_{M})$.
+
+  .Let $A\in{\cal L}(H,K)$ be arbitrary, and let $M\in{\cal L}(K)$ and $N\in{\cal L}(H)$ be two positive definite operators. The weighted Moore-Penrose inverse$A^{\dagger}_{MN}$ (if it exists) is the element $X$ of ${\cal L}(K,H)$, which satisfies
+
+$AXA=A,XAX=X,(MAX)^{*}=MAX\ \mbox{and}\ (NXA)^{*}=NXA.$
+  
+
+If $M=I_{K}$ and $N=I_{H}$, then $A^{\dagger}_{MN}$ is denoted simply by $A^{\dagger}$, which is called the Moore-Penrose inverse of $A$.
+
+  .  Let $A\in{\cal L}(H,K)$ be arbitrary, and let $M\in{\cal L}(K)$ and $N\in{\cal L}(H)$ be two positive definite operators. Then $A^{\dagger}_{MN}$ exists if and only if $A$ has a closed range.  
+
+If $A^{\dagger}_{MN}$ exists, then $AA^{\dagger}_{MN}$ is an idempotent, so ${\cal R}(A)={\cal R}(AA^{\dagger}_{MN})$ is closed. Conversely, suppose that ${\cal R}(A)$ is closed in $K$, then ${\cal R}(A)$ is also closed in $K_{M}$, so by [13, Theorem 2.2 and Proposition 2.4] there exists uniquely an element $X\in{\cal L}(K_{M},H_{N})$ satisfying
+
+$\displaystyle AXA=A,\ XAX=X,(AX)^{\#}=AX\ \mbox{and}\ (XA)^{\#}=XA.$
+  
+
+By (1.4) we get $(AX)^{\#}=M^{-1}(AX)^{*}M$ and $(XA)^{\#}=N^{-1}(XA)^{*}N$. As $M$ and $N$ are self-adjoint, the last two equalities in (1.5) hold. ∎
+
+  .Let $A\in{\cal L}(H,K)$ have a closed range, and let $M\in{\cal L}(K)$, $N\in{\cal L}(H)$ be positive definite. As in the finite-dimensional case [9, Theorem 1.4.4], by [13, Theorem 2.2] we have
+
+$\displaystyle{\cal R}(A^{\dagger}_{MN})={\cal R}(A^{\#})={\cal R}(N^{-1}A^{*}M%
+)=N^{-1}{\cal R}(A^{*}),$
+$\displaystyle{\cal N}(A^{\dagger}_{MN})={\cal N}(A^{\#})={\cal N}(N^{-1}A^{*}M%
+)=M^{-1}{\cal N}(A^{*}).$
+  
+
+  .(cf. [1, Lemma 0.1]) Let $A\in{\cal L}(H,K)$ have a closed range, and let $M\in{\cal L}(K)$ and $N\in{\cal L}(H)$ be positive definite. Then $A^{\dagger}_{MN}$ is the unique element $X$ of ${\cal L}(K,H)$ which satisfies
+
+$A^{*}MAX=A^{*}M,\ {\cal R}(NX)\subseteq{\cal R}(A^{*}).$
+  
+
+By [13, Proposition 2.4] we know that $A^{\dagger}_{MN}$ is the unique element $X$ of ${\cal L}(K_{M},H_{N})$ which satisfies
+
+$AX=AA^{\dagger}_{MN}\ \mbox{and}\ {\cal R}(X)\subseteq{\cal R}(A^{\#}).$
+  
+
+In view of (1.4), we know that (1.6) can be rewritten as
+
+$A^{\#}AX=A^{\#},\ {\cal R}(X)\subseteq R\big{(}A^{\#}\big{)}.$
+  
+
+Since $A^{\#}AA^{\dagger}_{MN}=A^{\#}$ and $\big{(}A_{MN}^{\dagger}\big{)}^{\#}A^{\#}AX=(AA^{\dagger}_{MN})^{\#}AX=AA^{%
+\dagger}_{MN}AX=AX,$ the equivalence of (1.7) and (1.8) follows. ∎
+
+  .(cf. [1, Lemma 0.3]) Let $A\in{\cal L}(H,K)$ have a closed range, and let $M\in{\cal L}(K)$ be positive definite. Then for any $X\in{\cal L}(K,H)$, the following two statements are equivalent:
+
+  (i)   $AXA=A,(MAX)^{*}=MAX$  ;  
+
+  
+  (ii)   $A^{*}MAX=A^{*}M$  .  
+
+  
+  
+
+If condition (i) is satisfied, then for any positive definite element $N\in{\cal L}(H)$, $X$ has the form
+
+$X=A^{\dagger}_{MN}+(I_{H}-A^{\dagger}_{MN}A)Y,\ \mbox{for some}\ Y\in{\cal L}(%
+K,H).$
+  
+
+(1) Let $N$ be any positive definite element of ${\cal L}(H)$. By (1.4) we know that conditions (i) and (ii) can be rephrased respectively as
+
+$\displaystyle AXA=A,\ (AX)^{\#}=AX,$
+$\displaystyle A^{\#}AX=A^{\#}.$
+  
+
+Suppose that 1.10$(\ref{eqn:1 and 3 w-m-p})$ is satisfied. Then
+
+$A^{\#}AX=A^{\#}(AX)^{\#}=(AXA)^{\#}=A^{\#}.$
+  
+
+Conversely, if (1.11) is satisfied, then it is easy to show that $(AXA-A)^{\#}(AXA-A)=0$, so $AXA=A$. Furthermore,
+
+$(AX)^{\#}=X^{\#}A^{\#}=X^{\#}A^{\#}AX=(A^{\#}AX)^{\#}X=(A^{\#})^{\#}X=AX.$
+  
+
+(2) Suppose that $X\in{\cal L}(K,H)$ is given such that (1.11) is satisfied. Then
+
+$A^{\#}A(X-A^{\dagger}_{MN})=A^{\#}-A^{\#}=0\Longrightarrow\big{(}A(X-A^{%
+\dagger}_{MN})\big{)}^{\#}A(X-A^{\dagger}_{MN})=0,$
+  
+
+so $A(X-A^{\dagger}_{MN})=0$; or equivalently, $A^{\dagger}_{MN}A(X-A^{\dagger}_{MN})=0$, hence there exists $Y\in{\cal L}(K,H)$ such that $X-A^{\dagger}_{MN}=(I_{H}-A^{\dagger}_{MN}A)Y$. ∎
+
+  .An element $X$ of ${\cal L}(K,H)$ is said to be a $(1,3)$-inverse of $A\in{\cal L}(H,K)$, written $X\in A\{1,3\}$, if $AXA=A\ \mbox{and}\ (AX)^{*}=AX.$
+
+  .  Let $A\in{\cal L}(H,K)$ have a closed range. Then for any $X\in(AA^{*})\{1,3\}$, we have $A^{\dagger}=A^{*}X$.  
+
+Put $Y=A^{*}X$. By (1.6) it is sufficient to verify that
+
+$A^{*}AY=A^{*},\ {\cal R}(Y)\subseteq{\cal R}(A^{*}).$
+  
+
+The second condition is obviously satisfied. Replacing $A,M$ with $AA^{*}$ and $I_{K}$ respectively, by “(i)$\Longrightarrow$ (ii)” in Lemma 1.5 we obtain $AA^{*}AA^{*}X=AA^{*}$, therefore
+
+$\displaystyle A^{*}AY=A^{*}AA^{*}X=A^{\dagger}(AA^{*}AA^{*}X)=A^{\dagger}AA^{*%
+}=A^{*}.\qed$
+  
+
+
+Relationship between weighted Moore-Penrose inverses
+
+Throughout this section, $H$ and $K$ are two Hilbert $\mathfrak{A}$-modules, $M\in{\cal L}(K)$ and $N_{1},N_{2}\in{\cal L}(H)$ are three positive definite operators. The purpose of this section is to generalize [12, Lemma 2.4] from the finite-dimensional case to the Hilbert $C^{*}$-module case. For any $A\in{\cal L}(H,K)$, if ${\cal R}(A)$ is closed, then as in [12] we define
+
+$\displaystyle R_{M;N_{1},N_{2}}=I_{H}+(I_{H}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}(%
+N_{2}-N_{1})=A^{\dagger}_{MN_{1}}A+(I_{H}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}N_{2}.$
+  
+
+  .  Let $A\in{\cal L}(H,K)$ have a closed range. The operator $R_{M;N_{1},N_{2}}$ defined by (2.1) is invertible.  
+
+Let $P=A^{\dagger}_{MN_{1}}A$, $S=(I_{H}-P)N_{1}^{-1}N_{2}(I_{H}-P)$, $H_{1}=(I_{H}-P)H$ and $S|_{H_{1}}:H_{1}\to H_{1}$ be the restriction of $S$ to $H_{1}$.
+
+First, we prove that $S|_{H_{1}}\in{\cal L}(H_{1})$ is invertible. By the last condition in (1.5) we get
+
+$N_{1}S=(I_{H}-P)^{*}N_{2}(I_{H}-P)=\big{(}N_{2}^{\frac{1}{2}}(I_{H}-P)\big{)}^%
+{*}\big{(}N_{2}^{\frac{1}{2}}(I_{H}-P)\big{)}.$
+  
+
+As $P$ is idempotent, we have ${\cal N}(S)={\cal N}(N_{1}S)={\cal N}(I_{H}-P)={\cal R}(P),$ which means that ${\cal N}(S|_{H_{1}})={\cal R}(P)\cap H_{1}=\{0\}$. Furthermore, since ${\cal R}\big{(}(N_{2}^{\frac{1}{2}}(I_{H}-P)\big{)}$ is closed, we may apply Lemma 1.1 to (2.2) to conclude that
+
+$\displaystyle{\cal R}(S|_{H_{1}})={\cal R}(S)=N_{1}^{-1}{\cal R}(N_{1}S)=N_{1}%
+^{-1}{\cal R}\big{(}(I_{H}-P)^{*}N_{2}^{\frac{1}{2}}\big{)}$
+$\displaystyle={\cal R}\big{(}N_{1}^{-1}(I_{H}-P)^{*}\big{)}={\cal R}\big{(}(I_%
+{H}-P)N_{1}^{-1}\big{)}={\cal R}\big{(}I_{H}-P)=H_{1}.$
+  
+
+This completes the proof of the invertibility of $S|_{H_{1}}$.
+
+Next, let
+
+$Y=P+(S|_{H_{1}})^{-1}(I_{H}-P)-(S|_{H_{1}})^{-1}(I_{H}-P)N_{1}^{-1}N_{2}P.$
+  
+
+Then since $R_{M;N_{1},N_{2}}=P+(I_{H}-P)N_{1}^{-1}N_{2}P+S$, it is easy to verify that $R_{M;N_{1},N_{2}}Y=YR_{M;N_{1},N_{2}}=I_{H}$. ∎
+
+  .(cf. [12, Lemma 2.4]) Suppose that $A\in{\cal L}(H,K)$ has a closed range. Then $A^{\dagger}_{MN_{2}}=R^{-1}_{M;N_{1},N_{2}}A^{\dagger}_{MN_{1}}$, where $R_{M;N_{1},N_{2}}$ is defined by (2.1).
+
+Let $A^{\#}=N_{1}^{-1}A^{*}M\in{\cal L}(K_{M},H_{N_{1}})$ be the conjugate operator of $A\in{\cal L}(H_{N_{1}},K_{M})$. To simplify the notation, we define
+
+$X=R_{M;N_{1},N_{2}}^{-1}\cdot(I_{H}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}N_{2}.$
+  
+
+Then
+
+$(I_{H}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}A^{*}=(I_{H}-A^{\dagger}_{MN_{1}}A)A^{%
+\#}M^{-1}=0,$
+  
+
+so by (2.3) we have
+
+$XN_{2}^{-1}{\cal R}(A^{*})=0.$
+  
+
+Since $A^{\dagger}_{MN_{1}}A(I_{H}-A^{\dagger}_{MN_{1}}A)=0$, by (2.1) and (2.3) we have
+
+$\displaystyle X(I_{H}-A^{\dagger}_{MN_{1}}A)=\big{(}R_{M;N_{1},N_{2}}^{-1}%
+\cdot A^{\dagger}_{MN_{1}}A+X\big{)}(I_{H}-A^{\dagger}_{MN_{1}}A)$
+$\displaystyle=R_{M;N_{1},N_{2}}^{-1}\cdot\Big{(}A^{\dagger}_{MN_{1}}A+(I_{H}-A%
+^{\dagger}_{MN_{1}}A)N_{1}^{-1}N_{2}\Big{)}(I_{H}-A^{\dagger}_{MN_{1}}A)$
+$\displaystyle=R_{M;N_{1},N_{2}}^{-1}\cdot R_{M;N_{1},N_{2}}\cdot(I_{H}-A^{%
+\dagger}_{MN_{1}}A)=I_{H}-A^{\dagger}_{MN_{1}}A.$
+  
+
+As $I_{H}-A^{\dagger}_{MN_{2}}A$ is the oblique projector of $H$ along $N_{2}^{-1}{\cal R}(A^{*})$ onto ${\cal N}(A)={\cal R}(I_{H}-A^{\dagger}_{MN_{1}}A)$, in view of (2.4) and (2) we conclude that $I_{H}-A^{\dagger}_{MN_{2}}A=X$. Furthermore, by (2.3) and (2.1) we have
+
+$\displaystyle I_{H}-A^{\dagger}_{MN_{2}}A=X=R_{M;N_{1},N_{2}}^{-1}\cdot(I_{H}-%
+A^{\dagger}_{MN_{1}}A)N_{1}^{-1}N_{2}$
+$\displaystyle=R_{M;N_{1},N_{2}}^{-1}\cdot(R_{M;N_{1},N_{2}}-A^{\dagger}_{MN_{1%
+}}A)=I_{H}-R_{M;N_{1},N_{2}}^{-1}\cdot A^{\dagger}_{MN_{1}}A.$
+  
+
+It follows that
+
+$A^{\dagger}_{MN_{2}}A=R^{-1}_{M;N_{1},N_{2}}\cdot A^{\dagger}_{MN_{1}}A.$
+  
+
+Note that $AA^{\dagger}_{MN_{1}}=AA^{\dagger}_{MN_{2}}$ is the oblique projector of $K$ along $M^{-1}{\cal N}(A^{*})$ onto ${\cal R}(A)$, so if we multiply $A^{\dagger}_{MN_{1}}$ from the right on both sides of (2.7), then we may obtain
+
+$\displaystyle A^{\dagger}_{MN_{2}}=A^{\dagger}_{MN_{2}}AA^{\dagger}_{MN_{2}}=A%
+^{\dagger}_{MN_{2}}AA^{\dagger}_{MN_{1}}=R^{-1}_{M;N_{1},N_{2}}\cdot A^{%
+\dagger}_{MN_{1}}.\qed$
+  
+
+  .With the notation of Lemma 2.2, by (2.6) we obtain
+
+$(I_{H}-A^{\dagger}_{MN_{2}}A)N_{2}^{-1}=R_{M;N_{1},N_{2}}^{-1}\cdot(I_{H}-A^{%
+\dagger}_{MN_{1}}A)N_{1}^{-1}.$
+  
+
+
+Unified representations for weighted Moore-Penrose inverses of $1\times 2$ partitioned operators
+
+Throughout this section, $H_{1},H_{2}$ and $H_{3}$ are three Hilbert $\mathfrak{A}$-modules, $A\in{\cal L}(H_{1},H_{3})$ and $B\in{\cal L}(H_{2},H_{3})$ are arbitrary, $M\in{\cal L}(H_{3})$ and
+
+$N=\left(\begin{array}[]{ccc}N_{1}&L\\
+L^{*}&N_{2}\end{array}\right)\in{\cal L}(H_{1}\oplus H_{2})$
+  
+
+are two positive definite operators, where $N_{1}\in{\cal L}(H_{1}),L\in{\cal L}(H_{2},H_{1})$ and $N_{2}\in{\cal L}(H_{2})$. By [11, Section 5] we know that both $N_{1}$ and $S(N)$ are positive definite, where $S(N)$ is the Schur complement of $N$ defined by
+
+$S(N)=N_{2}-L^{*}N_{1}^{-1}L.$
+  
+
+When $A$ has a closed range, we put
+
+$C=(I_{H_{3}}-AA^{\dagger}_{MN_{1}})\,B\in{\cal L}(H_{2},H_{3}).$
+  
+
+  .  Let $A\in{\cal L}(H_{1},H_{3})$ have a closed range. Then  
+
+  (i)   ${\cal R}\binom{\,A^{*}\,}{C^{*}}={\cal R}(A^{*})\oplus{\cal R}(C^{*})$  ;  
+
+  
+  (ii)   ${\cal R}(A^{*})={\cal N}\big{(}(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}\big%
+{)}$  .  
+
+  
+  
+
+(i) For any $\xi,\eta\in H_{3}$, let $\zeta=(AA^{\dagger}_{MN_{1}})^{*}\xi+(I_{H_{3}}-AA^{\dagger}_{MN_{1}})^{*}\eta.$ Then $A^{*}\zeta=A^{*}\xi$ and $C^{*}\zeta=C^{*}\eta$, so $\binom{A^{*}\xi}{C^{*}\eta}=\binom{\,A^{*}\,}{C^{*}}\zeta\in{\cal R}\binom{\,A%
+^{*}\,}{C^{*}}.$
+
+(ii) As $AA^{\dagger}_{MN_{1}}A=A$, we have
+
+$\displaystyle{\cal R}(A^{*})={\cal R}\big{(}(A^{\dagger}_{MN_{1}}A)^{*}\big{)}%
+={\cal N}\big{(}I_{H_{1}}-(A^{\dagger}_{MN_{1}}A)^{*}\big{)}$
+$\displaystyle={\cal N}\big{(}N_{1}(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}%
+\big{)}={\cal N}\big{(}(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}\big{)}.\qed$
+  
+
+Although the technique lemma in [1] ([1, Lemma 0.2]) is no longer true in the infinite-dimensional case, we can still provide a formula for $(A,C)^{\dagger}_{MN}$ by following the line in [1] together with some modifications.
+
+  .(cf. [1, Theorem 1.1]) Let $C$ be defined by (3.2), and suppose that ${\cal R}(A)$, ${\cal R}(C)$ and ${\cal R}(A,C)$ are all closed. Then
+
+$(A,C)^{\dagger}_{MN}=\left(\begin{array}[]{ccc}A^{\dagger}_{MN_{1}}-(I_{H_{1}}%
+-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}LU\\
+U\end{array}\right),$
+  
+
+  where  
+
+$\displaystyle S=N_{2}-L^{*}(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}L=S(N)+L%
+^{*}A^{\dagger}_{MN_{1}}AN_{1}^{-1}L\in{\cal L}(H_{2}),$
+$\displaystyle U=C^{\dagger}_{MS}-(I_{H_{2}}-C^{\dagger}_{MS}C)S^{-1}L^{*}A^{%
+\dagger}_{MN_{1}}\in{\cal L}(H_{3},H_{2}).$
+  
+
+Note that $A^{\dagger}_{MN_{1}}A$ is a projection on the weighted space $(H_{1})_{N_{1}}$, so for any $\xi\in H_{2}$, we have
+
+$\displaystyle\big{<}L^{*}A^{\dagger}_{MN_{1}}AN_{1}^{-1}L\xi,\xi\big{>}=\big{<%
+}(A^{\dagger}_{MN_{1}}A)(N_{1}^{-1}L\xi),N_{1}^{-1}L\xi\big{>}_{N_{1}}\geq 0,$
+  
+
+hence $L^{*}A^{\dagger}_{MN_{1}}AN_{1}^{-1}L$ is positive [4, Lemma 4.1], which means that the operator $S$ defined by (3.4) is positive definite. Note also that
+
+$\displaystyle C^{*}MA=B^{*}(I_{H_{3}}-AA^{\dagger}_{MN_{1}})^{*}MA=B^{*}M(I_{H%
+_{3}}-AA^{\dagger}_{MN_{1}})A=0.\hskip 20.00003pt{}$
+  
+
+Now let $N_{3}$ be any positive definite element of ${\cal L}(H_{2})$. For any $X_{1}\in{\cal L}(H_{3},H_{1})$ and $X_{2}\in{\cal L}(H_{3},H_{2})$, by Proposition 1.4 we know that $\binom{\,X_{1}\,}{X_{2}}=(A,C)^{\dagger}_{MN}$ if and only if
+
+$\binom{A^{*}}{C^{*}}M(A,C)\binom{\,X_{1}\,}{X_{2}}=\binom{A^{*}}{C^{*}}M,\ R%
+\left(N\binom{\,X_{1}\,}{X_{2}}\right)\subseteq R\binom{\,A^{*}\,}{C^{*}}.$
+  
+
+Combining the above two conditions with (3.6), we may apply Lemma 3.1 to conclude that $\binom{\,X_{1}\,}{X_{2}}=(A,C)^{\dagger}_{MN}$ if and only if the following four equations hold:
+
+$\displaystyle A^{*}MAX_{1}=A^{*}M;$
+$\displaystyle C^{*}MCX_{2}=C^{*}M;$
+$\displaystyle(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}(N_{1}X_{1}+LX_{2})=0;$
+$\displaystyle(I_{H_{2}}-C^{\dagger}_{MN_{3}}C)N_{3}^{-1}(L^{*}X_{1}+N_{2}X_{2}%
+)=0.$
+  
+
+By (1.9) we have
+
+$\displaystyle X_{1}=A^{\dagger}_{MN_{1}}+(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)Y_{1},$
+$\displaystyle X_{2}=C^{\dagger}_{MN_{3}}+(I_{H_{2}}-C^{\dagger}_{MN_{3}}C)Y_{2},$
+  
+
+for some $Y_{1}\in{\cal L}(H_{3},H_{1})$ and $Y_{2}\in{\cal L}(H_{3},H_{2})$. It follows from (3.10) and (3.12) that
+
+$(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)Y_{1}+(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^%
+{-1}LX_{2}=0.$
+  
+
+Combining the above equality with (3.12) we get
+
+$X_{1}=A^{\dagger}_{MN_{1}}-(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}LX_{2}.$
+  
+
+It follows from (3.11), (3.14) and (3.4) that
+
+$(I_{H_{2}}-C^{\dagger}_{MN_{3}}C)N_{3}^{-1}L^{*}A^{\dagger}_{MN_{1}}+(I_{H_{2}%
+}-C^{\dagger}_{MN_{3}}C)N_{3}^{-1}SX_{2}=0.$
+  
+
+By (3.13) we have
+
+$\displaystyle(I_{H_{2}}-C^{\dagger}_{MN_{3}}C)N_{3}^{-1}SX_{2}=(I_{H_{2}}-C^{%
+\dagger}_{MN_{3}}C)N_{3}^{-1}SC^{\dagger}_{MN_{3}}$
+$\displaystyle\hskip 120.00018pt+(I_{H_{2}}-C^{\dagger}_{MN_{3}}C)N_{3}^{-1}S(I%
+_{H_{2}}-C^{\dagger}_{MN_{3}}C)Y_{2}.$
+  
+
+So, if we let $N_{3}=S$, then by the above equality we get
+
+$(I_{H_{2}}-C^{\dagger}_{MS}C)X_{2}=(I_{H_{2}}-C^{\dagger}_{MS}C)Y_{2}.$
+  
+
+The expression for $U$ given by (3.5) follows from (3.13), (3.17) and (3.15) by letting $N_{3}=S$. The conclusion then follows from (3.14). ∎
+
+Theorem 3.3 below was proved in [1, 6, 10] for matrices by using different methods. In the context of Hilbert $C^{*}$-module operators, we can give a general proof as follows:
+
+  .  Under the conditions of Theorem 3.2 we have  
+
+$(A,B)^{\dagger}_{MN}=\left(\begin{array}[]{ccc}A^{\dagger}_{MN_{1}}-\Big{(}D+(%
+I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}L\Big{)}\widetilde{U}\\
+\widetilde{U}\end{array}\right),$
+  
+
+  where  
+
+$\displaystyle D=A^{\dagger}_{MN_{1}}B\in{\cal L}(H_{2},H_{1}),$
+$\displaystyle\widetilde{S}=N_{2}-L^{*}(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{%
+-1}L+D^{*}N_{1}D-D^{*}L-L^{*}D\in{\cal L}(H_{2}),$
+$\displaystyle\widetilde{U}=C^{\dagger}_{M\widetilde{S}}+(I_{H_{2}}-C^{\dagger}%
+_{M\widetilde{S}}C)(\widetilde{S})^{-1}(D^{*}N_{1}-L^{*})A^{\dagger}_{MN_{1}}%
+\in{\cal L}(H_{3},H_{2}).\hskip 25.00003pt{}$
+  
+
+Let $T=\Big{(}\begin{array}[]{ccc}I_{H_{1}}&-D\\
+0&I_{H_{2}}\end{array}\Big{)}\in{\cal L}(H_{1}\oplus H_{2})$. Then $T$ is invertible with $T^{-1}=\Big{(}\begin{array}[]{ccc}I_{H_{1}}&D\\
+0&I_{H_{2}}\end{array}\Big{)}$. In view of (3.2) and (3.19), we have
+
+$(A,B)\,T=(A,C),$
+  
+
+which means that ${\cal R}(A,B)={\cal R}(A,C)$ is closed, so $(A,B)^{\dagger}_{MN}$ exists. Furthermore, by (1.6) and (3.22) we know that $(A,B)^{\dagger}_{MN}$ is the unique solution $\widetilde{X}=\binom{\widetilde{X_{1}}}{\widetilde{X_{2}}}\in{\cal L}(H_{3},H_%
+{1}\oplus H_{2})$ to the equation
+
+$\displaystyle(A,C)^{*}M(A,C)T^{-1}\widetilde{X}=(A,C)^{*}M,$
+$\displaystyle R\big{(}T^{*}NT\cdot T^{-1}\widetilde{X}\big{)}\subseteq R\Big{(%
+}(A,C)^{*}\Big{)}.$
+  
+
+It follows from (1.6) that $T^{-1}\widetilde{X}=(A,C)^{\dagger}_{M\widetilde{N}}$, where
+
+$\widetilde{N}=T^{*}NT=\left(\begin{array}[]{ccc}N_{1}&L-N_{1}D\\
+L^{*}-D^{*}N_{1}&N_{2}-D^{*}L-L^{*}D+D^{*}N_{1}D\end{array}\right).$
+  
+
+By the definition of $D$ we get $(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)D=0$ and
+
+$\displaystyle D^{*}N_{1}(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}=B^{*}(A^{%
+\dagger}_{MN_{1}})^{*}N_{1}(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}$
+$\displaystyle=B^{*}(A^{\dagger}_{MN_{1}})^{*}(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)%
+^{*}=0.$
+  
+
+In view of (3.4), if we replace $N_{2},L$ with $N_{2}-D^{*}L-L^{*}D+D^{*}N_{1}D$ and $L-N_{1}D$ respectively, and define
+
+$\displaystyle\widetilde{S}=(N_{2}-D^{*}L-L^{*}D+D^{*}N_{1}D)-(L-N_{1}D)^{*}(I-%
+A^{\dagger}_{MN_{1}}A)N_{1}^{-1}(L-N_{1}D)=N_{2}-L^{*}(I_{H_{1}}-A^{\dagger}_{%
+MN_{1}}A)N_{1}^{-1}L+D^{*}N_{1}D-D^{*}L-L^{*}D,$
+  
+
+then by Theorem 3.2 we conclude that $T^{-1}\widetilde{X}=\binom{\,V_{1}\,}{V_{2}}$ with
+
+$\displaystyle V_{2}=C^{\dagger}_{M\widetilde{S}}-(I_{H_{2}}-C^{\dagger}_{M%
+\widetilde{S}}C)(\widetilde{S})^{-1}(L-N_{1}D)^{*}A^{\dagger}_{MN_{1}},$
+$\displaystyle V_{1}=A^{\dagger}_{MN_{1}}-(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1%
+}^{-1}(L-N_{1}D)V_{2}=A^{\dagger}_{MN_{1}}-(I_{H_{1}}-A^{\dagger}_{MN_{1}}A)N_%
+{1}^{-1}LV_{2}.$
+  
+
+As $\binom{\widetilde{X_{1}}}{\widetilde{X_{2}}}=T\binom{\,V_{1}\,}{V_{2}}=\binom{%
+V_{1}-DV_{2}}{V_{2}}$, (3.21) and (3.18) then follow from (3.26) and (3.27). ∎
+
+Now we are ready to give a unified representation for $(A,B)^{\dagger}_{MN}$ in terms of $C^{\dagger}_{MN_{3}}$, where $N_{3}\in{\cal L}(H_{2})$ can be an arbitrary positive definite operator.
+
+  .  Under the conditions of Theorem 3.2 we have  
+
+$(A,B)_{MN}^{\dagger}=\left(\begin{array}[]{c}A_{MN_{1}}^{\dagger}-\big{(}D+(I_%
+{H_{1}}-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}L\big{)}V\\
+V\end{array}\right),$
+  
+
+  where $N_{3}\in{\cal L}(H_{2})$ is arbitrary positive definite, $D$ and $\widetilde{S}$ are defined by (3.19) and (3.20) respectively, and  
+
+$\displaystyle R_{M;N_{3},\widetilde{S}}=I_{H_{2}}+(I_{H_{2}}-C^{\dagger}_{MN_{%
+3}}C)N_{3}^{-1}(\widetilde{S}-N_{3}),$
+$\displaystyle V=R_{M;N_{3},\widetilde{S}}^{-1}\Big{(}C^{\dagger}_{MN_{3}}+(I_{%
+H_{2}}-C^{\dagger}_{MN_{3}}C)N_{3}^{-1}(D^{*}N_{1}-L^{*})A^{\dagger}_{MN_{1}}%
+\Big{)}.$
+  
+
+By Lemma 2.2 we have $C_{M\widetilde{S}}^{\dagger}=R_{M;N_{3},\widetilde{S}}^{-1}\,C_{MN_{3}}^{\dagger}$. Furthermore, by (2.8) we can get
+
+$(I_{H_{2}}-C^{\dagger}_{M\widetilde{S}}C)\widetilde{S}^{-1}=R_{M;N_{3},%
+\widetilde{S}}^{-1}\cdot(I_{H_{2}}-C^{\dagger}_{MN_{3}}C)N_{3}^{-1}.$
+  
+
+The conclusion then follows from (3.18) and (3.21). ∎
+
+In the special case of the preceding theorem where $N_{3}=S(N)$, we regain the main technique result of [11] as follows:
+
+  .(cf. [11, Theorem 5.1]) Under the conditions of Theorem 3.2 we have
+
+$(A,B)_{MN}^{\dagger}=\left(\begin{array}[]{c}A_{MN_{1}}^{\dagger}-\big{(}%
+\Sigma+N_{1}^{-1}L\big{)}\Omega\\
+\Omega\end{array}\right),$
+  
+
+  where $C$ and $D$ are defined by (3.2) and (3.19) respectively, and  
+
+$\displaystyle\Sigma=A_{MN_{1}}^{\dagger}(B-AN_{1}^{-1}L)=D-A^{\dagger}_{MN_{1}%
+}AN_{1}^{-1}L,$
+$\displaystyle Y=\big{(}I-C_{MS(N)}^{\dagger}C\big{)}S(N)^{-1},$
+$\displaystyle\Omega=\big{(}I+Y\Sigma^{*}N_{1}\Sigma\big{)}^{-1}\Big{(}Y\Sigma^%
+{*}N_{1}\cdot A_{MN_{1}}^{\dagger}+C_{MS(N)}^{\dagger}\Big{)}.$
+  
+
+Let $\widetilde{S}$ be given by (3.20) and define
+
+$\Delta=\widetilde{S}-S(N)=L^{*}A^{\dagger}_{MN_{1}}AN_{1}^{-1}L+D^{*}N_{1}D-D^%
+{*}L-L^{*}D.$
+  
+
+By definition we have
+
+$\Sigma^{*}=D^{*}-L^{*}A^{\dagger}_{MN_{1}}AN_{1}^{-1},\ \mbox{so}\ \Sigma^{*}N%
+_{1}=D^{*}N_{1}-L^{*}A^{\dagger}_{MN_{1}}A.$
+  
+
+It follows that $\Sigma^{*}N_{1}A^{\dagger}_{MN_{1}}=D^{*}N_{1}A^{\dagger}_{MN_{1}}-L^{*}A^{%
+\dagger}_{MN_{1}}.$ Therefore,
+
+$(I-C^{\dagger}_{MS(N)}C)S(N)^{-1}(D^{*}N_{1}-L^{*})A^{\dagger}_{MN_{1}}=Y%
+\Sigma^{*}N_{1}A^{\dagger}_{MN_{1}}.$
+  
+
+By the definition of $D$, we have $A^{\dagger}_{MN_{1}}AD=D$, so by (3.35) and (3.31) we have
+
+$\displaystyle\Sigma^{*}N_{1}\Sigma=(D^{*}N_{1}-L^{*}A^{\dagger}_{MN_{1}}A)(D-A%
+^{\dagger}_{MN_{1}}AN_{1}^{-1}L)$
+$\displaystyle=D^{*}N_{1}D-D^{*}(A^{\dagger}_{MN_{1}}A)^{*}L-L^{*}A^{\dagger}_{%
+MN_{1}}AD+L^{*}A^{\dagger}_{MN_{1}}AN_{1}^{-1}L$
+$\displaystyle=D^{*}N_{1}D-D^{*}L-L^{*}D+L^{*}A^{\dagger}_{MN_{1}}AN_{1}^{-1}L=\Delta.$
+  
+
+It follows that
+
+$R_{M;S(N),\widetilde{S}}=I+Y\Delta=I+Y\Sigma^{*}N_{1}\Sigma.$
+  
+
+Finally, by the definitions of $D$ and $\Sigma$ we get
+
+$D+(I-A^{\dagger}_{MN_{1}}A)N_{1}^{-1}L=\Sigma+N_{1}^{-1}L.$
+  
+
+Expression (3.33) for $\Omega$ follows from (3.29), (3.38) and (3.36). Formula (3.30) for $(A,B)_{MN}^{\dagger}$ then follows from (3.28) and (3.31). ∎
+
+
+Representations for weighted Moore-Penrose inverses of $2\times 2$ partitioned operators
+
+Non weighted case
+
+Following the line initiated in [7], in this section we study the representations for the (non-weighted) Moore-Penrose inverse $A^{\dagger}$ of a general $2\times 2$ partitioned operator matrix
+
+$A=\left(\begin{array}[]{cc}A_{11}&A_{12}\\
+A_{21}&A_{22}\\
+\end{array}\right)\in{\cal L}(H_{1}\oplus H_{2},K_{1}\oplus K_{2}),$
+  
+
+where $H_{1},H_{2},K_{1}$ and $K_{2}$ are four Hilbert $\mathfrak{A}$-modules, $A_{11}\in{\cal L}(H_{1},K_{1})$, $A_{12}\in{\cal L}(H_{2},K_{1})$, $A_{21}\in{\cal L}(H_{1},K_{2})$ and $A_{22}\in{\cal L}(H_{2},K_{2})$. In the case when $A_{11}$ has a closed range, let $S(A)$ be the Schur complement of $A$ defined by
+
+$S(A)=A_{22}-A_{21}A_{11}^{\dagger}A_{12}\in{\cal L}(H_{2},K_{2}).$
+  
+
+Special case
+
+  .  Suppose that $A_{11}$ has a closed range. Then both $F_{1}(A)^{\dagger}$ and $F_{2}(A)^{\dagger}$ exist, where  
+
+$\displaystyle F_{1}(A)=\binom{-A_{11}^{\dagger}A_{12}}{I_{H_{2}}}\in{\cal L}(H%
+_{2},H_{1}\oplus H_{2}),$
+$\displaystyle F_{2}(A)=(-A_{21}A_{11}^{\dagger},I_{K_{2}})\in{\cal L}(K_{1}%
+\oplus K_{2},K_{2}).$
+  
+
+  Furthermore, the following equalities hold:  
+
+  (i)   $F_{1}(A)^{\dagger}\cdot\left(\begin{array}[]{cc}A_{11}^{\dagger}A_{11}&A_{11}^%
+{\dagger}A_{12}\\
+0&0\\
+\end{array}\right)=F_{1}(A)^{\dagger}-(0,I_{H_{2}})$  ;  
+
+  
+  (ii)   $\left(\begin{array}[]{cc}A_{11}A_{11}^{\dagger}&0\\
+A_{21}A_{11}^{\dagger}&0\\
+\end{array}\right)\cdot F_{2}(A)^{\dagger}=F_{2}(A)^{\dagger}-\left(\begin{%
+array}[]{c}0\\
+I_{K_{2}}\\
+\end{array}\right)$  .  
+
+  
+  
+
+By definition we have $F_{2}(A)F_{2}(A)^{*}=I_{K_{2}}+\big{(}A_{21}A_{11}^{\dagger}\big{)}\,\big{(}A_%
+{21}A_{11}^{\dagger}\big{)}^{*}$, which is invertible, hence by Proposition 1.6 we have
+
+$F_{2}(A)^{\dagger}=F_{2}(A)^{*}\cdot\big{(}F_{2}(A)F_{2}(A)^{*}\big{)}^{-1}.$
+  
+
+It follows from (4.4) and (4.5) that
+
+$\displaystyle\left(\begin{array}[]{cc}A_{11}A_{11}^{\dagger}&0\\
+A_{21}A_{11}^{\dagger}&0\\
+\end{array}\right)\,F_{2}(A)^{\dagger}=\left(\begin{array}[]{cc}-(A_{21}A_{11}%
+^{\dagger})^{*}\\
+-(A_{21}A_{11}^{\dagger})(A_{21}A_{11}^{\dagger})^{*}\\
+\end{array}\right)\big{(}F_{2}(A)F_{2}(A)^{*}\big{)}^{-1}$
+$\displaystyle=\left[F_{2}(A)^{*}-\left(\begin{array}[]{c}0\\
+F_{2}(A)F_{2}(A)^{*}\\
+\end{array}\right)\right]\big{(}F_{2}(A)F_{2}(A)^{*}\big{)}^{-1}=F_{2}(A)^{%
+\dagger}-\left(\begin{array}[]{c}0\\
+I_{K_{2}}\\
+\end{array}\right).$
+  
+
+The proof of (i) is similar. ∎
+
+  .(cf. [7, Theorem 2]) Suppose that both $A_{11}$ and $S(A)$ have closed ranges, and
+
+$(I_{K_{1}}-A_{11}A_{11}^{\dagger})A_{12}=0,\ A_{21}(I_{H_{1}}-A_{11}^{\dagger}%
+A_{11})=0.$
+  
+
+  Then  
+
+$A^{\dagger}=X_{L}(A)\,{\rm diag}(A_{11}^{\dagger},0)\,X_{R}(A)+F_{1}(A)\,S(A)^%
+{g}\,F_{2}(A),$
+  
+
+  where $F_{1}(A)$ and $F_{2}(A)$ are defined by (4.3) and (4.4) respectively, and  
+
+$\displaystyle S(A)^{g}=S(A)^{\dagger}_{\left[F_{2}(A)F_{2}(A)^{*}\right]^{-1},%
+F_{1}(A)^{*}F_{1}(A)}\in{\cal L}(K_{2},H_{2}),$
+$\displaystyle X_{L}(A)=I_{H_{1}\oplus H_{2}}-F_{1}(A)\big{[}I_{H_{2}}-S(A)^{g}%
+S(A)\big{]}F_{1}(A)^{\dagger}\in{\cal L}(H_{1}\oplus H_{2}),$
+$\displaystyle X_{R}(A)=I_{K_{1}\oplus K_{2}}-F_{2}(A)^{\dagger}\big{[}I_{K_{2}%
+}-S(A)S(A)^{g}\big{]}F_{2}(A)\in{\cal L}(K_{1}\oplus K_{2}).$
+  
+
+It follows from (4.1), (4.3), (4.4) and (4.8) that
+
+$AF_{1}(A)=\binom{0}{S(A)}\ \mbox{and}\ \ F_{2}(A)A=\big{(}0,S(A)\big{)},$
+  
+
+which implies that
+
+$AX_{L}(A)=A\ \mbox{and}\ X_{R}(A)A=A.$
+  
+
+To simplify the notation, let
+
+$\displaystyle\lambda_{1}(A)=I_{H_{2}}-S(A)^{g}S(A)\ \mbox{and}\ \lambda_{2}(A)%
+=I_{K_{2}}-S(A)S(A)^{g}.$
+  
+
+Then by (ii) of Lemma 4.1 we have
+
+$\displaystyle\begin{split}&A\,{\rm diag}(A_{11}^{\dagger},0)\,X_{R}(A)=\left(%
+\begin{array}[]{cc}A_{11}A_{11}^{\dagger}&0\\
+A_{21}A_{11}^{\dagger}&0\\
+\end{array}\right)X_{R}(A)\\
+&=\left(\begin{array}[]{cc}A_{11}A_{11}^{\dagger}&0\\
+A_{21}A_{11}^{\dagger}&0\\
+\end{array}\right)-\left(\begin{array}[]{cc}A_{11}A_{11}^{\dagger}&0\\
+A_{21}A_{11}^{\dagger}&0\\
+\end{array}\right)F_{2}(A)^{\dagger}\lambda_{2}(A)F_{2}(A)\\
+&=\left(\begin{array}[]{cc}A_{11}A_{11}^{\dagger}&0\\
+A_{21}A_{11}^{\dagger}&0\\
+\end{array}\right)-F_{2}(A)^{\dagger}\lambda_{2}(A)F_{2}(A)+\binom{0}{I_{K_{2}%
+}}\lambda_{2}(A)F_{2}(A).\end{split}$
+  
+
+Furthermore, by the first equality in (4.13) we get
+
+$\displaystyle\begin{split}&AF_{1}(A)S(A)^{g}F_{2}(A)=\binom{0}{I_{K_{2}}}S(A)S%
+(A)^{g}F_{2}(A)\\
+&=\binom{0}{I_{K_{2}}}\big{(}I_{K_{2}}-\lambda_{2}(A)\big{)}F_{2}(A)=\binom{0}%
+{I_{K_{2}}}F_{2}(A)-\binom{0}{I_{K_{2}}}\lambda_{2}(A)F_{2}(A)\\
+&=\left(\begin{array}[]{cc}0&0\\
+-A_{21}A_{11}^{\dagger}&I_{K_{2}}\\
+\end{array}\right)-\binom{0}{I_{K_{2}}}\lambda_{2}(A)F_{2}(A).\end{split}$
+  
+
+Now let $Z$ be the right side of (4.9). Then by the first equality in (4.14), (4.16) and (4.17), we get
+
+$\displaystyle AZ={\rm diag}(A_{11}A_{11}^{\dagger},I_{K_{2}})-F_{2}(A)^{*}\big%
+{(}F_{2}(A)F_{2}(A)^{*}\big{)}^{-1}\lambda_{2}(A)F_{2}(A),$
+  
+
+which means that $(AZ)^{*}=AZ$, since by the definitions of $S(A)^{g}$ and $\lambda_{2}(A)$ we have
+
+$\lambda_{2}(A)^{*}=\left(F_{2}(A)F_{2}(A)^{*}\right)^{-1}\lambda_{2}(A)\big{(}%
+F_{2}(A)F_{2}(A)^{*}\big{)}.$
+  
+
+As $\lambda_{2}(A)\big{(}0,S(A)\big{)}=0$, we may combine (4.18) with the second equality in (4.13) to get
+
+$AZA={\rm diag}(A_{11}A_{11}^{\dagger},I_{K_{2}})A=A.$
+  
+
+Similarly, as $F_{1}(A)^{\dagger}=\big{(}F_{1}(A)^{*}F_{1}(A)\big{)}^{-1}F_{1}(A)^{*}$ and
+
+${\rm diag}(A_{11}^{\dagger}A_{11},I_{H_{2}}\big{)}X_{L}(A)=X_{L}(A)-{\rm diag}%
+\big{(}I_{H_{1}}-A_{11}^{\dagger}A_{11},0\big{)},$
+  
+
+we can prove that
+
+$ZA={\rm diag}(A_{11}^{\dagger}A_{11},I_{H_{2}})-F_{1}(A)\lambda_{1}(A)\big{(}F%
+_{1}(A)^{*}F_{1}(A)\big{)}^{-1}F_{1}(A)^{*}$
+  
+
+with $(ZA)^{*}=ZA$ and $ZAZ=Z$, therefore $Z=A^{\dagger}$. ∎
+
+  .  Let $A=\Big{(}\begin{array}[]{ccc}A_{11}&A_{12}\\
+A_{12}^{*}&A_{22}\end{array}\Big{)}\in{\cal L}(K_{1}\oplus K_{2})$ be positive, where $A_{ij}\in{\cal L}(K_{j},K_{i})$$(i,j=1,2)$. If both ${\cal R}(A_{11})$ and ${\cal R}\big{(}S(A)\big{)}$ are closed, then  
+
+$A^{\dagger}=X_{L}(A)\,{\rm diag}(A_{11}^{\dagger},0)\,X_{R}(A)+F_{1}(A)\,S(A)^%
+{g}\,F_{1}(A)^{*},$
+  
+
+  where $F_{1}(A)$ is defined by (4.3), $S(A)^{g}$, $X_{L}(A)$ and $X_{R}(A)$ are given respectively as (4.10), (4.11) and (4.12) by letting $F_{2}(A)$ be replaced with $F_{1}(A)^{*}$. In addition, a $\{1,3\}$-inverse of $A$ can be given by  
+
+$A^{(1,3)}={\rm diag}(A^{\dagger}_{11},0)\,X_{R}(A)+F_{1}(A)\,S(A)^{g}\,F_{1}(A%
+)^{*}.$
+  
+
+Since $A$ is positive, by [13, Corollary 3.5] we have
+
+$A_{11}\geq 0,\ A_{12}=A_{11}A_{11}^{\dagger}A_{12}\ \mbox{and}\ S(A)\geq 0.$
+  
+
+As $(A_{11}^{\dagger})^{*}=A_{11}^{\dagger}$, conditions in (4.8) are satisfied. Note that in this case $F_{2}(A)=\big{(}F_{1}(A)\big{)}^{*}$, (4.19) follows from (4.9). Let $A^{(1,3)}$ be the operator given by (4.20). As $AX_{L}(A)=A$ we have $AA^{(1,3)}=AA^{\dagger}$, so $A^{(1,3)}$ is a $\{1,3\}$-inverse of $A$. ∎
+
+
+General case
+
+Let
+
+$E=AA^{*}\stackrel{{\scriptstyle def}}{{=}}\left(\begin{array}[]{cc}E_{11}&E_{1%
+2}\\
+E_{12}^{*}&E_{22}\\
+\end{array}\right)\in{\cal L}(K_{1}\oplus K_{2}).$
+  
+
+If $(A_{11},A_{12})$ has a closed range, then as $E_{11}=(A_{11},A_{12})(A_{11},A_{12})^{*}$, by Lemma 1.1 and Proposition 1.6 we know that $E_{11}^{\dagger}$ exists such that $(A_{11},A_{12})^{\dagger}=(A_{11},A_{12})^{*}E_{11}^{\dagger}$. Let $S(E)=E_{22}-E_{12}^{*}E_{11}^{\dagger}E_{12}$ be the Schur complement of $E$. Assuming further that both $A$ and $S(E)$ have closed ranges, then for any $\{1,3\}$-inverse $E^{(1,3)}$ of $E$, we have $A^{\dagger}=A^{*}E^{(1,3)}$. In particular, by (4.20) we have
+
+$A^{\dagger}=A^{*}\cdot\left[{\rm diag}(E^{\dagger}_{11},0)\,X_{R}(E)+F_{1}(E)%
+\,S(E)^{g}\,F_{1}(E)^{*}\right],$
+  
+
+where
+
+$\displaystyle F_{1}(E)=\binom{-E_{11}^{\dagger}E_{12}}{I_{K_{2}}}\in{\cal L}(K%
+_{2},K_{1}\oplus K_{2}),$
+$\displaystyle S(E)^{g}=S(E)^{\dagger}_{\left[F_{1}(E)^{*}F_{1}(E)\right]^{-1},%
+F_{1}(E)^{*}F_{1}(E)}\in{\cal L}(K_{2}),$
+$\displaystyle X_{R}(E)=I_{K_{1}\oplus K_{2}}-\big{(}F_{1}(E)^{*}\big{)}^{%
+\dagger}\big{(}I_{K_{2}}-S(E)S(E)^{g}\big{)}F_{1}(E)^{*}\in{\cal L}(K_{1}%
+\oplus K_{2}).$
+  
+
+
+
+The weighted case
+
+Following the line initiated in [11] for $1\times 2$ partitioned operators, in this subsection we provide an approach to the construction of Moore-Penrose inverses of $2\times 2$ partitioned operators from the non-weighted case to the weighted case. A detailed description of our idea can be illustrated as follows.
+
+For any Hilbert $\mathfrak{A}$-module $X$, and any projection $P$ of ${\cal L}(X)$, let $X_{1}=PX$ and $X_{2}=(I_{X}-P)X$, and define $\lambda_{X}:X\to X_{1}\oplus X_{2}$ by
+
+$\lambda_{X}(x)=\binom{Px}{x-Px},\ \mbox{for any}\ \ x\in X.$
+  
+
+Then $\lambda_{X}$ is a unitary operator with $\lambda_{X}^{*}=\lambda_{X}^{-1}$, where $\lambda_{X}^{-1}:X_{1}\oplus X_{2}\to X$ is given by
+
+$\lambda_{X}^{-1}\binom{x_{1}}{x_{2}}=x_{1}+x_{2},\ \mbox{for any}\ x_{i}\in X_%
+{i},i=1,2.$
+  
+
+Now let $H_{1}$ and $H_{2}$ be two Hilbert $\mathfrak{A}$-modules,
+
+$N=\left(\begin{array}[]{ccc}N_{11}&N_{12}\\
+N_{12}^{*}&N_{22}\end{array}\right)\in{\cal L}(H_{1}\oplus H_{2})$
+  
+
+be a positive definite operator, where $N_{11}\in{\cal L}(H_{1})$, $N_{12}\in{\cal L}(H_{2},H_{1})$ and $N_{22}\in{\cal L}(H_{2})$. Let $S(N)=N_{22}-N_{12}^{*}N_{11}^{-1}N_{12}$ be the Schur complement of $N$. Define
+
+$a=N_{11}^{-1}N_{12},\ P=\left(\begin{array}[]{ccc}I_{H_{1}}&a\\
+0&0\end{array}\right)\ \mbox{and}\quad X=(H_{1}\oplus H_{2})_{N}.$
+  
+
+Then $P^{2}=P$ and $NP=P^{*}N$, so $P^{\#}=N^{-1}P^{*}N=P$, which means that $P\in{\cal L}(X)$ is a projection of ${\cal L}(X)$, where $X$ is the weighted space define by (4.29) whose inner-product is given by
+
+$\displaystyle\Big{<}\binom{x_{1}}{y_{1}},\binom{x_{2}}{y_{2}}\Big{>}_{N}=\Big{%
+<}\binom{x_{1}}{y_{1}},N\binom{x_{2}}{y_{2}}\Big{>}=\big{<}x_{1},N_{11}x_{2}+N%
+_{12}y_{2}\big{>}+\big{<}y_{1},N_{12}^{*}x_{2}+N_{22}y_{2}\big{>}$
+  
+
+for any $x_{i}\in H_{1}$ and $y_{i}\in H_{2},i=1,2.$ By (4.29) we have
+
+$\displaystyle X_{1}=PX=\left\{\binom{h_{1}+ah_{2}}{0}\,\bigg{|}\,h_{i}\in H_{i%
+}\right\}=\left\{\bigg{(}\begin{array}[]{c}u\\
+0\end{array}\bigg{)}\,\bigg{|}\,u\in H_{1}\right\},\hskip 10.00002pt{}$
+$\displaystyle X_{2}=(I_{X}-P)X=\left\{\binom{-ah_{2}}{h_{2}}\,\bigg{|}\,h_{2}%
+\in H_{2}\right\}.$
+  
+
+With the inner products inherited from $X$, both $X_{1}$ and $X_{2}$ are Hilbert $\mathfrak{A}$-modules. Let $j_{H_{1}}:(H_{1})_{N_{11}}\to X_{1}$ and $j_{H_{2}}:(H_{2})_{S(N)}\to X_{2}$ be defined by
+
+$j_{H_{1}}(h_{1})=\binom{h_{1}}{0}\ \mbox{and}\ j_{H_{2}}(h_{2})=\binom{-ah_{2}%
+}{h_{2}},\ \mbox{for any}\ h_{i}\in H_{i},i=1,2.$
+  
+
+It is easy to verify that both $j_{H_{1}}$ and $j_{H_{2}}$ are unitary operators with
+
+$j_{H_{1}}^{-1}\binom{h_{1}}{0}=h_{1}\ \mbox{and}\ j_{H_{2}}^{-1}\binom{-ah_{2}%
+}{h_{2}}=h_{2},\ \mbox{for any}\ h_{i}\in H_{i},i=1,2.$
+  
+
+Let $j_{H_{1}}\oplus j_{H_{2}}:(H_{1})_{N_{11}}\oplus(H_{2})_{S(N)}\to X_{1}\oplus X%
+_{2}$ be the associated unitary operator defined by
+
+$(j_{H_{1}}\oplus j_{H_{2}})\binom{h_{1}}{h_{2}}=\binom{j_{H_{1}}(h_{1})}{j_{H_%
+{2}}(h_{2})}=\left(\begin{array}[]{c}h_{1}\\
+0\\
+---\\
+-ah_{2}\\
+h_{2}\\
+\end{array}\right),\ \mbox{for any}\ h_{i}\in H_{i},i=1,2.$
+  
+
+Then clearly, $(j_{H_{1}}\oplus j_{H_{2}})^{\#}=(j_{H_{1}}\oplus j_{H_{2}})^{-1}=j_{H_{1}}^{-%
+1}\oplus j_{H_{2}}^{-1}=j_{H_{1}}^{\#}\oplus j_{H_{2}}^{\#}.$
+
+Now suppose that $K_{1}$ and $K_{2}$ are two additional Hilbert $\mathfrak{A}$-modules, and
+
+$M=\left(\begin{array}[]{ccc}M_{11}&M_{12}\\
+M_{12}^{*}&M_{22}\end{array}\right)\in{\cal L}(K_{1}\oplus K_{2})$
+  
+
+is a positive definite operator, where $M_{11}\in{\cal L}(K_{1})$, $M_{12}\in{\cal L}(K_{2},K_{1})$ and $M_{22}\in{\cal L}(K_{2})$. Let $S(M)=M_{22}-M_{12}^{*}M_{11}^{-1}M_{12}$ be the Schur complement of $M$, and define
+
+$b=M_{11}^{-1}M_{12},\ Q=\left(\begin{array}[]{ccc}I_{K_{1}}&b\\
+0&0\end{array}\right)\ \mbox{and}\quad Y=(K_{1}\oplus K_{2})_{M}.$
+  
+
+Similarly, define $Y_{1}=QY,Y_{2}=(I_{Y}-Q)Y,\lambda_{Y}:Y\to Y_{1}\oplus Y_{2}$, $j_{K_{1}}:(K_{1})_{M_{11}}\to Y_{1}$ and $j_{K_{2}}:(K_{2})_{S(M)}\to Y_{2}$.
+
+With the notation as above and suppose further that
+
+$A=\left(\begin{array}[]{cc}A_{11}&A_{12}\\
+A_{21}&A_{22}\\
+\end{array}\right)\in{\cal L}(H_{1}\oplus H_{2},K_{1}\oplus K_{2}),$
+  
+
+where $A_{11}\in{\cal L}(H_{1},K_{1}),A_{12}\in{\cal L}(H_{2},K_{1}),A_{21}\in{\cal L%
+}(H_{1},K_{2})$ and $A_{22}\in{\cal L}(H_{2},K_{2})$. Then we have the following commutative diagram:
+
+  $\textstyle{(H_{1})_{N_{11}}\oplus(H_{2})_{S(N)}\ignorespaces\ignorespaces%
+\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces}$  $\scriptstyle{B}$  $\scriptstyle{j_{H_{1}}\oplus j_{H_{2}}}$  $\textstyle{X_{1}\oplus X_{2}\ignorespaces\ignorespaces\ignorespaces\ignorespaces}$  $\scriptstyle{\lambda_{X}^{-1}}$  $\textstyle{X=(H_{1}\oplus H_{2})_{N}\ignorespaces\ignorespaces\ignorespaces\ignorespaces}$  $\scriptstyle{A}$  $\textstyle{(K_{1})_{M_{11}}\oplus(K_{2})_{S(M)}\ignorespaces\ignorespaces%
+\ignorespaces\ignorespaces}$  $\scriptstyle{j_{K_{1}}\oplus j_{K_{2}}}$  $\textstyle{Y_{1}\oplus Y_{2}\ignorespaces\ignorespaces\ignorespaces\ignorespaces}$  $\scriptstyle{\lambda_{Y}^{-1}}$  $\textstyle{Y=(K_{1}\oplus K_{2})_{M}}$  
+
+where
+
+$B=\left(\begin{array}[]{cc}B_{11}&B_{12}\\
+B_{21}&B_{22}\\
+\end{array}\right)=(j_{K_{1}}^{-1}\oplus j_{K_{2}}^{-1})\circ\lambda_{Y}\circ A%
+\circ\lambda_{X}^{-1}\circ(j_{H_{1}}\oplus j_{H_{2}}),$
+  
+
+with
+
+$\displaystyle B_{11}=A_{11}+M_{11}^{-1}M_{12}A_{21},$
+$\displaystyle B_{12}=A_{12}+M_{11}^{-1}M_{12}A_{22}-A_{11}N_{11}^{-1}N_{12}-M_%
+{11}^{-1}M_{12}A_{21}N_{11}^{-1}N_{12},$
+$\displaystyle B_{21}=A_{21},$
+$\displaystyle B_{22}=A_{22}-A_{21}N_{11}^{-1}N_{12}.$
+  
+
+Since $\lambda_{X},\lambda_{Y},j_{H_{1}}\oplus j_{H_{2}}$ and $j_{K_{1}}\oplus j_{K_{2}}$ are all unitary operators, by (4.36) we get
+
+$A^{\dagger}_{MN}=\lambda_{X}^{-1}\circ(j_{H_{1}}\oplus j_{H_{2}})\circ B^{%
+\dagger}_{{\rm diag}\big{(}M_{11},S(M)\big{)},{\rm diag}\big{(}N_{11},S(N)\big%
+{)}}\circ(j_{K_{1}}^{-1}\oplus j_{K_{2}}^{-1})\circ\lambda_{Y}.$
+  
+
+So if we let
+
+$B^{\dagger}_{{\rm diag}\big{(}M_{11},S(M)\big{)},{\rm diag}\big{(}N_{11},S(N)%
+\big{)}}=\left(\begin{array}[]{cc}(B^{\dagger})_{11}&(B^{\dagger})_{12}\\
+(B^{\dagger})_{21}&(B^{\dagger})_{22}\\
+\end{array}\right),$
+  
+
+where
+
+$\displaystyle(B^{\dagger})_{11}\in{\cal L}\big{(}(K_{1})_{M_{11}},(H_{1})_{N_{%
+11}}\big{)},\quad(B^{\dagger})_{12}\in{\cal L}\big{(}(K_{2})_{S(M)},(H_{1})_{N%
+_{11}}\big{)},$
+$\displaystyle(B^{\dagger})_{21}\in{\cal L}\big{(}(K_{1})_{M_{11}},(H_{2})_{S(N%
+)}\big{)},\ (B^{\dagger})_{22}\in{\cal L}\big{(}(K_{2})_{S(M)},(H_{2})_{S(N)}%
+\big{)},$
+  
+
+then by (4.41) we conclude that $A^{\dagger}_{MN}=\left(\begin{array}[]{cc}(A^{\dagger}_{MN})_{11}&(A^{\dagger}%
+_{MN})_{12}\\
+(A^{\dagger}_{MN})_{21}&(A^{\dagger}_{MN})_{22}\\
+\end{array}\right)$ with $(A^{\dagger}_{MN})_{11}\in{\cal L}(K_{1},H_{1})$, $(A^{\dagger}_{MN})_{12}\in{\cal L}(K_{2},H_{1})$, $(A^{\dagger}_{MN})_{21}\in{\cal L}(K_{1},H_{2})$ and $(A^{\dagger}_{MN})_{22}\in{\cal L}(K_{2},H_{2})$, such that
+
+$\displaystyle(A^{\dagger}_{MN})_{11}=(B^{\dagger})_{11}-N_{11}^{-1}N_{12}\,(B^%
+{\dagger})_{21},$
+$\displaystyle(A^{\dagger}_{MN})_{12}=(B^{\dagger})_{11}M_{11}^{-1}M_{12}+(B^{%
+\dagger})_{12}-N_{11}^{-1}N_{12}\,(B^{\dagger})_{21}M_{11}^{-1}M_{12}-N_{11}^{%
+-1}N_{12}\,(B^{\dagger})_{22},\hskip 20.00003pt{}$
+$\displaystyle(A^{\dagger}_{MN})_{21}=(B^{\dagger})_{21},$
+$\displaystyle(A^{\dagger}_{MN})_{22}=(B^{\dagger})_{21}M_{11}^{-1}M_{12}+(B^{%
+\dagger})_{22}.$
+  
+
+Note that $(H_{1})_{N_{11}},(H_{2})_{S(N)},(K_{1})_{M_{11}}$ and $(K_{2})_{S(M)}$ are all Hilbert $\mathfrak{A}$-modules, the Moore-Penrose inverse of $B_{11}\in{\cal L}\big{(}(H_{1})_{N_{11}},(K_{1})_{M_{11}}\big{)}$ equals $(B_{11})^{\dagger}_{M_{11},N_{11}}$, and the adjoint operator $B_{11}^{\#}$ of $B_{11}\in{\cal L}\big{(}(H_{1})_{N_{11}},(K_{1})_{M_{11}}\big{)}$ equals $N_{11}^{-1}B_{11}^{*}M_{11}\in{\cal L}(K_{1},H_{1})$. Since formula (4.23) is valid for any Hilbert $\mathfrak{A}$-module operators, we may use this formula to get a concrete expression for $B^{\dagger}_{{\rm diag}\big{(}M_{11},S(M)\big{)},{\rm diag}\big{(}N_{11},S(N)%
+\big{)}}$, and then obtain an expression for $A^{\dagger}_{MN}$ by (4.42)–(4.45).
+
+
+
+A numerical example
+
+  .Let $M=\left(\begin{array}[]{cccc}2&0&1&0\\
+0&1&0&0\\
+1&0&1&0\\
+0&0&0&1\\
+\end{array}\right)$, $N=\left(\begin{array}[]{cccc}2&1&1&0\\
+1&2&0&0\\
+1&0&1&0\\
+0&0&0&1\\
+\end{array}\right)$ and $A=\left(\begin{array}[]{cc}A_{11}&A_{12}\\
+A_{21}&A_{22}\\
+\end{array}\right)$ with
+
+$\displaystyle A_{11}=\left(\begin{array}[]{cc}1&0\\
+0&0\\
+\end{array}\right),A_{12}=\left(\begin{array}[]{cc}1&-1\\
+1&3\\
+\end{array}\right),A_{21}=\left(\begin{array}[]{cc}0&-2\\
+0&0\\
+\end{array}\right)\ \mbox{and}\ A_{22}=\left(\begin{array}[]{cc}0&2\\
+0&0\\
+\end{array}\right).$
+  
+
+Then $M_{11}=\left(\begin{array}[]{cc}2&0\\
+0&1\\
+\end{array}\right),N_{11}=\left(\begin{array}[]{cc}2&1\\
+1&2\\
+\end{array}\right)$, $S(M)=\left(\begin{array}[]{cc}\frac{1}{2}&0\\
+0&1\\
+\end{array}\right)$ and $S(N)=\left(\begin{array}[]{cc}\frac{1}{3}&0\\
+0&1\\
+\end{array}\right)$. By (4.37)–(4.40) we have
+
+$\displaystyle B_{11}=\left(\begin{array}[]{cc}1&-1\\
+0&0\\
+\end{array}\right),B_{12}=\left(\begin{array}[]{cc}0&0\\
+1&3\\
+\end{array}\right),B_{21}=\left(\begin{array}[]{cc}0&-2\\
+0&0\\
+\end{array}\right),B_{22}=\left(\begin{array}[]{cc}-\frac{2}{3}&2\\
+0&0\\
+\end{array}\right).$
+  
+
+Note that the matrix $B=(B_{ij})_{1\leq i,j\leq 2}$, regarded as an element of
+
+$\displaystyle{\cal L}\left((H_{1})_{N_{11}}\oplus(H_{2})_{S(N)},(K_{1})_{M_{11%
+}}\oplus(K_{2})_{S(M)}\right)$
+$\displaystyle={\cal L}\left(\left(H_{1}\oplus H_{2}\right)_{{\rm diag}\big{(}N%
+_{11},S(N)\big{)}},\left(K_{1}\oplus K_{2}\right)_{{\rm diag}\big{(}M_{11},S(M%
+)\big{)}}\right),$
+  
+
+whose conjugate $B^{\#}$ is given by
+
+$\displaystyle B^{\#}={\rm diag}\big{(}N_{11},S(N)\big{)}^{-1}\cdot B^{*}\cdot{%
+\rm diag}\big{(}M_{11},S(M)\big{)}=\left(\begin{array}[]{cccc}2&0&\frac{1}{3}&%
+0\\
+-2&0&-\frac{2}{3}&0\\
+0&3&-1&0\\
+0&3&1&0\\
+\end{array}\right).$
+  
+
+Let $E=BB^{\#}=\left(\begin{array}[]{cc}E_{11}&E_{12}\\
+E_{12}^{*}&E_{22}\\
+\end{array}\right)\in{\cal L}\left((K_{1})_{M_{11}}\oplus(K_{2})_{S(M)}\right)$, where
+
+$\displaystyle E_{11}=\left(\begin{array}[]{cc}4&0\\
+0&12\\
+\end{array}\right),E_{12}=\left(\begin{array}[]{cc}1&0\\
+2&0\\
+\end{array}\right),E_{21}=\left(\begin{array}[]{cc}4&4\\
+0&0\\
+\end{array}\right)\ \mbox{and}\ E_{22}=\left(\begin{array}[]{cc}4&0\\
+0&0\\
+\end{array}\right).$
+  
+
+By direct computation we have
+
+$\displaystyle(E_{11})^{\dagger}_{M_{11},M_{11}}=\left(\begin{array}[]{cc}\frac%
+{1}{4}&0\\
+0&\frac{1}{12}\\
+\end{array}\right),F_{1}(E)=\binom{-(E_{11})^{\dagger}_{M_{11},M_{11}}E_{12}}{%
+I_{K_{2}}}=\left(\begin{array}[]{cc}-\frac{1}{4}&0\\
+-\frac{1}{6}&0\\
+1&0\\
+0&1\\
+\end{array}\right),$
+$\displaystyle F_{1}(E)^{\#}=S(M)^{-1}\cdot F_{1}(E)^{*}\cdot{\rm diag}\left(M_%
+{11},S(M)\right)=\left(\begin{array}[]{cccc}-1&-\frac{1}{3}&1&0\\
+0&0&0&1\\
+\end{array}\right),$
+$\displaystyle F_{1}(E)^{\#}\cdot F_{1}(E)=\left(\begin{array}[]{cc}\frac{47}{3%
+6}&0\\
+0&1\\
+\end{array}\right),S(E)=E_{22}-E_{21}\cdot(E_{11})^{\dagger}_{M_{11},M_{11}}%
+\cdot E_{12}=\left(\begin{array}[]{cc}\frac{7}{3}&0\\
+0&0\\
+\end{array}\right),$
+$\displaystyle Z_{1}\stackrel{{\scriptstyle def}}{{=}}S(M)F_{1}(E)^{\#}\,F_{1}(%
+E)=\left(\begin{array}[]{cc}\frac{47}{72}&0\\
+0&1\\
+\end{array}\right),Z_{2}\stackrel{{\scriptstyle def}}{{=}}S(M)\big{(}F_{1}(E)^%
+{\#}F_{1}(E)\big{)}^{-1}=\left(\begin{array}[]{cc}\frac{18}{47}&0\\
+0&1\\
+\end{array}\right).$
+  
+
+Note that $\left((K_{2})_{S(M)}\right)_{F_{1}(E)^{\#}F_{1}(E)}=(K_{2})_{Z_{1}}$ and $\left((K_{2})_{S(M)}\right)_{\big{(}F_{1}(E)^{\#}F_{1}(E)\big{)}^{-1}}=(K_{2})%
+_{Z_{2}}$, so by (4.25) we have
+
+$S(E)^{g}=S(E)^{\dagger}_{Z_{2},Z_{1}}=\left(\begin{array}[]{cc}\frac{3}{7}&0\\
+0&0\\
+\end{array}\right).$
+  
+
+Let $T=\left(\begin{array}[]{cc}-1&-\frac{1}{3}\\
+0&0\\
+\end{array}\right)\in{\cal L}\left((K_{1})_{M_{11}},(K_{2})_{S(M)}\right)$ and $Z_{3}={\rm diag}\big{(}M_{11},S(M)\big{)}$. As
+
+$F_{1}(E)^{\#}=(T,I_{K_{2}})\in{\cal L}\left((K_{1})_{M_{11}}\oplus(K_{2})_{S(M%
+)},(K_{2})_{S(M)}\right)={\cal L}\left(\left(K_{1}\oplus K_{2}\right)_{Z_{3}},%
+(K_{2})_{S(M)}\right),$
+  
+
+if we replace $H_{1},H_{2},H_{3},A,B,M,N_{1},L$ and $N_{2}$ with $K_{1},K_{2},K_{2},T,I_{K_{2}},S(M),M_{11},0$ and $S(M)$ respectively, then we may apply Theorem 3.3 to get
+
+$\big{(}F_{1}(E)^{\#}\big{)}^{\dagger}_{S(M),Z_{3}}=\left(\begin{array}[]{cc}T^%
+{\dagger}_{S(M),M_{11}}-D\widetilde{U}\\
+\widetilde{U}\\
+\end{array}\right),$
+  
+
+where
+
+$\displaystyle D=T^{\dagger}_{S(M),M_{11}}=\left(\begin{array}[]{cc}-\frac{9}{1%
+1}&0\\
+-\frac{6}{11}&0\\
+\end{array}\right),\ \widetilde{S}=S(M)+D^{*}M_{11}D=\left(\begin{array}[]{cc}%
+\frac{47}{22}&0\\
+0&1\\
+\end{array}\right),$
+$\displaystyle C=I_{K_{2}}-TT^{\dagger}_{S(M),M_{11}}=\left(\begin{array}[]{cc}%
+0&0\\
+0&1\\
+\end{array}\right),\ C^{\dagger}_{S(M),\widetilde{S}}=C,$
+
+$\displaystyle\widetilde{U}=C^{\dagger}_{S(M),\widetilde{S}}+\left(I_{K_{2}}-C^%
+{\dagger}_{S(M),\widetilde{S}}\,C\right)(\widetilde{S})^{-1}D^{*}M_{11}T^{%
+\dagger}_{S(M),M_{11}}=\left(\begin{array}[]{cc}\frac{36}{47}&0\\
+0&1\\
+\end{array}\right).$
+  
+
+Therefore,
+
+$\big{(}F_{1}(E)^{\#}\big{)}^{\dagger}_{S(M),Z_{3}}=\left(\begin{array}[]{cc}-%
+\frac{9}{47}&0\\
+-\frac{6}{47}&0\\
+\frac{36}{47}&0\\
+0&1\\
+\end{array}\right).$
+  
+
+It follows from (4.26) that
+
+$\displaystyle X_{R}(E)=I_{K_{1}\oplus K_{2}}-\big{(}F_{1}(E)^{\#}\big{)}^{%
+\dagger}_{S(M),Z_{3}}\big{(}I_{K_{2}}-S(E)S(E)^{g}\big{)}F_{1}(E)^{\#}={\rm
+diag%
+}(1,1,1,0),$
+  
+
+hence by (4.23) we get
+
+$\displaystyle B^{\dagger}_{{\rm diag}\big{(}M_{11},S(M)\big{)},{\rm diag}\big{%
+(}N_{11},S(N)\big{)}}$
+$\displaystyle=B^{\#}\cdot\left[{\rm diag}\left((E_{11})^{\dagger}_{M_{11},M_{1%
+1}},0\right)\,X_{R}(E)+F_{1}(E)\,S(E)^{g}\,F_{1}(E)^{\#}\right]=\left(\begin{%
+array}[]{cc}(B^{\dagger})_{11}&(B^{\dagger})_{12}\\
+(B^{\dagger})_{21}&(B^{\dagger})_{22}\\
+\end{array}\right),$
+  
+
+where
+
+$\displaystyle(B^{\dagger})_{11}=\left(\begin{array}[]{cc}\frac{4}{7}&\frac{1}{%
+42}\\
+-\frac{3}{7}&\frac{1}{42}\\
+\end{array}\right),\quad(B^{\dagger})_{12}=\left(\begin{array}[]{cc}-\frac{1}{%
+14}&0\\
+-\frac{1}{14}&0\\
+\end{array}\right),$
+$\displaystyle(B^{\dagger})_{21}=\left(\begin{array}[]{cc}\frac{9}{14}&\frac{13%
+}{28}\\
+-\frac{3}{14}&\frac{5}{28}\\
+\end{array}\right),\quad(B^{\dagger})_{22}=\left(\begin{array}[]{cc}-\frac{9}{%
+14}&0\\
+\frac{3}{14}&0\\
+\end{array}\right).$
+  
+
+It follows from (4.42)–(4.45) that
+
+$\displaystyle(A^{\dagger}_{MN})_{11}=\left(\begin{array}[]{cc}\frac{1}{7}&-%
+\frac{2}{7}\\
+-\frac{3}{14}&\frac{5}{28}\\
+\end{array}\right),\quad(A^{\dagger}_{MN})_{12}=\left(\begin{array}[]{cc}\frac%
+{3}{7}&0\\
+-\frac{11}{28}&0\\
+\end{array}\right),$
+$\displaystyle(A^{\dagger}_{MN})_{21}=\left(\begin{array}[]{cc}\frac{9}{14}&%
+\frac{13}{28}\\
+-\frac{3}{14}&\frac{5}{28}\\
+\end{array}\right),\quad(A^{\dagger}_{MN})_{22}=\left(\begin{array}[]{cc}-%
+\frac{9}{28}&0\\
+\frac{3}{28}&0\\
+\end{array}\right),$
+  
+
+therefore,
+
+$A^{\dagger}_{MN}=\left(\begin{array}[]{cccc}\frac{1}{7}&-\frac{2}{7}&\frac{3}{%
+7}&0\\
+-\frac{3}{14}&\frac{5}{28}&-\frac{11}{28}&0\\
+\frac{9}{14}&\frac{13}{28}&-\frac{9}{28}&0\\
+-\frac{3}{14}&\frac{5}{28}&\frac{3}{28}&0\\
+\end{array}\right).$
+  
+
+Acknowledgements
+
+We sincerely thank Professor Richard A. Brualdi for his help, and the referee for his/her very useful comments and suggestions.
+
+
+Representations for weighted Moore-Penrose inverses of partitioned adjointable operators
+
+References
+
+ Y. Chen, Using the defining equation of the weighted Moore-Penrose inverse $A^{\dagger}_{MN}$ to deduce the explicit expression of $[A,B]^{\dagger}_{MN}$ (Chinese), J. of Nanjing Normal Univ. (Natural Science) 27 (4) (2004) 6–10. 
+R. E. Cline, Representations for the generalized inverse of a partitioned matrix, SIAM J. Appl. Math. 12 (1964) 588–600. 
+R. E. Hartwig, Singular value decomposition and the Moore-Penrose inverse of bordered matrices, SIAM J. Appl. Math. 31 (1976) 31–41. 
+E. C. Lance, Hilbert $C^{*}$-modules–A toolkit for operator algebraists, Cambridge University Press, 1995. 
+C. D. Meyer, The Moore-Penrose inverse of a bordered matrix, Linear Algebra Appl. 5 (1972) 375–382. 
+J. Miao, Representations for the weighted Moore-Penrose inverse of a partitioned matrix, J. Comput. Math. 7 (1989) 321–323. 
+ J. Miao, General expressions for the Moore-Penrose inverse of a $2\times 2$ block matrix, Linear Algebra Appl. 151 (1991) 1–15. 
+L. Mihalyffy, An alternative representation of the generalized inverse of partitioned matrices, Linear Algebra Appl. 4 (1971) 95–100. 
+ G. Wang, Y. Wei and S. Qiao, Generalized inverses: theory and computations, Science Press, Beijing/New York, 2004. 
+ G. Wang and B. Zheng, The weighted generalized inverses of a partitioned matrix, Appl. Math. Comput. 155 (2004) 221–233. 
+ Q. Xu, Moore-Penrose inverses of partitioned adjointable operators on Hilbert C*-modules, Linear Algebra Appl. 430 (2009) 2929–2942. 
+ Q. Xu, X. Hu and Y. Wei, Perturbation estimations for weighted pseudoinverses, preprint. 
+ Q. Xu and L. Sheng, Positive semi-definite matrices of adjointable operators on Hilbert $C^{*}$-modules, Linear Algebra Appl. 428 (2008) 992–1000. 
+
