@@ -1,0 +1,2482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title level="a" type="main">Gravitational Larmor formula in higher dimensions</title>
+        <author>
+          <persName>
+            <surname>Cardoso</surname>
+            <forename>Vitor</forename>
+          </persName>
+          <email>vcardoso@phy.olemiss.edu</email>
+          <affiliation>Department of Physics and Astronomy, The University of
+Mississippi, University, MS 38677-1848, USA</affiliation>
+        </author>
+        <author>
+          <persName>
+            <surname>Cavaglià</surname>
+            <forename>Marco</forename>
+          </persName>
+          <email>cavaglia@phy.olemiss.edu</email>
+          <affiliation>Department of Physics and Astronomy, The University of
+Mississippi, University, MS 38677-1848, USA</affiliation>
+        </author>
+        <author>
+          <persName>
+            <surname>Guo</surname>
+            <forename>Jun-Qi</forename>
+          </persName>
+          <email>jguo@phy.olemiss.edu</email>
+          <affiliation>Department of Physics and Astronomy, The University of
+Mississippi, University, MS 38677-1848, USA</affiliation>
+        </author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher/>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <author>
+              <persName>
+                <surname>Cardoso</surname>
+                <forename>Vitor</forename>
+              </persName>
+              <email>vcardoso@phy.olemiss.edu</email>
+              <affiliation>Department of Physics and Astronomy, The University of
+Mississippi, University, MS 38677-1848, USA</affiliation>
+            </author>
+            <author>
+              <persName>
+                <surname>Cavaglià</surname>
+                <forename>Marco</forename>
+              </persName>
+              <email>cavaglia@phy.olemiss.edu</email>
+              <affiliation>Department of Physics and Astronomy, The University of
+Mississippi, University, MS 38677-1848, USA</affiliation>
+            </author>
+            <author>
+              <persName>
+                <surname>Guo</surname>
+                <forename>Jun-Qi</forename>
+              </persName>
+              <email>jguo@phy.olemiss.edu</email>
+              <affiliation>Department of Physics and Astronomy, The University of
+Mississippi, University, MS 38677-1848, USA</affiliation>
+            </author>
+            <title level="a" type="main">Gravitational Larmor formula in higher dimensions</title>
+          </analytic>
+          <monogr>
+            <imprint>
+              <date type="published" when="2023"/>
+            </imprint>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <abstract>
+        <p>The Larmor formula for scalar and gravitational radiation from a pointlike particle is derived in any even
+higher-dimensional flat spacetime. General expressions for the field in the wave zone and the energy flux are
+obtained in closed form. The explicit results in four and six dimensions are used to illustrate the effect of
+extra dimensions on linear and uniform circular motion. Prospects for detection of bulk gravitational
+radiation are briefly discussed.</p>
+      </abstract>
+      <textClass>
+        <classCode scheme="pacs">04.30.-w, 04.50.+h, 11.25.Wx</classCode>
+      </textClass>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="section" n="I" xml:id="S1">
+        <head>Introduction</head>
+        <p xml:id="S1.p1">The interest in higher-dimensional scenarios has increased ever since the first attempts by Kaluza and Klein
+to unify gravity and electromagnetism <ref target="#bib.bib1">kaluzaklein </ref>. Recent proposals include large extra-dimensional
+models <ref target="#bib.bib2">hamed </ref> and braneworlds <ref target="#bib.bib3">Randall </ref>; <ref target="#bib.bib4">Maartens </ref>, which have been advocated as a possible solution
+to the hierarchy problem of gauge couplings. Moreover, higher-dimensional theories generally possess more
+degrees of freedom, thus providing a richer arena to describe physical phenomena.</p>
+        <p xml:id="S1.p2">Higher-dimensional models of gravity generally exhibit two potentially testable characteristics: (i) Newton’s
+force at short distances no longer scales as <formula notation="mathml" rend="inline" xml:id="S1.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="r^{-2}" display="inline"><m:semantics><m:msup><m:mi>r</m:mi><m:mrow><m:mo>−</m:mo><m:mn>2</m:mn></m:mrow></m:msup><m:annotation encoding="application/x-tex">r^{-2}</m:annotation></m:semantics></m:math></formula><ref target="#bib.bib2">hamed </ref>; <ref target="#bib.bib3">Randall </ref>; <ref target="#bib.bib4">Maartens </ref>; <ref target="#bib.bib5">garrigatanaka </ref> and (ii)
+generation and emission of gravitational radiation differ from the four-dimensional analogues, leading to
+observable effects <ref target="#bib.bib6">cardosoddim </ref>; <ref target="#bib.bib7">CCP </ref>; <ref target="#bib.bib8">radiationhigherd </ref>. Searches for deviations from Newton’s
+inverse-squared law are currently in progress <ref target="#bib.bib9">Hoyle:2004cw </ref>. Gravitational events in particle colliders
+and cosmic ray extensive airshowers <ref target="#bib.bib10">bhprod </ref>; <ref target="#bib.bib11">ccg </ref> may also provide indirect evidence of large extra
+dimensions. The physics of generation and emission of gravitational waves in higher-dimensional scenarios has
+hardly been explored at all.</p>
+        <p xml:id="S1.p3">The aim of this paper is to derive an exact formula for the radiation field of a charge moving in a even
+higher-dimensional spacetime. Here, charge will stand either for scalar or gravitational charge. There are
+several motivations for this study. The most popular models of extra dimensions allow for gravitational and
+scalar degrees of freedom in the bulk (e.g. the radion <ref target="#bib.bib12">Goldberger:1999uk </ref>). Observable effects of bulk
+gravitational and scalar radiation on the visible brane could provide a valuable signature of the existence of
+extra dimensions. Moreover, most radiation phenomena can be analyzed in flat geometries by means of scalar
+fields, provided that careful cutoffs are imposed. (See for instance Mironov and Morozov
+<ref target="#bib.bib8">radiationhigherd </ref>.) A full tensorial analysis of Einstein equations in higher dimensions shows indeed
+that the gravitational degrees of freedom are either equivalent to a massless scalar equation in flat spacetime
+with an appropriate source term <ref target="#bib.bib6">cardosoddim </ref>; <ref target="#bib.bib13">misner </ref>, or to a massless scalar field plus a massive field
+with source term including brane contributions <ref target="#bib.bib5">garrigatanaka </ref>; <ref target="#bib.bib14">giddingsrandall </ref>. Therefore, scalar fields
+can be used as a simple model mimicking the more complex tensor field.</p>
+        <p xml:id="S1.p4">This paper is organized as follows. In Section II the field in the radiation zone and the Larmor formula
+are derived. Section III deals with some special cases (linear and uniform circular motion). Conclusions are
+presented in Section V. Unless explicitly stated, throughout the paper the speed of light is set equal to
+unity.</p>
+      </div>
+      <div type="section" n="II" xml:id="S2">
+        <head>Computation of the Larmor formula</head>
+        <p xml:id="S2.p1">A massless scalar field in <formula notation="mathml" rend="inline" xml:id="S2.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D" display="inline"><m:semantics><m:mi>D</m:mi><m:annotation encoding="application/x-tex">D</m:annotation></m:semantics></m:math></formula> dimensions (<formula notation="mathml" rend="inline" xml:id="S2.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="x=0\dots D-1" display="inline"><m:semantics><m:mrow><m:mi>x</m:mi><m:mo>=</m:mo><m:mrow><m:mrow><m:mn>0</m:mn><m:mo>⁢</m:mo><m:mi mathvariant="normal">…</m:mi><m:mo>⁢</m:mo><m:mi>D</m:mi></m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">x=0\dots D-1</m:annotation></m:semantics></m:math></formula>) with source <formula notation="mathml" rend="inline" xml:id="S2.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="S(x)" display="inline"><m:semantics><m:mrow><m:mi>S</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">S(x)</m:annotation></m:semantics></m:math></formula> satisfies the wave equation</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E1">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Box\,\varphi_{D}=S(x)\,." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mi mathvariant="normal">□</m:mi>
+                      <m:mo lspace="0.170em">⁢</m:mo>
+                      <m:msub>
+                        <m:mi>φ</m:mi>
+                        <m:mi>D</m:mi>
+                      </m:msub>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mi>S</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>x</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\Box\,\varphi_{D}=S(x)\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">The source is a minimally-coupled pointlike particle with nonzero mass</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E2">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="S(x)=\frac{\alpha_{D}}{\sqrt{g(x)}}\int d\tau\ \delta^{(D)}\left[(x^{\mu}-x_{p%&#10;}^{\mu}(\tau)\right]\,," class="ltx_math_unparsed" display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mi>S</m:mi>
+                  <m:mrow>
+                    <m:mo stretchy="false">(</m:mo>
+                    <m:mi>x</m:mi>
+                    <m:mo stretchy="false">)</m:mo>
+                  </m:mrow>
+                  <m:mo>=</m:mo>
+                  <m:mfrac>
+                    <m:msub>
+                      <m:mi>α</m:mi>
+                      <m:mi>D</m:mi>
+                    </m:msub>
+                    <m:msqrt>
+                      <m:mrow>
+                        <m:mi>g</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>x</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:msqrt>
+                  </m:mfrac>
+                  <m:mo>∫</m:mo>
+                  <m:mi>d</m:mi>
+                  <m:mi>τ</m:mi>
+                  <m:msup>
+                    <m:mi>δ</m:mi>
+                    <m:mrow>
+                      <m:mo stretchy="false">(</m:mo>
+                      <m:mi>D</m:mi>
+                      <m:mo stretchy="false">)</m:mo>
+                    </m:mrow>
+                  </m:msup>
+                  <m:mrow>
+                    <m:mo>[</m:mo>
+                    <m:mrow>
+                      <m:mo stretchy="false">(</m:mo>
+                      <m:msup>
+                        <m:mi>x</m:mi>
+                        <m:mi>μ</m:mi>
+                      </m:msup>
+                      <m:mo>−</m:mo>
+                      <m:msubsup>
+                        <m:mi>x</m:mi>
+                        <m:mi>p</m:mi>
+                        <m:mi>μ</m:mi>
+                      </m:msubsup>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>τ</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                      <m:mo rspace="0.170em">]</m:mo>
+                    </m:mrow>
+                    <m:mo>,</m:mo>
+                  </m:mrow>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">S(x)=\frac{\alpha_{D}}{\sqrt{g(x)}}\int d\tau\ \delta^{(D)}\left[(x^{\mu}-x_{p%
+}^{\mu}(\tau)\right]\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">where the particle worldline is defined by <formula notation="mathml" rend="inline" xml:id="S2.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="x^{\mu}-x^{\mu}_{p}(\tau)=0" display="inline"><m:semantics><m:mrow><m:mrow><m:msup><m:mi>x</m:mi><m:mi>μ</m:mi></m:msup><m:mo>−</m:mo><m:mrow><m:msubsup><m:mi>x</m:mi><m:mi>p</m:mi><m:mi>μ</m:mi></m:msubsup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>τ</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:mo>=</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">x^{\mu}-x^{\mu}_{p}(\tau)=0</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S2.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\tau" display="inline"><m:semantics><m:mi>τ</m:mi><m:annotation encoding="application/x-tex">\tau</m:annotation></m:semantics></m:math></formula> is the proper time along a
+geodesic, <formula notation="mathml" rend="inline" xml:id="S2.p1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="g(x)" display="inline"><m:semantics><m:mrow><m:mi>g</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">g(x)</m:annotation></m:semantics></m:math></formula> is the determinant of the metric, and <formula notation="mathml" rend="inline" xml:id="S2.p1.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\alpha_{D}" display="inline"><m:semantics><m:msub><m:mi>α</m:mi><m:mi>D</m:mi></m:msub><m:annotation encoding="application/x-tex">\alpha_{D}</m:annotation></m:semantics></m:math></formula> is the coupling constant. The (retarded)
+solution of Eq. (<ref target="#S2.E1">1</ref>) is</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E3">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\varphi_{D}(x)=\int d^{D}x^{\prime}\,\mathcal{G}_{D}(x,x^{\prime})S(x^{\prime}%&#10;)\,," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi>φ</m:mi>
+                        <m:mi>D</m:mi>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>x</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo rspace="0.111em">=</m:mo>
+                    <m:mrow>
+                      <m:mo>∫</m:mo>
+                      <m:mrow>
+                        <m:msup>
+                          <m:mi>d</m:mi>
+                          <m:mi>D</m:mi>
+                        </m:msup>
+                        <m:mo>⁢</m:mo>
+                        <m:msup>
+                          <m:mi>x</m:mi>
+                          <m:mo>′</m:mo>
+                        </m:msup>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi class="ltx_font_mathcaligraphic">𝒢</m:mi>
+                          <m:mi>D</m:mi>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>x</m:mi>
+                          <m:mo>,</m:mo>
+                          <m:msup>
+                            <m:mi>x</m:mi>
+                            <m:mo>′</m:mo>
+                          </m:msup>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>S</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:msup>
+                            <m:mi>x</m:mi>
+                            <m:mo>′</m:mo>
+                          </m:msup>
+                          <m:mo rspace="0.170em" stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\varphi_{D}(x)=\int d^{D}x^{\prime}\,\mathcal{G}_{D}(x,x^{\prime})S(x^{\prime}%
+)\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">where <formula notation="mathml" rend="inline" xml:id="S2.p1.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mathcal{G}_{D}(x,x^{\prime})" display="inline"><m:semantics><m:mrow><m:msub><m:mi class="ltx_font_mathcaligraphic">𝒢</m:mi><m:mi>D</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo>,</m:mo><m:msup><m:mi>x</m:mi><m:mo>′</m:mo></m:msup><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\mathcal{G}_{D}(x,x^{\prime})</m:annotation></m:semantics></m:math></formula> is the retarded <formula notation="mathml" rend="inline" xml:id="S2.p1.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D" display="inline"><m:semantics><m:mi>D</m:mi><m:annotation encoding="application/x-tex">D</m:annotation></m:semantics></m:math></formula>-dimensional Green function of the wave operator, <formula notation="mathml" rend="inline" xml:id="S2.p1.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\Box\,\mathcal{G}_{D}(x,x^{\prime})=\delta^{(D)}(x-x^{\prime})" display="inline"><m:semantics><m:mrow><m:mrow><m:mi mathvariant="normal">□</m:mi><m:mo lspace="0.170em">⁢</m:mo><m:msub><m:mi class="ltx_font_mathcaligraphic">𝒢</m:mi><m:mi>D</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>x</m:mi><m:mo>,</m:mo><m:msup><m:mi>x</m:mi><m:mo>′</m:mo></m:msup><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mrow><m:msup><m:mi>δ</m:mi><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>D</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:msup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mi>x</m:mi><m:mo>−</m:mo><m:msup><m:mi>x</m:mi><m:mo>′</m:mo></m:msup></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\Box\,\mathcal{G}_{D}(x,x^{\prime})=\delta^{(D)}(x-x^{\prime})</m:annotation></m:semantics></m:math></formula>. According to the discussion in the introduction, the metric
+<formula notation="mathml" rend="inline" xml:id="S2.p1.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="g_{\mu\nu}" display="inline"><m:semantics><m:msub><m:mi>g</m:mi><m:mrow><m:mi>μ</m:mi><m:mo>⁢</m:mo><m:mi>ν</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">g_{\mu\nu}</m:annotation></m:semantics></m:math></formula> is replaced with the Minkowski metric. The Green functions in <formula notation="mathml" rend="inline" xml:id="S2.p1.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D=2" display="inline"><m:semantics><m:mrow><m:mi>D</m:mi><m:mo>=</m:mo><m:mn>2</m:mn></m:mrow><m:annotation encoding="application/x-tex">D=2</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p1.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D=3" display="inline"><m:semantics><m:mrow><m:mi>D</m:mi><m:mo>=</m:mo><m:mn>3</m:mn></m:mrow><m:annotation encoding="application/x-tex">D=3</m:annotation></m:semantics></m:math></formula> are</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E4">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mathcal{G}_{2}(z)=\frac{1}{2}\theta(z)\,," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi class="ltx_font_mathcaligraphic">𝒢</m:mi>
+                        <m:mn>2</m:mn>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>z</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mfrac>
+                        <m:mn>1</m:mn>
+                        <m:mn>2</m:mn>
+                      </m:mfrac>
+                      <m:mo>⁢</m:mo>
+                      <m:mi>θ</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>z</m:mi>
+                        <m:mo rspace="0.170em" stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\mathcal{G}_{2}(z)=\frac{1}{2}\theta(z)\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">and</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E5">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mathcal{G}_{3}(z)=\frac{1}{2\pi}\frac{\theta(z)}{\sqrt{(x^{0}-x^{0}_{p})^{2}-%&#10;R^{2}}}\,," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi class="ltx_font_mathcaligraphic">𝒢</m:mi>
+                        <m:mn>3</m:mn>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>z</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mfrac>
+                        <m:mn>1</m:mn>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>π</m:mi>
+                        </m:mrow>
+                      </m:mfrac>
+                      <m:mo>⁢</m:mo>
+                      <m:mfrac>
+                        <m:mrow>
+                          <m:mi>θ</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mi>z</m:mi>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:msqrt>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mrow>
+                                  <m:msup>
+                                    <m:mi>x</m:mi>
+                                    <m:mn>0</m:mn>
+                                  </m:msup>
+                                  <m:mo>−</m:mo>
+                                  <m:msubsup>
+                                    <m:mi>x</m:mi>
+                                    <m:mi>p</m:mi>
+                                    <m:mn>0</m:mn>
+                                  </m:msubsup>
+                                </m:mrow>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                            <m:mo>−</m:mo>
+                            <m:msup>
+                              <m:mi>R</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:msqrt>
+                      </m:mfrac>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\mathcal{G}_{3}(z)=\frac{1}{2\pi}\frac{\theta(z)}{\sqrt{(x^{0}-x^{0}_{p})^{2}-%
+R^{2}}}\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">respectively. Here <formula notation="mathml" rend="inline" xml:id="S2.p1.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="z=x^{0}-x^{0}_{p}(t^{\prime})-|{\bf x}-{\bf x}_{p}(t^{\prime})|" display="inline"><m:semantics><m:mrow><m:mi>z</m:mi><m:mo>=</m:mo><m:mrow><m:msup><m:mi>x</m:mi><m:mn>0</m:mn></m:msup><m:mo>−</m:mo><m:mrow><m:msubsup><m:mi>x</m:mi><m:mi>p</m:mi><m:mn>0</m:mn></m:msubsup><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msup><m:mi>t</m:mi><m:mo>′</m:mo></m:msup><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>−</m:mo><m:mrow><m:mo stretchy="false">|</m:mo><m:mrow><m:mi>𝐱</m:mi><m:mo>−</m:mo><m:mrow><m:msub><m:mi>𝐱</m:mi><m:mi>p</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msup><m:mi>t</m:mi><m:mo>′</m:mo></m:msup><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:mo stretchy="false">|</m:mo></m:mrow></m:mrow></m:mrow><m:annotation encoding="application/x-tex">z=x^{0}-x^{0}_{p}(t^{\prime})-|{\bf x}-{\bf x}_{p}(t^{\prime})|</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S2.p1.m15"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="R=|{\bf x}-{\bf x}_{p}(t^{\prime})|" display="inline"><m:semantics><m:mrow><m:mi>R</m:mi><m:mo>=</m:mo><m:mrow><m:mo stretchy="false">|</m:mo><m:mrow><m:mi>𝐱</m:mi><m:mo>−</m:mo><m:mrow><m:msub><m:mi>𝐱</m:mi><m:mi>p</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:msup><m:mi>t</m:mi><m:mo>′</m:mo></m:msup><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow></m:mrow><m:mo stretchy="false">|</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">R=|{\bf x}-{\bf x}_{p}(t^{\prime})|</m:annotation></m:semantics></m:math></formula>, and
+<formula notation="mathml" rend="inline" xml:id="S2.p1.m16"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\theta(z)" display="inline"><m:semantics><m:mrow><m:mi>θ</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\theta(z)</m:annotation></m:semantics></m:math></formula> is the Heaviside step function. The Green function in <formula notation="mathml" rend="inline" xml:id="S2.p1.m17"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D\geq 4" display="inline"><m:semantics><m:mrow><m:mi>D</m:mi><m:mo>≥</m:mo><m:mn>4</m:mn></m:mrow><m:annotation encoding="application/x-tex">D\geq 4</m:annotation></m:semantics></m:math></formula> dimensions can be obtained from
+the Green function in <formula notation="mathml" rend="inline" xml:id="S2.p1.m18"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D-2" display="inline"><m:semantics><m:mrow><m:mi>D</m:mi><m:mo>−</m:mo><m:mn>2</m:mn></m:mrow><m:annotation encoding="application/x-tex">D-2</m:annotation></m:semantics></m:math></formula> dimensions through the recursive relation <ref target="#bib.bib16">hassani </ref>; <ref target="#bib.bib17">SoodakTiersten </ref>:</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E6">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mathcal{G}_{D}(z)=\frac{1}{2\pi R}\frac{d}{dz}\,\mathcal{G}_{D-2}(z)\,,~{}~{}%&#10;~{}~{}~{}~{}D\geq 4\,." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:msub>
+                          <m:mi class="ltx_font_mathcaligraphic">𝒢</m:mi>
+                          <m:mi>D</m:mi>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>z</m:mi>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:mn>1</m:mn>
+                          <m:mrow>
+                            <m:mn>2</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>π</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>R</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:mfrac>
+                          <m:mi>d</m:mi>
+                          <m:mrow>
+                            <m:mi>d</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>z</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                        <m:mo lspace="0.170em">⁢</m:mo>
+                        <m:msub>
+                          <m:mi class="ltx_font_mathcaligraphic">𝒢</m:mi>
+                          <m:mrow>
+                            <m:mi>D</m:mi>
+                            <m:mo>−</m:mo>
+                            <m:mn>2</m:mn>
+                          </m:mrow>
+                        </m:msub>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mi>z</m:mi>
+                          <m:mo rspace="0.170em" stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo rspace="2.147em">,</m:mo>
+                    <m:mrow>
+                      <m:mi>D</m:mi>
+                      <m:mo>≥</m:mo>
+                      <m:mn>4</m:mn>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\mathcal{G}_{D}(z)=\frac{1}{2\pi R}\frac{d}{dz}\,\mathcal{G}_{D-2}(z)\,,~{}~{}%
+~{}~{}~{}~{}D\geq 4\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">Equations (<ref target="#S2.E4">4</ref>)-(<ref target="#S2.E6">6</ref>) show that the Green functions for even-dimensional spacetimes (<formula notation="mathml" rend="inline" xml:id="S2.p1.m19"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D&gt;2" display="inline"><m:semantics><m:mrow><m:mi>D</m:mi><m:mo>&gt;</m:mo><m:mn>2</m:mn></m:mrow><m:annotation encoding="application/x-tex">D&gt;2</m:annotation></m:semantics></m:math></formula>)
+have support on the past light cone. The Green function for <formula notation="mathml" rend="inline" xml:id="S2.p1.m20"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D=2" display="inline"><m:semantics><m:mrow><m:mi>D</m:mi><m:mo>=</m:mo><m:mn>2</m:mn></m:mrow><m:annotation encoding="application/x-tex">D=2</m:annotation></m:semantics></m:math></formula> and for odd-dimensional spacetimes have
+also support inside the past light cone, because of their dependence on <formula notation="mathml" rend="inline" xml:id="S2.p1.m21"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\theta(z)" display="inline"><m:semantics><m:mrow><m:mi>θ</m:mi><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mi>z</m:mi><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\theta(z)</m:annotation></m:semantics></m:math></formula>. Therefore, Huygens’
+principle is not satisfied in these spacetimes <ref target="#bib.bib17">SoodakTiersten </ref>. (This is also the reason for the
+appearance of wakes behind a boat sailing on the two-dimensional surface of a lake.) Since the appearance of
+wake phenomena in odd dimensions makes the problem very complex to handle <ref target="#bib.bib6">cardosoddim </ref>, the
+analysis below will be limited to even-dimensional spacetimes. The leading term of the Green
+function in the far zone is</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E7">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mathcal{G}_{2k}(z)=\left(-\frac{1}{2\pi R}\frac{\partial}{\partial R}\right)^%&#10;{k-1}\mathcal{G}_{2}(z)\,," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi class="ltx_font_mathcaligraphic">𝒢</m:mi>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>k</m:mi>
+                        </m:mrow>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>z</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:mrow>
+                              <m:mfrac>
+                                <m:mn>1</m:mn>
+                                <m:mrow>
+                                  <m:mn>2</m:mn>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>π</m:mi>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>R</m:mi>
+                                </m:mrow>
+                              </m:mfrac>
+                              <m:mo>⁢</m:mo>
+                              <m:mfrac>
+                                <m:mo>∂</m:mo>
+                                <m:mrow>
+                                  <m:mo rspace="0em">∂</m:mo>
+                                  <m:mi>R</m:mi>
+                                </m:mrow>
+                              </m:mfrac>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                        <m:mrow>
+                          <m:mi>k</m:mi>
+                          <m:mo>−</m:mo>
+                          <m:mn>1</m:mn>
+                        </m:mrow>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msub>
+                        <m:mi class="ltx_font_mathcaligraphic">𝒢</m:mi>
+                        <m:mn>2</m:mn>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>z</m:mi>
+                        <m:mo rspace="0.170em" stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\mathcal{G}_{2k}(z)=\left(-\frac{1}{2\pi R}\frac{\partial}{\partial R}\right)^%
+{k-1}\mathcal{G}_{2}(z)\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">where <formula notation="mathml" rend="inline" xml:id="S2.p1.m22"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="k=D/2" display="inline"><m:semantics><m:mrow><m:mi>k</m:mi><m:mo>=</m:mo><m:mrow><m:mi>D</m:mi><m:mo>/</m:mo><m:mn>2</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">k=D/2</m:annotation></m:semantics></m:math></formula>. From Eqs. (<ref target="#S2.E3">3</ref>) and (<ref target="#S2.E7">7</ref>), it follows that the dominant
+term is of order <formula notation="mathml" rend="inline" xml:id="S2.p1.m23"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="R^{-k+1}" display="inline"><m:semantics><m:msup><m:mi>R</m:mi><m:mrow><m:mrow><m:mo>−</m:mo><m:mi>k</m:mi></m:mrow><m:mo>+</m:mo><m:mn>1</m:mn></m:mrow></m:msup><m:annotation encoding="application/x-tex">R^{-k+1}</m:annotation></m:semantics></m:math></formula>. The Green function in the far zone is</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E8">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\mathcal{G}_{2k}(z)=\frac{\delta^{(k-1)}(z)}{2(2\pi R)^{k-1}}+{\cal O}(R^{-k})\,." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi class="ltx_font_mathcaligraphic">𝒢</m:mi>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>k</m:mi>
+                        </m:mrow>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>z</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mfrac>
+                        <m:mrow>
+                          <m:msup>
+                            <m:mi>δ</m:mi>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mi>k</m:mi>
+                                <m:mo>−</m:mo>
+                                <m:mn>1</m:mn>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                          </m:msup>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mi>z</m:mi>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mn>2</m:mn>
+                                <m:mo>⁢</m:mo>
+                                <m:mi>π</m:mi>
+                                <m:mo>⁢</m:mo>
+                                <m:mi>R</m:mi>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                            <m:mrow>
+                              <m:mi>k</m:mi>
+                              <m:mo>−</m:mo>
+                              <m:mn>1</m:mn>
+                            </m:mrow>
+                          </m:msup>
+                        </m:mrow>
+                      </m:mfrac>
+                      <m:mo>+</m:mo>
+                      <m:mrow>
+                        <m:mi class="ltx_font_mathcaligraphic">𝒪</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:msup>
+                            <m:mi>R</m:mi>
+                            <m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mi>k</m:mi>
+                            </m:mrow>
+                          </m:msup>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\mathcal{G}_{2k}(z)=\frac{\delta^{(k-1)}(z)}{2(2\pi R)^{k-1}}+{\cal O}(R^{-k})\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">The field in the far zone is found by substituting Eqs. (<ref target="#S2.E2">2</ref>) and (<ref target="#S2.E8">8</ref>) in Eq. (<ref target="#S2.E3">3</ref>):</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E9">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\varphi_{2k}(x)=\alpha_{2k}\int_{-\infty}^{+\infty}d\tau\left[\frac{\delta^{(k%&#10;-2)}(z)}{2(2\pi R)^{k-1}}+{\cal O}(R^{-k})\right]\,," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi>φ</m:mi>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>k</m:mi>
+                        </m:mrow>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>x</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi>α</m:mi>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>k</m:mi>
+                        </m:mrow>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:msubsup>
+                          <m:mo>∫</m:mo>
+                          <m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:mi mathvariant="normal">∞</m:mi>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mo>+</m:mo>
+                            <m:mi mathvariant="normal">∞</m:mi>
+                          </m:mrow>
+                        </m:msubsup>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mo lspace="0em" rspace="0em">𝑑</m:mo>
+                            <m:mi>τ</m:mi>
+                          </m:mrow>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo>[</m:mo>
+                            <m:mrow>
+                              <m:mfrac>
+                                <m:mrow>
+                                  <m:msup>
+                                    <m:mi>δ</m:mi>
+                                    <m:mrow>
+                                      <m:mo stretchy="false">(</m:mo>
+                                      <m:mrow>
+                                        <m:mi>k</m:mi>
+                                        <m:mo>−</m:mo>
+                                        <m:mn>2</m:mn>
+                                      </m:mrow>
+                                      <m:mo stretchy="false">)</m:mo>
+                                    </m:mrow>
+                                  </m:msup>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mrow>
+                                    <m:mo stretchy="false">(</m:mo>
+                                    <m:mi>z</m:mi>
+                                    <m:mo stretchy="false">)</m:mo>
+                                  </m:mrow>
+                                </m:mrow>
+                                <m:mrow>
+                                  <m:mn>2</m:mn>
+                                  <m:mo>⁢</m:mo>
+                                  <m:msup>
+                                    <m:mrow>
+                                      <m:mo stretchy="false">(</m:mo>
+                                      <m:mrow>
+                                        <m:mn>2</m:mn>
+                                        <m:mo>⁢</m:mo>
+                                        <m:mi>π</m:mi>
+                                        <m:mo>⁢</m:mo>
+                                        <m:mi>R</m:mi>
+                                      </m:mrow>
+                                      <m:mo stretchy="false">)</m:mo>
+                                    </m:mrow>
+                                    <m:mrow>
+                                      <m:mi>k</m:mi>
+                                      <m:mo>−</m:mo>
+                                      <m:mn>1</m:mn>
+                                    </m:mrow>
+                                  </m:msup>
+                                </m:mrow>
+                              </m:mfrac>
+                              <m:mo>+</m:mo>
+                              <m:mrow>
+                                <m:mi class="ltx_font_mathcaligraphic">𝒪</m:mi>
+                                <m:mo>⁢</m:mo>
+                                <m:mrow>
+                                  <m:mo stretchy="false">(</m:mo>
+                                  <m:msup>
+                                    <m:mi>R</m:mi>
+                                    <m:mrow>
+                                      <m:mo>−</m:mo>
+                                      <m:mi>k</m:mi>
+                                    </m:mrow>
+                                  </m:msup>
+                                  <m:mo stretchy="false">)</m:mo>
+                                </m:mrow>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo rspace="0.170em">]</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\varphi_{2k}(x)=\alpha_{2k}\int_{-\infty}^{+\infty}d\tau\left[\frac{\delta^{(k%
+-2)}(z)}{2(2\pi R)^{k-1}}+{\cal O}(R^{-k})\right]\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">where <formula notation="mathml" rend="inline" xml:id="S2.p1.m24"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="z" display="inline"><m:semantics><m:mi>z</m:mi><m:annotation encoding="application/x-tex">z</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S2.p1.m25"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">R</m:annotation></m:semantics></m:math></formula> are defined as below Eq. (<ref target="#S2.E5">5</ref>) with <formula notation="mathml" rend="inline" xml:id="S2.p1.m26"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="t^{\prime}\to\tau" display="inline"><m:semantics><m:mrow><m:msup><m:mi>t</m:mi><m:mo>′</m:mo></m:msup><m:mo stretchy="false">→</m:mo><m:mi>τ</m:mi></m:mrow><m:annotation encoding="application/x-tex">t^{\prime}\to\tau</m:annotation></m:semantics></m:math></formula>. Integrating by parts, Eq. (<ref target="#S2.E9">9</ref>) reads</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E10">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\varphi_{2k}(x)=\frac{\alpha_{2k}}{2(2\pi R)^{k-1}}\left(\frac{1}{B}\frac{d}{d%&#10;\tau}\right)^{k-2}\frac{1}{B}+{\cal O}(R^{-k})\,," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi>φ</m:mi>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>k</m:mi>
+                        </m:mrow>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>x</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:msub>
+                            <m:mi>α</m:mi>
+                            <m:mrow>
+                              <m:mn>2</m:mn>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>k</m:mi>
+                            </m:mrow>
+                          </m:msub>
+                          <m:mrow>
+                            <m:mn>2</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mrow>
+                                  <m:mn>2</m:mn>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>π</m:mi>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>R</m:mi>
+                                </m:mrow>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                              <m:mrow>
+                                <m:mi>k</m:mi>
+                                <m:mo>−</m:mo>
+                                <m:mn>1</m:mn>
+                              </m:mrow>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:msup>
+                          <m:mrow>
+                            <m:mo>(</m:mo>
+                            <m:mrow>
+                              <m:mfrac>
+                                <m:mn>1</m:mn>
+                                <m:mi>B</m:mi>
+                              </m:mfrac>
+                              <m:mo>⁢</m:mo>
+                              <m:mfrac>
+                                <m:mi>d</m:mi>
+                                <m:mrow>
+                                  <m:mi>d</m:mi>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>τ</m:mi>
+                                </m:mrow>
+                              </m:mfrac>
+                            </m:mrow>
+                            <m:mo>)</m:mo>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mi>k</m:mi>
+                            <m:mo>−</m:mo>
+                            <m:mn>2</m:mn>
+                          </m:mrow>
+                        </m:msup>
+                        <m:mo>⁢</m:mo>
+                        <m:mfrac>
+                          <m:mn>1</m:mn>
+                          <m:mi>B</m:mi>
+                        </m:mfrac>
+                      </m:mrow>
+                      <m:mo>+</m:mo>
+                      <m:mrow>
+                        <m:mi class="ltx_font_mathcaligraphic">𝒪</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:msup>
+                            <m:mi>R</m:mi>
+                            <m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mi>k</m:mi>
+                            </m:mrow>
+                          </m:msup>
+                          <m:mo rspace="0.170em" stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\varphi_{2k}(x)=\frac{\alpha_{2k}}{2(2\pi R)^{k-1}}\left(\frac{1}{B}\frac{d}{d%
+\tau}\right)^{k-2}\frac{1}{B}+{\cal O}(R^{-k})\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">where</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E11">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="B\stackrel{{\scriptstyle\text{def}}}{{\hbox{$\mathord{=}\mkern-7.0mu\cleaders%&#10;\hbox{$\!\mathord{=}\!$}\hfill\mkern-7.0mu\mathord{=}$}}}-\frac{dz}{d\tau}=%&#10;\gamma(1-{\bf n}\cdot{\bf v})\,." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mi>B</m:mi>
+                    <m:mover>
+                      <m:mrow>
+                        <m:mpadded width="0.218em">
+                          <m:mi mathvariant="normal">=</m:mi>
+                        </m:mpadded>
+                        <m:mo>⁢</m:mo>
+                        <m:mpadded width="0.388em">
+                          <m:mi mathvariant="normal">=</m:mi>
+                        </m:mpadded>
+                        <m:mo>⁢</m:mo>
+                        <m:mi mathvariant="normal">=</m:mi>
+                      </m:mrow>
+                      <m:mtext>def</m:mtext>
+                    </m:mover>
+                    <m:mrow>
+                      <m:mo>−</m:mo>
+                      <m:mfrac>
+                        <m:mrow>
+                          <m:mi>d</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>z</m:mi>
+                        </m:mrow>
+                        <m:mrow>
+                          <m:mi>d</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>τ</m:mi>
+                        </m:mrow>
+                      </m:mfrac>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mi>γ</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mrow>
+                          <m:mn>1</m:mn>
+                          <m:mo>−</m:mo>
+                          <m:mrow>
+                            <m:mi>𝐧</m:mi>
+                            <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                            <m:mi>𝐯</m:mi>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">B\stackrel{{\scriptstyle\text{def}}}{{\hbox{$\mathord{=}\mkern-7.0mu\cleaders%
+\hbox{$\!\mathord{=}\!$}\hfill\mkern-7.0mu\mathord{=}$}}}-\frac{dz}{d\tau}=%
+\gamma(1-{\bf n}\cdot{\bf v})\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">The above result can be rewritten in the useful form</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E12">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\varphi_{2k}(x)=\frac{1}{2\pi RB}\frac{d}{d\tau}\left(\varphi_{2k-2}\right)+{%&#10;\cal O}(R^{-k})\,." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi>φ</m:mi>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>k</m:mi>
+                        </m:mrow>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mi>x</m:mi>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:mn>1</m:mn>
+                          <m:mrow>
+                            <m:mn>2</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>π</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>R</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>B</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:mfrac>
+                          <m:mi>d</m:mi>
+                          <m:mrow>
+                            <m:mi>d</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>τ</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:msub>
+                            <m:mi>φ</m:mi>
+                            <m:mrow>
+                              <m:mrow>
+                                <m:mn>2</m:mn>
+                                <m:mo>⁢</m:mo>
+                                <m:mi>k</m:mi>
+                              </m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mn>2</m:mn>
+                            </m:mrow>
+                          </m:msub>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>+</m:mo>
+                      <m:mrow>
+                        <m:mi class="ltx_font_mathcaligraphic">𝒪</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:msup>
+                            <m:mi>R</m:mi>
+                            <m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mi>k</m:mi>
+                            </m:mrow>
+                          </m:msup>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\varphi_{2k}(x)=\frac{1}{2\pi RB}\frac{d}{d\tau}\left(\varphi_{2k-2}\right)+{%
+\cal O}(R^{-k})\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">The field in the wave zone can be computed recursively with Eq. (<ref target="#S2.E12">12</ref>) in any even <formula notation="mathml" rend="inline" xml:id="S2.p1.m27"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D\geq 4" display="inline"><m:semantics><m:mrow><m:mi>D</m:mi><m:mo>≥</m:mo><m:mn>4</m:mn></m:mrow><m:annotation encoding="application/x-tex">D\geq 4</m:annotation></m:semantics></m:math></formula>
+dimension. The Larmor formula can be easily derived from the stress energy-momentum tensor of the field.
+In the asymptotic region, the energy flux per unit time (Poynting vector) is</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E13">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{\bf T}_{2k}=-\dot{\varphi}_{2k}{\bf\nabla}\varphi_{2k}\,." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mi>𝐓</m:mi>
+                      <m:mrow>
+                        <m:mn>2</m:mn>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>k</m:mi>
+                      </m:mrow>
+                    </m:msub>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mo>−</m:mo>
+                      <m:mrow>
+                        <m:msub>
+                          <m:mover accent="true">
+                            <m:mi>φ</m:mi>
+                            <m:mo>˙</m:mo>
+                          </m:mover>
+                          <m:mrow>
+                            <m:mn>2</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>k</m:mi>
+                          </m:mrow>
+                        </m:msub>
+                        <m:mo lspace="0.167em">⁢</m:mo>
+                        <m:mrow>
+                          <m:mo rspace="0.167em">∇</m:mo>
+                          <m:msub>
+                            <m:mi>φ</m:mi>
+                            <m:mrow>
+                              <m:mn>2</m:mn>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>k</m:mi>
+                            </m:mrow>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">{\bf T}_{2k}=-\dot{\varphi}_{2k}{\bf\nabla}\varphi_{2k}\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">Substitution of Eq. (<ref target="#S2.E10">10</ref>) in Eq. (<ref target="#S2.E13">13</ref>) yields</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E14">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{\bf T}_{2k}=\frac{\alpha_{2k}^{2}}{4(2\pi R)^{2k-2}}\left[\left(\frac{1}{B}%&#10;\frac{d}{d\tau}\right)^{k-1}\frac{1}{B}\right]^{2}{\bf n}+{\cal O}(R^{-2k+1})\,," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mi>𝐓</m:mi>
+                      <m:mrow>
+                        <m:mn>2</m:mn>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>k</m:mi>
+                      </m:mrow>
+                    </m:msub>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:msubsup>
+                            <m:mi>α</m:mi>
+                            <m:mrow>
+                              <m:mn>2</m:mn>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>k</m:mi>
+                            </m:mrow>
+                            <m:mn>2</m:mn>
+                          </m:msubsup>
+                          <m:mrow>
+                            <m:mn>4</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mrow>
+                                  <m:mn>2</m:mn>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>π</m:mi>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>R</m:mi>
+                                </m:mrow>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                              <m:mrow>
+                                <m:mrow>
+                                  <m:mn>2</m:mn>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>k</m:mi>
+                                </m:mrow>
+                                <m:mo>−</m:mo>
+                                <m:mn>2</m:mn>
+                              </m:mrow>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:msup>
+                          <m:mrow>
+                            <m:mo>[</m:mo>
+                            <m:mrow>
+                              <m:msup>
+                                <m:mrow>
+                                  <m:mo>(</m:mo>
+                                  <m:mrow>
+                                    <m:mfrac>
+                                      <m:mn>1</m:mn>
+                                      <m:mi>B</m:mi>
+                                    </m:mfrac>
+                                    <m:mo>⁢</m:mo>
+                                    <m:mfrac>
+                                      <m:mi>d</m:mi>
+                                      <m:mrow>
+                                        <m:mi>d</m:mi>
+                                        <m:mo>⁢</m:mo>
+                                        <m:mi>τ</m:mi>
+                                      </m:mrow>
+                                    </m:mfrac>
+                                  </m:mrow>
+                                  <m:mo>)</m:mo>
+                                </m:mrow>
+                                <m:mrow>
+                                  <m:mi>k</m:mi>
+                                  <m:mo>−</m:mo>
+                                  <m:mn>1</m:mn>
+                                </m:mrow>
+                              </m:msup>
+                              <m:mo>⁢</m:mo>
+                              <m:mfrac>
+                                <m:mn>1</m:mn>
+                                <m:mi>B</m:mi>
+                              </m:mfrac>
+                            </m:mrow>
+                            <m:mo>]</m:mo>
+                          </m:mrow>
+                          <m:mn>2</m:mn>
+                        </m:msup>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>𝐧</m:mi>
+                      </m:mrow>
+                      <m:mo>+</m:mo>
+                      <m:mrow>
+                        <m:mi class="ltx_font_mathcaligraphic">𝒪</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:msup>
+                            <m:mi>R</m:mi>
+                            <m:mrow>
+                              <m:mrow>
+                                <m:mo>−</m:mo>
+                                <m:mrow>
+                                  <m:mn>2</m:mn>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>k</m:mi>
+                                </m:mrow>
+                              </m:mrow>
+                              <m:mo>+</m:mo>
+                              <m:mn>1</m:mn>
+                            </m:mrow>
+                          </m:msup>
+                          <m:mo rspace="0.170em" stretchy="false">)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">{\bf T}_{2k}=\frac{\alpha_{2k}^{2}}{4(2\pi R)^{2k-2}}\left[\left(\frac{1}{B}%
+\frac{d}{d\tau}\right)^{k-1}\frac{1}{B}\right]^{2}{\bf n}+{\cal O}(R^{-2k+1})\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">where <formula notation="mathml" rend="inline" xml:id="S2.p1.m28"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\bf n" display="inline"><m:semantics><m:mi>𝐧</m:mi><m:annotation encoding="application/x-tex">\bf n</m:annotation></m:semantics></m:math></formula> is the unit vector in the direction of <formula notation="mathml" rend="inline" xml:id="S2.p1.m29"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{\bf x}-{{\bf x}_{p}}" display="inline"><m:semantics><m:mrow><m:mi>𝐱</m:mi><m:mo>−</m:mo><m:msub><m:mi>𝐱</m:mi><m:mi>p</m:mi></m:msub></m:mrow><m:annotation encoding="application/x-tex">{\bf x}-{{\bf x}_{p}}</m:annotation></m:semantics></m:math></formula>. The power emitted per unit
+of solid angle in the direction <formula notation="mathml" rend="inline" xml:id="S2.p1.m30"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\bf n" display="inline"><m:semantics><m:mi>𝐧</m:mi><m:annotation encoding="application/x-tex">\bf n</m:annotation></m:semantics></m:math></formula> is</p>
+        <p>
+          <formula notation="mathml" xml:id="S2.E15">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\frac{dP_{2k}}{d\Omega_{2k-2}}=\frac{\alpha_{2k}^{2}}{4(2\pi)^{2k-2}}\frac{B}{%&#10;\gamma}\left[\left(\frac{1}{B}\frac{d}{d\tau}\right)^{k-1}\frac{1}{B}\right]^{%&#10;2}\,." display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mfrac>
+                      <m:mrow>
+                        <m:mi>d</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi>P</m:mi>
+                          <m:mrow>
+                            <m:mn>2</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>k</m:mi>
+                          </m:mrow>
+                        </m:msub>
+                      </m:mrow>
+                      <m:mrow>
+                        <m:mi>d</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:msub>
+                          <m:mi mathvariant="normal">Ω</m:mi>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mn>2</m:mn>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>k</m:mi>
+                            </m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:mn>2</m:mn>
+                          </m:mrow>
+                        </m:msub>
+                      </m:mrow>
+                    </m:mfrac>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mfrac>
+                        <m:msubsup>
+                          <m:mi>α</m:mi>
+                          <m:mrow>
+                            <m:mn>2</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>k</m:mi>
+                          </m:mrow>
+                          <m:mn>2</m:mn>
+                        </m:msubsup>
+                        <m:mrow>
+                          <m:mn>4</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mn>2</m:mn>
+                                <m:mo>⁢</m:mo>
+                                <m:mi>π</m:mi>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                            <m:mrow>
+                              <m:mrow>
+                                <m:mn>2</m:mn>
+                                <m:mo>⁢</m:mo>
+                                <m:mi>k</m:mi>
+                              </m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mn>2</m:mn>
+                            </m:mrow>
+                          </m:msup>
+                        </m:mrow>
+                      </m:mfrac>
+                      <m:mo>⁢</m:mo>
+                      <m:mfrac>
+                        <m:mi>B</m:mi>
+                        <m:mi>γ</m:mi>
+                      </m:mfrac>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo>[</m:mo>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mrow>
+                                <m:mo>(</m:mo>
+                                <m:mrow>
+                                  <m:mfrac>
+                                    <m:mn>1</m:mn>
+                                    <m:mi>B</m:mi>
+                                  </m:mfrac>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mfrac>
+                                    <m:mi>d</m:mi>
+                                    <m:mrow>
+                                      <m:mi>d</m:mi>
+                                      <m:mo>⁢</m:mo>
+                                      <m:mi>τ</m:mi>
+                                    </m:mrow>
+                                  </m:mfrac>
+                                </m:mrow>
+                                <m:mo>)</m:mo>
+                              </m:mrow>
+                              <m:mrow>
+                                <m:mi>k</m:mi>
+                                <m:mo>−</m:mo>
+                                <m:mn>1</m:mn>
+                              </m:mrow>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:mfrac>
+                              <m:mn>1</m:mn>
+                              <m:mi>B</m:mi>
+                            </m:mfrac>
+                          </m:mrow>
+                          <m:mo>]</m:mo>
+                        </m:mrow>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\frac{dP_{2k}}{d\Omega_{2k-2}}=\frac{\alpha_{2k}^{2}}{4(2\pi)^{2k-2}}\frac{B}{%
+\gamma}\left[\left(\frac{1}{B}\frac{d}{d\tau}\right)^{k-1}\frac{1}{B}\right]^{%
+2}\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S2.p1">Equation (<ref target="#S2.E15">15</ref>) is an exact expression.</p>
+      </div>
+      <div type="section" n="III" xml:id="S3">
+        <head>Linear and circular motion</head>
+        <p xml:id="S3.p1">It is instructive to consider some special cases of Eq. (<ref target="#S2.E15">15</ref>). The power loss in four (<formula notation="mathml" rend="inline" xml:id="S3.p1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="k=2)" class="ltx_math_unparsed" display="inline"><m:semantics><m:mrow><m:mi>k</m:mi><m:mo>=</m:mo><m:mn>2</m:mn><m:mo stretchy="false">)</m:mo></m:mrow><m:annotation encoding="application/x-tex">k=2)</m:annotation></m:semantics></m:math></formula>
+and six (<formula notation="mathml" rend="inline" xml:id="S3.p1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="k=3" display="inline"><m:semantics><m:mrow><m:mi>k</m:mi><m:mo>=</m:mo><m:mn>3</m:mn></m:mrow><m:annotation encoding="application/x-tex">k=3</m:annotation></m:semantics></m:math></formula>) dimensions are</p>
+        <p xml:id="S4.EGx1">
+          <formula notation="mathml" xml:id="S3.E16">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle{\frac{dP_{4}}{d\Omega_{2}}}=\frac{\alpha_{4}^{2}}{16\pi^{2}}%&#10;\frac{[{\bf a}\cdot\left(\gamma^{2}(1-{\bf v}\cdot{\bf n}){\bf v}-{\bf n}%&#10;\right)]^{2}}{\gamma^{2}(1-{\bf v}\cdot{\bf n})^{5}}\,," display="inline">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mstyle displaystyle="true">
+                      <m:mfrac>
+                        <m:mrow>
+                          <m:mi>d</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>P</m:mi>
+                            <m:mn>4</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                        <m:mrow>
+                          <m:mi>d</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi mathvariant="normal">Ω</m:mi>
+                            <m:mn>2</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mfrac>
+                    </m:mstyle>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:msubsup>
+                            <m:mi>α</m:mi>
+                            <m:mn>4</m:mn>
+                            <m:mn>2</m:mn>
+                          </m:msubsup>
+                          <m:mrow>
+                            <m:mn>16</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>π</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>⁢</m:mo>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo stretchy="false">[</m:mo>
+                              <m:mrow>
+                                <m:mi>𝐚</m:mi>
+                                <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                <m:mrow>
+                                  <m:mo>(</m:mo>
+                                  <m:mrow>
+                                    <m:mrow>
+                                      <m:msup>
+                                        <m:mi>γ</m:mi>
+                                        <m:mn>2</m:mn>
+                                      </m:msup>
+                                      <m:mo>⁢</m:mo>
+                                      <m:mrow>
+                                        <m:mo stretchy="false">(</m:mo>
+                                        <m:mrow>
+                                          <m:mn>1</m:mn>
+                                          <m:mo>−</m:mo>
+                                          <m:mrow>
+                                            <m:mi>𝐯</m:mi>
+                                            <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                            <m:mi>𝐧</m:mi>
+                                          </m:mrow>
+                                        </m:mrow>
+                                        <m:mo stretchy="false">)</m:mo>
+                                      </m:mrow>
+                                      <m:mo>⁢</m:mo>
+                                      <m:mi>𝐯</m:mi>
+                                    </m:mrow>
+                                    <m:mo>−</m:mo>
+                                    <m:mi>𝐧</m:mi>
+                                  </m:mrow>
+                                  <m:mo>)</m:mo>
+                                </m:mrow>
+                              </m:mrow>
+                              <m:mo stretchy="false">]</m:mo>
+                            </m:mrow>
+                            <m:mn>2</m:mn>
+                          </m:msup>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mi>γ</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mrow>
+                                  <m:mn>1</m:mn>
+                                  <m:mo>−</m:mo>
+                                  <m:mrow>
+                                    <m:mi>𝐯</m:mi>
+                                    <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                    <m:mi>𝐧</m:mi>
+                                  </m:mrow>
+                                </m:mrow>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                              <m:mn>5</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\displaystyle{\frac{dP_{4}}{d\Omega_{2}}}=\frac{\alpha_{4}^{2}}{16\pi^{2}}%
+\frac{[{\bf a}\cdot\left(\gamma^{2}(1-{\bf v}\cdot{\bf n}){\bf v}-{\bf n}%
+\right)]^{2}}{\gamma^{2}(1-{\bf v}\cdot{\bf n})^{5}}\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+          <formula notation="mathml" xml:id="S3.E17">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle{\frac{dP_{6}}{d\Omega_{4}}}=\frac{\alpha_{6}^{2}}{64\pi^{4}}%&#10;\frac{[CF-3E^{2}/F]^{2}}{\gamma^{8}(1-{\bf v}\cdot{\bf n})^{7}}\,," display="inline">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mstyle displaystyle="true">
+                      <m:mfrac>
+                        <m:mrow>
+                          <m:mi>d</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi>P</m:mi>
+                            <m:mn>6</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                        <m:mrow>
+                          <m:mi>d</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mi mathvariant="normal">Ω</m:mi>
+                            <m:mn>4</m:mn>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mfrac>
+                    </m:mstyle>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:msubsup>
+                            <m:mi>α</m:mi>
+                            <m:mn>6</m:mn>
+                            <m:mn>2</m:mn>
+                          </m:msubsup>
+                          <m:mrow>
+                            <m:mn>64</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>π</m:mi>
+                              <m:mn>4</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>⁢</m:mo>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo stretchy="false">[</m:mo>
+                              <m:mrow>
+                                <m:mrow>
+                                  <m:mi>C</m:mi>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>F</m:mi>
+                                </m:mrow>
+                                <m:mo>−</m:mo>
+                                <m:mrow>
+                                  <m:mrow>
+                                    <m:mn>3</m:mn>
+                                    <m:mo>⁢</m:mo>
+                                    <m:msup>
+                                      <m:mi>E</m:mi>
+                                      <m:mn>2</m:mn>
+                                    </m:msup>
+                                  </m:mrow>
+                                  <m:mo>/</m:mo>
+                                  <m:mi>F</m:mi>
+                                </m:mrow>
+                              </m:mrow>
+                              <m:mo stretchy="false">]</m:mo>
+                            </m:mrow>
+                            <m:mn>2</m:mn>
+                          </m:msup>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mi>γ</m:mi>
+                              <m:mn>8</m:mn>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mrow>
+                                  <m:mn>1</m:mn>
+                                  <m:mo>−</m:mo>
+                                  <m:mrow>
+                                    <m:mi>𝐯</m:mi>
+                                    <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                    <m:mi>𝐧</m:mi>
+                                  </m:mrow>
+                                </m:mrow>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                              <m:mn>7</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\displaystyle{\frac{dP_{6}}{d\Omega_{4}}}=\frac{\alpha_{6}^{2}}{64\pi^{4}}%
+\frac{[CF-3E^{2}/F]^{2}}{\gamma^{8}(1-{\bf v}\cdot{\bf n})^{7}}\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S3.p1">respectively. In the above equations, <formula notation="mathml" rend="inline" xml:id="S3.p1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\bf a" display="inline"><m:semantics><m:mi>𝐚</m:mi><m:annotation encoding="application/x-tex">\bf a</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S3.p1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\bf v" display="inline"><m:semantics><m:mi>𝐯</m:mi><m:annotation encoding="application/x-tex">\bf v</m:annotation></m:semantics></m:math></formula> are the acceleration and velocity of the particle
+and</p>
+        <p>
+          <formula notation="mathml" xml:id="S3.E18">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="C=\gamma^{4}({\bf a}\cdot{\bf v})^{\cdot}-\frac{{\bf n}\cdot(\gamma^{2}{\bf a}%&#10;)^{\cdot}+\gamma^{4}({\bf n}\cdot{\bf a})({\bf a}\cdot{\bf v})}{1-{\bf n}\cdot%&#10;{\bf v}}\,,~{}~{}~{}E=\gamma^{2}[\gamma^{2}{\bf a}\cdot{\bf v}({1-{\bf n}\cdot%&#10;{\bf v}})-{\bf n}\cdot{\bf a}]\,,~{}~{}~{}F=\gamma({1-{\bf n}\cdot{\bf v}})\,," display="block">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mi>C</m:mi>
+                      <m:mo>=</m:mo>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:msup>
+                            <m:mi>γ</m:mi>
+                            <m:mn>4</m:mn>
+                          </m:msup>
+                          <m:mo>⁢</m:mo>
+                          <m:msup>
+                            <m:mrow>
+                              <m:mo stretchy="false">(</m:mo>
+                              <m:mrow>
+                                <m:mi>𝐚</m:mi>
+                                <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                <m:mi>𝐯</m:mi>
+                              </m:mrow>
+                              <m:mo stretchy="false">)</m:mo>
+                            </m:mrow>
+                            <m:mo>⋅</m:mo>
+                          </m:msup>
+                        </m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mi>𝐧</m:mi>
+                              <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                              <m:msup>
+                                <m:mrow>
+                                  <m:mo stretchy="false">(</m:mo>
+                                  <m:mrow>
+                                    <m:msup>
+                                      <m:mi>γ</m:mi>
+                                      <m:mn>2</m:mn>
+                                    </m:msup>
+                                    <m:mo>⁢</m:mo>
+                                    <m:mi>𝐚</m:mi>
+                                  </m:mrow>
+                                  <m:mo stretchy="false">)</m:mo>
+                                </m:mrow>
+                                <m:mo>⋅</m:mo>
+                              </m:msup>
+                            </m:mrow>
+                            <m:mo>+</m:mo>
+                            <m:mrow>
+                              <m:msup>
+                                <m:mi>γ</m:mi>
+                                <m:mn>4</m:mn>
+                              </m:msup>
+                              <m:mo>⁢</m:mo>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mrow>
+                                  <m:mi>𝐧</m:mi>
+                                  <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                  <m:mi>𝐚</m:mi>
+                                </m:mrow>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                              <m:mo>⁢</m:mo>
+                              <m:mrow>
+                                <m:mo stretchy="false">(</m:mo>
+                                <m:mrow>
+                                  <m:mi>𝐚</m:mi>
+                                  <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                  <m:mi>𝐯</m:mi>
+                                </m:mrow>
+                                <m:mo stretchy="false">)</m:mo>
+                              </m:mrow>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mn>1</m:mn>
+                            <m:mo>−</m:mo>
+                            <m:mrow>
+                              <m:mi>𝐧</m:mi>
+                              <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                              <m:mi>𝐯</m:mi>
+                            </m:mrow>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo lspace="0.170em" rspace="1.157em">,</m:mo>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi>E</m:mi>
+                        <m:mo>=</m:mo>
+                        <m:mrow>
+                          <m:msup>
+                            <m:mi>γ</m:mi>
+                            <m:mn>2</m:mn>
+                          </m:msup>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">[</m:mo>
+                            <m:mrow>
+                              <m:mrow>
+                                <m:mrow>
+                                  <m:mrow>
+                                    <m:msup>
+                                      <m:mi>γ</m:mi>
+                                      <m:mn>2</m:mn>
+                                    </m:msup>
+                                    <m:mo>⁢</m:mo>
+                                    <m:mi>𝐚</m:mi>
+                                  </m:mrow>
+                                  <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                  <m:mi>𝐯</m:mi>
+                                </m:mrow>
+                                <m:mo>⁢</m:mo>
+                                <m:mrow>
+                                  <m:mo stretchy="false">(</m:mo>
+                                  <m:mrow>
+                                    <m:mn>1</m:mn>
+                                    <m:mo>−</m:mo>
+                                    <m:mrow>
+                                      <m:mi>𝐧</m:mi>
+                                      <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                      <m:mi>𝐯</m:mi>
+                                    </m:mrow>
+                                  </m:mrow>
+                                  <m:mo stretchy="false">)</m:mo>
+                                </m:mrow>
+                              </m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mrow>
+                                <m:mi>𝐧</m:mi>
+                                <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                <m:mi>𝐚</m:mi>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo rspace="0.170em" stretchy="false">]</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo rspace="1.157em">,</m:mo>
+                      <m:mrow>
+                        <m:mi>F</m:mi>
+                        <m:mo>=</m:mo>
+                        <m:mrow>
+                          <m:mi>γ</m:mi>
+                          <m:mo>⁢</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mrow>
+                              <m:mn>1</m:mn>
+                              <m:mo>−</m:mo>
+                              <m:mrow>
+                                <m:mi>𝐧</m:mi>
+                                <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                                <m:mi>𝐯</m:mi>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo rspace="0.170em" stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">C=\gamma^{4}({\bf a}\cdot{\bf v})^{\cdot}-\frac{{\bf n}\cdot(\gamma^{2}{\bf a}%
+)^{\cdot}+\gamma^{4}({\bf n}\cdot{\bf a})({\bf a}\cdot{\bf v})}{1-{\bf n}\cdot%
+{\bf v}}\,,~{}~{}~{}E=\gamma^{2}[\gamma^{2}{\bf a}\cdot{\bf v}({1-{\bf n}\cdot%
+{\bf v}})-{\bf n}\cdot{\bf a}]\,,~{}~{}~{}F=\gamma({1-{\bf n}\cdot{\bf v}})\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S3.p1">where dot denotes differentiation w.r.t. <formula notation="mathml" rend="inline" xml:id="S3.p1.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="x_{0}" display="inline"><m:semantics><m:msub><m:mi>x</m:mi><m:mn>0</m:mn></m:msub><m:annotation encoding="application/x-tex">x_{0}</m:annotation></m:semantics></m:math></formula>. As is expected from simple relativistic considerations, it
+is straightforward to check that there is no radiation for linear uniform motion. This remains true if the
+bulk has finite volume and its spatial boundary is flat, such as the simple ADD scenario with a smooth brane.
+However, if the latter is inhomogeneous, radiation is generated <ref target="#bib.bib7">CCP </ref>. This phenomenon is analogous to
+electromagnetic diffraction of an electric charge moving near a metal grating (Smith-Purcell effect). It can
+be understood by replacing the brane with a set of oscillating image charges. The image configuration
+is time dependent because of the brane inhomogeneities and diffraction radiation is generated by the
+reflection of the boosted static field on the nearby wall.</p>
+        <p xml:id="S3.p2">The total power emitted from a particle in planar uniform circular motion with radius <formula notation="mathml" rend="inline" xml:id="S3.p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="R_{0}" display="inline"><m:semantics><m:msub><m:mi>R</m:mi><m:mn>0</m:mn></m:msub><m:annotation encoding="application/x-tex">R_{0}</m:annotation></m:semantics></m:math></formula> and angular
+frequency <formula notation="mathml" rend="inline" xml:id="S3.p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\omega" display="inline"><m:semantics><m:mi>ω</m:mi><m:annotation encoding="application/x-tex">\omega</m:annotation></m:semantics></m:math></formula> is:</p>
+        <p xml:id="S4.EGx2">
+          <formula notation="mathml" xml:id="S3.E19">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle P_{{\rm circ},4}=\frac{\alpha_{4}^{2}}{12\pi}\gamma^{4}\omega^{4%&#10;}R_{0}^{2}\,," display="inline">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mi>P</m:mi>
+                      <m:mrow>
+                        <m:mi>circ</m:mi>
+                        <m:mo>,</m:mo>
+                        <m:mn>4</m:mn>
+                      </m:mrow>
+                    </m:msub>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:msubsup>
+                            <m:mi>α</m:mi>
+                            <m:mn>4</m:mn>
+                            <m:mn>2</m:mn>
+                          </m:msubsup>
+                          <m:mrow>
+                            <m:mn>12</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>π</m:mi>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>γ</m:mi>
+                        <m:mn>4</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>ω</m:mi>
+                        <m:mn>4</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msubsup>
+                        <m:mi>R</m:mi>
+                        <m:mn>0</m:mn>
+                        <m:mn>2</m:mn>
+                      </m:msubsup>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\displaystyle P_{{\rm circ},4}=\frac{\alpha_{4}^{2}}{12\pi}\gamma^{4}\omega^{4%
+}R_{0}^{2}\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+          <formula notation="mathml" xml:id="S3.E20">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle P_{{\rm circ},6}=\frac{\alpha_{6}^{2}}{120\pi^{2}}\gamma^{8}%&#10;\omega^{6}R_{0}^{2}(1+4\omega^{2}R_{0}^{2})\,." display="inline">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mi>P</m:mi>
+                      <m:mrow>
+                        <m:mi>circ</m:mi>
+                        <m:mo>,</m:mo>
+                        <m:mn>6</m:mn>
+                      </m:mrow>
+                    </m:msub>
+                    <m:mo>=</m:mo>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:msubsup>
+                            <m:mi>α</m:mi>
+                            <m:mn>6</m:mn>
+                            <m:mn>2</m:mn>
+                          </m:msubsup>
+                          <m:mrow>
+                            <m:mn>120</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>π</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>γ</m:mi>
+                        <m:mn>8</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>ω</m:mi>
+                        <m:mn>6</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msubsup>
+                        <m:mi>R</m:mi>
+                        <m:mn>0</m:mn>
+                        <m:mn>2</m:mn>
+                      </m:msubsup>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mrow>
+                          <m:mn>1</m:mn>
+                          <m:mo>+</m:mo>
+                          <m:mrow>
+                            <m:mn>4</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>ω</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:msubsup>
+                              <m:mi>R</m:mi>
+                              <m:mn>0</m:mn>
+                              <m:mn>2</m:mn>
+                            </m:msubsup>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\displaystyle P_{{\rm circ},6}=\frac{\alpha_{6}^{2}}{120\pi^{2}}\gamma^{8}%
+\omega^{6}R_{0}^{2}(1+4\omega^{2}R_{0}^{2})\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S3.p2">Equations (<ref target="#S3.E19">19</ref>) and (<ref target="#S3.E20">20</ref>) describe scalar synchrotron power loss in four and six
+dimensions, respectively. Assuming that the field coupling constant does not vary too much with <formula notation="mathml" rend="inline" xml:id="S3.p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D" display="inline"><m:semantics><m:mi>D</m:mi><m:annotation encoding="application/x-tex">D</m:annotation></m:semantics></m:math></formula>, the
+synchrotron loss in six dimensions is larger than in four dimensions for angular frequencies greater than
+<formula notation="mathml" rend="inline" xml:id="S3.p2.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\omega\sim L^{-1}" display="inline"><m:semantics><m:mrow><m:mi>ω</m:mi><m:mo>∼</m:mo><m:msup><m:mi>L</m:mi><m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:msup></m:mrow><m:annotation encoding="application/x-tex">\omega\sim L^{-1}</m:annotation></m:semantics></m:math></formula>, where <formula notation="mathml" rend="inline" xml:id="S3.p2.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="L" display="inline"><m:semantics><m:mi>L</m:mi><m:annotation encoding="application/x-tex">L</m:annotation></m:semantics></m:math></formula> is the fundamental length scale. Thus a particle radiates more in higher
+dimensions. Equations (<ref target="#S3.E19">19</ref>) and (<ref target="#S3.E20">20</ref>) can be used, at least in principle, for
+indirect detection of extra dimensions by measuring the increase in the power loss of a particle on the brane
+as function of the Lorentz factor <formula notation="mathml" rend="inline" xml:id="S3.p2.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\gamma" display="inline"><m:semantics><m:mi>γ</m:mi><m:annotation encoding="application/x-tex">\gamma</m:annotation></m:semantics></m:math></formula>. A power loss scaling as <formula notation="mathml" rend="inline" xml:id="S3.p2.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\gamma^{8}\omega^{6}" display="inline"><m:semantics><m:mrow><m:msup><m:mi>γ</m:mi><m:mn>8</m:mn></m:msup><m:mo>⁢</m:mo><m:msup><m:mi>ω</m:mi><m:mn>6</m:mn></m:msup></m:mrow><m:annotation encoding="application/x-tex">\gamma^{8}\omega^{6}</m:annotation></m:semantics></m:math></formula> would signal the
+presence of two additional dimensions.</p>
+        <p xml:id="S3.p3">The above results can be translated to the gravitational case by setting <formula notation="mathml" rend="inline" xml:id="S3.p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\alpha_{2k}=\sqrt{G_{D}}m\gamma^{2}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>α</m:mi><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>k</m:mi></m:mrow></m:msub><m:mo>=</m:mo><m:mrow><m:msqrt><m:msub><m:mi>G</m:mi><m:mi>D</m:mi></m:msub></m:msqrt><m:mo>⁢</m:mo><m:mi>m</m:mi><m:mo>⁢</m:mo><m:msup><m:mi>γ</m:mi><m:mn>2</m:mn></m:msup></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\alpha_{2k}=\sqrt{G_{D}}m\gamma^{2}</m:annotation></m:semantics></m:math></formula><ref target="#bib.bib13">misner </ref>, where <formula notation="mathml" rend="inline" xml:id="S3.p3.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="m" display="inline"><m:semantics><m:mi>m</m:mi><m:annotation encoding="application/x-tex">m</m:annotation></m:semantics></m:math></formula> is the mass of the particle and <formula notation="mathml" rend="inline" xml:id="S3.p3.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="G_{D}" display="inline"><m:semantics><m:msub><m:mi>G</m:mi><m:mi>D</m:mi></m:msub><m:annotation encoding="application/x-tex">G_{D}</m:annotation></m:semantics></m:math></formula> is the Newton constant in <formula notation="mathml" rend="inline" xml:id="S3.p3.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D" display="inline"><m:semantics><m:mi>D</m:mi><m:annotation encoding="application/x-tex">D</m:annotation></m:semantics></m:math></formula> dimensions. If a
+scenario with <formula notation="mathml" rend="inline" xml:id="S3.p3.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="D-4" display="inline"><m:semantics><m:mrow><m:mi>D</m:mi><m:mo>−</m:mo><m:mn>4</m:mn></m:mrow><m:annotation encoding="application/x-tex">D-4</m:annotation></m:semantics></m:math></formula> large extra dimensions of size <formula notation="mathml" rend="inline" xml:id="S3.p3.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="L" display="inline"><m:semantics><m:mi>L</m:mi><m:annotation encoding="application/x-tex">L</m:annotation></m:semantics></m:math></formula><ref target="#bib.bib2">hamed </ref> is assumed, <formula notation="mathml" rend="inline" xml:id="S3.p3.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="G_{D}" display="inline"><m:semantics><m:msub><m:mi>G</m:mi><m:mi>D</m:mi></m:msub><m:annotation encoding="application/x-tex">G_{D}</m:annotation></m:semantics></m:math></formula> is related to the
+four-dimensional Newton constant <formula notation="mathml" rend="inline" xml:id="S3.p3.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="G_{4}" display="inline"><m:semantics><m:msub><m:mi>G</m:mi><m:mn>4</m:mn></m:msub><m:annotation encoding="application/x-tex">G_{4}</m:annotation></m:semantics></m:math></formula> by <formula notation="mathml" rend="inline" xml:id="S3.p3.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="G_{D}\sim L^{D-4}G_{4}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>G</m:mi><m:mi>D</m:mi></m:msub><m:mo>∼</m:mo><m:mrow><m:msup><m:mi>L</m:mi><m:mrow><m:mi>D</m:mi><m:mo>−</m:mo><m:mn>4</m:mn></m:mrow></m:msup><m:mo>⁢</m:mo><m:msub><m:mi>G</m:mi><m:mn>4</m:mn></m:msub></m:mrow></m:mrow><m:annotation encoding="application/x-tex">G_{D}\sim L^{D-4}G_{4}</m:annotation></m:semantics></m:math></formula>. Restoring the speed of light <formula notation="mathml" rend="inline" xml:id="S3.p3.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="c" display="inline"><m:semantics><m:mi>c</m:mi><m:annotation encoding="application/x-tex">c</m:annotation></m:semantics></m:math></formula>, the
+expressions for the gravitational power loss in four and six dimensions are</p>
+        <p xml:id="S4.EGx3">
+          <formula notation="mathml" xml:id="S3.E21">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle P_{{\rm circ},4}\sim\frac{G_{4}}{12\pi c^{3}}m^{2}\gamma^{8}%&#10;\omega^{2}(\omega R_{0})^{2}\,," display="inline">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mi>P</m:mi>
+                      <m:mrow>
+                        <m:mi>circ</m:mi>
+                        <m:mo>,</m:mo>
+                        <m:mn>4</m:mn>
+                      </m:mrow>
+                    </m:msub>
+                    <m:mo>∼</m:mo>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:msub>
+                            <m:mi>G</m:mi>
+                            <m:mn>4</m:mn>
+                          </m:msub>
+                          <m:mrow>
+                            <m:mn>12</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>π</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>c</m:mi>
+                              <m:mn>3</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>m</m:mi>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>γ</m:mi>
+                        <m:mn>8</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>ω</m:mi>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mi>ω</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:msub>
+                              <m:mi>R</m:mi>
+                              <m:mn>0</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\displaystyle P_{{\rm circ},4}\sim\frac{G_{4}}{12\pi c^{3}}m^{2}\gamma^{8}%
+\omega^{2}(\omega R_{0})^{2}\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+          <formula notation="mathml" xml:id="S3.E22">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle P_{{\rm circ},6}\sim\frac{G_{4}}{120\pi^{2}c^{5}}m^{2}\gamma^{12%&#10;}\omega^{2}(L\omega)^{2}(\omega R_{0})^{2}(1+4\omega^{2}R_{0}^{2}/c^{2})\,." display="inline">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mi>P</m:mi>
+                      <m:mrow>
+                        <m:mi>circ</m:mi>
+                        <m:mo>,</m:mo>
+                        <m:mn>6</m:mn>
+                      </m:mrow>
+                    </m:msub>
+                    <m:mo>∼</m:mo>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:msub>
+                            <m:mi>G</m:mi>
+                            <m:mn>4</m:mn>
+                          </m:msub>
+                          <m:mrow>
+                            <m:mn>120</m:mn>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>π</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>c</m:mi>
+                              <m:mn>5</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>m</m:mi>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>γ</m:mi>
+                        <m:mn>12</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>ω</m:mi>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mi>L</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>ω</m:mi>
+                          </m:mrow>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mi>ω</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:msub>
+                              <m:mi>R</m:mi>
+                              <m:mn>0</m:mn>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo stretchy="false">(</m:mo>
+                        <m:mrow>
+                          <m:mn>1</m:mn>
+                          <m:mo>+</m:mo>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mn>4</m:mn>
+                              <m:mo>⁢</m:mo>
+                              <m:msup>
+                                <m:mi>ω</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:msup>
+                              <m:mo>⁢</m:mo>
+                              <m:msubsup>
+                                <m:mi>R</m:mi>
+                                <m:mn>0</m:mn>
+                                <m:mn>2</m:mn>
+                              </m:msubsup>
+                            </m:mrow>
+                            <m:mo>/</m:mo>
+                            <m:msup>
+                              <m:mi>c</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo stretchy="false">)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0.170em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\displaystyle P_{{\rm circ},6}\sim\frac{G_{4}}{120\pi^{2}c^{5}}m^{2}\gamma^{12%
+}\omega^{2}(L\omega)^{2}(\omega R_{0})^{2}(1+4\omega^{2}R_{0}^{2}/c^{2})\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S3.p3">The energy loss for physical systems can be roughly estimated by comparing the above results to the ordinary
+four-dimensional synchrotron radiation, <formula notation="mathml" rend="inline" xml:id="S3.p3.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{\rm sync}" display="inline"><m:semantics><m:msub><m:mi>P</m:mi><m:mi>sync</m:mi></m:msub><m:annotation encoding="application/x-tex">P_{\rm sync}</m:annotation></m:semantics></m:math></formula>, which is emitted by a particle with electric charge <formula notation="mathml" rend="inline" xml:id="S3.p3.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="e" display="inline"><m:semantics><m:mi>e</m:mi><m:annotation encoding="application/x-tex">e</m:annotation></m:semantics></m:math></formula><ref target="#bib.bib15">jackson </ref>:</p>
+        <p xml:id="S4.EGx4">
+          <formula notation="mathml" xml:id="S3.E23">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{P_{{\rm circ},4}}{P_{\rm sync}}\sim\frac{G_{4}m^{2}}{e^{2}}%&#10;\gamma^{4}\sim 10^{-36}\gamma^{4}\left(\frac{m}{\rm GeV}\right)^{2}\,," display="inline">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mstyle displaystyle="true">
+                      <m:mfrac>
+                        <m:msub>
+                          <m:mi>P</m:mi>
+                          <m:mrow>
+                            <m:mi>circ</m:mi>
+                            <m:mo>,</m:mo>
+                            <m:mn>4</m:mn>
+                          </m:mrow>
+                        </m:msub>
+                        <m:msub>
+                          <m:mi>P</m:mi>
+                          <m:mi>sync</m:mi>
+                        </m:msub>
+                      </m:mfrac>
+                    </m:mstyle>
+                    <m:mo>∼</m:mo>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:msub>
+                              <m:mi>G</m:mi>
+                              <m:mn>4</m:mn>
+                            </m:msub>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>m</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                          <m:msup>
+                            <m:mi>e</m:mi>
+                            <m:mn>2</m:mn>
+                          </m:msup>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>γ</m:mi>
+                        <m:mn>4</m:mn>
+                      </m:msup>
+                    </m:mrow>
+                    <m:mo>∼</m:mo>
+                    <m:mrow>
+                      <m:msup>
+                        <m:mn>10</m:mn>
+                        <m:mrow>
+                          <m:mo>−</m:mo>
+                          <m:mn>36</m:mn>
+                        </m:mrow>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>γ</m:mi>
+                        <m:mn>4</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:mi>m</m:mi>
+                              <m:mi>GeV</m:mi>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>,</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\displaystyle\frac{P_{{\rm circ},4}}{P_{\rm sync}}\sim\frac{G_{4}m^{2}}{e^{2}}%
+\gamma^{4}\sim 10^{-36}\gamma^{4}\left(\frac{m}{\rm GeV}\right)^{2}\,,</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+          <formula notation="mathml" xml:id="S3.E24">
+            <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\frac{P_{{\rm circ},6}}{P_{\rm sync}}\sim\frac{G_{4}m^{2}}{e^{2}c%&#10;^{2}}\gamma^{8}(L\omega)^{2}\sim 10^{-59}\gamma^{8}\left(\frac{m}{\rm GeV}%&#10;\right)^{2}\left(\frac{L}{\rm mm}\right)^{2}\left(\frac{\omega}{\rm Hz}\right)%&#10;^{2}\,." display="inline">
+              <m:semantics>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mstyle displaystyle="true">
+                      <m:mfrac>
+                        <m:msub>
+                          <m:mi>P</m:mi>
+                          <m:mrow>
+                            <m:mi>circ</m:mi>
+                            <m:mo>,</m:mo>
+                            <m:mn>6</m:mn>
+                          </m:mrow>
+                        </m:msub>
+                        <m:msub>
+                          <m:mi>P</m:mi>
+                          <m:mi>sync</m:mi>
+                        </m:msub>
+                      </m:mfrac>
+                    </m:mstyle>
+                    <m:mo>∼</m:mo>
+                    <m:mrow>
+                      <m:mstyle displaystyle="true">
+                        <m:mfrac>
+                          <m:mrow>
+                            <m:msub>
+                              <m:mi>G</m:mi>
+                              <m:mn>4</m:mn>
+                            </m:msub>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>m</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:msup>
+                              <m:mi>e</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>c</m:mi>
+                              <m:mn>2</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mfrac>
+                      </m:mstyle>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>γ</m:mi>
+                        <m:mn>8</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo stretchy="false">(</m:mo>
+                          <m:mrow>
+                            <m:mi>L</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>ω</m:mi>
+                          </m:mrow>
+                          <m:mo stretchy="false">)</m:mo>
+                        </m:mrow>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                    </m:mrow>
+                    <m:mo>∼</m:mo>
+                    <m:mrow>
+                      <m:msup>
+                        <m:mn>10</m:mn>
+                        <m:mrow>
+                          <m:mo>−</m:mo>
+                          <m:mn>59</m:mn>
+                        </m:mrow>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mi>γ</m:mi>
+                        <m:mn>8</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:mi>m</m:mi>
+                              <m:mi>GeV</m:mi>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:mi>L</m:mi>
+                              <m:mi>mm</m:mi>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                      <m:mo>⁢</m:mo>
+                      <m:msup>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mstyle displaystyle="true">
+                            <m:mfrac>
+                              <m:mi>ω</m:mi>
+                              <m:mi>Hz</m:mi>
+                            </m:mfrac>
+                          </m:mstyle>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                        <m:mn>2</m:mn>
+                      </m:msup>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo lspace="0em">.</m:mo>
+                </m:mrow>
+                <m:annotation encoding="application/x-tex">\displaystyle\frac{P_{{\rm circ},6}}{P_{\rm sync}}\sim\frac{G_{4}m^{2}}{e^{2}c%
+^{2}}\gamma^{8}(L\omega)^{2}\sim 10^{-59}\gamma^{8}\left(\frac{m}{\rm GeV}%
+\right)^{2}\left(\frac{L}{\rm mm}\right)^{2}\left(\frac{\omega}{\rm Hz}\right)%
+^{2}\,.</m:annotation>
+              </m:semantics>
+            </m:math>
+          </formula>
+        </p>
+        <p xml:id="S3.p3">For a proton, <formula notation="mathml" rend="inline" xml:id="S3.p3.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="m\sim 1" display="inline"><m:semantics><m:mrow><m:mi>m</m:mi><m:mo>∼</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">m\sim 1</m:annotation></m:semantics></m:math></formula> GeV, thus the gravitational emission becomes comparable to the synchrotron emission
+for <formula notation="mathml" rend="inline" xml:id="S3.p3.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\gamma\sim 10^{9}" display="inline"><m:semantics><m:mrow><m:mi>γ</m:mi><m:mo>∼</m:mo><m:msup><m:mn>10</m:mn><m:mn>9</m:mn></m:msup></m:mrow><m:annotation encoding="application/x-tex">\gamma\sim 10^{9}</m:annotation></m:semantics></m:math></formula> (four dimensions) and <formula notation="mathml" rend="inline" xml:id="S3.p3.m15"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\gamma\sim 10^{8}\,(\omega/{\rm Hz})^{-2}" display="inline"><m:semantics><m:mrow><m:mi>γ</m:mi><m:mo>∼</m:mo><m:mrow><m:msup><m:mn>10</m:mn><m:mn>8</m:mn></m:msup><m:mo>⁢</m:mo><m:msup><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mi>ω</m:mi><m:mo>/</m:mo><m:mi>Hz</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow><m:mrow><m:mo>−</m:mo><m:mn>2</m:mn></m:mrow></m:msup></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\gamma\sim 10^{8}\,(\omega/{\rm Hz})^{-2}</m:annotation></m:semantics></m:math></formula> (six dimensions). Thus
+the gravitational emission is negligible in any current or near-future Earth-based experiment. For instance,
+the Large Hadron Collider at CERN will collide protons with <formula notation="mathml" rend="inline" xml:id="S3.p3.m16"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\gamma\sim 10^{4}" display="inline"><m:semantics><m:mrow><m:mi>γ</m:mi><m:mo>∼</m:mo><m:msup><m:mn>10</m:mn><m:mn>4</m:mn></m:msup></m:mrow><m:annotation encoding="application/x-tex">\gamma\sim 10^{4}</m:annotation></m:semantics></m:math></formula> at a frequency of <formula notation="mathml" rend="inline" xml:id="S3.p3.m17"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\omega\sim 10^{4}~{}{\rm Hz}" display="inline"><m:semantics><m:mrow><m:mi>ω</m:mi><m:mo>∼</m:mo><m:mrow><m:msup><m:mn>10</m:mn><m:mn>4</m:mn></m:msup><m:mo>⁢</m:mo><m:mi>Hz</m:mi></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\omega\sim 10^{4}~{}{\rm Hz}</m:annotation></m:semantics></m:math></formula><ref target="#bib.bib19">lhc </ref>, which yields <formula notation="mathml" rend="inline" xml:id="S3.p3.m18"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{{\rm circ},4}\sim 10^{-20}P_{\rm sync}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>P</m:mi><m:mrow><m:mi>circ</m:mi><m:mo>,</m:mo><m:mn>4</m:mn></m:mrow></m:msub><m:mo>∼</m:mo><m:mrow><m:msup><m:mn>10</m:mn><m:mrow><m:mo>−</m:mo><m:mn>20</m:mn></m:mrow></m:msup><m:mo>⁢</m:mo><m:msub><m:mi>P</m:mi><m:mi>sync</m:mi></m:msub></m:mrow></m:mrow><m:annotation encoding="application/x-tex">P_{{\rm circ},4}\sim 10^{-20}P_{\rm sync}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S3.p3.m19"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="P_{{\rm circ},6}\sim 10^{-20}(L/{\rm mm})^{2}P_{\rm sync}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>P</m:mi><m:mrow><m:mi>circ</m:mi><m:mo>,</m:mo><m:mn>6</m:mn></m:mrow></m:msub><m:mo>∼</m:mo><m:mrow><m:msup><m:mn>10</m:mn><m:mrow><m:mo>−</m:mo><m:mn>20</m:mn></m:mrow></m:msup><m:mo>⁢</m:mo><m:msup><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mi>L</m:mi><m:mo>/</m:mo><m:mi>mm</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow><m:mn>2</m:mn></m:msup><m:mo>⁢</m:mo><m:msub><m:mi>P</m:mi><m:mi>sync</m:mi></m:msub></m:mrow></m:mrow><m:annotation encoding="application/x-tex">P_{{\rm circ},6}\sim 10^{-20}(L/{\rm mm})^{2}P_{\rm sync}</m:annotation></m:semantics></m:math></formula>. However, gravitational emission could become relevant in astrophysical
+processes. Magnetic fields larger than <formula notation="mathml" rend="inline" xml:id="S3.p3.m20"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="10^{12}{\rm G}" display="inline"><m:semantics><m:mrow><m:msup><m:mn>10</m:mn><m:mn>12</m:mn></m:msup><m:mo>⁢</m:mo><m:mi mathvariant="normal">G</m:mi></m:mrow><m:annotation encoding="application/x-tex">10^{12}{\rm G}</m:annotation></m:semantics></m:math></formula> are thought to occur in neutron stars, active
+galactic nuclei and other sources <ref target="#bib.bib18">reviewolinto </ref>. This implies very high frequencies and large <formula notation="mathml" rend="inline" xml:id="S3.p3.m21"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\gamma" display="inline"><m:semantics><m:mi>γ</m:mi><m:annotation encoding="application/x-tex">\gamma</m:annotation></m:semantics></m:math></formula>
+factors. Therefore, indirect detection of extra dimensions by gravitational synchrotron radiation
+could be possible.</p>
+      </div>
+      <div type="section" n="IV" xml:id="S4">
+        <head>Conclusions</head>
+        <p xml:id="S4.p1">We derived a simple expression for scalar and gravitational radiation by point particles in a generic (even)
+number of spacetime dimensions. The power loss in scalar and gravitational waves becomes significant for high
+frequencies and large Lorentz factors. The enhancement of radiation in extra-dimensional scenarios may lead to
+detectable astrophysical effects, such as higher radiation damping around neutron stars and active galactic
+nuclei. These results are limited to flat spacetimes. It would be interesting to consider gravitational
+radiation in warped scenarios, including possible Kaluza-Klein mode excitation.</p>
+      </div>
+      <head>Gravitational Larmor formula in higher dimensions</head>
+    </body>
+    <back>
+      <div type="references">
+        <listBibl>
+          <head>References</head>
+          <bibl xml:id="bib.bib1"> English translations of the original articles as well as a detailed exposition of these
+theories can be found in T. Appelquist, A. Chodos and P. G. O. Freund, <hi rend="italic">Modern Kaluza-Klein
+Theories</hi> (Addison-Wesley, Menlo Park, 1987); See also P. Halpern, <hi rend="italic">The Great Beyond: Higher Dimensions,
+Parallel Universes and the Extraordinary Search for a Theory of Everything</hi> (John Wiley and Sons, New Jersey,
+2004).
+</bibl>
+          <bibl xml:id="bib.bib2"> N. Arkani-Hamed, S. Dimopoulos and G. Dvali, Phys. Lett. B <hi rend="bold">429</hi>, 263 (1998); Phys. Rev. D <hi rend="bold">59</hi>, 086004 (1999); I. Antoniadis, N. Arkani-Hamed, S. Dimopoulos and G. Dvali, Phys. Lett. B
+<hi rend="bold">436</hi>, 257 (1998); D. Cremades, L. E. Ibanez and F. Marchesano, Nucl.  Phys. B <hi rend="bold">643</hi>, 93 (2002);
+C. Kokorelis, Nucl. Phys. B <hi rend="bold">677</hi>, 115 (2004).
+</bibl>
+          <bibl xml:id="bib.bib3"> L. Randall and R. Sundrum, Phys. Rev. Lett. <hi rend="bold">83</hi>, 3370 (1999).
+</bibl>
+          <bibl xml:id="bib.bib4"> R. Maartens, Living Rev. Rel. <hi rend="bold">7</hi>, 7 (2004).
+</bibl>
+          <bibl xml:id="bib.bib5"> J. Garriga and T. Tanaka, Phys. Rev. Lett. <hi rend="bold">84</hi>, 2778 (2000).
+</bibl>
+          <bibl xml:id="bib.bib6"> V. Cardoso, O. J. C. Dias and J. P. S. Lemos, Phys. Rev. D <hi rend="bold">67</hi>, 064026 (2003).
+</bibl>
+          <bibl xml:id="bib.bib7"> V. Cardoso, M. Cavaglià and M. Pimenta, Phys. Rev. D <hi rend="bold">74</hi>, 084011 (2006).
+</bibl>
+          <bibl xml:id="bib.bib8"> D. V. Galtsov, Phys. Rev. D <hi rend="bold">66</hi>, 025016 (2002); P. O. Kazinski,
+S. L. Lyakhovich and A. A. Sharapov, Phys. Rev. D <hi rend="bold">66</hi>, 025017 (2002); B. P. Kosyakov, arXiv:
+hep-th/0208170; A. O. Barvinsky and S. N. Solodukhin, Nucl. Phys. B <hi rend="bold">675</hi>, 159 (2003); B. Koch and
+M. Bleicher, arXiv:hep-th/0512353; S. Kinoshita, H. Kudoh, Y. Sendouda and K. Sato, Class. Quant. Grav. <hi rend="bold">22</hi>, 3911 (2005); A. Mironov and A. Morozov, arXiv: hep-ph/0612074; I. Aharonovich and L. P. Horwitz, J. Math. Phys. <hi rend="bold">47</hi>, 122902 (2006).
+</bibl>
+          <bibl xml:id="bib.bib9"> C. D. Hoyle <hi rend="italic">et al.</hi>, Phys.  Rev.  D <hi rend="bold">70</hi>, 042004 (2004).
+</bibl>
+          <bibl xml:id="bib.bib10"> T. Banks and W. Fischler, hep-th/9906038; P. C. Argyres, S. Dimopoulos and J. March-Russell,
+Phys.  Lett.  B <hi rend="bold">441</hi>, 96 (1998); S. Dimopoulos and G. Landsberg, Phys. Rev. Lett. <hi rend="bold">87</hi>, 161602
+(2001); S. B. Giddings and S. Thomas, Phys. Rev. D <hi rend="bold">65</hi>, 056010 (2002); M. Cavaglià, Int. J. Mod. Phys. A <hi rend="bold">18</hi>, 1843 (2003); P. Kanti, Int. J. Mod. Phys. A <hi rend="bold">19</hi>, 4899 (2004); G. Landsberg, J. Phys. G <hi rend="bold">32</hi>, 337 (2006); L. A. Anchordoqui, J. L. Feng, H. Goldberg and A. D. Shapere, Phys. Rev. D
+<hi rend="bold">65</hi>, 124027 (2002); J. L. Feng and A. D. Shapere, Phys. Rev. Lett. <hi rend="bold">88</hi>, 021303 (2002).
+</bibl>
+          <bibl xml:id="bib.bib11"> V. Cardoso, M. Cavaglià and L. Gualtieri, Phys. Rev. Lett. <hi rend="bold">96</hi>, 071301 (2006)
+[Erratum-ibid. <hi rend="bold">96</hi>, 219902 (2006)]; V. Cardoso, M. Cavaglià and L. Gualtieri, JHEP <hi rend="bold">0602</hi>, 021
+(2006).
+</bibl>
+          <bibl xml:id="bib.bib12"> W. D. Goldberger and M. B. Wise, Phys. Rev. Lett. <hi rend="bold">83</hi>, 4922 (1999).
+</bibl>
+          <bibl xml:id="bib.bib13"> C. W. Misner <hi rend="italic">et al.</hi>, Phys. Rev. Lett. <hi rend="bold">28</hi>, 998 (1972).
+</bibl>
+          <bibl xml:id="bib.bib14"> S. B. Giddings, E. Katz and L. Randall, JHEP <hi rend="bold">0003</hi>, 023 (2000).
+</bibl>
+          <bibl xml:id="bib.bib15"> J. D. Jackson, <hi rend="italic">Classical Electrodynamics</hi>, (J. Wiley &amp; Sons, NJ, 1999).
+</bibl>
+          <bibl xml:id="bib.bib16"> S. Hassani, <hi rend="italic">Mathematical Physics</hi>, (Springer-Verlag, New York, 1998).
+</bibl>
+          <bibl xml:id="bib.bib17"> H. Soodak and M.S. Tiersten, Am. J. Phys. <hi rend="bold">61</hi>, 395 (1993); J. Hadamard,
+<hi rend="italic">Lectures on Cauchy’s Problem in Linear Partial Differential Equations</hi> (Dover Phoenix Editions); In
+odd-dimensional spacetimes, the absence of Huygens principle causes the field to decay as a power-law, at
+late times. The general expression can be found in V. Cardoso, S. Yoshida, O. J. C. Dias and J. P. S. Lemos,
+Phys. Rev. D <hi rend="bold">68</hi>, 061503 (2003).
+</bibl>
+          <bibl xml:id="bib.bib18"> A. V. Olinto, Phys. Rept. <hi rend="bold">333</hi>, 329 (2000).
+</bibl>
+          <bibl xml:id="bib.bib19"> See for instance <hi rend="bold">http://lhc.web.cern.ch/lhc/</hi></bibl>
+        </listBibl>
+      </div>
+    </back>
+  </text>
+</TEI>

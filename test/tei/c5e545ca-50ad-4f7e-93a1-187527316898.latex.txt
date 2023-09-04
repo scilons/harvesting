@@ -1,0 +1,406 @@
+Prediction of new $T_{cc}$ states of $D^{*}D^{*}$ and $D^{*}_{s}D^{*}$Dai L. R. 
+email: dailianrong@zjhu.edu.cn
+  
+R. Molina  
+email: Raquel.Molina@ific.uv.es
+  
+E. Oset  
+email: oset@ific.uv.es
+  
+Prediction of new $T_{cc}$ states of $D^{*}D^{*}$ and $D^{*}_{s}D^{*}$ molecular nature
+
+
+We extend the theoretical framework used of describe the $T_{cc}$ state as a molecular state of $D^{*}D$ and make predictions for the $D^{*}D^{*}$ and $D^{*}_{s}D^{*}$ systems, finding that they lead to bound states only in the $J^{P}=1^{+}$ channel. Using input needed to describe the $T_{cc}$ state, basically one parameter to regularize the loops of the Bethe-Salpeter equation, we find bound states with bindings of the order of the MeV and similar widths for $D^{*}D^{*}$ system, while the $D^{*}_{s}D^{*}$ system develops a strong cusp around threshold.
+
+Introduction
+
+The discovery of the mesonic $T_{cc}$ state with two open charm quarks 1f ; 2f ; 3f ; 4f  has brought a new example of an exotic meson state, challenging the standard nature of mesons as $q\bar{q}$ states. The reaction of the theory community has been fast and many articles have been written proposing different interpretations about the nature of the state 9a ; 10a ; 11a ; 12a ; 13a ; 14a ; 15a ; 16a ; 17a ; 18a ; 19a ; 21a ; 22a ; 23a ; 24a ; 25a ; 26a ; 27a ; 28a ; 29a ; 30a ; dong ; abreu . Rates in production reactions had been calculated prior to the $T_{cc}$ discovery qq . The relevant analysis carried out in 6a  by means of a unitary amplitude, with explicit consideration of the experimental resolution, has shown that the width of the $T_{cc}$ state is much smaller than the one extracted from the raw data in 4f , and in line with the width obtained in 12a . Similar conclusions are obtained in miguel . The proximity of the the peak position in 6a  to the $D^{*}D$ threshold strongly supports the $D^{*}D$ nature of this state, something assumed in most of the works done on the $T_{cc}$ state. In 12a  the state was studied within a unitary coupled channel approach with the $D^{*+}D^{0}$ and $D^{*0}D^{+}$ channels and the interaction was obtained from the exchange of vector mesons in a straight extrapolation of the local hidden gauge approach hidden1 ; hidden2 ; hidden4 ; hideko  to the charm sector wuraquel . The only parameter in 12a  was a regulator in the meson meson loop function of the Bethe Salpeter equation, which was tuned to obtain the mass of the state at the right position, then the width and the $D^{0}D^{0}\pi^{+}$ mass distribution were obtained in good agreement with experiment, with a width of around $43$ KeV.
+
+Given the fact that heavy quark spin symmetry isgur ; neubert ; manohar  allows to relate the $D$ and $D^{*}$ sectors, it is tempting to extend the results of 12a  to the $D^{*}D^{*}$ system to make predictions on this state. The task is rendered easier because this system and the $D^{*}_{s}D^{*}$ were studied before the recent experimental finding on the $D^{*}D$ system 4f  in tania . Indeed, in tania  it was found that the $D^{*}D^{*}$ system in isospin $I=0$, and $J^{P}=1^{+}$ and the $D^{*}_{s}D^{*}$ system in $I=\frac{1}{2},J^{P}=1^{+}$ had an attractive potential, strong enough to support a bound state, and predictions were done with a binding of around $35$ MeV. These predictions are tied to the regulator of the meson meson loop function, and right now we have experimental information from 4f ; 6a  to fix it, such that more accurate predictions can be done right now. On the other hand, in tania  the width of the states was obtained from the pseudoscalar-pseudoscalar decay channel, which in the present case is forbidden by spin-parity conservation. Yet, there is another source of decay which is the pseudoscalar-vector channel, which we will evaluate here. This decay channel was investigated in the study of the $D^{*}\bar{K}^{*}$ system raqueldsks  which produced a bound state in tania  and was shown in raqueldsks  to be suited to reproduce the properties of the $X_{0}(2866)$ state recently observed by the LHCb collaboration in x0expe .
+
+The width of the $T_{cc}$ state is tied to the $D^{*}\to\pi D$ decay 6a , and results in about $40-50$ KeV. On the contrary, here the $D^{*}D^{*}$ and $D^{*}_{s}D^{*}$ systems will decay into a pseudoscalar-vector system which has a much larger phase space for decay than the $D^{*}\to\pi D$. Hence, we can already guess that we shall have a much larger width, yet, still reasonably small, as one can induce from the results of raqueldsks .
+
+The $D^{*}D^{*}$ system has been relatively unexplored. It is studied in shilin  using meson exchange for the interaction and in guozougen  using the exchange of vector mesons guided by the local hidden gauge approach. Only the diagonal interaction and no decay channels are considered in guozougen , which aims at providing guidelines on possible states at the qualitative level. The $D^{*}D^{*}$ system in $I=0$ and $J^{P}=1^{+}$ appears in guozougen  as a candidate for a bound state, and in miguel ; hanhart  it also appears as a bound state using arguments of heavy quark spin symmetry and the data of 4f . In shilin  a state of $D^{(*)}D^{(*)}$ nature, without distinguishing between $D^{*}D$ and $D^{*}D^{*}$, is also found to be a good candidate for a bound state in $I=0$ and $J^{P}=1^{+}$. Similarly, a possible $(D^{(*)}D^{(*)})_{s}$ state in $J^{P}=1^{+}$ is also reported in shilin . The widths are not considered in this latter work.
+
+With that background and the valuable information from the $T_{cc}$ state, we retake the task of studying the $D^{*}D^{*}$ and $D^{*}_{s}D^{*}$ systems, paying attention to the decay channels, with the purpose of making a precise determination of the mass and widths of the bound states emerging from the interaction of these systems.
+
+
+FORMALISM
+
+Direct interaction
+
+The interaction of $D^{*}D^{*}$ and $D^{*}_{s}D^{*}$ is studied in tania . It is based on the extrapolation of the local hidden gauge approach hidden1 ; hidden2 ; hidden4 ; hideko  to the charm sector. The local hidden gauge approach was first used in raquelvec ; gengvec  to study the interaction between vector mesons in the SU(3) sector. It contains a contact term and the exchange of vector mesons which requires a three vector vertex. In raquelvec ; gengvec  this interaction was shown to produce bound states or resonances which could be associated to existing states. Extrapolated to the charm sector, it predicted the pentaquark states with hidden charm and hidden charm and strangeness wuraquel ; wuprc  which were found later by the LHCb collaboration penta1 ; penta2 ; pentastr .
+
+The basic ingredients to calculate the potential between two vectors are the Lagrangians
+
+$\displaystyle{\cal{L}}^{(c)}=\frac{g^{2}}{2}\,\langle V_{\mu}V_{\nu}V^{\mu}V^{%
+\nu}-V_{\nu}V_{\mu}V^{\mu}V^{\nu}\rangle,$
+
+
+with $g=\frac{M_{V}}{2\,f}~{}(M_{V}=800\,{\rm MeV},~{}f=93\,{\rm MeV})$, and $V_{\mu}$ the $q\bar{q}$ matrix written in terms of vector mesons
+
+$V_{\mu}=\left(\begin{array}[]{cccc}\frac{\omega}{\sqrt{2}}+\frac{\rho^{0}}{%
+\sqrt{2}}&\rho^{+}&K^{*+}&\bar{D}^{*0}\\
+\rho^{-}&\frac{\omega}{\sqrt{2}}-\frac{\rho^{0}}{\sqrt{2}}&K^{*0}&D^{*-}\\
+K^{*-}&\bar{K}^{*0}&\phi&D^{*-}_{s}\\
+D^{*0}&D^{*+}&D^{*+}_{s}&J/\psi\end{array}\right)_{\mu}\ .$
+
+
+and
+
+$\displaystyle{\cal{L}}_{VVV}=ig\,\langle V^{\mu}\partial_{\nu}V_{\mu}-\partial%
+_{\nu}V_{\mu}V^{\mu}\rangle.$
+
+
+${\cal{L}}^{(c)}$ is a contact term and ${\cal{L}}_{VVV}$ stands for the three vector vertex. By means of it, one generates an interaction between vectors exchanging vector mesons. The mechanisms for the interaction are depicted in Fig. 1.
+
+Terms for the $VV$ interaction: (a) contact term; (b) vector exchange
+
+In table XVI of tania  it was shown that the contact term for $D^{*}D^{*}$ in $I=0$ gives no contribution. By contrast, the vector exchange term gives null contribution for spin $J=0,2$ but produces an attractive potential in $J^{P}=1^{+}$,
+
+$\displaystyle V_{D^{*}D^{*}\to D^{*}D^{*}}=\frac{1}{4}g^{2}(\frac{2}{m_{J/\psi%
+}^{2}}+\frac{1}{m_{\omega}^{2}}-\frac{3}{m_{\rho}^{2}})\{(p_{1}+p_{4}).(p_{2}+%
+p_{3})+(p_{1}+p_{3}).(p_{2}+p_{4})\}\,.$
+
+
+In table XVII of tania  it is shown that for $I=1$ the interaction for $J=0,2$ is repulsive and null for $J=1$. The situation is similar for the $D^{*}_{s}D^{*}_{s}$ system, which has $I=0$, with repulsive interaction in $J=0,2$ and null interaction for $J=1$ (see table XIX of tania ). On the contrary, as shown in table XVIII of tania , the $D^{*}_{s}D^{*}$ system, which has $I=\frac{1}{2}$, gives attraction for $I=1$ and repulsive for $J=0,2$.
+
+We are thus left with two candidates for bound states $D^{*}D^{*}$ with $I=0,J^{P}=1^{+}$ and $D^{*}_{s}D^{*}$ with $I=\frac{1}{2},J^{P}=1^{+}$. The interaction for this latter case is given by
+
+$\displaystyle V_{D^{*}_{s}D^{*}\to D^{*}_{s}D^{*}}=-\frac{g^{2}(p_{1}+p_{4}).(%
+p_{2}+p_{3})}{m_{K^{*}}^{2}}+\frac{g^{2}(p_{1}+p_{3}).(p_{2}+p_{4})}{m_{J/\psi%
+^{2}}}$
+
+
+Note that $(p_{1}+p_{3}).(p_{2}+p_{4})$ projected in $s$-wave can be written as rocaaxial 
+
+$\displaystyle\frac{1}{2}\{3s-(M^{2}_{1}+M^{2}_{2}+M^{2}_{3}+M^{2}_{4})-\frac{1%
+}{s}(M^{2}_{1}-M^{2}_{2})(M^{2}_{3}-M^{2}_{4})\}\,.$
+
+
+In tania  the T-matrix was obtained from these potentials using the Bethe-Salpeter equation
+
+$\displaystyle T=[1-VG]^{-1}V$
+
+
+with $G$ the intermediate vector-vector ($VV$) loop function which was regularized by means of a cutoff and also dimensional regularization. On the other hand, the pseudoscalar-pseudoscalar ($PP$) decay channels were considered for all the states studied there, but the $VV$ states with $1^{+}$ cannot decay to $PP$ if we want to conserve spin and parity. Here we consider instead the decay into vector-pseudoscalar $(VP)$ channel which will give a width to the bound states that we find.
+
+
+Vector-pseudoscalar decay channels
+
+$D^{*}D^{*}\to D^{*}D$ decay
+
+We take the $I=0$$D^{*}D^{*}$ state. With the isospin doublets $(D^{+},-D^{0})$ and $(D^{*+},-D^{*0})$, the $I=0$ state is given by
+
+$\displaystyle|D^{*}D^{*},I=0\rangle=-\frac{1}{\sqrt{2}}|D^{*+}D^{*0}-D^{*0}D^{%
+*+}\rangle\,.$
+
+
+This system can decay into $D^{*+}D^{0}$ or $D^{*0}D^{+}$ and we shall take into account these decays by means of the imaginary part of the box diagrams of Fig. 2.
+
+Box diagrams according for $D^{*}D^{*},I=0$ decay into $D^{*+}D^{0}$ and $D^{*0}D^{+}$
+
+The diagrams shown in Fig. 2 have all the same structure and only the isospin coefficients are different. Taking the first diagram as reference and the coupling of $\pi^{0}$ to $D^{*+}D^{*+}$ as $1$, by means of Clebsch-Gordan coefficients we find the weight $-1$ for $\pi^{0}D^{*0}D^{*0}$, and $\sqrt{2}$ for $\pi^{+}$ or $\pi^{-}$ coupling to $D^{*+}D^{*0}$ (consistent with our phase convention $\pi^{+}=-|11\rangle$). The total weight of the diagrams is
+
+$\frac{1}{4}(1+2+2+4+4+2+2+1)=\frac{18}{4}=\frac{9}{2}$
+
+
+Box diagrams according for the $D^{*}D^{*},I=0$ decay into $D^{0}D^{*+}$ and $D^{+}D^{*0}$
+
+Diagrams obtained from Fig. 2 exchanges $D^{*}(p_{3})\leftrightarrow D^{*}(p_{4})$ in the final state.
+
+We have to consider in addition the diagrams where the pseudoscalar meson is on the upper line of the diagram and the vector in the lower line, which are deplicted in Fig. 3. If we take the second diagram of Fig. 3 as reference (with the exchange of two $\pi^{0}$), the rest of them are included as before and altogether we have a weight $\frac{9}{2}$ of the second diagram of Fig. 3. The set of diagrams must be completed exchanging the vectors $D^{*}(p_{3})\leftrightarrow D^{*}(p_{4})$ in the final state, given the identity of the two $D^{*}$ in the final state (in the isospin formalism). Then the diagrams of Fig. 2 give rise to the diagrams of Fig. 4. We observe now that the third diagram of Fig. 4 (the one with two $\pi^{0}$ exchange) is equivalent to the first diagram of Fig. 2, except that $p_{3},\bm{\epsilon}_{3}\leftrightarrow p_{4},\bm{\epsilon}_{4}$ ($\bm{\epsilon}_{i}$ is the polarization vector of particle $i$) are exchanged and there is a relative $(-1)$ sign. The same happens when we exchange the final states of Fig. 3, which we do not depict. Altogether, the sum of the $32$ diagrams can be calculated as shown in Fig. 5.
+
+Diagrams to be calculated with their respective weights.
+
+The evaluation of these diagrams requires now the use of two new vertices, the ordinary $VPP$ coupling and the anomalous $VVP$ coupling given by the Lagrangians
+
+$\displaystyle{\cal{L}}_{VPP}=-ig\,\langle[P,\partial_{\mu}P]V^{\mu}\rangle$
+
+
+$\displaystyle{\cal{L}}_{VVP}=\frac{G^{\prime}}{\sqrt{2}}\,\epsilon^{\mu\nu%
+\alpha\beta}\langle\partial_{\mu}V_{\nu}\partial_{\alpha}V_{\beta}P\rangle\,.$
+
+
+${\cal{L}}_{VPP}$ appears in the local hidden gauge approach and ${\cal{L}}_{VVP}$ can be found from bramon2 ; pelaezroca , where $G^{\prime}$ is given by
+
+$G^{\prime}=\frac{3\,g^{\prime}}{4\pi^{2}f};\qquad g^{\prime}=-\frac{G_{V}m_{%
+\rho}}{\sqrt{2}f^{2}};\qquad G_{V}=55\,{\rm MeV};\qquad f=93\,{\rm MeV}$
+
+
+In addition to $V^{\mu}$ of Eq. (2) we need now the matrix $P$ for the pseudoscalar mesons given by
+
+$P=\left(\begin{array}[]{cccc}\frac{\eta}{\sqrt{3}}+\frac{\eta^{\prime}}{\sqrt{%
+6}}+\frac{\pi^{0}}{\sqrt{2}}&\pi^{+}&K^{+}&\bar{D}^{0}\\
+\pi^{-}&\frac{\eta}{\sqrt{3}}+\frac{\eta^{\prime}}{\sqrt{6}}-\frac{\pi^{0}}{%
+\sqrt{2}}&K^{0}&D^{-}\\
+K^{-}&\bar{K}^{0}&-\frac{\eta}{\sqrt{3}}+\sqrt{\frac{2}{3}}\eta^{\prime}&D^{-}%
+_{s}\\
+D^{0}&D^{+}&D^{+}_{s}&\eta_{c}\end{array}\right)$
+
+
+where the standard $\eta,\eta^{\prime}$ mixing of bramon  has been used.
+
+We evaluate the amplitudes at the $D^{*}D^{*}$ threshhold since we expect small binding energies. We have then $\epsilon^{0}=0$ for all the external vector mesons and we take it also for the propagating vectors in the loop given the large mass of the particles. We get the following vertices:
+
+1) $D^{*0}\pi^{0}\to D^{0}$, $-i\,t=-2i\,g\,{\bm{q}}\,{\bm{\epsilon}}(D^{*0})\frac{1}{\sqrt{2}}$
+
+
+2) $D^{0}\to\pi^{0}D^{*0}$,$-i\,t=-2i\,g\,{\bm{q}}\,{\bm{\epsilon}}(D^{*0})\frac{1}{\sqrt{2}}$
+
+
+3) $D^{*+}\to\pi^{0}D^{*+}$,$-i\,t=-i\,\frac{G^{\prime}}{\sqrt{2}}\,\epsilon^{ijk}E(D^{*+}_{\rm ext})\,%
+\epsilon_{i}(D^{*+}_{\rm ext})\,q_{j}\,\epsilon_{k}({\rm int})\,\frac{1}{\sqrt%
+{2}}$
+
+
+4) $D^{*+}\pi^{0}\to D^{*+}$,$-i\,t=-i\,\frac{G^{\prime}}{\sqrt{2}}\,\epsilon^{ijk}E(D^{*+}_{\rm ext})\,%
+\epsilon_{i}(D^{*+}_{\rm ext})\,q_{j}\,\epsilon_{k}({\rm int})\,\frac{1}{\sqrt%
+{2}}$
+
+
+
+
+where all vector and tensor components are contravariant (even if we write them as lower indices) and $E(D^{*})$ stands for the energy of the $D^{*}$. The indices ext or int stand for the external or internal vectors of the diagrams.
+
+Taking into account that
+
+$\sum_{pole}\epsilon_{k}(\rm int)\epsilon_{k^{\prime}}(\rm int)=\delta_{kk^{%
+\prime}}$
+
+
+the product of all four vertices gives
+
+$\displaystyle(\sqrt{2}g)^{2}\big{(}\frac{G^{\prime}}{2}\big{)}^{2}E(1)E(3)\{%
+\epsilon_{i}(1)\epsilon_{l}(2)\epsilon_{i}(3)\epsilon_{m}(4){\bm{q}}^{2}q_{l}q%
+_{m}-\epsilon_{j}(1)\epsilon_{l}(2)\epsilon_{i}(3)\epsilon_{m}(4)q_{i}q_{j}q_{%
+l}q_{m}\}$
+
+
+where the indices $1,2,3,4$ refer to the particles on the order of Fig. 5. Let us note that at threshold all the propagators in the loop depend only on ${\bm{q}}^{2}$ which allows us to write
+
+$\displaystyle\int d^{3}qf({\bm{q}}\,^{2})q_{l}q_{m}=\int d^{3}qf({\bm{q}}\,^{2%
+})\frac{1}{3}{\bm{q}}^{2}\delta_{lm}$
+$\displaystyle\int d^{3}qf({\bm{q}}\,^{2})q_{i}q_{j}q_{l}q_{m}=\int d^{3}qf({%
+\bm{q}}\,^{2})\frac{1}{15}{\bm{q}}^{4}(\delta_{ij}\delta_{lm}+\delta_{il}%
+\delta_{jm}+\delta_{im}\delta_{jl})$
+
+
+The second combination in Eq. (12) gives rise to the product of polarization vectors in the order of $1,2,3,4$
+
+$\displaystyle\epsilon_{j}\epsilon_{l}\epsilon_{j}\epsilon_{l}+\epsilon_{j}%
+\epsilon_{i}\epsilon_{i}\epsilon_{j}+\epsilon_{j}\epsilon_{j}\epsilon_{i}%
+\epsilon_{i}\,,$
+
+
+and using the projectors into the spin states of $J=1,2,3$, ${\cal P}^{(0)}$,${\cal P}^{(1)}$,${\cal P}^{(2)}$ from raquelvec ; raqueldsks  we have
+
+$\displaystyle\epsilon_{j}\epsilon_{j}\epsilon_{i}\epsilon_{i}=3{\cal P}^{(0)}$
+$\displaystyle\epsilon_{j}\epsilon_{l}\epsilon_{j}\epsilon_{l}={\cal P}^{(0)}+{%
+\cal P}^{(1)}+{\cal P}^{(2)}$
+$\displaystyle\epsilon_{j}\epsilon_{i}\epsilon_{i}\epsilon_{j}={\cal P}^{(0)}-{%
+\cal P}^{(1)}+{\cal P}^{(2)}\,.$
+
+
+Hence, the combination of Eq. (14) give
+
+$\displaystyle{\cal P}^{(0)}+{\cal P}^{(1)}+{\cal P}^{(2)}+{\cal P}^{(0)}-{\cal
+P%
+}^{(1)}+{\cal P}^{(2)}+3{\cal P}^{(0)}$
+
+
+and we see that this term does not contribute to our state with $J^{P}=1^{+}$. The first term of Eq. (12) gives rise to the combination
+
+$\displaystyle\epsilon_{i}\epsilon_{l}\epsilon_{i}\epsilon_{l}={\cal P}^{(0)}+{%
+\cal P}^{(1)}+{\cal P}^{(2)}$
+
+
+One can see that the diagrams of Fig. 3 give rise to the same combination, and those of Fig. 5 and the equivalent to Fig. 3 exchange $p_{3},\bm{\epsilon}_{3}\leftrightarrow p_{4},\bm{\epsilon}_{4}$ give the same contribution except for a minus sign and the exchange of $\bm{\epsilon}_{3}\leftrightarrow\bm{\epsilon}_{4}$. Hence we get the combination now of
+
+$\displaystyle-\epsilon_{i}\epsilon_{l}\epsilon_{l}\epsilon_{i}=-({\cal P}^{(0)%
+}-{\cal P}^{(1)}+{\cal P}^{(2)})$
+
+
+and we see that they give the same contribution to ${\cal P}^{(1)}$ as the other diagrams. Altogether we find now for the $J^{P}=1^{+}$ state the contribution for the four diagrams of Fig. 5, keeping the positive energy part of the propagators of the heavy particles
+
+$\displaystyle-i\,t=4\,\frac{9}{2}\,\frac{1}{3}\int\frac{d^{4}q}{(2\pi)^{4}}\,%
+\frac{1}{2E_{D^{*}}({\bm{q}})}\,\frac{i}{p^{0}_{1}-q^{0}-E_{D^{*}}({\bm{q}})+i%
+\epsilon}\,\frac{1}{2E_{D}({\bm{q}})}\times\,\frac{i}{p^{0}_{2}+q^{0}-E_{D}({%
+\bm{q}})+i\epsilon}\,\frac{i}{q^{2}-m^{2}_{\pi}+i\epsilon}\,\frac{i}{(p_{2}-p_%
+{4}+q)^{2}-m^{2}_{\pi}+i\epsilon}\,{\bm{q}}^{4}$
+
+
+The pion propagator cannot be placed on shell and if we are interested in the imaginary part only the $D^{*}D$ intermediate particles can be put on shell. We can perform the $q^{0}$ analytically and then use $Im\frac{1}{x+i\epsilon}=-i\pi\delta(x)$ (alternatively one can use Cutkowsky rules) and we find
+
+$\displaystyle ImV_{\rm box}=-6\frac{1}{8\pi}\frac{1}{\sqrt{s}}q^{5}E^{2}_{D^{*%
+}}(\sqrt{2}g)^{2}\big{(}\frac{G^{\prime}}{2}\big{)}^{2}\left(\frac{1}{(p^{0}_{%
+2}-E_{D}({\bm{q}}))^{2}-{\bm{q}}^{2}-m^{2}_{\pi}}\right)^{2}\,F^{4}(q)\,F_{HQ}$
+
+
+where
+
+$q=\frac{\lambda^{1/2}(s,m^{2}_{D^{*}},m^{2}_{D})}{2\sqrt{s}}\,;\qquad E_{D^{*}%
+}=\frac{\sqrt{s}}{2}$
+
+
+where we have added the form factor $F(q)$ used in tania ; raqueldsks  and the heavy quark correcting factor $F_{HQ}$ to correct the $VPP$ vertex for heavy particles, as discussed in xiaoliang 
+
+$\displaystyle F(q)=e^{((q^{0})^{2}-{\bm{q}}^{2})/\Lambda^{2}}$
+
+
+with
+
+$q^{0}=p^{0}_{1}-E_{D^{*}}({\bm{q}})$
+
+
+and
+
+$F_{HQ}=\left(\frac{m_{D^{*}}}{m_{K^{*}}}\right)^{2}$
+
+
+
+$D_{s}^{*}D^{*}\to D_{s}^{*}D+D_{s}D^{*}$ decay
+
+We take the $D_{s}^{*+}D^{*+}$ state and consider the decay into $D_{s}^{*+}D^{+}$ and $D_{s}^{+}D^{*+}$. The diagrams that we must consider are now depicted in Fig. 6. Since $D_{s}^{*}$ does not couple to $D_{s}^{*}\pi^{0}$ we see that the first and fourth diagrams to the left in Fig. 6 are zero and so are all the diagrams of the right in Fig. 6
+
+Diagrams for the decay of $D_{s}^{*+}D_{s}^{*+}$ into $D_{s}^{*+}D^{+}$ and $D_{s}^{+}D^{*+}$.
+
+We repeat the calculations as done in the former subsection, omitting details and we obtain now
+
+$\displaystyle ImV_{\rm box}=-\frac{1}{3}\frac{1}{8\pi}\frac{1}{\sqrt{s}}(2g)^{%
+2}\big{(}\frac{G^{\prime}}{\sqrt{2}}\big{)}^{2}(E_{1}E_{3}+E_{2}E_{4})q^{5}%
+\left(\frac{1}{(p^{0}_{2}-E_{D_{s}}({\bm{q}}))^{2}-{\bm{q}}^{2}-m^{2}_{K}}%
+\right)^{2}F^{4}(q)F_{HQ}~{}~{}~{}~{}~{}~{}\,$
+
+
+with $F(q)$ given by Eq. (18) with
+
+$\displaystyle q^{0}=p^{0}_{2}-E_{D_{s}}({\bm{q}})\,;\quad q=\frac{\lambda^{1/2%
+}(s,m^{2}_{D^{*}},m^{2}_{D_{s}})}{2\sqrt{s}}\,;\quad p^{0}_{2}=\frac{s+m^{2}_{%
+D^{*}}-m^{2}_{D^{*}_{s}}}{2\sqrt{s}}$
+
+
+We then solve the Bethe-Salpeter equation of Eq. (7) with
+
+$\displaystyle V\to V+i\,ImV_{\rm box}$
+
+
+for the two cases $D^{*}D^{*}$, $I=0$, and $J^{P}=1^{+}$ and $D^{*}_{s}D^{*}$, $I=\frac{1}{2},J^{P}=1^{+}$ and calculate the T-matrix. By plotting $|T|^{2}$ we find the mass of the state and its width which we report in the next section.
+
+
+
+
+Results
+
+We will use the cut off method to regularize the loops, something advised in wuzou . The value of the cut off, or subtraction constant in dimensional regularization, are normally the only free parameter in the theory, and this is the case here. One can take reasonable cut offs from $450$ MeV to $750$ MeV and make reasonable predictions, but in the present case we can use the cut off that was needed in 12a  to get the experimental binding of the $D^{*}D$ state and rely upon it. We would then be making use of the findings of gengalten ; genghqs  encouraging the use of the same cut off to respect rules of heavy quark symmetry, although there are limitations to the use of this symmetry in the case of two heavy quarks as we have here a ; b ; c .
+
+Squared amplitude $|T_{D^{*}D^{*}\to D^{*}D^{*}}|^{2}$ with $q_{\rm max}=750\,{\rm MeV}$.
+
+Squared amplitude $|T_{D^{*}D^{*}\to D^{*}D^{*}}|^{2}$ with $\Lambda=1200\,{\rm MeV}$. The vertical line indicates the $D^{*}D^{*}$ threshold at $4017.1$ MeV. 
+
+In Fig. 7 we show the results for $|T_{D^{*}D^{*},D^{*}D^{*}}|^{2}$ as a function of $\sqrt{s}$ calculated with a cut off for $G$ in Eq. (7), $q_{\rm max}=750$ MeV, and a value of $\Lambda$ of Eq. (18) of $1200$ MeV, similar to what was used in tania , and also for $\Lambda=1400$ MeV. We see that the results do not change much by changing the value of $\Lambda$ and we get a bound state around $3960$ MeV.
+
+Squared amplitude $|T_{D^{*}_{s}D^{*}\to D^{*}_{s}D^{*}}|^{2}$ with $q_{\rm max}=750\,{\rm MeV}$.
+
+Squared amplitude $|T_{D^{*}_{s}D^{*}\to D^{*}_{s}D^{*}}|^{2}$ with $\Lambda=1200\,{\rm MeV}$. The vertical line indicates the $D_{s}^{*}D^{*}$ threshold at $4122.46$ MeV.
+
+In Fig. 8 we show instead the results of $|T_{D^{*}D^{*},D^{*}D^{*}}|^{2}$ for a fixed value of $\Lambda=1200$ MeV and different values of the cut off. We can see that there is always a bound state. The binding energy depends on the cutoff value and for values of $q_{\rm max}$ of the order of $450$ MeV, as needed in 12a  to get the $T_{cc}$ state, we also obtain a bound state very close to the $D^{*}D^{*}$ threshold. We observe a curious phenomena which is that the width becomes smaller as we get closer to the threshold, in spite of the fact that the phase space for decay increases with increasing energy. To understand this feature we recall that including the box diagram in our approach, adding it to the potential from vector exchange and solving the Bethe-Salpeter equation, is an effective way to include the $D^{*}D$ channel together with $D^{*}D^{*}$, or the $D_{s}^{*}D$, $D_{s}D^{*}$ channels together with the $D_{s}^{*}D^{*}$ channel. Then one must recall a well known fact, based on the Weinberg compositeness condition wein ; baru ; danijuan , that the coupling squared of the bound state to the hadron-hadron component in a single channel goes as the square root of the binding energy. As we go closer to the $D^{*}D^{*}$ threshold the coupling of the resonance to this channel becomes smaller. What is less known is that in the case of coupled channels, if we approach one threshold, all the couplings to the different channels that couple to the one of that threshold also go to zero juantoki ; danijuan . Then the width of the $D^{*}D^{*}$ state obtained will be proportional to the square of the coupling of that state to $D^{*}D$ and will go to zero as we approach the $D^{*}D^{*}$ threshold.
+
+In Fig. 9 we show the results for the $D_{s}^{*}D^{*}$ case. We show the results of $|T_{D_{s}^{*}D^{*},D_{s}^{*}D^{*}}|^{2}$ for $q_{\rm max}=750$ MeV and two values of the parameter $\Lambda$. As we can see, we get a bound state and the width does not change much with the value of $\Lambda$. In Fig. 10 we show the results of $|T_{D_{s}^{*}D^{*},D_{s}^{*}D^{*}}|^{2}$ for $\Lambda=1200$ MeV and three values of $q_{\rm max}$. We see a similar trend as before, but the bindings are smaller as a consequence of the smaller strength of the potential.
+
+The same as Fig. 8 but with a smaller range of $q_{\rm max}$ as in 12a .
+
+The same as Fig. 10 but with a smaller range of $q_{\rm max}$ as in 12a .
+
+In Figs. 11 and 12 we show the enlarged picture of the states in Figs. 8 and 10 for $q_{\rm max}=450$ MeV, together with the results for $q_{\rm max}=420$ MeV (the value taken in 12a  to get the $T_{cc}$ state). For the $D^{*}_{s}D^{*}$ system we do not get bound states in these latter cases, and instead we find pronounced cusps at the $D^{*}_{s}D^{*}$ threshold. This is a consequence of the weaker potential $V$ in the case of $D^{*}_{s}D^{*}$ compared to $D^{*}D^{*}$, Eqs. (4) and (5) (see for instance Tables XVI and XVIII of tania  for numerical values). We summarize this information in Table 1, providing the mass and width of the states. Values of the binding around $0.5-1.5$ MeV for the $D^{*}D^{*}$ system are also obtained in miguel ; hanhart  using arguments of heavy quark spin symmetry and the data of 4f . The width is not calculated there. The work of miguel  explores the possibility of an $I=1$ state, not fully ruled out by the data, but our theoretical framework excludes such a state. We think these are sensible predictions that should encourage the search of these states at LHCb.
+
+The predictions assuming the cut off of the order of $420-450$ MeV as in 12a . Threshold mass for $D^{*}D$, $4017.1$ MeV, and for $D_{s}^{*}D^{*}$, $4122.46$
+Table:  MeV. 
+
+	 $q_{\rm max}=450~{}{\rm MeV}~{}~{}~{}~{}~{}$	 $q_{\rm max}=420~{}{\rm MeV}$	
+$~{}~{}M_{D^{*}D^{*}}$	$4014.08$	 MeV$4015.54$	 MeV
+$~{}~{}B_{D^{*}D^{*}}$	$3.23$	 MeV$1.56$	 MeV
+$~{}~{}\Gamma_{D^{*}D^{*}}$	$2.3$	 MeV$1.5$	 MeV
+$~{}~{}M_{D_{s}^{*}D^{*}}$	$4122.46$	 MeV (cusp)$4122.46$	 MeV (cusp)
+$~{}~{}\Gamma_{D_{s}^{*}D^{*}}$	$70-100$	 KeV$70-100$	 KeV
+
+Conclusions
+
+Encouraged by the recent experimental observation of the $T_{cc}$ state close to the $D^{*}D$ threshold, that can be explained as a molecular state of $D^{*}D$, we extend the theoretical work on this latter state to the $D^{*}D^{*}$ with $I=0$ and $D_{s}^{*}D^{*}$ with $I=1/2$ systems, which have been studied in the past and were shown to develop a bound state with $J^{P}=1^{+}$. We also show that these systems with other quantum numbers, or the $D_{s}^{*}D_{s}^{*}$ system, do not lead to bound states. We have taken advantage of the experimental information on the binding of the $T_{cc}$ state to fix the cutoff regulator of the loops in the Bethe-Salpeter equation. On the other hand, we have included the decay into the $D^{*}D$ system which involves anomalous couplings, which allows us to get the width of the states, something not done before. The result of our calculations is that both systems give rise to bound states, and assuming the same cut off as was needed in the study of the $T_{cc}$ state, we predict bindings of the order of the MeV and also widths of the same order of magnitude for the $D^{*}D^{*}$ system, while for the $D^{*}_{s}D^{*}$ system leads to a pronounced cusp around threshold with a width of the order of $70-100$ KeV. The width of the $D^{*}D^{*}$ system is much larger than the one of the $T_{cc}$ state, $40-50$ KeV, because in this latter case the width is due to the decay of the $D^{*}$ into $D\pi$, for which there is very little phase space, but in the present case we have the decay channel $D^{*}D$ and there is a much larger phase space for the decay. For the $D^{*}_{s}D^{*}$ the width is much smaller than for the $D^{*}D^{*}$ state, as consequence of different factors in the formulas of $ImV_{\rm box}$ in Eqs. (17), (19) and the fact that one has $\pi$ exchange in the $D^{*}D^{*}$ case while there is kaon exchange in the case of $D^{*}_{s}D^{*}$. We think the predictions are rather reliable and encourage the LHCb collaboration to look for these states in the near future.
+
+
+ACKNOWLEDGEMENT
+
+This work is partly supported by the National Natural Science Foundation of China under Grants No. 11975009 and No. 12175066. RM acknowledges support from the CIDEGENT program with Ref. CIDEGENT/2019/015 and from the spanish national grants PID2019-106080GB-C21 and PID2020-112777GB-I00. This work is also partly supported by the Spanish Ministerio de Economia y Competitividad (MINECO) and European FEDER funds under Contracts No. FIS2017-84038-C2-1-P B, PID2020-112777GB-I00, and by Generalitat Valenciana under contract PROMETEO/2020/023. This project has received funding from the European Union Horizon 2020 research and innovation programme under the program H2020-INFRAIA-2018-1, grant agreement No. 824093 of the STRONG-2020 project.
+
+
+Prediction of new 𝑇_{𝑐⁢𝑐} states of 𝐷^*⁢𝐷^* and 𝐷^*_𝑠⁢𝐷^* molecular nature
+
+References
+
+ F. Muheim, the European Physical Society conference on high energy physics 2021, https://indico.desy.de/event/28202/contributions/102717/ 
+ I. Polyakov, the European Physical Society conference on high energy physics 2021, https://indico.desy.de/event/28202/contributions/105627/ 
+ Liupan An, https://indico.nucleares.unam.mx/event/1541/session/4/contribution/35/material /slides/0.pdf 
+ R. Aaij et al. (LHCb), Phys. Rev. Lett. 125, 242001 (2020) 
+ N. Li, Z. F. Sun, X. Liu and S. L. Zhu, Chin. Phys. Lett. 38, 092001 (2021) 
+ L. Meng, G. J. Wang, B. Wang and S. L. Zhu, Phys. Rev. D 104,051502 (2021) 
+ L. Y. Dai, X. Sun, X. W. Kang, A. P. Szczepaniak and J. S. Yu, arXiv: 2108.06002 [hep-ph] 
+ A. Feijoo, W.H. Liang and E. Oset, arXiv:2108.02730 [hep-ph] 
+ S. S. Agaev, K. Azizi and H. Sundu, arXiv:2108.00188 [hep-ph] 
+ T. W. Wu, Y. W. Pan, M. Z. Liu, S. Q. Luo, X. Liu and L. S. Geng, arXiv:2108.00923 [hep-ph] 
+ X. Z. Ling, M. Z. Liu, L. S. Geng, E. Wang and J. J. Xie, arXiv:2108.00947 [hep-ph] 
+ R. Chen, Q. Huang, X. Liu and S.-L. Zhu, arXiv:2108.01911 [hep-ph] 
+ M. J. Yan and M. P. Valderrama, arXiv:2108.04785 [hep-ph] 
+ X. Z. Weng, W. Z. Deng and S. L. Zhu, arXiv:2108.07242 [hep-ph] 
+ Y. Huang, H. Q. Zhu, L. S. Geng and R. Wang, arXiv:2108.13028 [hep-ph] 
+ Q. Xin and Z. G. Wang, arXiv:2108.12597 [hep-ph] 
+ S. Fleming, R. Hodges and T. Mehen, arXiv:2109.02188 [hep-ph] 
+ X. Chen, arXiv:2109.02828 [hep-ph] 
+ K. Azizi and U.Özdem, arXiv:2109.02390 [hep-ph] 
+ H. Ren, F. Wu and R. Zhu, arXiv:2109.02531 [hep-ph] 
+ G. Yang, J. Ping and J. Segovia, arXiv: 2109.04311 [hep-ph] 
+ Y. Jin, S. Y. Li, Y. R. Liu, Q. Qin, Z. G. Si and F. S. Yu, arXiv:2109.05678 [hep-ph] 
+ Y. Hu, J. Liao, E. Wang, Q. Wang, H. Xing and H. Zhang, arXiv:2109.07733 [hep-ph] 
+ K. Chen, R. Chen, L. Meng, B. Wang and S. L. Zhu, arXiv: 2109.13057 [hep-ph] 
+ J. He, D. Y. Chen, Z. W. Liu and X. Liu, arXiv:2109.14395 [hep-ph] 
+ Xiang-Kun Dong, Feng-Kun Guo, Bing-Song Zou, arXiv:2108.02673 [hep-ph] 
+ L. M. Abreu, F. S. Navarra, H. P. L. Vieira, arXiv:2110.11145 [hep-ph] 
+ Q. Qin, Y. F Shen, F. S. Yu, Chin. Phys. C 45, 10103106 (2021) 
+ R. Aaij et al., LHCb collaboration, arXiv:2109.01056 [hep-ex] 
+ M. Albaladejo, arXiv:2110.02944 [hep-ph] 
+M. Bando, T. Kugo and K. Yamawaki, Phys. Rept. 164, 217 (1988) 
+ M. Harada and K. Yamawaki, Phys. Rept. 381, 1 (2003) 
+ U. G. Meissner, Phys. Rept. 161, 213 (1988) 
+ H. Nagahiro, L. Roca, A. Hosaka and E. Oset, Phys. Rev. D 79, 014015 (2009) 
+ J. J. Wu, R. Molina, E. Oset and B. S. Zou, Phys. Rev. Lett. 105, 232001 (2010) 
+ N. Isgur and M. B. Wise, Phys. Lett. B 232, 113 (1989) 
+M. Neubert, Phys. Rept. 245, 259 (1994) 
+ A. V. Manohar and M. B. Wise, Heavy Quark Physics, Cambridge Monographs on Particle Physics, Nuclear Physics and Cosmology, vol. 10 
+ R. Molina, T. Branz and E. Oset, Phys. Rev. D 82, 014010 (2010) 
+ R. Molina and E. Oset, Phys. Lett. B 811, 135870 (2020) 
+ R. Aaij et al. (LHCb Collaboration), Phys. Rev. D 102, 112003 (2020). 
+ N. Li, Z. F. Sun, X. Liu and S. L. Zhu, Phys. Rev. D 88, 114008 (2013) 
+ X. K. Dong, F. K. Guo and B. S. Zou, arXiv:2108.02673 [hep-ph] 
+ M. L. Du, V. Baru, X. K. Dong, A. Filin, F. K. Guo, C. Hanhart, A. Nefediev, J. Nieves, Q. Wang, arXiv:2110.13765 [hep-ph] 
+ R. Molina, D. Nicmorus and E. Oset, Phys. Rev. D 78, 114018 (2008) 
+ L. S. Geng and E. Oset, Phys. Rev. D 79, 074009 (2009) 
+ J. J. Wu, R. Molina, E. Oset and B. S. Zou, Phys. Rev. C 84, 015202 (2011) 
+R. Aaij et al. (LHCb Collaboration), Phys. Rev. Lett. 115, 072001 (2015) 
+ R. Aaij et al. (LHCb Collaboration), Phys. Rev. Lett. 122, 222001 (2019) 
+ R. Aaij et al. (LHCb Collaboration), Sci. Bull. 66, 1278 (2021) 
+ L. Roca, E. Oset and J. Singh, Phys. Rev. D 72, 014002 (2005) 
+ A. Bramon, A. Grau, G. Pancheri, Phys. Lett. B 344, 240 (1995) 
+ E. Oset, and J. R. Pelaez, and L. Roca, Phys. Rev. D 67, 073013 (2003) 
+ A. Bramon, A. Grau and G. Pancheri, Phys. Lett. B 283, 416 (1992) 
+ W. H. Liang, C. W. Xiao and E. Oset, Phys. Rev. D 89, 054023 (2014) 
+ Jia-Jun Wu, Lu Zhao, B. S. Zou, Phys. Lett. B 709,70 (2012) 
+ M. Altenbuchinger, L. S. Geng, and W. Weise, Phys. Rev. D 89, 014026 (2014) 
+ Jun-Xu Lu, Yu Zhou, Hua-Xing Chen, Ju-Jun Xie, and Li-Sheng Geng, Phys. Rev. D 92, 014036 (2015) 
+ E. E. Jenkins, M. E. Luke, A. V. Manohar and M. J. Savage, Nucl. Phys. B 390, 463 (1993) 
+ M. Albaladejo, F. K. Guo, C. Hidalgo-Duque, J. Nieves and M. P. Valderrama, Eur. Phys. J. C 75, 547 (2015) 
+ V. Baru, E. Epelbaum, J. Gegelia, C. Hanhart, U. G. Meißner and A. V. Nefediev, Eur. Phys. J. C 79, 46 (2019) 
+ S. Weinberg, Phys. Rev. 130, 776 (1963) 
+ V. Baru, J. Haidenbauer, C. Hanhart, Yu. Kalashnikova, and A. E. Kudryavtsev, Phys. Lett. B 586, 53 (2004) 
+ D. Gamermann, J. Nieves, E. Oset, and E. Ruiz Arriola, Phys. Rev. D 81, 014029 (2010) 
+ H. Toki, C. Garcia-Recio, and J. Nieves, Phys. Rev. D 77, 034001 (2008) 
+

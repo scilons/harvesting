@@ -1,0 +1,1821 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Microorganisms of the Phyllosphere: Origin, Transport, and Ecological Functions</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher>Frontiers Media SA</publisher>
+				<availability status="unknown"><p>Copyright Frontiers Media SA</p>
+				</availability>
+				<date type="published" when="2022-05-11">11 May 2022</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct>
+					<analytic>
+						<author role="corresp">
+							<persName coords="1,106.51,517.32,53.04,6.42"><forename type="first">Steven</forename><forename type="middle">D</forename><surname>Warren</surname></persName>
+							<email>steven.warren@usda.gov</email>
+						</author>
+						<author>
+							<affiliation key="aff0">
+								<note type="raw_affiliation">University of Genoa, Italy</note>
+								<orgName type="institution">University of Genoa</orgName>
+								<address>
+									<country key="IT">Italy</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<affiliation key="aff1">
+								<note type="raw_affiliation">New Zealand Forest Research Institute Limited (Scion), New Zealand</note>
+								<orgName type="institution">New Zealand Forest Research Institute Limited (Scion)</orgName>
+								<address>
+									<country key="NZ">New Zealand</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<affiliation key="aff2">
+								<note type="raw_affiliation">Shrub Sciences Laboratory, U.S. Forest Service, Provo, UT, United States</note>
+								<orgName type="laboratory">Shrub Sciences Laboratory</orgName>
+								<orgName type="institution">U.S. Forest Service</orgName>
+								<address>
+									<settlement>Provo</settlement>
+									<region>UT</region>
+									<country key="US">United States</country>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">Microorganisms of the Phyllosphere: Origin, Transport, and Ecological Functions</title>
+					</analytic>
+					<monogr>
+						<title level="j" type="main">Frontiers in Forests and Global Change</title>
+						<title level="j" type="abbrev">Front. For. Glob. Change</title>
+						<idno type="eISSN">2624-893X</idno>
+						<imprint>
+							<publisher>Frontiers Media SA</publisher>
+							<biblScope unit="volume">5</biblScope>
+							<date type="published" when="2022-05-11">11 May 2022</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">4B7C6EE3F6C1907A95DC1947CA629258</idno>
+					<idno type="DOI">10.3389/ffgc.2022.843168</idno>
+					<note type="submission">This article was submitted to Temperate and Boreal Forests, a section of the journal Frontiers in Forests and Global Change Received: 25 December 2021 Accepted: 06 April 2022</note>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.8.0-SNAPSHOT" ident="GROBID" when="2023-08-21T10:03+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<textClass>
+				<keywords>
+					<term>viruses</term>
+					<term>fungi</term>
+					<term>archaea</term>
+					<term>bacteria</term>
+					<term>algae</term>
+					<term>bryophytes</term>
+					<term>aerobiology</term>
+				</keywords>
+			</textClass>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s coords="1,177.48,266.46,372.91,9.19">Microbes are ubiquitous residents of the atmosphere, including the air that we breathe.</s><s coords="1,177.48,280.41,339.98,9.19">They are also widely present in terrestrial, marine, and aquatic environments.</s><s coords="1,521.49,280.41,28.90,9.19;1,177.48,294.35,318.44,9.19">Typical microbes include viruses, fungi, archaea, bacteria, algae, and bryophytes.</s><s coords="1,499.07,294.35,51.32,9.19;1,177.48,308.30,254.06,9.19">Many are of edaphic origin and play significant ecological roles in the soil.</s><s coords="1,433.67,308.30,116.72,9.19;1,177.48,322.25,321.67,9.19">Propagules are exceedingly lightweight and small, generally measured in microns (millionths of a meter).</s><s coords="1,501.85,322.25,48.54,9.19;1,177.48,336.20,372.91,9.19;1,177.48,350.14,105.28,9.19">Propagules achieve airborne status in the wind, where they may travel from a few millimeters to thousands of kilometers.</s><s coords="1,285.40,350.14,264.99,9.19">Most have been recorded at least as high as the stratosphere.</s><s coords="1,177.48,364.09,296.50,9.19">While airborne, microbes may pass through multiple generations.</s><s coords="1,479.33,364.09,71.06,9.19;1,177.48,378.04,259.68,9.19">Microbes in the atmosphere are often accompanied by vast clouds of dust.</s><s coords="1,440.73,378.04,109.66,9.19;1,177.48,391.99,372.91,9.19;1,177.48,405.93,175.41,9.19">They perform a variety of essential functions such as raindrop and snowflake condensation nuclei, without which there would be little or no precipitation.</s><s coords="1,357.13,405.93,193.26,9.19;1,177.48,419.88,372.91,9.19">It is important to realize that all solid things that are carried up into the atmosphere must eventually fall back down to the Earth.</s><s coords="1,177.48,433.83,372.91,9.19;1,177.48,447.78,372.91,9.19">When precipitated or deposited back onto the Earth, they may land on and occupy any surface, including trees and other plants where they become epiphytic residents.</s><s coords="1,177.48,461.73,372.91,9.19;1,177.48,475.67,80.95,9.19">They have been documented on broad-leaved and needle-leaved trees from deserts to tropical rainforests.</s><s coords="1,260.85,475.67,289.54,9.19;1,177.48,489.62,309.14,9.19">If they land on bare soil, they often participate in biological soil crusts that are important for soil stabilization and for water and nutrient cycling.</s></p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<facsimile>
+		<surface n="1" ulx="0.0" uly="0.0" lrx="595.276" lry="779.528"/>
+		<surface n="2" ulx="0.0" uly="0.0" lrx="595.276" lry="779.528"/>
+		<surface n="3" ulx="0.0" uly="0.0" lrx="595.276" lry="779.528"/>
+		<surface n="4" ulx="0.0" uly="0.0" lrx="595.276" lry="779.528"/>
+	</facsimile>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>INTRODUCTION</head><p><s coords="1,176.00,567.88,374.40,8.40;1,176.00,579.34,30.82,8.40">Microbes are nearly ubiquitous in the atmosphere, including in the air that we and other animals breathe.</s><s coords="1,210.92,579.34,339.48,8.40;1,176.00,590.80,184.43,8.40">It has been estimated that billions of microbes are descending from the atmosphere at all times of every day <ref type="bibr" coords="1,282.92,590.80,73.56,8.40" target="#b55">(Weisberger, 2018)</ref>.</s><s coords="1,365.19,590.80,185.21,8.40;1,176.00,602.25,374.40,8.40;1,176.00,613.71,374.40,8.40;1,176.00,625.17,175.79,8.40">Typical microbes include viruses, fungi (freeliving, lichenized, and mycorrhizal), archaea, bacteria (cyanobacteria, chemoheterotrophic, and diazotrophic), algae including diatoms, and bryophytes (mosses, liverworts, and stoneworts) <ref type="bibr" coords="1,176.00,625.17,61.85,8.40" target="#b27">(Koskella, 2020;</ref><ref type="bibr" coords="1,241.38,625.17,106.46,8.40" target="#b53">Warren and St Clair, 2021)</ref>.</s><s coords="1,355.33,625.17,195.07,8.40;1,176.00,636.62,264.75,8.40">Some microbes reproduce sexually, but most rely primarily on asexual means of reproduction <ref type="bibr" coords="1,355.00,636.62,81.80,8.40" target="#b54">(Warren et al., 2019)</ref>.</s><s coords="1,444.51,636.62,105.90,8.40;1,176.00,648.08,374.40,8.40;1,176.00,659.54,222.91,8.40">Common forms of asexual reproduction among microorganisms include replication, fragmentation, binary fission, cloning, budding, mitotic cell division, asexual sporogenesis, etc.</s><s coords="1,402.85,659.54,147.55,8.40;1,176.00,670.99,374.40,8.40;1,176.00,682.45,27.73,8.40">Many of the asexual propagules, and even some of the mature microorganisms are very small, measured in microns (millionths of a meter).</s><s coords="1,205.61,682.45,344.79,8.40;1,176.00,693.91,374.40,8.40;1,176.00,705.37,93.01,8.40">Given their small size and weight, microbes and/or their propagules are easily lifted into the atmosphere <ref type="bibr" coords="1,222.72,693.91,77.71,8.40" target="#b11">(Després et al., 2012;</ref><ref type="bibr" coords="1,302.32,693.91,119.24,8.40" target="#b14">Fröhlich-Nowoisky et al., 2016)</ref> at least as high as the stratosphere <ref type="bibr" coords="1,176.00,705.37,89.07,8.40" target="#b10">(DasSarma et al., 2020)</ref>.</s><s coords="1,272.13,705.37,278.27,8.40;2,44.98,63.77,246.73,8.40;2,44.98,75.23,170.29,8.40">They are dispersed aerially over extensive distances <ref type="bibr" coords="1,475.44,705.37,74.96,8.40" target="#b35">(Mayol et al., 2017;</ref><ref type="bibr" coords="2,44.98,63.77,92.16,8.40" target="#b43">Reche et al., 2018)</ref>, including intercontinentally and interhemispherically <ref type="bibr" coords="2,126.66,75.23,84.66,8.40" target="#b41">(Prospero et al., 2005)</ref>.</s><s coords="2,218.34,75.23,73.38,8.40;2,44.98,86.69,246.73,8.40;2,44.98,98.14,116.14,8.40">Microbes are often accompanied by vast clouds of dust from the Earth's arid areas <ref type="bibr" coords="2,44.98,98.14,53.66,8.40" target="#b18">(Griffin, 2020;</ref><ref type="bibr" coords="2,100.79,98.14,56.38,8.40" target="#b21">Hu et al., 2020)</ref>.</s></p><p><s coords="2,56.44,109.60,235.28,8.40;2,44.98,121.06,246.73,8.40;2,44.98,132.51,246.73,8.40;2,44.98,143.97,23.69,8.40">As microbes and their propagules return to the Earth's surface, they may be deposited onto bare soil where they can be incorporated into biological soil crusts <ref type="bibr" coords="2,214.74,132.51,76.98,8.40;2,44.98,143.97,19.74,8.40" target="#b5">(Belnap and Lange, 2001)</ref>.</s><s coords="2,72.18,143.97,219.54,8.40;2,44.98,155.43,246.73,8.40;2,44.98,166.89,23.69,8.40">Where bare soil is absent, as in tropical rainforests, the microorganisms occupy the duff or litter layer <ref type="bibr" coords="2,231.85,155.43,59.87,8.40;2,44.98,166.89,19.74,8.40" target="#b47">(Tripathi et al., 2016)</ref>.</s><s coords="2,71.13,166.89,216.62,8.40;2,287.75,164.88,3.47,6.38;2,44.98,178.34,246.73,8.40;2,44.98,189.80,125.25,8.40">Deposited microbes are very abundant, ranging up to 10 7 living cells of bacteria alone per square centimeter of surface area <ref type="bibr" coords="2,63.59,189.80,102.69,8.40" target="#b32">(Lindow and Brandl, 2003)</ref>.</s><s coords="2,172.90,189.80,118.82,8.40;2,44.98,201.26,246.73,8.40;2,44.98,212.71,207.37,8.40">Airborne microorganisms may alternatively fall onto lava beds <ref type="bibr" coords="2,164.21,201.26,72.14,8.40" target="#b29">(Lavoie et al., 2017)</ref>, mine tailings <ref type="bibr" coords="2,44.98,212.71,73.65,8.40" target="#b19">(Gypser et al., 2016)</ref>, or sand dunes <ref type="bibr" coords="2,179.09,212.71,69.31,8.40" target="#b45">(Smith et al., 2004)</ref>.</s><s coords="2,254.21,212.71,37.51,8.40;2,44.98,224.17,246.73,8.40;2,44.98,235.63,92.53,8.40">They may land on bodies of freshwater <ref type="bibr" coords="2,161.19,224.17,81.20,8.40" target="#b6">(Benson et al., 2019)</ref> or saltwater <ref type="bibr" coords="2,44.98,235.63,88.58,8.40" target="#b48">(Ul-Hasan et al., 2019)</ref>.</s><s coords="2,141.12,235.63,150.59,8.40;2,44.98,247.08,246.73,8.40;2,44.98,258.54,246.73,8.40;2,44.98,270.00,246.73,8.40;2,44.98,281.46,103.66,8.40">Some may land on snow <ref type="bibr" coords="2,243.48,235.63,48.23,8.40;2,44.98,247.08,43.78,8.40" target="#b57">(Yakimovich et al., 2020)</ref>, glaciers <ref type="bibr" coords="2,127.45,247.08,76.82,8.40" target="#b2">(Anesio et al., 2017)</ref>, rocks <ref type="bibr" coords="2,235.01,247.08,56.71,8.40;2,44.98,258.54,19.74,8.40" target="#b8">(Coleine et al., 2021)</ref>, stone monuments <ref type="bibr" coords="2,141.23,258.54,54.36,8.40" target="#b30">(Li et al., 2016)</ref>, gravestones <ref type="bibr" coords="2,247.75,258.54,43.97,8.40;2,44.98,270.00,41.82,8.40" target="#b50">(Villanueva et al., 2019)</ref>, building roofs and facades <ref type="bibr" coords="2,194.94,270.00,82.34,8.40" target="#b4">(Barberán et al., 2015)</ref>, or animals <ref type="bibr" coords="2,76.89,281.46,67.80,8.40" target="#b25">(Kaup et al., 2021)</ref>.</s><s coords="2,150.80,281.46,140.91,8.40;2,44.98,292.91,140.89,8.40">Others may be inhaled by humans or other animals <ref type="bibr" coords="2,99.46,292.91,82.45,8.40" target="#b4">(Barberán et al., 2015)</ref>.</s></p><p><s coords="2,56.44,304.37,235.28,8.40;2,44.98,315.83,246.73,8.40;2,44.98,327.28,246.73,8.40;2,44.98,338.74,246.73,8.40;2,44.98,350.20,129.20,8.40">Given the theme of this special issue, many microbes and/or their propagules are known to fall from the atmosphere and land on trees where they become epiphytic residents of the phyllosphere, i.e., the aboveground parts of plants exposed to the atmosphere <ref type="bibr" coords="2,109.01,350.20,61.22,8.40" target="#b27">(Koskella, 2020)</ref>.</s><s coords="2,177.77,350.20,113.94,8.40;2,44.98,361.65,158.12,8.40">It can be logically concluded that all plants have epiphytic microbes.</s><s coords="2,207.28,361.65,84.44,8.40;2,44.98,373.11,246.73,8.40;2,44.98,384.57,246.73,8.40;2,44.98,396.03,246.73,8.40;2,44.98,407.48,246.73,8.40;2,44.98,418.94,246.73,8.40;2,44.98,430.40,81.31,8.40">Microorganisms have been documented on coniferous trees and shrubs <ref type="bibr" coords="2,257.90,373.11,33.81,8.40;2,44.98,384.57,83.15,8.40" target="#b37">(Neitlich and McCune, 1997;</ref><ref type="bibr" coords="2,134.82,384.57,79.44,8.40" target="#b44">Sevgi et al., 2019)</ref> and broad-leaved trees and shrubs <ref type="bibr" coords="2,122.22,396.03,91.44,8.40" target="#b52">(Wallace et al., 2018;</ref><ref type="bibr" coords="2,220.16,396.03,71.55,8.40;2,44.98,407.48,19.74,8.40" target="#b20">Herrmann et al., 2021)</ref>, fruit trees <ref type="bibr" coords="2,123.18,407.48,98.78,8.40" target="#b36">(Michavila et al., 2017;</ref><ref type="bibr" coords="2,228.55,407.48,63.17,8.40;2,44.98,418.94,19.74,8.40" target="#b24">Janakiev et al., 2019)</ref>, and nut trees <ref type="bibr" coords="2,136.34,418.94,155.37,8.40" target="#b38">(Pardatscher and Schweigkofler, 2009;</ref><ref type="bibr" coords="2,44.98,430.40,77.36,8.40" target="#b49">Valverde et al., 2017)</ref>.</s></p><p><s coords="2,56.44,441.85,235.28,8.40;2,44.98,453.31,246.73,8.40;2,44.98,464.77,246.73,8.40;2,44.98,476.23,246.73,8.40;2,44.98,487.68,246.73,8.40;2,44.98,499.14,246.73,8.40;2,44.98,510.60,173.14,8.40">In addition to trees, all other plants have a phyllosphere occupied by microorganisms <ref type="bibr" coords="2,158.55,453.31,129.21,8.40" target="#b39">(Partida-Martínez and Heil, 2011)</ref>, including grasses and grains <ref type="bibr" coords="2,164.15,464.77,89.94,8.40" target="#b3">(Aydogan et al., 2020;</ref><ref type="bibr" coords="2,258.70,464.77,33.01,8.40;2,44.98,476.23,44.44,8.40" target="#b7">Bowsher et al., 2021)</ref>, ferns <ref type="bibr" coords="2,119.30,476.23,80.44,8.40" target="#b23">(Jackson et al., 2006)</ref>, vegetables, fruits, and ornamental flowers <ref type="bibr" coords="2,124.86,487.68,109.93,8.40" target="#b33">(Lopez-Velasco et al., 2011;</ref><ref type="bibr" coords="2,238.89,487.68,52.82,8.40;2,44.98,499.14,44.58,8.40" target="#b34">Mamphogoro et al., 2020)</ref>, as well as cacti and other desert plants <ref type="bibr" coords="2,254.18,499.14,37.53,8.40;2,44.98,510.60,70.29,8.40" target="#b13">(Fonseca-Garcia et al., 2016;</ref><ref type="bibr" coords="2,117.59,510.60,96.58,8.40" target="#b12">Flores-Nuñez et al., 2020)</ref>.</s><s coords="2,220.44,510.60,71.28,8.40;2,303.67,63.77,246.73,8.40;2,303.67,75.23,246.73,8.40;2,303.67,86.69,167.87,8.40">This includes trees and other plants in all climates from tropical rain forests <ref type="bibr" coords="2,530.39,63.77,20.01,8.40;2,303.67,75.23,41.04,8.40" target="#b26">(Kim et al., 2012)</ref>, to hyperarid deserts <ref type="bibr" coords="2,427.01,75.23,87.35,8.40" target="#b1">(Al-Ashhab et al., 2021)</ref>, to frigid areas such as Antarctica <ref type="bibr" coords="2,402.30,86.69,65.28,8.40" target="#b7">(Cid et al., 2017)</ref>.</s><s coords="2,475.05,86.69,75.35,8.40;2,303.67,98.14,246.73,8.40;2,303.67,109.60,23.69,8.40">Epiphytic microbes are even known to occur on emergent seagrass <ref type="bibr" coords="2,493.08,98.14,57.32,8.40;2,303.67,109.60,19.74,8.40" target="#b0">(Agawin et al., 2016)</ref>.</s><s coords="2,331.08,109.60,219.32,8.40;2,303.67,121.06,246.73,8.40;2,303.67,132.51,137.84,8.40">While microbes are precipitated onto exposed tree and other plant surfaces, their arrival my vary spatially and seasonally <ref type="bibr" coords="2,303.67,132.51,63.82,8.40" target="#b31">(Lighthart, 1997;</ref><ref type="bibr" coords="2,369.64,132.51,67.92,8.40" target="#b17">Grady et al., 2019)</ref>.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>FUNCTIONAL ROLES OF EPIPHYTIC MICROBES</head><p><s coords="2,303.67,202.50,246.73,8.40;2,303.67,213.96,246.73,8.40;2,303.67,225.42,174.17,8.40">Epiphytic microorganisms are dispersed passively by wind <ref type="bibr" coords="2,303.67,213.96,95.28,8.40" target="#b9">(Cusimano et al., 2016)</ref> and are often accompanied by great clouds of dust <ref type="bibr" coords="2,364.74,225.42,109.15,8.40" target="#b16">(Gannet Hallar et al., 2011)</ref>.</s><s coords="2,481.91,225.42,68.49,8.40;2,303.67,236.87,246.73,8.40;2,303.67,248.33,246.73,8.40;2,303.67,259.79,205.93,8.40">However, as dust particles coalesce and become heavier, and as windspeeds subside, the airborne microorganisms and accompanying dust particles are precipitated back to Earth <ref type="bibr" coords="2,418.65,259.79,86.99,8.40" target="#b22">(Itani and Smith, 2016)</ref>.</s></p><p><s coords="2,315.12,271.24,235.28,8.40;2,303.67,282.70,169.20,8.40">Epiphytic microbes may have either positive or negative impacts on their hosts <ref type="bibr" coords="2,391.83,282.70,77.10,8.40" target="#b42">(Rastogi et al., 2013)</ref>.</s><s coords="2,475.46,282.70,74.94,8.40;2,303.67,294.16,246.73,8.40;2,303.67,305.61,246.73,8.40;2,303.67,317.07,183.28,8.40">Bacteria, fungi, and viruses are often antagonistic pathogens, although some may act as mutualists of the host, promoting plant growth and tolerance of environmental stressors <ref type="bibr" coords="2,410.45,317.07,72.55,8.40" target="#b46">(Stone et al., 2018)</ref>.</s><s coords="2,490.35,317.07,60.05,8.40;2,303.67,328.53,246.73,8.41;2,303.67,339.99,246.73,8.40;2,303.67,351.44,140.64,8.40">As an example, the bacterium Pseudomonas syringae, a well-known plant pathogen, is also a biocontrol against plant viruses and other plant bacteria <ref type="bibr" coords="2,360.72,351.44,79.63,8.40" target="#b40">(Passera et al., 2019)</ref>.</s><s coords="2,447.90,351.44,102.50,8.40;2,303.67,362.90,246.73,8.40;2,303.67,374.36,246.73,8.40;2,303.67,385.81,21.81,8.40">Epiphytic microorganisms also fix or consolidate plant nutrients, particularly nitrogen <ref type="bibr" coords="2,303.67,374.36,94.78,8.40" target="#b15">(Fürnkranz et al., 2008)</ref>, thus promoting growth of the host plant.</s><s coords="2,328.82,385.81,221.58,8.40;2,303.67,397.27,246.73,8.40;2,303.67,408.73,48.30,8.40">Phyllosphere microorganisms can promote plant growth in other ways as well <ref type="bibr" coords="2,401.38,397.27,105.90,8.40" target="#b51">(Wagi and Ahmed, 2017;</ref><ref type="bibr" coords="2,512.89,397.27,37.51,8.40;2,303.67,408.73,44.35,8.40" target="#b58">Yurimoto et al., 2021)</ref>.</s><s coords="2,355.36,408.73,195.04,8.40;2,303.67,420.19,246.73,8.40;2,303.67,431.64,23.69,8.40">Phyllosphere bacteria may also alter susceptibility to insect herbivory <ref type="bibr" coords="2,383.66,420.19,166.74,8.40;2,303.67,431.64,19.74,8.40" target="#b56">(Wielkopolan and Obre ¸palska-Ste ¸plowska, 2016)</ref>.</s><s coords="2,330.58,431.64,219.82,8.40;2,303.67,443.10,142.39,8.40">Others have been shown to induce tolerance to drought stress <ref type="bibr" coords="2,326.68,443.10,115.43,8.40" target="#b28">(Kumar Devarajan et al., 2021)</ref>.</s></p></div>			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_0" coords="2,44.98,742.51,181.02,6.43"><p><s coords="2,44.98,742.51,181.02,6.43">Frontiers in Forests and Global Change | www.frontiersin.org</s></p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_1" coords="2,437.43,742.51,112.97,6.43"><p><s coords="2,437.43,742.51,112.97,6.43">May 2022 | Volume 5 | Article 843168</s></p></note>
+		</body>
+		<back>
+
+			<listOrg type="funding">
+			</listOrg>
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>AUTHOR CONTRIBUTIONS</head><p><s coords="2,303.67,499.14,246.73,8.40;2,303.67,510.60,119.56,8.40">The author confirms being the sole contributor of this work and has approved it for publication.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Conflict of Interest:</head><p><s coords="4,368.46,150.21,181.94,6.63;4,303.36,159.68,247.04,6.63;4,303.36,169.14,84.83,6.63">The author declares that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.</s></p><p><s coords="4,303.36,188.03,247.04,6.68;4,303.36,197.54,247.04,6.63;4,303.36,207.00,131.25,6.63">Publisher's Note: All claims expressed in this article are solely those of the authors and do not necessarily represent those of their affiliated organizations, or those of the publisher, the editors and the reviewers.</s><s coords="4,436.41,207.00,113.99,6.63;4,303.36,216.47,247.04,6.63;4,303.36,225.93,79.60,6.63">Any product that may be evaluated in this article, or claim that may be made by its manufacturer, is not guaranteed or endorsed by the publisher.</s></p></div>			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct coords="2,44.98,564.14,247.04,6.63;2,54.94,573.60,237.08,6.63;2,54.94,583.07,237.08,6.64;2,54.94,592.53,108.94,6.63" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Significant nitrogen fixation activity associated with the phyllosphere of Mediterranean seagrass Posidonia oceanica: first report</title>
+		<author>
+			<persName coords=""><forename type="first">N</forename><forename type="middle">S R</forename><surname>Agawin</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">P</forename><surname>Ferriol</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Cryer</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Alcon</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Busquets</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Sintes</surname></persName>
+		</author>
+		<idno type="DOI">10.3354/meps11755</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Mar. Ecol. Prog. Ser</title>
+		<imprint>
+			<biblScope unit="volume">551</biblScope>
+			<biblScope unit="page" from="53" to="62" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Agawin, N. S. R., Ferriol, P., Cryer, C., Alcon, E., Busquets, A., Sintes, E., et al. (2016). Significant nitrogen fixation activity associated with the phyllosphere of Mediterranean seagrass Posidonia oceanica: first report. Mar. Ecol. Prog. Ser. 551, 53-62. doi: 10.3354/meps11755</note>
+</biblStruct>
+
+<biblStruct coords="2,44.98,602.00,247.04,6.63;2,54.94,611.46,237.08,6.63;2,54.94,620.92,237.08,6.64;2,54.94,630.39,129.66,6.63" xml:id="b1">
+	<analytic>
+		<title level="a" type="main">Temporal and spatial changes in phyllosphere microbiome of acacia trees growing in arid environments</title>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Al-Ashhab</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Meshner</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Alexander-Shani</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">H</forename><surname>Dimerets</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Brandwein</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">Y</forename><surname>Bar-Lavan</surname></persName>
+		</author>
+		<idno type="DOI">10.3389/fmicb.2021.656269</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Front. Microbiol</title>
+		<imprint>
+			<biblScope unit="volume">12</biblScope>
+			<biblScope unit="page">656269</biblScope>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Al-Ashhab, A., Meshner, S., Alexander-Shani, R., Dimerets, H., Brandwein, M., Bar-Lavan, Y., et al. (2021). Temporal and spatial changes in phyllosphere microbiome of acacia trees growing in arid environments. Front. Microbiol. 12:656269. doi: 10.3389/fmicb.2021.656269</note>
+</biblStruct>
+
+<biblStruct coords="2,44.98,639.85,247.04,6.63;2,54.94,649.32,237.08,6.64;2,54.94,658.78,84.85,6.63" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">The microbiome of glaciers and ice sheets</title>
+		<author>
+			<persName coords=""><forename type="first">A</forename><forename type="middle">M</forename><surname>Anesio</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Lutz</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">N</forename><forename type="middle">A M</forename><surname>Chrismas</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><forename type="middle">G</forename><surname>Benning</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41522-017-0019-0</idno>
+	</analytic>
+	<monogr>
+		<title level="j">NPJ Biofilms Microbiomes</title>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="page">10</biblScope>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Anesio, A. M., Lutz, S., Chrismas, N. A. M., and Benning, L. G. (2017). The microbiome of glaciers and ice sheets. NPJ Biofilms Microbiomes 3:10. doi: 10.1038/s41522-017-0019-0</note>
+</biblStruct>
+
+<biblStruct coords="2,44.98,668.25,247.04,6.63;2,54.94,677.71,237.08,6.63;2,54.94,687.18,237.08,6.63;2,54.94,696.64,237.08,6.63;2,54.94,706.10,222.94,6.64" xml:id="b3">
+	<analytic>
+		<title level="a" type="main">Global warming shifts the composition of the abundant bacterial phyllosphere microbiota as indicated by a cultivation-dependent and independent study of the grassland phyllosphere of a long-term warming field experiment</title>
+		<author>
+			<persName coords=""><forename type="first">E</forename><forename type="middle">L</forename><surname>Aydogan</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">O</forename><surname>Budich</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Hardt</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">Y</forename><forename type="middle">H</forename><surname>Choi</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><forename type="middle">B</forename><surname>Jansen-Willems</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Moser</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/femsec/fiaa087</idno>
+	</analytic>
+	<monogr>
+		<title level="j">FEMS Microbiol. Ecol</title>
+		<imprint>
+			<biblScope unit="volume">96</biblScope>
+			<biblScope unit="page">87</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Aydogan, E. L., Budich, O., Hardt, M., Choi, Y. H., Jansen-Willems, A. B., Moser, G., et al. (2020). Global warming shifts the composition of the abundant bacterial phyllosphere microbiota as indicated by a cultivation-dependent and independent study of the grassland phyllosphere of a long-term warming field experiment. FEMS Microbiol. Ecol. 96:fiaa087. doi: 10.1093/femsec/fiaa087</note>
+</biblStruct>
+
+<biblStruct coords="2,303.36,545.23,247.04,6.63;2,313.32,554.70,237.08,6.63;2,313.32,564.16,179.60,6.64" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">Continental-scale distributions of dust-associated bacteria and fungi</title>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Barberán</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Ladau</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">W</forename><surname>Leff</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">K</forename><forename type="middle">S</forename><surname>Pollard</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">H</forename><forename type="middle">L</forename><surname>Menninger</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><forename type="middle">R</forename><surname>Dunn</surname></persName>
+		</author>
+		<idno type="DOI">10.1073/pnas.1420815112</idno>
+	</analytic>
+	<monogr>
+		<title level="j">PNAS</title>
+		<imprint>
+			<biblScope unit="volume">112</biblScope>
+			<biblScope unit="page" from="5756" to="5761" />
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Barberán, A., Ladau, J., Leff, J. W., Pollard, K. S., Menninger, H. L., Dunn, R. R., et al. (2015). Continental-scale distributions of dust-associated bacteria and fungi. PNAS 112, 5756-5761. doi: 10.1073/pnas.1420815112</note>
+</biblStruct>
+
+<biblStruct coords="2,303.36,573.63,247.04,6.64;2,313.32,583.09,128.35,6.64" xml:id="b5">
+	<monogr>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Belnap</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">O</forename><forename type="middle">L</forename><surname>Lange</surname></persName>
+		</author>
+		<title level="m">Biological Soil Crusts: Structure, Function, and Management</title>
+		<meeting><address><addrLine>Berlin</addrLine></address></meeting>
+		<imprint>
+			<publisher>Springer-Verlag</publisher>
+			<date type="published" when="2001">2001</date>
+			<biblScope unit="page">503</biblScope>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Belnap, J., and Lange, O. L. (2001). Biological Soil Crusts: Structure, Function, and Management. Berlin: Springer-Verlag, 503.</note>
+</biblStruct>
+
+<biblStruct coords="2,303.36,592.56,247.04,6.63;2,313.32,602.02,237.08,6.63;2,313.32,611.48,237.08,6.64;2,313.32,620.95,33.94,6.63" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">Microorganisms collected from the surface of freshwater lakes using a drone water sampling system (DOWSE)</title>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Benson</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Hanion</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">T</forename><forename type="middle">M</forename><surname>Seifried</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">P</forename><surname>Baloh</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><forename type="middle">W</forename><surname>Powers</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">H</forename><surname>Grothe</surname></persName>
+		</author>
+		<idno type="DOI">10.3390/w11010157</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Water</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="page">157</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Benson, J., Hanion, R., Seifried, T. M., Baloh, P., Powers, C. W., Grothe, H., et al. (2019). Microorganisms collected from the surface of freshwater lakes using a drone water sampling system (DOWSE). Water 11:157. doi: 10.3390/ w11010157</note>
+</biblStruct>
+
+<biblStruct coords="2,303.36,630.41,247.04,6.63;2,313.32,639.88,237.08,6.63;2,313.32,649.34,237.08,6.64;2,313.32,658.81,16.25,6.63;2,303.36,668.27,247.04,6.63;2,313.32,677.74,237.08,6.63;2,313.32,687.20,237.08,6.63;2,313.32,696.67,236.58,6.64;2,313.32,706.13,21.16,6.63" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Bacterial community structures and ice recrystallization inhibition activity of bacteria isolated from the phyllosphere of the Antarctic vascular plant Deschampsia antarctica</title>
+		<author>
+			<persName coords=""><forename type="first">A</forename><forename type="middle">W</forename><surname>Bowsher</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><forename type="middle">M N</forename><surname>Benucci</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Bonito</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Shade</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">F</forename><forename type="middle">P</forename><surname>Cid</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">N</forename><forename type="middle">G</forename><surname>Inostroza</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><forename type="middle">P</forename><surname>Graether</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><forename type="middle">A</forename><surname>Bravo</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">A</forename><surname>Jorquera</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s00300-016-2036-5</idno>
+		<idno>doi: 10.1007/s00300-016- 2036-5</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Phytobiomes J</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="page" from="1319" to="1331" />
+			<date type="published" when="2017">2021. 2017</date>
+		</imprint>
+	</monogr>
+	<note>Polar Biol</note>
+	<note type="raw_reference">Bowsher, A. W., Benucci, G. M. N., Bonito, G., and Shade, A. (2021). Seasonal dynamics of core fungi in the switchgrass phyllosphere, and co-occurrence with leaf bacteria. Phytobiomes J. 5, 60-68. doi: 10.1094/pbiomes-07-20-0 051-r Cid, F. P., Inostroza, N. G., Graether, S. P., Bravo, L. A., and Jorquera, M. A. (2017). Bacterial community structures and ice recrystallization inhibition activity of bacteria isolated from the phyllosphere of the Antarctic vascular plant Deschampsia antarctica. Polar Biol. 40, 1319-1331. doi: 10.1007/s00300-016- 2036-5</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,65.03,247.04,6.63;3,54.94,74.50,237.08,6.63;3,54.94,83.96,237.08,6.64;3,54.94,93.43,28.37,6.63" xml:id="b8">
+	<analytic>
+		<title level="a" type="main">Amplicon sequencing of rock-inhabiting microbial communities from Joshua Tree National Park</title>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Coleine</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><surname>Selbmann</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">N</forename><surname>Pombuppa</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">E</forename><surname>Stajich</surname></persName>
+		</author>
+		<idno type="DOI">10.1128/MRA.00494-21</idno>
+	</analytic>
+	<monogr>
+		<title level="j">USA. Microb. Res. Announc</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="page">49421</biblScope>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Coleine, C., Selbmann, L., Pombuppa, N., and Stajich, J. E. (2021). Amplicon sequencing of rock-inhabiting microbial communities from Joshua Tree National Park, USA. Microb. Res. Announc. 10:e0049421. doi: 10.1128/MRA. 00494-21</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,102.89,247.04,6.63;3,54.94,112.36,237.08,6.63;3,54.94,121.82,186.78,6.64" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Importance of meteorological variables for aeroplankton dispersal in an urban environment</title>
+		<author>
+			<persName coords=""><forename type="first">C</forename><forename type="middle">A</forename><surname>Cusimano</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">B</forename><surname>Massa</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Morganti</surname></persName>
+		</author>
+		<idno type="DOI">10.1080/11250003.2016.1171915</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Ital. J. Zool</title>
+		<imprint>
+			<biblScope unit="volume">83</biblScope>
+			<biblScope unit="page" from="263" to="269" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Cusimano, C. A., Massa, B., and Morganti, M. (2016). Importance of meteorological variables for aeroplankton dispersal in an urban environment. Ital. J. Zool. 83, 263-269. doi: 10.1080/11250003.2016.1171915</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,131.29,247.04,6.63;3,54.94,140.75,237.08,6.64;3,54.94,150.21,60.64,6.63" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">Earth&apos;s stratosphere and microbial life</title>
+		<author>
+			<persName coords=""><forename type="first">P</forename><surname>Dassarma</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Antunes</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">F</forename><surname>Simönes</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Dassarma</surname></persName>
+		</author>
+		<idno type="DOI">10.21775/cimb.038.197</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Curr. Issues Mol. Biol</title>
+		<imprint>
+			<biblScope unit="volume">38</biblScope>
+			<biblScope unit="page" from="197" to="244" />
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">DasSarma, P., Antunes, A., Simönes, M. F., and DasSarma, S. (2020). Earth&apos;s stratosphere and microbial life. Curr. Issues Mol. Biol. 38, 197-244. doi: 10. 21775/cimb.038.197</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,159.68,247.04,6.63;3,54.94,169.14,237.08,6.63;3,54.94,178.61,192.17,6.64" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Primary biological aerosol particles in the atmosphere: a review</title>
+		<author>
+			<persName coords=""><forename type="first">V</forename><forename type="middle">R</forename><surname>Després</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">A</forename><surname>Huffman</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><forename type="middle">M</forename><surname>Burrows</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Hoose</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><forename type="middle">S</forename><surname>Safatov</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Buryak</surname></persName>
+		</author>
+		<idno type="DOI">10.3390/atmos9010001</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Tellus B Chem. Phys. Meteorol</title>
+		<imprint>
+			<biblScope unit="volume">64</biblScope>
+			<biblScope unit="page">1</biblScope>
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Després, V. R., Huffman, J. A., Burrows, S. M., Hoose, C., Safatov, A. S., Buryak, G., et al. (2012). Primary biological aerosol particles in the atmosphere: a review. Tellus B Chem. Phys. Meteorol. 64:1. doi: 10.3390/atmos9010001</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,188.07,247.04,6.63;3,54.94,197.54,237.08,6.63;3,54.94,207.00,237.08,6.64;3,54.94,216.47,118.86,6.63" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Functional signatures of the epiphytic prokaryotic microbiome of agaves and cacti</title>
+		<author>
+			<persName coords=""><forename type="first">V</forename><forename type="middle">M</forename><surname>Flores-Nuñez</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Fonseca-Garcia</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">D</forename><surname>Desgarennes</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Eloe-Fadrosh</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">T</forename><surname>Woyke</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><forename type="middle">P</forename><surname>Partida-Martínez</surname></persName>
+		</author>
+		<idno type="DOI">10.3389/fmicb.2019.03044</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Front. Microbiol</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="page">3044</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Flores-Nuñez, V. M., Fonseca-Garcia, C., Desgarennes, D., Eloe-Fadrosh, E., Woyke, T., and Partida-Martínez, L. P. (2020). Functional signatures of the epiphytic prokaryotic microbiome of agaves and cacti. Front. Microbiol. 10:3044. doi: 10.3389/fmicb.2019.03044</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,225.93,247.04,6.63;3,54.94,235.40,237.08,6.63;3,54.94,244.86,237.08,6.64;3,54.94,254.32,53.14,6.63" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">The cacti microbiome: interplay between habitat-filtering and host-specificity</title>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Fonseca-Garcia</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">D</forename><surname>Coleman-Derr</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Garrido</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Visel</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><forename type="middle">G</forename><surname>Tringe</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><forename type="middle">P</forename><surname>Partida-Martínez</surname></persName>
+		</author>
+		<idno type="DOI">10.3389/fmicb.2016.00150</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Front. Microbiol</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="page">150</biblScope>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Fonseca-Garcia, C., Coleman-Derr, D., Garrido, E., Visel, A., Tringe, S. G., and Partida-Martínez, L. P. (2016). The cacti microbiome: interplay between habitat-filtering and host-specificity. Front. Microbiol. 7:150. doi: 10.3389/ fmicb.2016.00150</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,263.79,247.04,6.63;3,54.94,273.25,237.08,6.63;3,54.94,282.72,237.08,6.64;3,54.94,292.18,35.82,6.63" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Bioaerosols in the earth system: climate, health, and ecosystem interactions</title>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Fröhlich-Nowoisky</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><forename type="middle">J</forename><surname>Kampf</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">B</forename><surname>Weber</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">A</forename><surname>Huffman</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Pöhlker</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">O</forename><surname>Andreaea</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.atmosres.2016.07.018</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Atmos. Res</title>
+		<imprint>
+			<biblScope unit="volume">182</biblScope>
+			<biblScope unit="page" from="346" to="376" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Fröhlich-Nowoisky, J., Kampf, C. J., Weber, B., Huffman, J. A., Pöhlker, C., Andreaea, M. O., et al. (2016). Bioaerosols in the earth system: climate, health, and ecosystem interactions. Atmos. Res. 182, 346-376. doi: 10.1016/j.atmosres. 2016.07.018</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,301.65,247.04,6.63;3,54.94,311.11,237.08,6.63;3,54.94,320.58,237.08,6.63;3,54.94,330.04,140.25,6.64" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Nitrogen fixation by phyllosphere bacteria associated with higher plants and their colonizing epiphytes of a tropical lowland rainforest of costa rica</title>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Fürnkranz</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">W</forename><surname>Wanek</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Richter</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Abell</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">F</forename><surname>Rasche</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Sessitsch</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/ismej.2008.14</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ISME J</title>
+		<imprint>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="page" from="561" to="570" />
+			<date type="published" when="2008">2008</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Fürnkranz, M., Wanek, W., Richter, A., Abell, G., Rasche, F., and Sessitsch, A. (2008). Nitrogen fixation by phyllosphere bacteria associated with higher plants and their colonizing epiphytes of a tropical lowland rainforest of costa rica. ISME J. 2, 561-570. doi: 10.1038/ismej.2008.14</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,339.50,247.04,6.63;3,54.94,348.97,237.08,6.63;3,54.94,358.43,169.44,6.64" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">Atmospheric bioaerosols transported via dust storms in the western United States</title>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Gannet Hallar</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Chirokova</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">I</forename><surname>Mccubbin</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">T</forename><forename type="middle">H</forename><surname>Painter</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Wiedinmyer</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Dodson</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Geophys. Res. Lett</title>
+		<imprint>
+			<biblScope unit="volume">38</biblScope>
+			<biblScope unit="page">17801</biblScope>
+			<date type="published" when="2011">2011</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Gannet Hallar, A., Chirokova, G., McCubbin, I., Painter, T. H., Wiedinmyer, C., and Dodson, C. (2011). Atmospheric bioaerosols transported via dust storms in the western United States. Geophys. Res. Lett. 38:L17801.</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,367.90,247.04,6.63;3,54.94,377.36,237.08,6.63;3,54.94,386.83,194.17,6.64" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Assembly and seasonality of core phyllosphere microbiota on perennial biofuel crops</title>
+		<author>
+			<persName coords=""><forename type="first">K</forename><forename type="middle">L</forename><surname>Grady</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">W</forename><surname>Sorensen</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">N</forename><surname>Stopnisek</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Guittar</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Shade</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41467-019-11974-4</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nat. Commun</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="page">4135</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Grady, K. L., Sorensen, J. W., Stopnisek, N., Guittar, J., and Shade, A. (2019). Assembly and seasonality of core phyllosphere microbiota on perennial biofuel crops. Nat. Commun. 10:4135. doi: 10.1038/s41467-019-11974-4</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,396.29,247.04,6.63;3,54.94,405.76,237.08,6.64;3,54.94,415.22,99.62,6.63" xml:id="b18">
+	<analytic>
+		<title level="a" type="main">Atmospheric movement of microorganisms in clouds of desert dust and implications for human health</title>
+		<author>
+			<persName coords=""><forename type="first">D</forename><forename type="middle">W</forename><surname>Griffin</surname></persName>
+		</author>
+		<idno type="DOI">10.1128/CMR.00039-06</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Clin. Microbiol. Rev</title>
+		<imprint>
+			<biblScope unit="volume">20</biblScope>
+			<biblScope unit="page" from="459" to="477" />
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Griffin, D. W. (2020). Atmospheric movement of microorganisms in clouds of desert dust and implications for human health. Clin. Microbiol. Rev. 20, 459- 477. doi: 10.1128/CMR.00039-06</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,424.69,247.04,6.63;3,54.94,434.15,237.08,6.63;3,54.94,443.61,237.08,6.64;3,54.94,453.08,16.41,6.63" xml:id="b19">
+	<analytic>
+		<title level="a" type="main">Infiltration and water retention of biological soil crusts on reclaimed soils of former open-cast lignite mining sites in Brandenburg, north-east Germany</title>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Gypser</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Veste</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">T</forename><surname>Fischer</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">P</forename><surname>Lange</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. Hydrol. Hydromech</title>
+		<imprint>
+			<biblScope unit="volume">64</biblScope>
+			<biblScope unit="page" from="1" to="11" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Gypser, S., Veste, M., Fischer, T., and Lange, P. (2016). Infiltration and water retention of biological soil crusts on reclaimed soils of former open-cast lignite mining sites in Brandenburg, north-east Germany. J. Hydrol. Hydromech. 64, 1-11.</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,462.54,247.04,6.63;3,54.94,472.01,237.08,6.63;3,54.94,481.47,236.58,6.64;3,54.94,490.94,38.58,6.63" xml:id="b20">
+	<analytic>
+		<title level="a" type="main">Canopy position has a stronger effect than tree species identity on phyllosphere bacterial diversity in a floodplain hardwood forest</title>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Herrmann</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">P</forename><surname>Geesink</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Richter</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">K</forename><surname>Küsel</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s00248-020-01565-y</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Microb. Ecol</title>
+		<imprint>
+			<biblScope unit="volume">81</biblScope>
+			<biblScope unit="page" from="157" to="168" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Herrmann, M., Geesink, P., Richter, R., and Küsel, K. (2021). Canopy position has a stronger effect than tree species identity on phyllosphere bacterial diversity in a floodplain hardwood forest. Microb. Ecol. 81, 157-168. doi: 10.1007/s00248- 020-01565-y</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,500.40,247.04,6.63;3,54.94,509.87,237.08,6.63;3,54.94,519.33,237.08,6.64" xml:id="b21">
+	<analytic>
+		<title level="a" type="main">Abundance and viability of particle-attached and free-floating bacteria in dusty and nondusty air</title>
+		<author>
+			<persName coords=""><forename type="first">W</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">K</forename><surname>Murata</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Fan</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">H</forename><surname>Matsusaki</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">P</forename><surname>Fu</surname></persName>
+		</author>
+		<idno type="DOI">10.5194/bg-17-4477-2020</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Biogeosciences</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="page" from="4477" to="4487" />
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Hu, W., Murata, K., Fan, C., Huang, S., Matsusaki, H., Fu, P., et al. (2020). Abundance and viability of particle-attached and free-floating bacteria in dusty and nondusty air. Biogeosciences 17, 4477-4487. doi: 10.5194/bg-17-4477-2020</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,528.79,247.04,6.63;3,54.94,538.26,237.08,6.64;3,54.94,547.72,30.65,6.63" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Dust rains deliver diverse assemblages of microorganisms to the eastern</title>
+		<author>
+			<persName coords=""><forename type="first">G</forename><forename type="middle">N</forename><surname>Itani</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><forename type="middle">A</forename><surname>Smith</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/srep22657</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Mediterranean. Sci. Rep</title>
+		<imprint>
+			<biblScope unit="volume">16</biblScope>
+			<biblScope unit="page">22657</biblScope>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Itani, G. N., and Smith, C. A. (2016). Dust rains deliver diverse assemblages of microorganisms to the eastern Mediterranean. Sci. Rep. 16:22657. doi: 10.1038/ srep22657</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,557.19,247.04,6.63;3,54.94,566.65,237.08,6.64;3,54.94,576.12,237.08,6.64;3,54.94,585.58,39.36,6.63" xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Changes in the phyllosphere community of the resurrection fern, Polypodium polypodioides, associated with rainfall and wetting</title>
+		<author>
+			<persName coords=""><forename type="first">E</forename><forename type="middle">F</forename><surname>Jackson</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">H</forename><forename type="middle">L</forename><surname>Echlin</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><forename type="middle">R</forename><surname>Jackson</surname></persName>
+		</author>
+		<idno type="DOI">10.1111/j.1574-6941.2006.00152.x</idno>
+	</analytic>
+	<monogr>
+		<title level="j">FEMS Microb. Ecol</title>
+		<imprint>
+			<biblScope unit="volume">58</biblScope>
+			<biblScope unit="page" from="236" to="246" />
+			<date type="published" when="2006">2006</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Jackson, E. F., Echlin, H. L., and Jackson, C. R. (2006). Changes in the phyllosphere community of the resurrection fern, Polypodium polypodioides, associated with rainfall and wetting. FEMS Microb. Ecol. 58, 236-246. doi: 10.1111/j.1574-6941. 2006.00152.x</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,595.05,247.04,6.63;3,54.94,604.51,237.08,6.63;3,54.94,613.98,237.08,6.64;3,54.94,623.44,187.07,6.64" xml:id="b24">
+	<analytic>
+		<title level="a" type="main">Phyllosphere fungal communities of plum and antifungal activity of indigenous phenazine-producing Pseudomonas synxantha against Monilinia laxa</title>
+		<author>
+			<persName coords=""><forename type="first">T</forename><surname>Janakiev</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">I</forename><surname>Dimkić</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">N</forename><surname>Unković</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Ljaljević Grbić</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">D</forename><surname>Opsenica</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">U</forename><surname>Gašić</surname></persName>
+		</author>
+		<idno type="DOI">10.3389/fmicb.2019.02287</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Front. Microbiol</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="page">2287</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Janakiev, T., Dimkić, I., Unković, N., Ljaljević Grbić, M., Opsenica, D., Gašić, U., et al. (2019). Phyllosphere fungal communities of plum and antifungal activity of indigenous phenazine-producing Pseudomonas synxantha against Monilinia laxa. Front. Microbiol. 10:2287. doi: 10.3389/fmicb.2019.02287</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,632.90,247.04,6.63;3,54.94,642.37,237.08,6.64;3,54.94,651.83,29.99,6.63" xml:id="b25">
+	<analytic>
+		<title level="a" type="main">On the move: sloths and their epibionts as model mobile ecosystems</title>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Kaup</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Trull</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><forename type="middle">F Y</forename><surname>Hom</surname></persName>
+		</author>
+		<idno type="DOI">10.1111/brv.12773</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Biol. Rev</title>
+		<imprint>
+			<biblScope unit="volume">96</biblScope>
+			<biblScope unit="page" from="2638" to="2660" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Kaup, M., Trull, S., and Hom, E. F. Y. (2021). On the move: sloths and their epibionts as model mobile ecosystems. Biol. Rev. 96, 2638-2660. doi: 10.1111/ brv.12773</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,661.30,247.04,6.63;3,54.94,670.76,237.08,6.64;3,54.94,680.23,137.58,6.63" xml:id="b26">
+	<analytic>
+		<title level="a" type="main">Distinctive phyllosphere bacterial communities in tropical trees</title>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">D</forename><surname>Singh</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Lai-Hoe</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Go</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><forename type="middle">A</forename><surname>Rahim</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><forename type="middle">N</forename><surname>Ainuddin</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s00248-011-9953-1</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Microb. Ecol</title>
+		<imprint>
+			<biblScope unit="volume">63</biblScope>
+			<biblScope unit="page" from="674" to="681" />
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Kim, M., Singh, D., Lai-Hoe, A., Go, R., Rahim, R. A., Ainuddin, A. N., et al. (2012). Distinctive phyllosphere bacterial communities in tropical trees. Microb. Ecol. 63, 674-681. doi: 10.1007/s00248-011-9953-1</note>
+</biblStruct>
+
+<biblStruct coords="3,44.98,689.69,202.81,6.64" xml:id="b27">
+	<analytic>
+		<title level="a" type="main">The phyllosphere</title>
+		<author>
+			<persName coords=""><forename type="first">B</forename><surname>Koskella</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Curr. Biol</title>
+		<imprint>
+			<biblScope unit="volume">30</biblScope>
+			<biblScope unit="page" from="1096" to="R1114" />
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Koskella, B. (2020). The phyllosphere. Curr. Biol. 30, R1096-R1114.</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,65.03,247.04,6.63;3,313.32,74.50,237.08,6.63;3,313.32,83.96,237.08,6.64;3,313.32,93.43,63.94,6.63" xml:id="b28">
+	<analytic>
+		<title level="a" type="main">The foliar application of rice phyllosphere bacteria induces drought-stress tolerance in Oryza sativa</title>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Kumar Devarajan</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Muthukrishanan</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Truu</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Truu</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">I</forename><surname>Ostonen</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Kizhaeral</surname></persName>
+		</author>
+		<idno type="DOI">10.3390/plants10020387</idno>
+	</analytic>
+	<monogr>
+		<title level="j">L.). Plants</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="page">387</biblScope>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Kumar Devarajan, A., Muthukrishanan, G., Truu, J., Truu, M., Ostonen, I., Kizhaeral, S., et al. (2021). The foliar application of rice phyllosphere bacteria induces drought-stress tolerance in Oryza sativa (L.). Plants 10:387. doi: 10. 3390/plants10020387</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,102.89,247.04,6.63;3,313.32,112.36,237.08,6.63;3,313.32,121.82,237.08,6.63;3,313.32,131.29,237.08,6.64;3,313.32,140.75,104.47,6.63" xml:id="b29">
+	<analytic>
+		<title level="a" type="main">Comparison of bacterial communities from lava cave microbial mats to overlying surface lava cave microbial mats to overlying surface soils from Lava Beds National Monument, USA</title>
+		<author>
+			<persName coords=""><forename type="first">K</forename><forename type="middle">H</forename><surname>Lavoie</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><forename type="middle">S</forename><surname>Winter</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">K</forename><forename type="middle">J H</forename><surname>Read</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><forename type="middle">M</forename><surname>Hughes</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">N</forename><surname>Spilde</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">D</forename><forename type="middle">E</forename><surname>Northrup</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0169339</idno>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">12</biblScope>
+			<biblScope unit="page">169339</biblScope>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Lavoie, K. H., Winter, A. S., Read, K. J. H., Hughes, E. M., Spilde, M. N., and Northrup, D. E. (2017). Comparison of bacterial communities from lava cave microbial mats to overlying surface lava cave microbial mats to overlying surface soils from Lava Beds National Monument, USA. PLoS One 12:e0169339. doi: 10.1371/journal.pone.0169339</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,150.21,247.04,6.63;3,313.32,159.68,237.08,6.63;3,313.32,169.14,213.33,6.64" xml:id="b30">
+	<analytic>
+		<title level="a" type="main">Distribution and diversity of bacteria and fungi colonization in stone monuments analyzed by high-throughput sequencing</title>
+		<author>
+			<persName coords=""><forename type="first">Q</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">B</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">Z</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">X</forename><surname>Yang</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0163287</idno>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="page">163287</biblScope>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Li, Q., Zhang, B., He, Z., and Yang, X. (2016). Distribution and diversity of bacteria and fungi colonization in stone monuments analyzed by high-throughput sequencing. PLoS One 11:e0163287. doi: 10.1371/journal.pone.0163287</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,178.61,247.04,6.64;3,313.32,188.07,198.34,6.64" xml:id="b31">
+	<analytic>
+		<title level="a" type="main">The ecology of bacteria in the alfresco atmosphere</title>
+		<author>
+			<persName coords=""><forename type="first">B</forename><surname>Lighthart</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/s0168-6496(97)00036-6</idno>
+	</analytic>
+	<monogr>
+		<title level="j">FEMS Microbiol. Ecol</title>
+		<imprint>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="page" from="263" to="274" />
+			<date type="published" when="1997">1997</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Lighthart, B. (1997). The ecology of bacteria in the alfresco atmosphere. FEMS Microbiol. Ecol. 23, 263-274. doi: 10.1016/s0168-6496(97)00036-6</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,197.54,247.04,6.64;3,313.32,207.00,104.44,6.64" xml:id="b32">
+	<analytic>
+		<title level="a" type="main">Microbiology of the phyllosphere</title>
+		<author>
+			<persName coords=""><forename type="first">S</forename><forename type="middle">E</forename><surname>Lindow</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">T</forename><surname>Brandl</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Appl. Environ. Microbiol</title>
+		<imprint>
+			<biblScope unit="volume">69</biblScope>
+			<biblScope unit="page" from="1875" to="1883" />
+			<date type="published" when="2003">2003</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Lindow, S. E., and Brandl, M. T. (2003). Microbiology of the phyllosphere. Appl. Environ. Microbiol. 69, 1875-1883.</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,216.47,247.04,6.63;3,313.32,225.93,237.08,6.63;3,313.32,235.40,237.08,6.64;3,313.32,244.86,37.82,6.63" xml:id="b33">
+	<analytic>
+		<title level="a" type="main">Phyllosphere bacterial community structure of spinach (Spinacia oleracea) as affected by cultivar and environmental conditions at time of harvests</title>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Lopez-Velasco</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><forename type="middle">E</forename><surname>Welbaum</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">O</forename><surname>Falkinham</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><surname>Iii</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">A</forename><surname>Ponder</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Diversity</title>
+		<imprint>
+			<biblScope unit="volume">13</biblScope>
+			<biblScope unit="page" from="721" to="738" />
+			<date type="published" when="2011">2011</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Lopez-Velasco, G., Welbaum, G. E., Falkinham, J. O. III, and Ponder, M. A. (2011). Phyllosphere bacterial community structure of spinach (Spinacia oleracea) as affected by cultivar and environmental conditions at time of harvests. Diversity 13, 721-738.</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,254.32,247.04,6.63;3,313.32,263.79,237.08,6.63;3,313.32,273.25,237.08,6.64;3,313.32,282.72,16.11,6.63" xml:id="b34">
+	<analytic>
+		<title level="a" type="main">Bacterial communities associated with the surface of fresh sweet pepper (Capsicum annuum) and their potential as</title>
+		<author>
+			<persName coords=""><forename type="first">T</forename><forename type="middle">P</forename><surname>Mamphogoro</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">M</forename><surname>Maboko</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">O</forename><forename type="middle">O</forename><surname>Babalola</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">O</forename><forename type="middle">A</forename><surname>Aiyegoro</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">biocontrol. Sci. Rep</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="page">8560</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Mamphogoro, T. P., Maboko, M. M., Babalola, O. O., and Aiyegoro, O. A. (2020). Bacterial communities associated with the surface of fresh sweet pepper (Capsicum annuum) and their potential as biocontrol. Sci. Rep. 10: 8560.</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,292.18,247.04,6.63;3,313.32,301.65,237.08,6.63;3,313.32,311.11,236.58,6.64;3,313.32,320.58,38.74,6.63" xml:id="b35">
+	<analytic>
+		<title level="a" type="main">Long-range transport of airborne microbes over the global tropical and subtropical ocean</title>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Mayol</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">M</forename><surname>Arrieta</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">A</forename><surname>Jímenez</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Martínez-Asensio</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">N</forename><surname>Garcias-Bonet</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Dachs</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41467-017-00110-9</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nat. Commun</title>
+		<imprint>
+			<biblScope unit="volume">8</biblScope>
+			<biblScope unit="page">21</biblScope>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Mayol, E., Arrieta, J. M., Jímenez, M. A., Martínez-Asensio, A., Garcias-Bonet, N., Dachs, J., et al. (2017). Long-range transport of airborne microbes over the global tropical and subtropical ocean. Nat. Commun. 8:21. doi: 10.1038/s41467- 017-00110-9</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,330.04,247.04,6.63;3,313.32,339.50,237.08,6.64;3,313.32,348.97,237.08,6.64;3,313.32,358.43,140.82,6.64" xml:id="b36">
+	<analytic>
+		<title level="a" type="main">Pseudomonas protegens CS1 from the lemon phyllosphere as a candidate for citrus canker biocontrol agent</title>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Michavila</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Adler</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">P</forename><forename type="middle">R</forename><surname>De Gregorio</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">J</forename><surname>Lami</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">C</forename><surname>Caram Di Santo</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><forename type="middle">M</forename><surname>Zenoff</surname></persName>
+		</author>
+		<idno type="DOI">10.1111/plb.12556</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Plant Biol. (Stuttgart)</title>
+		<imprint>
+			<biblScope unit="volume">19</biblScope>
+			<biblScope unit="page" from="608" to="617" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Michavila, G., Adler, C., De Gregorio, P. R., Lami, M. J., Caram Di Santo, M. C., Zenoff, A. M., et al. (2017). Pseudomonas protegens CS1 from the lemon phyllosphere as a candidate for citrus canker biocontrol agent. Plant Biol. (Stuttgart) 19, 608-617. doi: 10.1111/plb.12556</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,367.90,247.04,6.63;3,313.32,377.36,236.58,6.64;3,313.32,386.83,55.47,6.63" xml:id="b37">
+	<analytic>
+		<title level="a" type="main">Hotspots of epiphytic lichen diversity in two young managed forests</title>
+		<author>
+			<persName coords=""><forename type="first">P</forename><forename type="middle">N</forename><surname>Neitlich</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">B</forename><surname>Mccune</surname></persName>
+		</author>
+		<idno type="DOI">10.1046/j.1523-1739.1997.95492.x</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Conserv. Biol</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="page" from="172" to="182" />
+			<date type="published" when="1997">1997</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Neitlich, P. N., and McCune, B. (1997). Hotspots of epiphytic lichen diversity in two young managed forests. Conserv. Biol. 11, 172-182. doi: 10.1046/j.1523- 1739.1997.95492.x</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,396.29,247.04,6.63;3,313.32,405.76,237.08,6.64;3,313.32,415.22,20.01,6.63" xml:id="b38">
+	<analytic>
+		<title level="a" type="main">Microbial biodiversity associated with the walnut</title>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Pardatscher</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">W</forename><surname>Schweigkofler</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Juglans regia L. in South Tyrol (Italy). Mitt. Klosterneuburg</title>
+		<imprint>
+			<biblScope unit="volume">59</biblScope>
+			<biblScope unit="page" from="24" to="30" />
+			<date type="published" when="2009">2009</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Pardatscher, R., and Schweigkofler, W. (2009). Microbial biodiversity associated with the walnut Juglans regia L. in South Tyrol (Italy). Mitt. Klosterneuburg 59, 24-30.</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,424.69,247.04,6.63;3,313.32,434.15,154.72,6.64" xml:id="b39">
+	<analytic>
+		<title level="a" type="main">The microbe-free plant: fact or artifact? Front</title>
+		<author>
+			<persName coords=""><forename type="first">L</forename><forename type="middle">P</forename><surname>Partida-Martínez</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Heil</surname></persName>
+		</author>
+		<idno type="DOI">10.3389/fpls.2011.00100</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Plant Sci</title>
+		<imprint>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="page">100</biblScope>
+			<date type="published" when="2011">2011</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Partida-Martínez, l. P, and Heil, M. (2011). The microbe-free plant: fact or artifact? Front. Plant Sci. 2:100. doi: 10.3389/fpls.2011.00100</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,443.61,247.04,6.63;3,313.32,453.08,237.08,6.64;3,313.32,462.54,217.70,6.64" xml:id="b40">
+	<analytic>
+		<title level="a" type="main">Not just a pathogen? Description of a plant-beneficial Pseudomonas syringae strain</title>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Passera</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Compant</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">P</forename><surname>Casati</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">G</forename><surname>Maturo</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Battell</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">F</forename><surname>Quaglino</surname></persName>
+		</author>
+		<idno type="DOI">10.3389/fmicb.2019.01409</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Front. Microbiol</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="page">1409</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Passera, A., Compant, S., Casati, P., Maturo, M. G., Battell, G., Quaglino, F., et al. (2019). Not just a pathogen? Description of a plant-beneficial Pseudomonas syringae strain. Front. Microbiol. 10:1409. doi: 10.3389/fmicb.2019.01409</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,472.01,247.04,6.63;3,313.32,481.47,237.08,6.63;3,313.32,490.94,182.59,6.64" xml:id="b41">
+	<analytic>
+		<title level="a" type="main">Interhemispheric transport of viable fungi and bacteria from Africa to the Caribbean with soil dust</title>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">M</forename><surname>Prospero</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Blades</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Mathison</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Naidu</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s10453-004-5872-7</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Aerobiologia</title>
+		<imprint>
+			<biblScope unit="volume">21</biblScope>
+			<biblScope unit="page" from="1" to="19" />
+			<date type="published" when="2005">2005</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Prospero, J. M., Blades, E., Mathison, G., and Naidu, R. (2005). Interhemispheric transport of viable fungi and bacteria from Africa to the Caribbean with soil dust. Aerobiologia 21, 1-19. doi: 10.1007/s10453-004-5872-7</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,500.40,247.04,6.63;3,313.32,509.87,237.08,6.63;3,313.32,519.33,236.58,6.64;3,313.32,528.79,34.11,6.63" xml:id="b42">
+	<analytic>
+		<title level="a" type="main">New insights into the structure and function of phyllosphere microbiota through high-throughput molecular approaches</title>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Rastogi</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><forename type="middle">L</forename><surname>Coaker</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">H J</forename><surname>Leveau</surname></persName>
+		</author>
+		<idno type="DOI">10.1111/1574-6968.12225</idno>
+	</analytic>
+	<monogr>
+		<title level="j">FEMS Microbiol. Lett</title>
+		<imprint>
+			<biblScope unit="volume">348</biblScope>
+			<biblScope unit="page" from="1" to="10" />
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Rastogi, G., Coaker, G. L., and Leveau, J. H. J. (2013). New insights into the structure and function of phyllosphere microbiota through high-throughput molecular approaches. FEMS Microbiol. Lett. 348, 1-10. doi: 10.1111/1574- 6968.12225</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,538.26,247.04,6.63;3,313.32,547.72,237.08,6.63;3,313.32,557.19,169.08,6.64" xml:id="b43">
+	<analytic>
+		<title level="a" type="main">Deposition rates of viruses and bacteria above the atmospheric boundary layer</title>
+		<author>
+			<persName coords=""><forename type="first">I</forename><surname>Reche</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>D'orta</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">N</forename><surname>Mladenov</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">D</forename><forename type="middle">M</forename><surname>Winget</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><forename type="middle">A</forename><surname>Suttle</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41396-017-0042-4</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ISME J</title>
+		<imprint>
+			<biblScope unit="volume">12</biblScope>
+			<biblScope unit="page" from="1154" to="1162" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Reche, I., D&apos;Orta, G., Mladenov, N., Winget, D. M., and Suttle, C. A. (2018). Deposition rates of viruses and bacteria above the atmospheric boundary layer. ISME J. 12, 1154-1162. doi: 10.1038/s41396-017-0042-4</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,566.65,247.04,6.63;3,313.32,576.12,237.08,6.63;3,313.32,585.58,237.08,6.64;3,313.32,595.05,49.64,6.63" xml:id="b44">
+	<analytic>
+		<title level="a" type="main">Factors influencing epiphytic lichen species distribution in a managed Mediterranean Pinus nigra Arnold Forest</title>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Sevgi</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">O</forename><surname>Yalçın Yılmaz</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Çobanoglu Özyigitoǧlu</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">H</forename><surname>Barış Tecimen</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">O</forename><surname>Sevgi</surname></persName>
+		</author>
+		<idno type="DOI">10.3390/d11040059</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Diversity</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="page">59</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Sevgi, E., Yalçın Yılmaz, O., Çobanoglu Özyigitoǧlu, G., Barış Tecimen, H., and Sevgi, O. (2019). Factors influencing epiphytic lichen species distribution in a managed Mediterranean Pinus nigra Arnold Forest. Diversity 11:59. doi: 10. 3390/d11040059</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,604.51,247.04,6.63;3,313.32,613.98,237.08,6.64;3,313.32,623.44,137.58,6.63" xml:id="b45">
+	<analytic>
+		<title level="a" type="main">Biological soil crusts of sand dunes in Cape Cod National Seashore</title>
+		<author>
+			<persName coords=""><forename type="first">S</forename><forename type="middle">M</forename><surname>Smith</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><forename type="middle">M M</forename><surname>Abed</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">F</forename><surname>Garcia-Pichel</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s00248-004-0254-9</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Microb. Ecol</title>
+		<imprint>
+			<biblScope unit="volume">38</biblScope>
+			<biblScope unit="page" from="200" to="208" />
+			<date type="published" when="2004">2004</date>
+			<pubPlace>Massachusetts, USA</pubPlace>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Smith, S. M., Abed, R. M. M., and Garcia-Pichel, F. (2004). Biological soil crusts of sand dunes in Cape Cod National Seashore, Massachusetts, USA. Microb. Ecol. 38, 200-208. doi: 10.1007/s00248-004-0254-9</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,632.90,247.04,6.63;3,313.32,642.37,237.08,6.64;3,313.32,651.83,23.42,6.63" xml:id="b46">
+	<analytic>
+		<title level="a" type="main">The role of the phyllosphere microbiome in plant health and function</title>
+		<author>
+			<persName coords=""><forename type="first">B</forename><forename type="middle">W G</forename><surname>Stone</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><forename type="middle">A</forename><surname>Weingarten</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><forename type="middle">R</forename><surname>Jackson</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Annu. Plant Rev. Online</title>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page" from="1" to="24" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Stone, B. W. G., Weingarten, E. A., and Jackson, C. R. (2018). The role of the phyllosphere microbiome in plant health and function. Annu. Plant Rev. Online 1, 1-24.</note>
+</biblStruct>
+
+<biblStruct coords="3,303.36,661.30,247.04,6.63;3,313.32,670.76,237.08,6.63;3,313.32,680.23,237.08,6.64;3,313.32,689.69,34.11,6.63" xml:id="b47">
+	<analytic>
+		<title level="a" type="main">Distinctive tropical forest variants have unique soil microbial communities, but not always low microbial diversity</title>
+		<author>
+			<persName coords=""><forename type="first">B</forename><forename type="middle">M</forename><surname>Tripathi</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">W</forename><surname>Song</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">W F</forename><surname>Slik</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><forename type="middle">S</forename><surname>Sukri</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Jaafar</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">K</forename><surname>Dong</surname></persName>
+		</author>
+		<idno type="DOI">10.3389/fmicb.2016.00376</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Front. Microbiol</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="page">376</biblScope>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Tripathi, B. M., Song, W., Slik, J. W. F., Sukri, R. S., Jaafar, S., Dong, K., et al. (2016). Distinctive tropical forest variants have unique soil microbial communities, but not always low microbial diversity. Front. Microbiol. 7:376. doi: 10.3389/fmicb. 2016.00376</note>
+</biblStruct>
+
+<biblStruct coords="4,44.98,65.03,247.04,6.63;4,54.94,74.50,237.08,6.63;4,54.94,83.96,237.08,6.63;4,54.94,93.43,226.55,6.64" xml:id="b48">
+	<analytic>
+		<title level="a" type="main">Community ecology across bacteria, archaea and microbial eukaryotes in the sediment and seawater of coastal Puerto Nuevo</title>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Ul-Hasan</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><forename type="middle">M</forename><surname>Bowers</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Figueroa-Montiel</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><forename type="middle">F</forename><surname>Licea-Navarro</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">M</forename><surname>Beman</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">T</forename><surname>Woyke</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0212355</idno>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">14</biblScope>
+			<biblScope unit="page">212355</biblScope>
+			<date type="published" when="2019">2019</date>
+			<pubPlace>Baja California</pubPlace>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ul-Hasan, S., Bowers, R. M., Figueroa-Montiel, A., Licea-Navarro, A. F., Beman, J. M., Woyke, T., et al. (2019). Community ecology across bacteria, archaea and microbial eukaryotes in the sediment and seawater of coastal Puerto Nuevo, Baja California. PLoS One 14:eO212355. doi: 10.1371/journal.pone.0212355</note>
+</biblStruct>
+
+<biblStruct coords="4,44.98,102.89,247.04,6.63;4,54.94,112.36,237.08,6.63;4,54.94,121.82,237.08,6.64;4,54.94,131.29,237.08,6.64;4,54.94,140.75,63.41,6.63" xml:id="b49">
+	<analytic>
+		<title level="a" type="main">Culturable bacterial diversity from the chestnut (Castanea sativa Mill.) phyllosphere and antagonism against the fungi causing the chestnut blight and ink diseases</title>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Valverde</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>González-Tirante</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Medina-Sierra</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Rivas</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">I</forename><surname>Santa-Regina</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">M</forename><surname>Igual</surname></persName>
+		</author>
+		<idno type="DOI">10.3934/microbiol.2017.2.293</idno>
+	</analytic>
+	<monogr>
+		<title level="j">AIMS Microbiol</title>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="page" from="293" to="314" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Valverde, A., González-Tirante, M., Medina-Sierra, M., Rivas, R., Santa-Regina, I., and Igual, J. M. (2017). Culturable bacterial diversity from the chestnut (Castanea sativa Mill.) phyllosphere and antagonism against the fungi causing the chestnut blight and ink diseases. AIMS Microbiol. 3, 293-314. doi: 10.3934/ microbiol.2017.2.293</note>
+</biblStruct>
+
+<biblStruct coords="4,44.98,150.21,247.04,6.63;4,54.94,159.68,237.08,6.64;4,54.94,169.14,237.08,6.63;4,54.94,178.61,159.95,6.64" xml:id="b50">
+	<analytic>
+		<title level="a" type="main">Descriptions of Brasilonema geniculatum and Calothrix dumus (Nostocales, Cyanobacteria): two new taxa isolated from cemetery tombstones</title>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Villanueva</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><forename type="middle">D</forename><surname>Garvey</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">P</forename><surname>Hašler</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">P</forename><surname>Dvořák</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Pouličková</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><forename type="middle">R</forename><surname>Norwich</surname></persName>
+		</author>
+		<idno type="DOI">10.11646/phytotaxa.387.1.1</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Phytotaxa</title>
+		<imprint>
+			<biblScope unit="volume">387</biblScope>
+			<biblScope unit="page" from="1" to="20" />
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Villanueva, C., Garvey, A. D., Hašler, P., Dvořák, P., Pouličková, A., Norwich, A. R., et al. (2019). Descriptions of Brasilonema geniculatum and Calothrix dumus (Nostocales, Cyanobacteria): two new taxa isolated from cemetery tombstones. Phytotaxa 387, 1-20. doi: 10.11646/phytotaxa.387.1.1</note>
+</biblStruct>
+
+<biblStruct coords="4,44.98,188.07,247.04,6.63;4,54.94,197.54,91.68,6.64" xml:id="b51">
+	<analytic>
+		<title level="a" type="main">Phyllosphere plant growth promoting bacteria</title>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Wagi</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Ahmed</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. Bacteriol. Mycol</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="page" from="215" to="216" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wagi, S., and Ahmed, A. (2017). Phyllosphere plant growth promoting bacteria. J. Bacteriol. Mycol. 5, 215-216.</note>
+</biblStruct>
+
+<biblStruct coords="4,44.98,207.00,247.04,6.63;4,54.94,216.47,237.08,6.64;4,54.94,225.93,131.68,6.64" xml:id="b52">
+	<analytic>
+		<title level="a" type="main">Variation in the leaf and root microbiome of sugar maple (Acer saccharum) at an elevational range limit</title>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Wallace</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">I</forename><surname>Laforest-Lapointe</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><forename type="middle">W</forename><surname>Kembel</surname></persName>
+		</author>
+		<idno type="DOI">10.7717/peerj.5293</idno>
+	</analytic>
+	<monogr>
+		<title level="j">PeerJ</title>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="page">5293</biblScope>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wallace, J., LaForest-LaPointe, I., and Kembel, S. W. (2018). Variation in the leaf and root microbiome of sugar maple (Acer saccharum) at an elevational range limit. PeerJ 6:e5293. doi: 10.7717/peerj.5293</note>
+</biblStruct>
+
+<biblStruct coords="4,44.98,235.40,247.04,6.63;4,54.94,244.86,208.28,6.64" xml:id="b53">
+	<analytic>
+		<title level="a" type="main">Atmospheric transport and mixing of biological soil crust microorganisms</title>
+		<author>
+			<persName coords=""><forename type="first">S</forename><forename type="middle">D</forename><surname>Warren</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><forename type="middle">L</forename><surname>St Clair</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">AIMS Environ. Sci</title>
+		<imprint>
+			<biblScope unit="volume">8</biblScope>
+			<biblScope unit="page" from="498" to="516" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Warren, S. D., and St Clair, L. L. (2021). Atmospheric transport and mixing of biological soil crust microorganisms. AIMS Environ. Sci. 8, 498-516e ¸.</note>
+</biblStruct>
+
+<biblStruct coords="4,44.98,254.32,247.04,6.63;4,54.94,263.79,237.08,6.63;4,54.94,273.25,159.19,6.64" xml:id="b54">
+	<analytic>
+		<title level="a" type="main">Reproduction and dispersal of biological soil crust organisms</title>
+		<author>
+			<persName coords=""><forename type="first">S</forename><forename type="middle">D</forename><surname>Warren</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><surname>St</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><forename type="middle">L</forename><surname>Clair</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><forename type="middle">R</forename><surname>Stark</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><forename type="middle">A</forename><surname>Lewis</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">N</forename><surname>Pombubpa</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">T</forename><surname>Kurbessoian</surname></persName>
+		</author>
+		<idno type="DOI">10.3389/fevo.2019.00344</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Front. Ecol. Evol</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="page">344</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Warren, S. D., St. Clair, L. L., Stark, L. R., Lewis, L. A., Pombubpa, N., Kurbessoian, T., et al. (2019). Reproduction and dispersal of biological soil crust organisms. Front. Ecol. Evol. 7:344. doi: 10.3389/fevo.2019.00344</note>
+</biblStruct>
+
+<biblStruct coords="4,44.98,282.72,247.04,6.63;4,54.94,292.18,133.31,6.64" xml:id="b55">
+	<analytic>
+		<title level="a" type="main">Billions of viruses are falling to earth right now (but that isn&apos;t why you have the flu)</title>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Weisberger</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Live Sci</title>
+		<imprint>
+			<biblScope unit="volume">07</biblScope>
+			<date type="published" when="2018">2018. 2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Weisberger, M. (2018). Billions of viruses are falling to earth right now (but that isn&apos;t why you have the flu). Live Sci. 07:2018.</note>
+</biblStruct>
+
+<biblStruct coords="4,303.36,65.03,247.04,6.63;4,313.32,74.50,207.13,6.64" xml:id="b56">
+	<analytic>
+		<title level="a" type="main">Three-way interaction among plants, bacteria, and coleopteran insects</title>
+		<author>
+			<persName coords=""><forename type="first">B</forename><surname>Wielkopolan</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Obre ¸palska-Ste ¸plowska</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Plants</title>
+		<imprint>
+			<biblScope unit="volume">244</biblScope>
+			<biblScope unit="page" from="313" to="332" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wielkopolan, B., and Obre ¸palska-Ste ¸plowska, A. (2016). Three-way interaction among plants, bacteria, and coleopteran insects. Plants 244, 313-332.</note>
+</biblStruct>
+
+<biblStruct coords="4,303.36,83.96,247.04,6.63;4,313.32,93.43,237.08,6.64;4,313.32,102.89,92.14,6.63" xml:id="b57">
+	<analytic>
+		<title level="a" type="main">Alpine snow algae microbiome diversity in the coast British Columbia</title>
+		<author>
+			<persName coords=""><forename type="first">K</forename><forename type="middle">M</forename><surname>Yakimovich</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><forename type="middle">B</forename><surname>Engstrom</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><forename type="middle">M</forename><surname>Quarmby</surname></persName>
+		</author>
+		<idno type="DOI">10.3389/fmicb.2020.01721</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Front. Microbiol</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="page">1721</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Yakimovich, K. M., Engstrom, C. B., and Quarmby, L. M. (2020). Alpine snow algae microbiome diversity in the coast British Columbia. Front. Microbiol. 11:1721. doi: 10.3389/fmicb.2020.01721</note>
+</biblStruct>
+
+<biblStruct coords="4,303.36,112.36,247.04,6.63;4,313.32,121.82,237.08,6.64;4,313.32,131.29,42.96,6.63" xml:id="b58">
+	<analytic>
+		<title level="a" type="main">Physiology of methylotrophs living in the phyllosphere</title>
+		<author>
+			<persName coords=""><forename type="first">H</forename><surname>Yurimoto</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">K</forename><surname>Shiraishi</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">Y</forename><surname>Sakai</surname></persName>
+		</author>
+		<idno type="DOI">10.3390/microorganisms9040809</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Microorganisms</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="page">809</biblScope>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Yurimoto, H., Shiraishi, K., and Sakai, Y. (2021). Physiology of methylotrophs living in the phyllosphere. Microorganisms 9:809. doi: 10.3390/microorga nisms9040809</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

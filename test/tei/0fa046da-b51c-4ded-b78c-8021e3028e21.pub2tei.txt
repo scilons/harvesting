@@ -1,0 +1,249 @@
+Siva 1 Inhibits Cervical Cancer Progression and Its Clinical Prognosis Significance
+
+Liu et al
+
+Liu et al
+
+Liu Ting 
+
+Ma Yifei 
+
+Wang Zhiling 
+
+Zhang Wenjing 
+
+Yang Xingsheng 
+
+Journal: Cancer Management and Research
+
+
+Background
+
+Cervical cancer is the second most common female malignancies. But the exact etiology of cervical cancer is still under investigation. Recent observations revealed that the loss expression of Siva 1 was related to several different types of tumors. It could play an indispensable role in both exogenous and endogenous apoptotic signaling pathways. Nevertheless, the relationship between Siva 1 expression and cervical cancer progression has not yet been fully clarified. This study aimed to explore the functional role of Siva1 in cervical cancer.
+
+
+Materials and Methods
+
+In this present experiment, expression of Siva 1 was detected in 87 cervical cancer, 34 CIN and 20 normal samples by immunohistochemistry. The correlation of Siva 1 expression and overall survival times (OS) was analyzed by Kaplan–Meier analysis. We up-regulated the expression of Siva 1 by plasmid pCMV3-Siva 1 in C33A cells. CCK8, flow cytometry, wound-healing, and transwell assays were performed to examine the influences of Siva 1 expression on cell proliferation, apoptosis, migration and invasion.
+
+
+Results
+
+The expression of Siva 1 was decreased in cervical cancer tissues compared with CIN and normal tissues. In addition, the Siva 1 immunoreactivity was significantly associated with tumor differentiation. Patients with Siva 1 negative staining exhibited a significantly decreased overall survival. Then, we established stable Siva 1 ectopic expression cells, and we found that elevated expression of Siva 1 promoted apoptosis, inhibited proliferation, and suppressed migration and invasion of cervical cancer cells.
+
+
+Conclusion
+
+The present study revealed a crucial role of Siva 1 in tumor progression and it may be a valuable prognostic indicator of cervical cancer.
+
+
+
+
+Keywords: Original Research
+Keywords: cervical cancer, Siva 1, prognosis, proliferation, apoptosis
+Introduction
+
+Cervical cancer is the second most common female malignancies, especially in developing countries. There are about 570,000 new cases worldwide each year, accounting for 5% of all new cancer cases,1 and more than 311,000 patients died of cervical cancer. China is the largest developing country, with nearly 98,900 incident cases and 30,500 mortalities reported in 2018.2 However, the incidence and mortality are increasing year by year. Current research indicates that persistent high-risk HPV infection is a necessary cause of cervical cancer. However, the exact etiology of cervical cancer is still under investigation.
+
+Despite the improvements in surgical skills and radiotherapy method, the prognosis is still poor in patients with advanced stage. Unfortunately, the five-year survival rate of FIGO stage III patients is 40–43%, and stage IV is 15–20%. Therefore, it is critical to explore pathogenesis and identify efficient molecular biomarkers to ameliorate the diagnosis and treatment of cervical cancer.
+
+Siva 1 was originally identified as a proapoptotic protein that bound to the cytoplasmic tail of CD27.3 The structure of Siva 1 protein contains an amphipathic helical region (SAH) at the amine-terminus, a death domain homology region in the internal sequences, a box-B-like ring finger and a zinc ring finger-like domain in the carboxyl terminus.4,5 Lots of convincing evidence suggest that Siva 1 induced apoptosis in several different malignant tumors. It can participate in both exogenous and endogenous apoptotic signaling pathways. Siva 1 was found to be a transcriptional target of two transcription factors, p53 and E2F1, and it plays an indispensable role in 53-dependent apoptosis and DNA repair.6,7 It could interact with some TNFR receptor family members, including CD27,1 GITR (glucocorticoid-induced), OX40 (CD134), 4-1BB (CD137) and CD40.8 Siva 1 was demonstrated to induce T lymphocyte apoptosis via a caspase-dependent mitochondrial pathway,9 it could also negatively regulate NF-κB signaling pathway through interaction with FOXP3 in T-cells. Because of the unique SAH region, Siva 1 binds to Bcl-xL and inhibits its antiapoptotic potency to protect breast cancer cells from the ultraviolet radiation.10 Whatsmore, His-Siva 1 recombinant protein was found to inhibit migration and invasion of HCT116 cells.11 And our previous study found that Siva 1 plays a role in restricting EMT and inducing apoptosis by phosphorylation of stathmin and polymerization of α-tubulin.12
+
+Despite these studies, the expression of Siva 1 in cervical cancer and its biological function are still unclear. In this study, we examined the expression of Siva 1 in cervical cancer tissues and evaluate the prognostic value of it. Moreover, we explored the association of Siva 1 expression with several clinicopathological parameters. Some functional experiments were performed to explore the underlying molecular mechanism by up-regulation of Siva 1 in C33A cells. In addition, our study indicated that Siva 1 played a significant role in tumor progression and it might be a prospective therapeutic target and prognostic marker for cervical cancer.
+
+
+Materials and Methods Tissue Collection
+
+In this study, 87 cervical squamous cancer samples, 34 cervical intraepithelial neoplasia (CIN) tissues and 20 normal cervical tissues were collected from the Qilu Hospital of Shandong University between April 2005 to October 2007. The clinical stages were classified according to the FIGO staging criteria[12]. All of the enrolled participants had not received radiotherapy or chemotherapy before surgery. The pathological diagnosis of specimens was confirmed by three pathologists, respectively. All patients have provided written informed consent, and this study was conducted in accordance with the Declaration of Helsinki. The present study obtained the permission by Ethics Committee of Qilu Hospital and the approval number is KYLL-2018–372.
+
+Immunohistochemistry Staining
+
+Immunohistochemical staining for Siva 1 was conducted according to the PV-9000 kit protocol. Rabbit anti-human anti-Siva 1 polyclonal antibody (sc-48767, Santa Cruz Biotechnology) was diluted 1:200. The specificity of the antibody was determined with matched IgG isotype antibody as a negative control. Protein expression of all slides was evaluated by three pathologists, respectively. Each sample should be evaluated including the staining intensity and staining area. Immunohistochemical staining of Siva 1 was scored in accordance with the intensity (0, no staining; 1, weak staining; 2, moderate staining; 3, strong staining) and the percentage of positive cells (0, no stained; 1, <10% tissue stained positive; 2, 10–50% stained positive; 3, >50% stained positive; 4, >75% stained positive). The expression result was scored based on the intensity score×percentage staining. If the data ≥2, it is regarded as positive (+).13
+
+
+Cell Culture and Establishment of Stable Transfected Cell Line
+
+The human cervical cancer cells, C33A cells, Hela cells and Siha cells were purchased from the American Type Culture Collection (ATCC; Manassas, VA) and maintained in DMEM supplemented with 10% fetal bovine serum (FBS; Hyclone; GE Healthcare; Logan, UT, USA) at 37°C in 5% CO2. Siva 1 overexpression plasmid pCMV3-Siva 1 was designed by China National Pharmaceutical Group Co., Ltd. C33A cells transfected with plasmids using lipofectamine reagent (Invitrogen; Thermo Fisher Scientific, Inc.). Two hundred micrograms per milliliter G418 (Invitrogen; Thermo Fisher Scientific, Inc.) was contained in the medium during the whole process of cell culture. The transfection efficiency was determined by both Western blot and RT-qPCR. Then, the stable over-expressing Siva 1 C33A cells were established for subsequent experiments.
+
+
+RNA Isolation and Real-Time Polymerase Chain Reaction (RT-PCR)
+
+The RNA of C33A cells was extracted by TRIzol® reagent (Invitrogen; Thermo Fisher Scientific, Inc.), and then converted to cDNA using the miScript Reverse Transcription kit (Qiagen GmbH). Quantitative real-time PCR was performed by SYBR ExScript RT-PCR kit (Takara Biotechnology, Co., Ltd., Dalian, China) according to the manufacturer’s protocol. β-Actin was selected as the reference gene to normalize the mRNA expression. The primers used in this study were as follows: Siva 1-F: CCAAGCGACTCCTGTTCCTC; Siva 1-R: CCAATCAGCATCTGCCCAC. β-Actin- F: CTTAGTTGCGTTACACCCTTTCTTG; β-actin- R: TGTCACCTTCACCGTTCCAGTTT.
+
+
+Western Blot Analysis
+
+Cells were lysed and the proteins were separated in 10% SDS-PAGE, then transferred to a polyvinylidene difluoride membrane. After blocked with 5% non-fat milk the membranes were incubated with the following primary antibodies at 4°C overnight. Anti- Siva 1 antibody (sc-48767, Santa Cruz Biotechnology), anti- cleaved caspase-3 polyclonal antibody (ab2302, Abcam, Cambridge, UK), anti-Bax antibody (BA0315, Boster, Hubei, Wuhan, China), anti-Bcl-2 polyclonal antibody (BA0412, Boster, Hubei, Wuhan, China) were used. After washing with TBST 4 times for 5 min, the membranes were incubated with anti-rabbit or anti-mouse or anti-goat HRP-conjugated secondary antibody. The protein bands were visualized with a ECL reagent (Wanleibio Co., Ltd.) by the ImageQuant LAS 4000 system (GE Healthcare Life Sciences, Logan, UT, USA). β-Actin (A5316, Sigma) was used for equal loading.
+
+
+CCK-8 Assay
+
+The cell proliferation was performed by a Cell Counting Kit-8 (Sigma-Aldrich Co., St Louis, MO, USA) assay. In detail, 2x103 stable transfected cells and control cells were seeded into 96-well plates. At specific time points (0, 12, 24, 48, 72 h), 10 ul of CCK-8 working solution was added into each well and incubated at 37°C for 90 mins. The absorbance at 450 nm was detected using a microplate reader (Bio-Rad Laboratories, Inc.). The experiment was repeated three times.
+
+
+Flow Cytometry Analysis of Cell Apoptosis
+
+Stable transfected cells (5x105/well) and control cells were seeded in 6-well cell culture plates and collected with 0.5% trypsin. Then, the cells washed twice with cold PBS and resuspended in 400 ul binding buffer, and stained with Annexin V-FITC and PI in the dark according to the manufacturer’s protocol (Wanleibio Co., Ltd.). Analysis was performed using flow cytometry (BD, San Jose, CA, USA). This experiment was performed three times.
+
+
+Transwell Migration Assays
+
+For cell invasion assay, Corning Matrigel Invasion Chamber in 24-well plate (Corning Life Sciences, Lowell, MA, USA) was used. Briefly, 20 ul matrigel (BD) was added into the polycarbonate surface of each chamber to create an artificial basement membrane. Stable transfected cells and control cells were plated in the upper chamber in medium without serum. Eight hundred microliters DMEM media with 10% FBS was added to the lower chamber. After 24 hrs incubation, the cells of the chamber bottom were fixed with 4% paraformaldehyde and stained with 0.5% crystal violet solution. The numbers of cells were calculated and images were captured under a microscope from five randomly fields in each well. Each transwell assay was carried out in biological triplicates.
+
+
+In vitro Wound-Healing Assay
+
+Transfected cells and control cells were seeded in a 6-well plate to reach confluence. The wound was scratched using a sterile pipette tip. Images were taken at a specific time after wounding with an inverted phase-contrast microscope (Motic, Xiamen, Fujian, China) at magnification x100. The cell migration rate was calculated as relative scratch width/the original scratched distance.
+
+
+Statistical Analysis
+
+All the data were analyzed using SPSS software version 22.0 (SPSS Inc., Chicago, IL). Differences between groups were analyzed by the Student’s t-test and one-way ANOVA. χ2 test was used to evaluate the correlation of Siva 1 expression with clinicopathological parameters. The Kaplan–Meier survival analysis was used to analyze the survival results. P < 0.05 was considered statistically significant.
+
+
+
+Results
+
+Downregulation of Siva 1 in Cervical Cancer
+
+Former studies revealed that Siva 1 might have different roles in some cancers. However, the biological function of Siva 1 expression in cervical cancer was still unknown. Thus, immunohistochemistry (IHC) was carried out in 20 normal cervical tissues, 34 CIN tissues and 87 cervical cancer tissues. We found that the staining of Siva 1 was mainly located in the cell cytoplasm and nuclei (Figure 1). And Siva 1 expression was obviously down-regulated in cervical cancer tissues compared with normal and CIN tissues (P < 0.001). The percentages of Siva 1 positive expression in normal tissues, CIN and cervical cancer tissues were 90% (18/20) 61.7% (21/34) and 29.9% (26/87), respectively (P < 0.01) (Table 1
+Table: Table 1
+
+
+Table: Detection of Siva 1 in Normal Cervix, CIN and Cervical Cancer Tissues
+
+	Diagnostic Category	No.	Expression of Siva 1
+	Positive	Negative	P-value
+	Normal	20	18	2	<0.001
+	CIN	34	21	13	
+	Cancer	87	26	61	
+	CIN				
+	CIN I	12	10	2	0.013
+	CIN II	9	7	2	
+	CIN III	13	4	9	
+Figure 1
+
+Immunohistochemical staining of Siva 1 in normal cervical tissues, CIN tissues and cervical cancer tissues. The expression of Siva 1 in was downregulated in cervical cancer tissues compared with normal tissues and CIN.
+
+
+
+
+Correlation Between Siva 1 Expression and Clinical Pathological Features
+
+The association between Siva 1 expression and patients’ clinical parameters is shown in Table 2
+Table: Table 2
+
+
+Table: Correlation of Siva 1 Expression with Clinicopathological Parameters of Cervical Cancer
+
+	Variables	No.	Expression of Siva 1 P-value
+	Positive	Negative	
+	All	87	26	61	
+	Age (Years)				
+	 <50	51	16	35	0.7183
+	 >50	36	10	26	
+	Tumor Size				
+	 <4 cm	62	18	44	0.7844
+	 >4 cm	25	8	17	
+	FIGO Stage				
+	 <IIA	56	18	38	0.5361
+	 >IIB	31	8	23	
+	Lymph Node Metastasis				
+	 Absence	68	22	46	0.3414
+	 Presence	19	4	15	
+	Stromal Invasion				
+	 <2/3 depth	64	19	45	0.9465
+	 >2/3 depth	23	7	16	
+	Tumor Differentiation				
+	 High/moderate	58	22	36	0.0204
+	 Low	29	4	25	
+ 
+
+
+The Prognostic Significance of Siva 1 in Cervical Cancer
+
+To further evaluate the relationship between Siva 1 expression and prognosis of cervical cancer, we used Kaplan–Meier curves and log-rank test to analyze the survival data based on follow-up. Decreased overall survival (OS) time was observed in cervical cancer patients with Siva 1-negative expression compared with those with Siva 1-positive expression (P=0.0336, Figure 2Figure 2
+
+Kaplan–Meier curves based on Siva 1 expression.
+
+
+
+
+Siva 1 Inhibit the Proliferation of Cervical Cancer Cells
+
+C33A, Siha and CaSki cells were used to investigate the protein expression level of Siva 1 and potential biological function. We found that Siva 1 was expressed at a low level in C33A cells compared with other cells (Figure 3A). Then, C33A cells were transfected with the plasmid pCMV3-Siva 1 to generate stable overexpression transfected cells. The efficiency of over-expression of Siva 1 in pCMV3-Siva 1 was confirmed by Western blot and qRT-PCR, and it was about 3.68- fold compared with vector cells (Figure 3B). CCK-8 assay was performed to determine the influences of Siva 1 on cervical cancer cell viability. Figure 3CFigure 3
+
+Siva 1 expression in three cervical cancer cell lines and its effects on cell proliferation.(A) The protein levels of Siva 1 were detected by Western blot in C33A, CaSki and SiHa cells. (B) Establishment of stable transfected cells of ectopic expression of Siva 1. C33A cells were transfected with plasmid pCMV3-Siva 1 and underwent G418 selection. Transfection efficiency was determined by Western blot and qRT-PCR. (C) CCK-8 assay result showed that up-regulation of Siva 1 inhibited cell proliferation of cervical cancer. **P<0.01 compared with the control groups.
+
+
+
+
+Siva 1 Overexpression Promotes Apoptosis of Cervical Cancer Cells
+
+Cell apoptosis plays a significant role in tumor development, flow cytometry was used to explore the apoptotic effect of Siva 1 expression on cervical cancer. The results indicated that up-regulation of Siva 1 significantly promotes cell apoptosis, the rate of total apoptosis was 32.8% and 4.1% for pCMV3-Siva 1 transfected cells and vector cells, respectively (p< 0.01; Figure 4A). Figure 4BFigure 4
+
+Overexpression of Siva 1 promotes cell apoptosis. (A, B) Overexpression of Siva 1 by pCMV3-Siva 1 induced both early and late apoptosis in C33A cells by flow cytometry. (C) Western blot analysis showed that enforced expression of Siva 1 increased the expression of cleaved caspase3 and Bax and reduced the expression of Bcl-2 in cervical cancer cells. *P<0.05, **P<0.01.
+
+
+
+
+The Effect of Siva 1 Expression on Cell Apoptosis-Related Proteins
+
+To uncover the underlying molecular mechanisms by which Siva 1 promotes cell apoptosis of cervical cancer. The apoptosis-related proteins including cleaved caspase-3, Bax and Bcl-2 were detected by Western blot. We found that the overexpression of Siva 1 significantly increased the expression of cleaved caspase-3 by 1.61-fold, increased the expression of Bax by 1.95-fold and decreased the expression level Bcl-2 by 41% (Figure 4C).
+
+
+Effects of Siva 1 Overexpression on Cell Migration and Invasion
+
+Cell invasion and migration is a vital process during tumor metastasis. We explored the migration and invasion ability by wound healing and transwell invasion assay after Siva 1 overexpression. The scratched cells were photographed at 24 h and 48h. The results showed that the capability of wound-healing was obviously decreased in Siva 1-overexpressed C33A cells (p<0.05; Figure 5A). For invasion assay, cells invaded into the downside of the chamber in the pCMV3-Siva 1 cells were significantly less than that of the control cells (p<0.01; Figure 5BFigure 5
+
+Overexpression of Siva 1 suppresses cervical cancer cell migration and invasion. (A) Up-regulation of Siva 1 inhibited the cell migration of C33A cells by wound-healing assay. (B) Transwell assay results showed that overexpression of Siva 1 suppressed the invasion ability of C33A cells. *P<0.05, **P<0.01.
+
+
+
+
+
+Discussion
+
+Cervical cancer affects the health and safety of more than 500,000 people worldwide each year. It is also the fourth leading cause of female-related death. Accurate diagnosis and effective treatment are essential for cervical cancer. Several former studies showed that Siva 1 played a potential apoptotic role in various receptor and nonreceptor mediated cell death pathways.14–19 In our previous study, Siva 1 was reported to be involved in the proliferation, apoptosis, migration and invasiveness of ovarian cancer. However, little is known about the exact mechanisms of the altered expression of Siva 1 during cervical cancer progression.
+
+In the present study, we analyzed the expression of Siva 1 by immunohistochemistry in 87 cervical cancer samples, 34 CIN samples and 20 normal samples. The results indicated that Siva 1 expression was down-regulated in cervical cancer compared with normal tissues and CIN tissues. Notably, the loss expression of Siva 1 indicated its important role in cervical tumor progression. The relationships between Siva 1 and clinical variables were analyzed, and we found that Siva 1 was significantly associated with tumor differentiation (Table 2). The survival analysis demonstrated that the loss expression of Siva 1 significantly predicted worse clinical outcome in cervical cancer patients, which suggested Siva 1 might be a credible prognostic predictor for cervical cancer. According to the presented data, we assumed that the loss of Siva 1 might play a vital role in tumorigenesis and progression in cervical cancer.
+
+To further investigate the biological function of Siva 1 in cervical cancer, we established stable over-expressed Siva 1 C33A cells. The CCK-8 and flow cytometry analysis demonstrated that up-regulation of Siva 1 could dramatically inhibit cell proliferation and induced cell apoptosis, the results were consistent with the study by Machado-Neto in leukemia Cells.20 A recent study showed that the unique 20-amino-acid amphipathic helical region (SAH) could bind to BCL-2 or BCL-XL and abolish their antiapoptotic activity.
+
+Furthermore, downregulation of Siva 1 in U937 cells leads to an elevated expression of Bcl-xl, and decreased expression of Bax by suppressing the phosphorylation of JNK.12,18 A study also found that Siva 1 suppressed the XIAP-TAK1-mediated NF-κB signaling pathway, but favored the JNK signaling and caspase-3-dependent apoptosis.21 In our research, we found that Siva 1 upregulated the expression of caspase-3 and Bax, downregulated the expression of Bcl-2. Combining the former research and our study, it is confirmed that Siva 1 inhibits cell proliferation by inducing cell apoptosis in cervical cancer.
+
+Tumor metastasis is a complex and multi-step process, which is the leading cause of cancer treatment failure and high mortality. Previous research found that bacterially expressed Siva 1 performed anticancer activities: suppressed the invasion, migration and induced apoptosis of colon cancer cells.11 In addition, Siva 1 protein also found significantly inhibited the tumor metastasis of the nasopharyngeal carcinoma tumor-bearing mice.22 Based on the former study, we hypothesized that Siva 1 may play a role in the migration and invasion of cervical cancer. And our results were consistent with the former research, by wound healing and transwell assays, C33A cell migration and invasion ability were significantly decreased when Siva 1 was up-regulated. Given the above conclusions, these data improve the understanding of Siva 1 biological function in cervical cancer.
+
+In summary, the results of our study indicated that Siva 1 was downregulated in cervical cancer, and the loss expression of Siva 1 related with the poor prognosis of cervical cancer patients. For molecular mechanism analysis, we found that Siva 1 may play a vital role in cell proliferation, apoptosis, migration and invasion. The present study revealed a crucial role for Siva 1 in tumor progression and it may be a valuable prognostic indicator of cervical cancer.
+
+
+Disclosure
+
+The authors report no conflicts of interest in this work.
+
+
+References
+
+Global cancer statistics 2018: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries. Bray F Ferlay J Soerjomataram I Siegel RL Torre LA Jemal A  pmid: 30207593. CA Cancer J Clin. . 2018. 68, 394, 424, 
+Cancer statistics in China, 2015. Chen W Zheng R Baade PD  doi: 10.3322/caac.21338.  pmid: 26808342. CA Cancer J Clin. . 2016. 66, 115, 132, 
+CD27, a member of the tumor necrosis factor receptor family, induces apoptosis and binds to Siva, a proapoptotic protein. Prasad KV Ao Z Yoon Y  doi: 10.1073/pnas.94.12.6346.  pmid: 9177220. Proc Natl Acad Sci U S A. . 1997. 94, 6346, 6351, 
+Cloning and expression of murine CD27: comparison with 4-1BB, another lymphocyte-specific member of the nerve growth factor receptor family. Gravestein LA Blom B Nolten LA  doi: 10.1002/eji.1830230427.  pmid: 8384562. Eur J Immunol. . 1993. 23, 943, 950, 
+Multifaceted functions of Siva 1: more than an Indian god of destruction. Mei Y Wu M  doi: 10.1007/s13238-012-2018-5.  pmid: 22426980. Protein Cell. . 2012. 3, 117, 122, 
+Siva is an apoptosis-selective p53 target gene important for neuronal cell death. Jacobs SB Basak S Murray JI Pathak N Attardi LD  doi: 10.1038/sj.cdd.4402128.  pmid: 17464332. Cell Death Differ. . 2007. 14, 1374, 1385, 
+The proapoptotic gene Siva is a direct transcriptional target for the tumor suppressors p53 and E2F1. Fortin A MacLaurin JG Arbour N  doi: 10.1074/jbc.M400376200.  pmid: 15105421. J Biol Chem. . 2004. 279, 28706, 28714, 
+GITR interacts with the pro-apoptotic protein Siva and induces apoptosis. Spinicelli S Nocentini G Ronchetti S Krausz LT Bianchini R Riccardi C  doi: 10.1038/sj.cdd.4401140.  pmid: 12478477. Cell Death Differ. . 2002. 9, 1382, 1384, 
+Siva 1 and an alternative splice form lacking the death domain, Siva-2, similarly induce apoptosis in T lymphocytes via a caspase-dependent mitochondrial pathway. Py B Slomianny C Auberger P Petit PX Benichou S  doi: 10.4049/jimmunol.172.7.4008.  pmid: 15034012. J Immunol. . 2004. 172, 4008, 4017, 
+Siva 1 negatively regulates NF-kappaB activity: effect on T-cell receptor-mediated activation-induced cell death (AICD). Gudi R Barkinge J Hawkins S  pmid: 16491128. Oncogene. . 2006. 25, 3458, 3462, 
+Preliminary research on the expression, purification and function of the apoptotic fusion protein, sival. Zhang YH Yu LG Zhu WZ  pmid: 25374190. Asian Pac J Cancer Prev. . 2014. 15, 8685, 8688, 
+Siva 1 inhibits proliferation, migration and invasion by phosphorylating stathmin in ovarian cancer cells. Ma Y Liu T Song X  pmid: 28789373. Oncol Lett. . 2017. 14, 1512, 1518, 
+Foxp3 is correlated with VEGF-C expression and lymphangiogenesis in cervical cancer. Tang J Yang Z Wang Z  pmid: 28923073. World J Surg Oncol. . 2017. 15, 173, 
+Apoptosis in coxsackievirus B3-caused diseases: interaction between the capsid protein VP2 and the proapoptotic protein Siva. Henke A Launhardt H Klement K Stelzner A Zell R Munder T  pmid: 10756043. J Virol. . 2000. 74, 4284, 4290, 
+The ARG tyrosine kinase interacts with Siva 1 in the apoptotic response to oxidative stress. Cao C Ren X Kharbanda S Koleske AJ Prasad KV Kufe D  pmid: 11278261. J Biol Chem. . 2001. 276, 11465, 11468, 
+Siva 1 binds to and inhibits BCL-X(L)-mediated protection against UV radiation-induced apoptosis. Xue L Chu F Cheng Y  doi: 10.1073/pnas.102182299.  pmid: 12011449. Proc Natl Acad Sci U S A. . 2002. 99, 6925, 6930, 
+Characterization of an animal model of spontaneous congenital unilateral obstructive uropathy by cDNA microarray analysis. Seseke F Thelen P Ringert RH  pmid: 15036686. Eur Urol. . 2004. 45, 374, 381, 
+The Siva 1 putative amphipathic helical region (SAH) is sufficient to bind to BCL-XL and sensitize cells to UV radiation induced apoptosis. Chu F Borthakur A Sun X  pmid: 14739602. Apoptosis. . 2004. 9, 83, 95, 
+Expression of Siva 1 protein or its putative amphipathic helical region enhances cisplatin-induced apoptosis in breast cancer cells: effect of elevated levels of BCL-2. Chu F Barkinge J Hawkins S Gudi R Salgia R Kanteti PV  pmid: 15958577. Cancer Res. . 2005. 65, 5301, 5309, 
+ANKHD1 silencing inhibits Stathmin 1 activity, cell proliferation and migration of leukemia cells. Machado-Neto JA Lazarini M Favaro P  doi: 10.1016/j.bbamcr.2014.12.012.  pmid: 25523139. Biochim Biophys Acta. . 2015. 1853, 583, 593, 
+Siva1 is a XIAP-interacting protein that balances NFkappaB and JNK signalling to promote apoptosis. Resch U Schichl YM Winsauer G Gudi R Prasad K de Martin R  doi: 10.1242/jcs.049940.  pmid: 19584092. J Cell Sci. . 2009. 122, 2651, 2661, 
+Anticancer activity of recombinant Siva1 protein in human nasopharyngeal carcinoma cell line CNE-2. Chen GH Xue QQ Li J Gao TL Sun QS Bai GP  doi: 10.3233/CBM-150527.  pmid: 26406409. Cancer Biomark. . 2015. 15, 833, 841, 
+

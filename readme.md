@@ -1,12 +1,24 @@
-Collection of scientific data harvester for the SciLonS project.
+Collection of parsers for scientific data for the SciLonS project.
 
-## Standard harvesters 
+## Standard harvesters for full texts
+
+The following tools have been developed for harvesting/managing/storing full texts at scale. They are reused for the SciLonS project.
 
 * [biblio_glutton_harvester](https://github.com/kermitt2/biblio_glutton_harvester): a large scale Harvester for the full Unpaywall collection, supporting S3 and Swift cloud storage, robust and full of tricks. It is the main harvester used for full texts. 
 
-* [arxiv_harvester](https://github.com/kermitt2/arxiv_harvester): for creating a mirror of all arXiv resources in a cloud storage, with consistent naming to access any individual files.
+* [arxiv_harvester](https://github.com/kermitt2/arxiv_harvester): for creating a mirror of all arXiv resources in a cloud storage, with consistent naming to access any individual files. This mirror can then be used by [biblio_glutton_harvester](https://github.com/kermitt2/biblio_glutton_harvester) to secure harvesting of arXiv data.
 
-The following are extra scripts developed for managing/storing full texts in the SciLonS project.
+The following tools are used to "ingest" the harvested content, transforming PDF, JATS, and LaTeX files into the same customized TEI XML adapted to further processing. The transformation into TEI are realized with no or minimal information loss, keeping a lot of options for serializing documents into text for training LLM. 
+
+* [grobid](https://github.com/kermitt2/grobid): service for transforming PDF into TEI XML
+
+* [grobid_client_python](https://github.com/kermitt2/grobid_client_python): GROBID client for processing directory of PDF in parallel
+
+* [Pub2TEI](https://github.com/kermitt2/Pub2TEI): utility for transforming a variety of publisher XML format, including NLM JATS, into the same TEI XML format as GROBID, without loss of encoding information.
+
+* [LaTeXML custom fork](https://github.com/kermitt2/LaTeXML): utility for transforming a LaTeX files into the same TEI XML format as GROBID (including formulas).
+
+We assume than the harvesting and the ingestion have been realized, and we have as strating point for these parsers a collection of documents formatted into the uniform TEI XML schema. 
 
 ## Requirements
 
@@ -38,38 +50,39 @@ Finally install the project in editable state
 > python3 -m pip install -e .
 ```
 
-## Authenticate
+## TEI2text for parsing structured full text
 
-Three options: login to your HuggingFace account with command line or add your secret token in the config file or add the secret token as environment variable. 
+This is the parser for the TEI XML documents, to be used and extended as needed. 
 
-`HUGGINGFACE_TOKEN` is available on your HuggingFace account settings (Access Tokens).
+_Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID, Pub2TEI and LaTeXML into plain text._
 
-### Login with command line
+**This script supports reading from Zip files without decompressing either the zip files are specified with `--tei-file` or if they are located under `--tei-corpus` specified directory path**
 
-Assuming `huggingface-cli` is installed, login to your HuggingFace account
+Notes on the current state of the parser: 
+1. references callout are kept in text
+2. sentences if present, are concatenated in paragraphs (one space is added between sentences, when not present)
+3. The `--output` is mandatory when processing zip files
 
-```console
-huggingface-cli login
+```bash
+usage: TEI2text.py [-h] [--tei-file TEI_FILE] [--tei-corpus TEI_CORPUS] [--output OUTPUT]
+
+Convert a TEI XML file into plain text format. Supports input as compressed Zip file.
+
+options:
+  -h, --help            show this help message and exit
+  --tei-file TEI_FILE   path to a TEI XML file to convert (as XML or zip file)
+  --tei-corpus TEI_CORPUS
+                        path to a directory containing XML or ZIP files.
+  --output OUTPUT       path to an output directory where to write the converted TEI XML file, default is the same directory as the input file
 ```
 
-### Config file
+## Other unused stuff
 
-Enter your HuggingFace repo token in the config file `config.yaml`:
-
-```yaml
-token: ~
-```
-
-### Environment variable
-
-```console
-export HUGGINGFACE_TOKEN="HERE_THE_SECRET_TOKEN_FROM_HF"
-echo $HUGGINGFACE_TOKEN
-```
-
-## Usage 
+You can reasonably stop reading at this point. 
 
 ### Create archives 
+
+For reference only, because this is already done by [biblio_glutton_harvester](https://github.com/kermitt2/biblio_glutton_harvester).
 
 The following script creates archives corresponding to different types of full text resource files, from a large hierarchy of full text resources
 following the description in <https://github.com/scilons/documentation/blob/main/references/resource_file_organisation.md>. Resources files are distributed by their UUID, with a catalogue to describe every UUID, to manage typically hundred millions of files. 
@@ -101,6 +114,39 @@ jats.tar.gz  metadata.tar.gz  pdf.tar.gz  tei.tar.gz
 Note: Archive files are overwritten ! Be sure to write the archives in a proper location and move/upload them before reusing the output path. Be sure  process are not writing archives concurrently.
 
 ### Upload existing archives
+
+For reference only, a script to load files on HuggingFace dataset. Given the size of our corpus, we do not use HuggingFace dataset but cloud object storage and HPC volume.
+
+## Authenticate
+
+Three options: login to your HuggingFace account with command line or add your secret token in the config file or add the secret token as environment variable. 
+
+`HUGGINGFACE_TOKEN` is available on your HuggingFace account settings (Access Tokens).
+
+### Login with command line
+
+Assuming `huggingface-cli` is installed, login to your HuggingFace account
+
+```console
+huggingface-cli login
+```
+
+### Config file
+
+Enter your HuggingFace repo token in the config file `config.yaml`:
+
+```yaml
+token: ~
+```
+
+### Environment variable
+
+```console
+export HUGGINGFACE_TOKEN="HERE_THE_SECRET_TOKEN_FROM_HF"
+echo $HUGGINGFACE_TOKEN
+```
+
+### Usage
 
 ```
 usage: upload.py [-h] [--input INPUT] [--repo-id REPO_ID] [--config CONFIG]

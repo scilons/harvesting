@@ -1,0 +1,149 @@
+Mookerjea   Bhaswati 
+  
+Revisiting the OH-CH correlation in diffuse clouds
+
+
+Based on the analysis of available published data and archival data along 24 sightlines (5 of which are new) we derive more accurate estimates of the column densities of OH and CH towards diffuse/translucent clouds and revisit the typically observed correlation between the abundances of these species. The increase in the sample size was possible because of the equivalence of the column densities of CH derived from a combination of the transitions at 3137 & 3143 $\AA$, and a combination of transitions at 3886 & 3890 $\AA$, which we have demonstrated here. We find that with the exception of four diffuse clouds, the entire source sample shows a clear correlation between the column densities of OH and CH similar to previous observations. The analysis presented also verifies the theoretically predicted oscillator strengths of the OH A–X (3078 & 3082 $\AA$), CH B–X (3886 & 3890 $\AA$) and C–X (3137 & 3143$\AA$) transitions. We estimate $N$(H) and $N$(H${}_{2}$) from the observed $E(B-V)$ and $N$(CH) respectively. The $N$(OH)/$N$(CH) ratio is not correlated with the molecular fraction of hydrogen in the diffuse/translucent clouds. We show that with the exception of HD 34078 for all the clouds the observed column density ratios of CH and OH can be reproduced by simple chemical models which include gas-grain interaction and gas-phase chemistry. The enhanced $N$(OH)/$N$(CH) ratio seen towards the 3 new sightlines can be reproduced primarily by considering different cosmic ray ionization rates.
+
+2016Revisiting the OH-CH correlation in diffuse clouds–ReferencesIntroduction
+
+The OH molecule was discovered using the $\Lambda$ doublet transition observed between the levels of the ground rotational state ${}^{2}\Pi_{3/2}$ J = 3/2 at 18 cm (Weinreb et al., 1963); later its electronic transitions were identified in ultraviolet spectra of bright OB-stars (Crutcher & Watson, 1976; Chaffee & Lutz, 1977; Felenbok & Roueff, 1996). Two lines of the A${}^{2}\Sigma^{+}$–X${}^{2}\Pi_{i}$ band near 3078 and 3082 $\AA$ are available to ground-based observatories and in a series of papers (Weselak et al., 2009; Weselak et al., 2010) estimates of OH column densities along 17 translucent lines of sight from these transitions have been derived. These observations performed using the high-resolution VLT/UVES-spectrograph verified the oscillator strengths for the 3078 and 3082 $\AA$ and also suggested a close correlation between the column densities of OH and CH molecules. Early chemical models have suggested production of hydrides like OH and NH due to grain catalysis reactions (Wagenblast et al., 1993). Hence observation of OH to derive abundances towards translucent sightlines with larger than normal far-UV extinction is interesting. Interstellar CH is often observed using its strongest A–X transition at 4300$\AA$. However this line being saturated, reliable estimates of CH column densities are derived from the spectral lines due to the weaker B–X system at 3886$\AA$(Krełowski et al., 1999; Weselak et al., 2004). There exist many studies of CH to explore its correlation to the diffuse interstellar bands (DIBs) at 5780 and 5797$\AA$(Krełowski et al., 1999). However availability of data for OH is significantly worse. Observations have shown the abundances of CH molecule to be tightly correlated with those of the H${}_{2}$ molecule (Mattila, 1986; Weselak et al., 2004; Sheffer et al., 2008). The correlation is sufficiently strong so that in many recent studies column densities of CH have been used to derive estimates for H${}_{2}$ column density (Sheffer et al., 2008; Wiesemeyer et al., 2016). The correlation is understood in terms of higher formation rates of CH in reactions involving molecular hydrogen.
+
+The aim of this work is to incorporate the newly available OH and CH data for 13 lines of sight (5 of which are new) in order to investigate the correlation between OH and CH in diffuse/translucent molecular clouds. This correlation is particularly interesting considering the tight correlation between CH and H${}_{2}$. We shall show that the oscillator strengths for the C–X system of lines of CH at 3137 $\AA$ are correct so that these can be equivalently used to determine the column densities of CH. We shall use simple chemical models to check whether the observed correlation between OH and CH or the absence of it is predicted by the chemical models.
+
+
+UV Spectroscopic datasets
+
+We extend the analysed sample of Weselak et al. (2010) by combining it with sample of the highly reddened early-type stars which were analyzed by Bhatt & Cami (2015
+
+. Bhatt & Cami (2015) had identified 30 known features (11 atomic and 19 molecular) and tentatively detected up to 7 new interstellar absorption lines of unknown origin towards 346 targets. Out of this entire sample only for 13 sources observations of both the 3078 and 3082 $\AA$ transitions of OH were available. Out of these 13 sources 8 were already present in the sample used by Weselak et al. (2010). The observed data for the two CH transitions B${}^{2}\Sigma^{-}$–X${}^{2}\Pi_{i}$ at 3886 and 3890 $\AA$ for 19 of these sightlines were also presented by Weselak et al. (2010). Bhatt & Cami (2015) presented the C${}^{2}\Sigma^{+}$–X${}^{2}\Pi_{i}$ transitions of CH at 3137 and 3143 $\AA$ for the 12 out of the 13 sources in which OH was observed. Thus we finally have 24 sources, 19 from Weselak et al. (2010) and 13 from Bhatt & Cami (2015), of which 5 sightlines are new.
+
+
+Results and discussion
+
+Table 1 presents the spectroscopic details, frequencies, and $f$-values of the transitions of OH and CH considered here.
+
+Spectroscopic details and $f$
+Table: -values of OH and CH transitions studied. CH transitions 
+
+	Species	Vibrionic Band	Rotational lines	Position	Ref.$f$	-value	Ref.
+	OHA${}^{2}\Sigma^{+}$–X${}^{2}\Pi_{i}$	 (0,0)Q${}_{1}$(3/2)+${}^{Q}P_{21}$	(3/2)	3078.443	1	0.00105	2
+		(0,0)P${}_{1}$	(3/2)	3081.6643	1	0.000648	2
+	CHC${}^{2}\Sigma^{+}$–X${}^{2}\Pi_{i}$	 (0,0)R${}_{2}$		3137.576	3	0.00210	3
+		(0,0)Q${}_{2}$(1)+${}^{Q}R_{12}$	(1)	3143.150	3	0.00640	3
+	CHB${}^{2}\Sigma^{-}$–X${}^{2}\Pi_{i}$	 (0,0)Q${}_{2}$(1)+${}^{Q}R_{12}$	(1)	3886.409	3	0.00320	3
+		(0,0)${}^{P}Q_{12}$	(1)	3890.217	3	0.00210	3
+1. Weselak et al. (2009), 2. Felenbok & Roeuff (1996) and 3. Lien (1984)
+
+Table 2 presents the observed equivalent widths (EW) of the OH lines at 3078 and 3082 $\AA$ and Fig. 1 shows a plot of the same. We find that excluding HD 114213 (with the largest EW(3082$\AA$)), the equivalent widths of the two transitions show a correlation of 0.92, which is somewhat worse than the estimates of Weselak et al. (2009). From the slope of the line of regression we estimate the ratio of the equivalent widths of the two transitions to be 1.62$\pm$0.08. The wavelengths of the two transitions being similar, the equivalent widths are expected to have a ratio similar to the ratio of the $f$-values of the two transitions. The derived ratio matches well with the estimate (1.62) based on the $f$-values of the two transitions.
+
+Comparison of the equivalent widths of the two transitions of OH at 3078 and 3082 $\AA$. The straight line corresponds to a linear regression with a correlation coefficient of 0.92 and a slope of 1.62$\pm$0.08.
+
+For all the unsaturated lines of OH and CH we estimate the column densities using the relationship proposed by Herbig (1968):
+
+$N=1.13\times 10^{20}W_{\lambda}/(\lambda^{2}f)$
+
+
+where $W_{\lambda}$ and $\lambda$ are in $\AA$, column density is in cm${}^{-2}$ and the $f$-values used are taken from Table 1. The total column density for OH is estimated by adding the column densities of the 3078 and 3082 $\AA$ transitions (Table 2).
+
+Out of the 24 sources, for 19 sources we have measurements of the 3137 and 3143 $\AA$ transitions and for 22 sources we have measurements of the 3886 and 3890 $\AA$ transitions of CH (Table 2). We have re-measured all the CH equivalent widths from the UVES/VLT archival data and find that in most cases our measurements are consistent with the published work of Weselak et al. (2010); Bhatt & Cami (2015). We have revised the values of the equivalent width of the 3886 $\AA$ CH line towards HD 27778 and both the 3886 and the 3890 $\AA$ CH lines towards HD 154445. Figure 2 shows a comparison of CH column densities derived from a combination of the transitions at 3137 & 3143 $\AA$ with $N$(CH) derived from a combination of transitions at 3886 & 3890 $\AA$ for the 17 sources in which both sets of CH lines have been observed. The values of $N$(CH) show a correlation of 0.99 with $N$(CH(3137+3143)/$N$(3886+3890) = 1.03$\pm$0.02. For the rest of the analysis, we thus use the column densities for the pair of CH transitions which shows a lower relative uncertainty.
+
+Comparison of $N$(CH) derived for the 17 sources in which both pairs of transitions viz., (3137 & 3143 $\AA$) and (3886 & 3890 $\AA$) are available. The straight line shown is fitted to obtain the ratio between the two column densities. 
+
+Figure 3 shows a plot of estimated $N$(OH) as a function of $N$(CH). For clarity, we have used different symbols to indicate which of the two pairs of transitions was used to derive the $N$(CH). We find that for most of the sightlines the column densities of OH and CH occupy a band in the plot, except towards BD-14 5037, HD 114213, HD 161056 and HD34078. The overall correlation coefficient is 0.61 between $N$(OH) and $N$(CH), which is significantly worse than the value presented by Weselak et al. (2009). However, the correlation coefficient improves to 0.94 (black dashed line) when the four outliers are removed, although it is still less than the 0.99 obtained by Weselak et al. (2010). For the 4 out of 24 sightlines which do not show the correlation between $N$(OH) and $N$(CH) as seen in the other source, the deviation can not be explained in terms of the observational uncertainties.
+
+Variation of $N$(OH) as a function of $N$(CH). Filled circles and triangles denote $N$(CH) derived from the (3137+3143)$\AA$ and (3886+3890)$\AA$ transitions, respectively. Black dashed line shows the linear fit to all datapoints excluding the outliers HD 34078, HD 114213, HD 161056 and BD-14 5037, which corresponds to a Pearson correlation coefficient of 0.94. 
+
+Combined analysis of all available datasets on OH and CH observations of diffuse clouds enable us to further revise the relation between the column densities of the two molecules for 20 sightlines to [N(OH) = 2.41$\pm$0.21 N(CH) +(8.55$\pm$7.17) (in 10${}^{12}$ cm${}^{-2}$)]. The relationship derived by Weselak et al. (2010) had made use of 16 sightlines. The ratio of column densities of OH and CH is found to vary between 1.5 to 4.1 in diffuse clouds.
+
+We look into the 3 sources HD 114213, HD 161056 and BD-14 5037 for possible observational reasons behind the very different $N$(CH)-$N$(OH) relationship, based on the central heliocentric velocities of the absorption features. The source BD-14 5037 shows absorptions at two velocities around -6 km s${}^{-1}$ and 6 km s${}^{-1}$. Since only -6 km s${}^{-1}$ component is seen in the OH(3081 $\AA$) spectral line, the numbers we have used correspond to this component. Similarly, the line of sight toward HD 114213 shows absorptions at two velocities: CH lines show up at -16 and 6 km s${}^{-1}$, while the OH 3078 $\AA$ line is at -17 km s${}^{-1}$ and 3 km s${}^{-1}$ while the OH(3082 $\AA$) line is at -20 km s${}^{-1}$ and 0.3 km s${}^{-1}$. We have used here the -20 km s${}^{-1}$, which is identified in all the spectral lines considered here, since the relative shift in the velocity is smaller than the observed FWHM of the lines (Bhatt & Cami, 2015). The sightline towards HD 161056 however shows only one velocity component, although the heliocentric velocities at 3078, 3082, 3137 and 3146 $\AA$ are -9.4$\pm$0.1, -11.0$\pm$0.1, -12.7$\pm$0.3 and -14.0$\pm$0.3 km s${}^{-1}$ respectively (Bhatt & Cami, 2015). As with the other two sources, the shifts in central velocities are smaller than the FWHM of the lines. Thus, for the three sources HD 114213, HD 161056 and BD-14 5037 as with HD 34078 the lack of correlation between $N$(CH) and $N$(OH) can not be explained in terms of any observational uncertainties. It is clearly obvious that along the sightlines towards HD 114213, HD 161056 and BD-14 5037, the OH/CH ratio are 2–3 times the value seen in the other diffuse clouds.
+
+
+Molecular hydrogen fraction in diffuse clouds
+
+Based on theoretical predictions and the observed correlations between CH and H${}_{2}$, of late $N$(H${}_{2}$) is often derived from the observed $N$(CH) assuming CH/H${}_{2}$ = 3.5 10${}^{-8}$(Sheffer et al., 2008; Wiesemeyer et al., 2016, and references therein). It is also possible to estimate the column density of hydrogen nuclei using the measured $E(B-V)$ by using the relationship $N$(H) = 5.8 10${}^{21}$ $E(B-V)$(Bohlin, Savage, & Drake, 1978). For all the lines of sight considered here, since both $E(B-V)$ and $N$(CH) are available, we have estimated $f_{\rm H_{2}}=\frac{N{\rm(H_{2})}}{N{\rm(H)}}$ and do not find any correlation between $N$(CH)/$N$(OH)) and $f_{\rm H_{2}}$. The sources, HD 161056 and HD 114213, both of which show high $N$(OH)/$N$(OH) ratios have $f_{\rm H_{2}}$ of 51% and 19% respectively. For 17 lines of sight $f_{\rm H_{2}}$ is $\leq 0.4$, with BD-14 5037 and HD 34078 showing 11% and 80% molecular hydrogen fraction, respectively. We discuss the anomalously high $N$(CH) shown by HD 34078 later in the paper.
+
+
+Chemical modeling of the diffuse clouds
+
+We have constructed chemical models for the diffuse/translucent clouds using the Astrochem code (Maret & Bergin, 2015) together with the reaction coefficients from the OSU 2009 and examined the predicted OH and CH abundances. The models consider a variety of gas phase processes, as well as simple gas-grain interactions, such as the freeze-out and desorption via several mechanisms (thermal desorption, cosmic-ray desorption and photo-desorption). We have run a grid of models covering a range of values for the relevant physical parameters in order to ascertain the parameters to which the CH and OH abundances are the most sensitive. We used the abundances of both CH and OH at 10${}^{6}$ yr since both attain a constant value beyond 10${}^{5}$ yr. Typically in these models, OH abundances are quite sensitive to the cosmic ray ionization rate ($\zeta_{\rm CR}$), with the abundance decreasing with increase in $\zeta_{\rm CR}$. Figure 4 shows a plot of $N$(OH) as a function of $N$(CH) as predicted by the models which are detailed in the caption. The purpose of constructing these models is to understand whether these also predict the observed correlation between $N$(CH) and $N$(OH) and not to model the diffuse/translucent clouds each line of sight accurately. The modeling is also aimed to understand whether the four lines of sight which lie outside of the correlation band (Fig. 3) are generally consistent with these simple chemical models that consider gas-grain interactions and gas-phase reactions but do not include the effects of shock or turbulence.
+
+We have considered multiple values of $N$(CH) and used the CH abundances predicted by a model corresponding to a set of input parameters to estimate $N$(H${}_{2}$) and then used this $N$(H${}_{2}$) to estimate $N$(OH) from the OH abundances predicted by the model. In Fig. 4 we plot the observed values of $N$(OH) and $N$(CH) for the 24 sightlines presented here. We find that broadly the model corresponding to $n_{\rm H}$=500 cm${}^{-3}$, $\zeta_{\rm CR}$ = 10${}^{-14}$ s${}^{-1}$, $A_{\rm V}$= 2.0, $f_{\rm H_{2}}$=0.3, UV radiation ($\chi)=5$ and $T_{\rm gas}$=30 K (solid black line in Fig. 4) is consistent with many of the observed CH and OH column densities and we designate this as Model $A$ in the remaining discussion. For all models discussed here the following initial abundances relative to H were assumed [He]=0.14, [N]= 2.14 10${}^{-5}$ [O]= 1.76 10${}^{-4}$, [C${}^{+}$]= 7.3 10${}^{-5}$ and [e${}^{+}$] = 7.3 10${}^{-5}$.
+
+In order to estimate the effect of variation in the input parameters we also show predictions from models in which the parameters like $n_{\rm H}$, $\zeta_{\rm CR}$ and $A_{\rm V}$ are varied relative to the parameters of Model $A$, one parameter at a time (Fig. 4). Relative to Model $A$, the presence of correlation between OH and CH does not change drastically when a) $f_{\rm H_{2}}$ is varied up to 0.8, b) $T_{\rm gas}$ is assumed to be 10 and 20 K and c) $\chi$ is reduced to 1. In order to show that it is indeed possible to find a chemical model which is reasonably consistent with observed parameters and still reproduce the observed OH/CH ratio for one of the outliers we have constructed a model for HD 114213, one of the outliers. Shown in left bottom panel of Fig. 4 in green continuous line is the prediction of a model with $A_{\rm V}$= 3.0 (consistent with observed $E(B-V)$), $n_{\rm H}$=500 cm${}^{-3}$, $\zeta_{\rm CR}$ = 2.5 10${}^{-16}$ s${}^{-1}$, $T_{\rm gas}$=30 K and $f_{\rm H_{2}}$=0.3, which reproduces the observed $N$(OH) and $N$(CH) quite well. This is by no means a unique model, since there are several free parameters and fewer observational constraints, however this shows that the observed column density ratios are not inconsistent with the chemical models. Thus overall, we find that with the exception of HD 34078, the observed ratio of column densities of OH and CH can be reproduced in all clouds by the chemical models which do not involve any shock chemistry. The extremely low $N$(OH) relative to $N$(CH) as seen in HD 34078 can not be explained even by varying the input parameters over a much larger range than what has been shown in Fig. 4.
+
+The line of sight towards HD 34078 has been studied extensively using FUSE spectra and later millimeter CO observations by Boissé et al. (2005, 2009). This line of sight shows anomalously high CH/H${}_{2}$ as well as CH${}^{+}$/H${}_{2}$ ratios which have been explained by the presence of a nascent bow shock around the star, at the interface between the stellar wind and the ambient interstellar medium, where the material is strongly compressed (Boissé et al., 2005). There is no corresponding enhancement of OH abundance, which indicates that the OH absorption is due to the more quiescent H${}_{2}$ gas located beyond the photodissociation front and shocked region (Boissé et al., 2009).
+
+The correlation of CH with H${}_{2}$ is explained in terms of the higher formation rates of CH due to reactions involving molecular hydrogen (Federman, 1982). The formation of OH on the other hand is strongly influenced by grain-surface catalysis, which implies that presence of dust grains (and hence possibly H${}_{2}$) would enhance OH formation rates (Wagenblast et al., 1993). This can be a possible reason behind the significant correlation between OH and CH in translucent clouds. However as seen from the chemical models several combinations of the input parameters can lead to similar abundance ratios for the two species. Thus in order to obtain a more quantitative view of the correlation, accurate modeling of individual sources with further constraining observations is necessary.
+
+
+Table: Equivalent widths (from literature and archival data) and calculated column densities of OH and CH transitions 
+
+	SourceE${}_{B-V}$		EW(3078)	EW(3082)	EW(3137)	EW(3143)	EW(3886)	EW(3890)$N$	(OH)$N$	(CH)$N$	(CH)
+										(3137+3143)	(3886+3890)
+		m$\AA$	m$\AA$	m$\AA$	m$\AA$	m$\AA$	m$\AA$	cm${}^{-2}$	cm${}^{-2}$	cm${}^{-2}$	
+HD24398${}^{1}$		0.291.67$\pm$	0.081.11$\pm$	0.053.25$\pm$	0.415.83$\pm$	0.364.96$\pm$	0.503.01$\pm$	0.383.93$\pm$	0.18(13)2.84$\pm$	0.29(13)2.23$\pm$	0.25(13)
+HD27778${}^{1,3}$		0.375.30$\pm$	0.152.20$\pm$	0.103.15$\pm$	1.089.2$\pm$	1.07.46$\pm$	0.604.84$\pm$	0.801.01$\pm$	0.04(14)3.366$\pm$	0.77(13)3.99$\pm$	0.41(13)
+HD34078${}^{1}$		0.491.72$\pm$	0.270.86$\pm$	0.216.92$\pm$	1.3619.9$\pm$	1.416.75$\pm$	1.3011.28$\pm$	0.503.53$\pm$	0.69(13)7.34$\pm$	0.99(13)7.93$\pm$	0.48(13)
+BD-14 5037${}^{a,2}$		1.595.74$\pm$	0.435.71$\pm$	0.603.2$\pm$	0.2110.64$\pm$	0.339.47$\pm$	0.56.15$\pm$	0.51.70$\pm$	0.16(14)3.65$\pm$	0.17(13)4.40$\pm$	0.22(13)
+HD110432${}^{1}$		0.481.81$\pm$	0.411.28$\pm$	0.341.83$\pm$	0.285.14$\pm$	0.384.13$\pm$	0.202.40$\pm$	0.204.41$\pm$	1.09(13)1.92$\pm$	0.22(13)1.82$\pm$	0.12(13)
+HD114213${}^{b}$		1.139.86$\pm$	0.968.30$\pm$	0.874.48$\pm$	0.2710.64$\pm$	0.42	…	…2.64$\pm$	0.27(14)4.35$\pm$	0.22(13)	…
+	HD147889	1.0812.19$\pm$	0.455.38$\pm$	0.2010.8$\pm$	0.2422.48$\pm$	0.2020.07$\pm$	1.2015.02$\pm$	0.982.37$\pm$	0.09(14)9.92$\pm$	0.17(13)1.00$\pm$	0.06(14)
+HD147933${}^{2}$		0.483.63$\pm$	0.272.02$\pm$	0.313.14$\pm$	0.285.69$\pm$	0.125.68$\pm$	0.353.46$\pm$	0.267.83$\pm$	0.88(13)2.73$\pm$	0.17(13)2.56$\pm$	0.17(13)
+HD148688${}^{1}$		0.550.92$\pm$	0.450.81$\pm$	0.541.54$\pm$	0.224.28$\pm$	0.283.83$\pm$	0.202.75$\pm$	0.202.53$\pm$	1.50(13)1.61$\pm$	0.17(13)1.87$\pm$	0.12(13)
+	HD149757	0.282.01$\pm$	0.671.25$\pm$	0.323.54$\pm$	0.306.52$\pm$	0.175.45$\pm$	0.203.57$\pm$	0.104.58$\pm$	1.35(13)3.10$\pm$	0.19(13)2.54$\pm$	0.08(13)
+HD151932${}^{1}$		0.504.46$\pm$	0.712.13$\pm$	0.542.68$\pm$	0.127.04$\pm$	0.475.97$\pm$	0.783.60$\pm$	0.108.97$\pm$	1.80(13)2.72$\pm$	0.15(13)2.68$\pm$	0.22(13)
+	HD152236	0.663.50$\pm$	0.442.41$\pm$	0.34	…	…5.34$\pm$	0.454.15$\pm$	0.568.40$\pm$	1.12(13)	…2.72$\pm$	0.30(13)
+	HD152249	0.482.81$\pm$	1.001.82$\pm$	0.80	…	…3.40$\pm$	0.502.61$\pm$	0.406.53$\pm$	2.60(13)	…1.72$\pm$	0.26(13)
+	HD152270	0.501.95$\pm$	0.642.13$\pm$	0.70	…	…3.52$\pm$	0.432.69$\pm$	0.456.12$\pm$	2.01(13)	…1.78$\pm$	0.26(13)
+	HD154368	0.479.25$\pm$	0.584.01$\pm$	0.315.73$\pm$	0.2614.79$\pm$	0.2412.24$\pm$	1.109.32$\pm$	0.401.79$\pm$	0.12(14)5.78$\pm$	0.19(13)6.18$\pm$	0.40(13)
+HD154445${}^{1,3}$		0.352.01$\pm$	0.311.52$\pm$	0.332.43$\pm$	0.516.50$\pm$	0.294.35$\pm$	0.503.76$\pm$	0.655.07$\pm$	0.96(13)2.49$\pm$	0.33(13)1.96$\pm$	0.12(13)
+	HD154811	0.662.43$\pm$	0.701.64$\pm$	0.50	…	…5.03$\pm$	0.343.12$\pm$	0.565.77$\pm$	1.71(13)	…2.29$\pm$	0.28(13)
+HD161056${}^{2}$		0.5910.71$\pm$	0.616.78$\pm$	0.505.63$\pm$	0.3014.23$\pm$	0.4510.3$\pm$	0.89.5$\pm$	0.552.46$\pm$	0.16(14)5.62$\pm$	0.24(13)5.79$\pm$	0.38(13)
+	HD163800	0.612.00$\pm$	0.171.85$\pm$	0.123.42$\pm$	0.157.97$\pm$	0.096.85$\pm$	0.305.16$\pm$	0.405.67$\pm$	0.41(13)3.29$\pm$	0.10(13)3.44$\pm$	0.21(13)
+	HD164794	0.361.55$\pm$	0.401.00$\pm$	0.65	…	…2.29$\pm$	0.541.83$\pm$	0.343.59$\pm$	1.65(13)	…1.19$\pm$	0.25(13)
+	HD169454	1.106.24$\pm$	0.252.90$\pm$	0.224.52$\pm$	0.2711.01$\pm$	0.308.51$\pm$	0.546.47$\pm$	0.431.24$\pm$	0.07(14)4.44$\pm$	0.20(13)4.29$\pm$	0.28(13)
+	HD170740	0.451.97$\pm$	0.431.73$\pm$	0.312.16$\pm$	0.166.56$\pm$	0.225.10$\pm$	0.292.84$\pm$	0.205.41$\pm$	1.06(13)2.35$\pm$	0.13(13)2.20$\pm$	0.14(13)
+	HD172028	0.795.05$\pm$	0.504.09$\pm$	0.355.81$\pm$	0.3515.59$\pm$	0.30	…	…1.32$\pm$	0.12(14)5.96$\pm$	0.24(13)	…
+HD210121${}^{2}$		0.404.45$\pm$	0.283.03$\pm$	0.233.31$\pm$	0.248.31$\pm$	0.196.51$\pm$	0.315.83$\pm$	0.501.06$\pm$	0.07(14)3.29$\pm$	0.17(13)3.59$\pm$	0.25(13)
+${}^{a}$ BD-14 5037 shows absorptions at two velocities around -5 km s${}^{-1}$ and 6 km s${}^{-1}$. Since only -5 km s${}^{-1}$ component is seen in the OH(3081 $\AA$) spectral line, the numbers correspond to this component.${}^{b}$ HD 114213 shows absorptions at two velocities around -20 km s${}^{-1}$ and 6 km s${}^{-1}$ for CH and -20 km s${}^{-1}$ and 3 km s${}^{-1}$ for OH. We present here the -20 km s${}^{-1}$, which is uniquely identified in all the spectral lines considered here.${}^{1}$ Sources for which we measured EW(3137) and EW(3143).${}^{2}$ Sources for which we measured EW(3886) and EW(3890).${}^{3}$ Sources for which we derived EW(3886) and EW(3890) slightly different from the published values.
+
+Comparison of observed column densities of OH and CH with computed values from the chemical model Astrochem (Maret & Bergin, 2015) used with the chemical network OSU2009. The solid black line in all panels represents Model $A$ with $n_{\rm H}$=500 cm${}^{-3}$, $\zeta_{\rm CR}$ = 10${}^{-14}$ s${}^{-1}$, $A_{\rm V}$= 2.0, $f_{\rm H_{2}}$=0.3, $\chi=5$ and $T_{\rm gas}$=30 K. Top left: Model $A$ with $A_{\rm V}$=1 (dashed) and $A_{\rm V}$=5 (dotted); Top Right: Model $A$ with $\zeta_{\rm CR}$ = 10${}^{-16}$ s${}^{-1}$ (dashed) and $\zeta_{\rm CR}$ = 10${}^{-13}$ s${}^{-1}$ (dotted); Bottom Left: Model $A$ with $n_{\rm H}$ = 100 cm${}^{-3}$ (dashed) and $n_{\rm H}$ = 1000 cm${}^{-3}$(dotted). The thick grey line shows the trace of the model ($n_{\rm H}$=500 cm${}^{-3}$, $\zeta_{\rm CR}$ = 2.5 10${}^{-16}$ s${}^{-1}$, $A_{\rm V}$= 3.0, $f_{\rm H_{2}}$=0.3, $\chi=1$ and $T_{\rm gas}$=30 K), which explains the OH/CH ratio of HD 114213. 
+
+
+Conclusions
+
+The equivalence of the CH column densities derived from a combination of transitions at 3137 and 3143 $\AA$ and a combination of transitions at 3886 and 3890 $\AA$ has enabled us to combine types of CH datasets. This has resulted in an increase in the number of sightlines for which both $N$(OH) and $N$(CH) have been observed. With the exception of four sightlines, the column density of OH appears to correlate well with the CH column density in all sources. The derived relationship between $N$(OH) and $N$(CH) is thus based on a dataset with larger number of sightlines observed with lower uncertainties than the previous determinations. These results also verify the oscillator strengths for all the transitions which have been observed. We find that the $N$(OH)/$N$(CH) ratio is not correlated with the fraction of molecular hydrogen in these clouds. We show that except for the line of sight toward HD 34078 which is thought to show signatures of shock-induced increase in CH abundance, the observed OH/CH ratios in all other clouds are well reproduced by the chemical models considered here.
+
+
+Acknowledgements
+
+BM sincerely thanks the referee Jacek Krelowski for suggestions which enhanced the scope of the paper by including additional data. BM thanks J. P. Ninan for his help with many python related issues. This research has made use of the VizieR catalogue access tool, CDS, Strasbourg, France. The original description of the VizieR service was published in A&AS 143, 23.
+
+
+Revisiting the OH-CH correlation in diffuse clouds
+
+References
+
+Bhatt & Cami.  Bhatt N. H., Cami J., 2015, ApJS, 216, 22 
+Bohlin, Savage, & Drake.  Bohlin R. C., Savage B. D., Drake J. F., 1978, ApJ, 224, 132 
+Boissé et al..  Boissé P., et al., 2009, A&A, 501, 221 
+Boissé et al..  Boissé P., Le Petit F., Rollinde E., Roueff E., Pineau des Forêts G., Andersson B.-G., Gry C., Felenbok P., 2005, A&A, 429, 509 
+Chaffee & Lutz.  Chaffee F. H., Jr., Lutz B. L., 1977, ApJ, 213, 394 
+Crutcher & Watson.  Crutcher R. M., Watson W. D., 1976, ApJ, 203, L123 
+Federman.  Federman S. R., 1982, ApJ, 257, 125 
+Felenbok & Roueff.  Felenbok P., Roueff E., 1996, ApJ, 465, L57 
+Herbig.  Herbig G. H., 1968, ZA, 68, 243 
+Krełowski et al..  Krełowski J., Ehrenfreund P., Foing B. H., Snow T. P., Weselak T., Tuairisg S. Ó., Galazutdinov G. A., Musaev F. A., 1999, A&A, 347, 235 
+Lien.  Lien D. J., 1984, ApJ, 284, 578 
+Maret & Bergin.  Maret S., Bergin E. A., 2015, ascl.soft, ascl:1507.010 
+Mattila.  Mattila K., 1986, A&A, 160, 157 
+Roueff.  Roueff E., 1996, MNRAS, 279, L37 
+Sheffer et al..  Sheffer Y., Rogers M., Federman S. R., Abel N. P., Gredel R., Lambert D. L., Shaw G., 2008, ApJ, 687, 1075 
+Wagenblast et al..  Wagenblast R., Williams D. A., Millar T. J., Nejad L. A. M., 1993, MNRAS, 260, 420 
+Weinreb et al..  Weinreb S., Barrett A. H., Meeks M. L., Henry J. C., 1963, Natur, 200, 829 
+Weselak et al..  Weselak T., Galazutdinov G. A., Beletsky Y., Krełowski J., 2010, MNRAS, 402, 1991 
+Weselak et al..  Weselak T., Galazutdinov G., Beletsky Y., Krełowski J., 2009, A&A, 499, 783 
+Weselak et al..  Weselak T., Galazutdinov G. A., Musaev F. A., Krełowski J., 2004, A&A, 414, 949 
+Wiesemeyer et al..  Wiesemeyer H., et al., 2016, A&A, 585, A76 
+

@@ -1,0 +1,112 @@
+Hakimov Sherzod 
+  
+Ewerth Ralph 
+  
+TIB-VA at SemEval-2022 Task 5: A Multimodal Architecture for the Detection and Classification of Misogynous Memes
+
+
+memeSemEval-2022 Task 5: MAMI - Multimedia Automatic Misogyny IdentificationTIB-VATask-Bshamingstereotypeobjectificationviolence.
+
+Introduction
+
+Detection of hate speech has become a fundamental problem for many social media platforms such as Twitter, Facebook, and Instagram. There have been many efforts by the research community and companies to identify the applicability of advanced solutions. In general, hate speech is defined as a hateful language targeted at a group or individuals based on specific characteristics such as religion, ethnicity, origin, sexual orientation, gender, physical appearance, disability or disease. The hatred or contempt expressed towards women has been drastically increasing, as reported by Plan International (2020) and Vogels (2021). Detection of such misogynous content requires large-scale automatic solutions Gasparini et al. (2018); Suryawanshi et al. (2020); Menini et al. (2020) and comprehensive annotation processes such as those defined by Zeinert et al. (2021).
+
+The detection of hateful content has been mainly studied from the textual perspective based on the Computational Linguistics and Natural Language Processing (NLP) fields. However, hateful content on social media can be found in other forms, such as videos, a combination of text and images, or emoticons. Misogynous content detection is especially challenging when textual and visual modalities are combined in a single context, e.g., an overlay text embedded on top of an image, also known as meme. Recent efforts in multimodal representation learning Lu et al. (2019); Radford et al. (2021) pushed the boundaries of solving such problems by combining visual and textual representations of the given content. Several datasets have been proposed using multimodal data Gomez et al. (2020); Kiela et al. (2020b); Sharma et al. (2020); Pramanick et al. (2021); Suryawanshi et al. (2020); Menini et al. (2020) for various tasks related to hate speech. Each dataset includes an image and corresponding text, which is either an overlay text embedded on an image or a separate accompanying text such as tweet text. Differently from existing datasets based on memes (Kiela et al., 2020b; Sharma et al., 2020; Pramanick et al., 2021; Suryawanshi et al., 2020) the addressed task aims to identify misogyny in memes specifically. Among the previously mentioned work, only the dataset by Menini et al. (2020) intended for the detection of misogyny, in which the text is in the Italian language. In terms of the size of the mentioned datasets, the dataset by Gomez et al. (2020) contains 150K image-text pairs, while other datasets have moderate sizes that range between 2K-10K image-text pairs. Moreover, existing model architectures that are evaluated on such benchmark datasets use a combination of various textual and visual features extracted from pre-trained models Kiela et al. (2020a).
+
+Four data samples from MAMI - Multimedia Automatic Misogyny Identification with their corresponding class labels. Misogynous samples have additional sub-classes from stereotype, shaming, objectification, and violence.
+
+The SemEval-2022 Task 5: MAMI - Multimedia Automatic Misogyny Identification (Fersini et al., 2022
+
+ is a new challenge dataset that focuses on identifying misogynous memes. The memes in this dataset are composed of an image with an overlay text. Some samples from the dataset with their corresponding class labels are provided in Figure 1. The dataset includes two sub-tasks as described below.
+
+  • Task-A: a basic task about misogynous meme identification, where a meme should be categorized either as misogynous or not misogynous
+
+  
+  • Task-B: an advanced task, where the type of misogyny should be recognized among potential overlapping categories such as stereotype, shaming, objectification and violence.
+
+  
+  
+
+In this paper, we present our participating model architecture under the team name TIB-VA. The model architecture is based on a neural model that uses pre-trained multimodal features to encode visual and textual content and combines them with an LSTM (Long-short Term Memory) layer. Our proposed solution obtained the best result (together with two other teams) on the Task-B.
+
+The remainder of the paper is structured as follows. In Section 2, we describe the proposed model architecture. In Section 3, the experimental setup, dataset details, as well as evaluations of the model architecture are described in detail. Finally, Section 4 concludes the paper and outlines areas of future work.
+
+
+Multimodal Architecture
+
+The model architecture that combines textual and visual features to output probabilities for Task-A (misogynous) and Task-B (stereotype, shaming, objectification, violence). FC: Fully connected layer, $\sigma$: sigmoid function.
+
+Our model architecture is a neural model that uses a pre-trained CLIP Radford et al. (2021) model to extract textual and visual feature representations. The main reason behind the proposed architecture is the usage of the CLIP model that is pre-trained on over 400 million image-text pairs. We used recently available ViT-L/14 variant of CLIP. The tokens in the overlay text and the image are fed into CLIP Text Encoder and CLIP Image Encoder respectively. The text encoder outputs a sequence of $768$-dimensional vectors for each input token. These token vectors are then fed into an LSTM layer with a size of $256$. This layer is another essential part of the proposed architecture. It learns the contextual relatedness among tokens in the text by combining all token representations extracted from the CLIP text encoder branch. The output from the image encoder is fed into a fully-connected layer with a size of $256$. The output from an LSTM layer for text and output from the fully-connected layer for the image are fed into separate dropout layers (dropout rate of $0.2$), the outputs are concatenated, and then fed into another fully connected layer with a size of $256$. The final vector representation is then fed into separate sigmoid functions for each task. For Task-A, the sigmoid outputs a single value that indicates the probability of misogyny. For Task-B, each sub-class of misogyny (stereotype, shaming, violence, objectification) has a separate sigmoid function that outputs a probability value for the corresponding class. The model architecture is shown in Figure 2
+
+.
+
+
+Experimental Setup and Results
+
+Dataset
+
+The SemEval-2022 Task 5: MAMI - Multimedia Automatic Misogyny Identification (Fersini et al., 2022) aims at identifying misogynous memes by taking into account both textual and visual content. Samples from the dataset are given in Figure 1. The dataset includes the overlay text extracted from an image. The challenge is composed of two sub-tasks. Task-A is about predicting whether a given meme is misogynous or not. Task-B requires models to identify sub-classes of misogyny (stereotype, shaming, violence, objectification) in cases where a given meme is misogynous. The samples in Task-B can have multiple labels where a meme can have a single or all of the above sub-classes of misogyny. The train and test splits have $10\,000$ and $1000$ samples, respectively. The distribution of samples for the corresponding two sub-tasks are given in Table 1.
+
+Distribution of samples in Task-A and Task-B for train and test splits in the MAMI - Multimedia Automatic Misogyny Identification
+Table:  dataset.
+
+  Splits	    Task-A	    Task-B	    Total	  
+	Misogynous	NOT	Shaming	Objectification	Violence	Stereotype	
+  Train	    $5000$	    $5000$	    $1274$	    $2202$	    $953$	    $2810$	    $10\,000$	  
+  Test	    $500$	    $500$	    $146$	    $348$	    $153$	    $350$	    $1000$	  
+
+Experimental Setup
+
+Training Process: The model architecture is trained using Adam optimizer Kingma and Ba (2015) with a learning rate of 1e-4, a batch size of 64 for maximum of 20 epochs. We decrease the learning by half after every five epochs. We use 10% of the training split for validation to find the optimal hyper-parameters.
+
+Implementation: The model architecture is implemented in Python using the PyTorch library.
+
+Experimental results for the selected top-performing teams on the MAMI
+Table:  dataset. The results on Task-A and Task-B are Macro-F1 and Weighted F1 measures, respectively.
+
+  Team	    Task-A	    Task-B	  
+	Ours (TIB-VA)	0.734  0.731	  
+	SRC-B  0.834	    0.731	  
+	PAFC	0.755  0.731	  
+	DD-TIG	0.794	0.728
+	NLPros	0.771	0.720
+	R2D2	0.757	0.690
+
+Results
+
+
+
+ for the top-performing teams are presented in Table 2. The results on Task-A and Task-B are macro-averaged F1 and weighted-averaged F1 measures, respectively. Our model architecture (team TIB-VA) achieves the best result ($0.731$) on Task-B along with other two teams: SRC-B and PAFC. The SRC-B team has the highest performance on Task-A.
+
+
+
+Conclusion
+
+In this paper, we have presented a multimodal model architecture that uses image and text features to detect misogynous memes. The proposed solution is built on the pre-trained CLIP model to extract features for encoding textual and visual content. While the presented solution does not yield top results on Task-A, it achieves the best performance in Task-B for identifying sub-classes of misogyny such as stereotype, shaming, objectification, violence. In future work, we will explore the combination of multiple multimodal features that measure different aspects in visual content such as violence, nudity or specific objects and scene-specific content.
+
+
+Acknowledgements
+
+This work has received funding from the European Union’s Horizon 2020 research and innovation program under the Marie Skłodowska-Curie grant agreement No. 812997 (CLEOPATRA ITN).
+
+
+TIB-VA at SemEval-2022 Task 5: A Multimodal Architecture for the Detection and Classification of Misogynous Memes
+
+References
+
+Fersini et al.. SemEval-2022 Task 5: multimedia automatic misogyny identification. SemEval-2022 Task 5: multimedia automatic misogyny identification.In Proceedings of the 16th International Workshop on Semantic Evaluation (SemEval-2022),Cited by: §1, §3.1.
+Gasparini et al.. Multimodal classification of sexist advertisements. .External Links: Link, DocumentCited by: §1.
+Gomez et al.. Exploring hate speech detection in multimodal publications. .External Links: Link, DocumentCited by: §1.
+Kiela et al.. The hateful memes challenge: competition report. .External Links: LinkCited by: §1.
+Kiela et al.. The hateful memes challenge: detecting hate speech in multimodal memes. The hateful memes challenge: detecting hate speech in multimodal memes.In Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual, H. Larochelle, M. Ranzato, R. Hadsell, M. Balcan, and H. Lin (Eds.),External Links: LinkCited by: §1.
+Kingma and Ba. Adam: A method for stochastic optimization. Adam: A method for stochastic optimization.In 3rd International Conference on Learning Representations, ICLR 2015, San Diego, CA, USA, May 7-9, 2015, Conference Track Proceedings, Y. Bengio and Y. LeCun (Eds.),External Links: LinkCited by: §3.2.
+Lu et al.. ViLBERT: pretraining task-agnostic visiolinguistic representations for vision-and-language tasks. .External Links: LinkCited by: §1.
+Menini et al.. A multimodal dataset of images and text to study abusive language. .External Links: LinkCited by: §1, §1.
+Plan International. Free to be online?. Free to be online?.Note: Online; accessed February 2022External Links: LinkCited by: §1.
+Pramanick et al.. Detecting harmful memes and their targets. .External Links: Link, DocumentCited by: §1.
+Radford et al.. Learning transferable visual models from natural language supervision. .External Links: LinkCited by: §1, §2.
+Sharma et al.. SemEval-2020 task 8: memotion analysis- the visuo-lingual metaphor!. .External Links: Link, DocumentCited by: §1.
+Suryawanshi et al.. Multimodal meme dataset (multioff) for identifying offensive content in image and text. .External Links: LinkCited by: §1, §1.
+Vogels. The State of Online Harassment. The State of Online Harassment.Note: Pew Research CenterOnline; accessed February 2022External Links: LinkCited by: §1.
+Zeinert et al.. Annotating online misogyny. .External Links: Link, DocumentCited by: §1.
+

@@ -1,0 +1,815 @@
+Ghuge Rohan 
+  
+Gupta Anupam 
+  
+Nagarajan Viswanath 
+  
+Non-Adaptive Stochastic Score Classification and Explainable Halfspace Evaluation
+
+
+We consider the stochastic score classification problem. There are several binary tests, where each test $i$ is associated with a probability $p_{i}$ of being positive and a cost $c_{i}$non adaptivefixed order until the class is identified.
+
+Our approach also extends to the $d$-dimensional score classification problem and the “explainable” stochastic halfspace evaluation problem (where we want to evaluate some function on $d$ halfspaces). We obtain an $O(d^{2}\log d)$-approximation algorithm for both these extensions.
+
+Finally, we perform computational experiments that demonstrate the practical performance of our algorithm for score classification. We observe that, for most instances, the cost of our algorithm is within $50\%$ of an information-theoretic lower bound on the optimal value.
+
+Introduction
+
+The problem of diagnosing complex systems often involves running a large number of tests for each component of such a system. One option to diagnose such systems is to perform tests on all components, which can be prohibitively expensive and slow. Therefore, we are interested in a policy that tests components one by one, and minimizes the average cost of testing. (See [ÜNL04] for a survey.) Concretely, we consider a setting where the goal is to test various components, in order to assign a risk class to the system (e.g., whether the system has low/medium/high risk).
+
+The stochastic score classification ($\mathtt{SSClass}$) problem introduced by [GGH+18] models such situations. There are $n$ components in a system, where each component $i$ is “working” with independent probability $p_{i}$. While the probabilities $p_{i}$ are known a priori, the random outcomes $X_{i}\in\{0,1\}$ are initially unknown. The outcome $X_{i}$ of each component $i$ can be determined by performing a test of cost $c_{i}$: $X_{i}=1$ if $i$ is working and $X_{i}=0$ otherwise. The overall status of the system is determined by a linear score $r(X):=\sum_{i=1}^{n}a_{i}X_{i}$, where the coefficients $a_{i}\in\mathbb{Z}$ are input parameters. We are also given a collection of intervals $I_{1},I_{2},\ldots,I_{k}$ that partition the real line (i.e., all possible scores). The goal is to determine the interval $I_{j}$ (also called the class) that contains $r(X)$, while incurring minimum expected cost. A well-studied special case is when there are just two classes, which corresponds to evaluating a halfspace or linear-threshold-function [DHK16].
+
+Example: consider a system which must assigned a risk class of low, medium, or high. Suppose there are five components in the system, each of which is working with probability $\frac{1}{2}$. The score for the entire system is the number of working components. A score of $5$ corresponds to the “Low” risk class, scores between $2$ and $4$ correspond to “Medium” risk, and a score of at most $1$ signifies “High” risk. Suppose that after testing components $\{1,2,3\}$, the system has score $2$ (which occurs with probability $\frac{3}{8}$) then it will be classified as medium risk irrespective of the remaining two components: so testing can be stopped. Instead, if the system has score $3$ after testing components $\{1,2,3\}$ (which occurs with probability $\frac{1}{8}$) then the class of the system cannot be determined with certainty (it may be either medium or low), and so further testing is needed.
+
+A related problem is the $d$-dimensional stochastic score classification problem ($d$-$\mathtt{SSClass}$), which models the situation when a system has $d$ different functions, each with an associated linear score (as above). We must now perform tests on the underlying components to simultaneously assign a class to each of the $d$ functions.
+
+In another related problem, a system again has $d$ different functions. Here, the status (working or failed) of each function is determined by some halfspace, and the overall system is considered operational if all $d$ functions are working. The goal of a diagnosing policy is to decide whether the system is operational, and if not, to return at least one function that has failed (and therefore needs maintenance). This is a special case of a problem we call explainable stochastic halfspace evaluation ($\mathtt{EX}$-$\mathtt{SFE}$).
+
+Solutions for all these problems ($\mathtt{SSClass}$, $d$-$\mathtt{SSClass}$, and $\mathtt{EX}$-$\mathtt{SFE}$) are sequential decision processes. At each step, a component is tested and its outcome (working or failed) is observed. The information from all previously tested components can then be used to decide on the next component to test; this makes the process adaptive. This process continues until the risk class can be determined with certainty from the tested components. One simple class of solutions are non-adaptive solutions, which are simply described by a priority list: we then test components in this fixed order until the class can be uniquely determined. Such solutions are simpler and faster to implement, compared to their adaptive counterparts: the non-adaptive testing sequence needs to be constructed just once, after which it can be used for all input realizations. However, non-adaptive solutions are weaker than adaptive ones, and our goal is to bound the adaptivity gap, the multiplicative ratio between the performance of the non-adaptive solution to that of the optimal adaptive one. Our main result shows that $\mathtt{SSClass}$ has a constant adaptivity gap, thereby answering an open question posed by [GGH+18]. Additionally, we show an adaptivity gap of $O(d^{2}\log d)$ for both the $d$-$\mathtt{SSClass}$ and $\mathtt{EX}$-$\mathtt{SFE}$ problems.
+
+Problem Definitions
+
+Before we present the results and techniques, let us formally define the problems. For any integer $m$, we use $[m]:=\{1,2,\ldots,m\}$.
+
+Stochastic Score Classification.
+
+An instance of $\mathtt{SSClass}$ consists of $n$ independent $\{0,1\}$ random variables $X=X_{1},\ldots,X_{n}$, where variable $X_{i}$ has $\Pr[X_{i}=1]=\mathbb{E}[X_{i}]=p_{i}$. The cost to probe/query $X_{i}$ is $c_{i}\in\mathbb{R}_{+}$; both $p_{i},c_{i}$ are known to us. We are also given non-negative weights $a_{i}\in\mathbb{Z}_{+}$, and the score of the outcome $X=(X_{1},\ldots,X_{n})$ is $r(X)=\sum_{i=1}^{n}a_{i}X_{i}$. In addition, we are given $B+1$ integers $\alpha_{1},\ldots,\alpha_{B+1}$ such that class$j$ corresponds to the interval $I_{j}:=\{\alpha_{j},\ldots,\alpha_{j+1}-1\}$. The score classification function$h:\{0,1\}^{n}\to\{1,\ldots,B\}$ assigns $h(X)=j$ precisely when $r(X)\in I_{j}$. The goal is to determine $h(X)$ at minimum expected cost. We assume non-negative weights only for simplicity: any instance with positive and negative weights can be reduced to an equivalent instance with all positive weights (see Appendix A). Let $W:=\sum_{i=1}^{n}a_{i}$ denote the total weight. In our algorithm, we associate two numbers $(\beta^{0}_{j},\beta^{1}_{j})\in\mathbb{Z}_{+}^{2}$ with each class $j$, where $\beta_{j}^{0}=W-\alpha_{j+1}+1$ and $\beta_{j}^{1}=\alpha_{j}$.
+
+
+$d$-Dimensional Stochastic Score Classification.
+
+This is a natural generalization of $\mathtt{SSClass}$ to $d\geq 2$ score functions. An instance of $d$-$\mathtt{SSClass}$ is the same as that for $\mathtt{SSClass}$ but where the weights are given by vectors $\mathbf{a_{i}}\in\mathbb{Z}_{+}^{d}$. This results in a $d$-dimensional score function$r(X)=\sum_{i=1}^{n}\mathbf{a}_{i}X_{i}$; let $r_{k}(X)$ denote the $k^{th}$ component of $r(X)$. The input also specifies intervals $\{I^{(k)}_{j}\}_{j}$ for each of these dimensions $k\in[d]$, which in turn define score classification functions$\{h_{k}\}_{k\in[d]}$, such that $h_{k}(X)=j$ if $r_{k}(X)\in I^{(k)}_{j}$. The goal is to design a strategy to simultaneously evaluate $h_{1},\ldots,h_{d}$ with minimum expected cost.
+
+
+Explainable Stochastic Halfspace Evaluation.
+
+Finally, an instance of $\mathtt{EX}$-$\mathtt{SFE}$ is similar to that of $d$-$\mathtt{SSClass}$, but where each dimension has only two intervals $I^{(k)}_{0},I^{(k)}_{1}$ specified by a single threshold (i.e., $I^{(k)}_{0}=\{y<\alpha_{k}\}$ and $I^{(k)}_{1}=\{y\geq\alpha_{k}\}$). This means that the score classification functions $h_{k}:\{0,1\}^{n}\to\{0,1\}$ are Boolean-valued. Note that $h_{k}$ corresponds to evaluating the halfspace$\sum_{i=1}^{n}a_{ki}X_{i}\geq\alpha_{k}$. Moreover, we are also given an aggregation function$f:\{0,1\}^{d}\to\{0,1\}$, and we want to evaluate $f(h_{1}(X),\ldots,h_{d}(X))$. In other words, if we define the composite score classification function $h(X):=(h_{1}(X),h_{2}(X),\ldots,h_{d}(X))$, we want to evaluate $(f\circ h)(X)$.
+
+Moreover, the problem asks for an “explanation”, or a witness of this evaluation. To define a witness, consider a tuple $(X^{\prime},v(X^{\prime}),T)$, where $X^{\prime}\subseteq X$ is the subset of probed variables, $v(X^{\prime})$ are the realizations for these variables, and $T\subseteq[d]$ is a subset of the dimensions. This tuple $(X^{\prime},v(X^{\prime}),T)$ is a witness for $f\circ h$ if the following conditions are satisfied:
+
+  • The realizations $v(X^{\prime})$ of the probed variables $X^{\prime}$ determine $h_{k}(X)$ for all dimensions $k\in T$. In other words, we can evaluate all the halfspaces corresponding to subset $T\subseteq[d]$.
+
+  
+  • The values of $\{h_{k}(X)\}_{k\in T}$ completely determine $(f\circ h)(X)$; i.e., all realizations of the remaining variables $X\setminus X^{\prime}$ give the same value for $f\circ h$.
+
+  
+  
+
+In other words, a witness is a proof of the function value that only makes use of probed variables. The goal is to design a probing strategy of minimum expected cost that determines $f\circ h$ along with a witness (as defined above). We assume that checking whether a given tuple is a witness can be done efficiently; see §5 for a discussion. For example, when $f(y_{1},\cdots y_{d})=\bigwedge_{k=1}^{d}y_{k}$, $\mathtt{EX}$-$\mathtt{SFE}$ corresponds to evaluating the intersection of $d$ halfspaces; the witness either confirms that all halfspaces are satisfied or identifies some violated halfspace. $\mathtt{EX}$-$\mathtt{SFE}$ also captures more general cases: given a target $\bar{d}\leq d$, we can check whether at least $\bar{d}$ out of $d$ halfspaces are satisfied (using an appropriate $f$).
+
+
+
+Results and Techniques
+
+Our main result is the following algorithm (and adaptivity gap) for the $\mathtt{SSClass}$ problem:
+
+  .  There is a non-adaptive algorithm (called NaCl) for stochastic score classification with expected cost at most a constant factor times that of the optimal adaptive policy.  
+
+This result improves on the prior work from [GGH+18, DHK16] in several ways. Firstly, we get a constant-factor approximation, improving upon the previous $O(\log W)$ and $O(B)$ ratios, where $W$ is the sum of weights, and $B$ the number of classes. Secondly, our algorithm is non-adaptive in contrast to the previous adaptive ones. Finally, our algorithm has nearly-linear runtime, which is faster than the previous algorithms.
+
+To motivate our algorithm, suppose that we have probed a subset $S\subseteq[n]$ of variables, and there is a class $j$ such that $\sum_{i\in S}a_{i}X_{i}\geq\alpha_{j}$ and $\sum_{i\in S}a_{i}(1-X_{i})\geq W-\alpha_{j+1}+1$. The latter condition can be rewritten as $\sum_{i\in S}a_{i}X_{i}+\sum_{i\not\in S}a_{i}\leq\alpha_{j+1}-1$. So, we can conclude that the final score lies in $\{\alpha_{j},\ldots,\alpha_{j+1}-1\}$ irrespective of the outcomes of variables in $[n]\setminus S$. This means that $f(X)=j$. On the other hand, if the above condition is not satisfied for any  class $j$, we must continue probing. Towards this end, we define two types of rewards for each variable $i\in[n]$: $R_{0}(i)=a_{i}\cdot(1-X_{i})$ and $R_{1}(i)=a_{i}\cdot X_{i}$. (See Figure 1.) The total $R_{0}$-reward and $R_{1}$-reward from the probed variables correspond to upper and lower bounds on the score, respectively. Our non-adaptive algorithm NaCl probes the variables in a predetermined order until $\sum_{i\in S}R_{0}(i)\geq\beta_{j}^{0}=W-\alpha_{j+1}+1$ and $\sum_{i\in S}R_{1}(i)\geq\beta_{j}^{1}=\alpha_{j}$ for some class $j$ (at which point it determines $h(X)=j$).
+
+Illustration of non-adaptive approach
+
+In this case, the $R_{0}$ reward (upper bound) and $R_{1}$ reward (lower bound) lie in class $j$ and hence probing can be stopped.
+
+Here $f(X)$ could be $j$ or $j+1$, so probing must continue. 
+
+To get this ordering we first build two separate lists: list $L_{b}$ for the $R_{b}$-rewards (for $b=0,1$) minimizes the cost required to cover some target amount of $R_{b}$-reward. Finally, interleaving lists $L_{0}$ and $L_{1}$ gives the final list. The idea behind list $L_{0}$ is as follows: if we only care about a single class $j$, we can set a target of $\beta_{j}^{0}$ and use the non-adaptive algorithm for stochastic knapsack cover [JLL+20]. Since the class $j$ is unknown, so is the target $\beta_{j}^{0}$ on the $R_{0}$-reward. Interestingly, we show how to construct a “universal” non-adaptive list $L_{0}$ that works for all targets simultaneously. The construction proceeds in phases: in each phase $\ell\geq 0$, the algorithm adds a subset of variables with cost $O(2^{\ell})$ that (roughly) maximizes the expected$R_{0}$ reward. Naıvely using the expected rewards can lead to poor performance, so a natural idea is to use rewards truncated at logarithmically-many scales (corresponding to the residual target); see for example, [ENS17]. Moreover, to get a constant-factor approximation, we use the critical scaling idea from [JLL+20]. Roughly speaking, this identifies a single scale $\kappa$ such that with constant probability (1) the algorithm obtains large reward (truncated at scale $\kappa$), and (2) any subset of cost $2^{\ell}$ has small reward.
+
+The analysis of Theorem 1.1 relates the “non-completion” probabilities of our algorithm after cost $\gamma\cdot 2^{\ell}$ to that of the optimal adaptive algorithm after cost $2^{\ell}$, for each phase $\ell\geq 0$. The factor $\gamma$ corresponds to the approximation ratio of the algorithm. In order to relate these non-completion probabilities, we consider the $R_{0}$ and $R_{1}$-rewards obtained by an optimal adaptive algorithm, and argue that the non-adaptive algorithm obtains a higher $R_{0}$as well as$R_{1}$ reward (with constant probability). Thus, if the optimal adaptive algorithm decides $f(X)$, so does the non-adaptive algorithm. Our algorithm/analysis also use various properties of the fractional knapsack problem.
+
+An added benefit of our approach is that we obtain a “universal” solution that is simultaneously $O(1)$-approximate for all class-partitions. Indeed, the non-adaptive list produced by NaCl only depends on the probabilities, costs, and weights, and not on the class boundaries $\{\alpha_{j}\}$; these $\alpha_{j}$ values are only needed in the stopping condition for probing.
+
+Next, we consider the $d$-dimensional score classification problem ($d$-$\mathtt{SSClass}$) and obtain the following result:
+
+  .  There is a non-adaptive $O(d^{2}\log d)$-approximation algorithm for $d$-dimensional stochastic score classification.  
+
+We achieve this by extending the above approach (for $d=1$). We now define two rewards (corresponding to $R_{0}$ and $R_{1}$) for each dimension $d$. Then, we apply the list building algorithm for each of these rewards, resulting in $2d$ separate lists. Finally, we interleave these lists to obtain the non-adaptive probing sequence. The analysis is also an extension of the $d=1$ case. The main differences are as follows. Just accounting for the $2d$ lists results in an extra $O(d)$ factor in the approximation. Furthermore, we need to ensure (for each phase $\ell$) that with constant probability, our non-adaptive algorithm achieves more reward than the optimum for all the $2d$ rewards. We incur another $O(d\log d)$ factor in the approximation in order to achieve this stronger property.
+
+In a similar vein, our main result for $\mathtt{EX}$-$\mathtt{SFE}$ is the following:
+
+  .  There is a non-adaptive $O(d^{2}\log d)$-approximation algorithm for explainable stochastic halfspace evaluation.  
+
+The non-adaptive list for $\mathtt{EX}$-$\mathtt{SFE}$ is constructed in the same manner as for $d$-$\mathtt{SSClass}$, but the stopping rule relies on the oracle for verifying witnesses of $f\circ h$. As a special case, we obtain:
+
+  .  There is a non-adaptive $O(d^{2}\log d)$-approximation algorithm for the explainable stochastic intersection of half-spaces problem.  
+
+The stochastic intersection of halfspaces problem (in a slightly different model) was studied previously by [BLT21], where an $O(\sqrt{n\log d})$-approximation algorithm was obtained assuming all probabilities $p_{i}=\frac{1}{2}$. The main difference from our model is that [BLT21] do not require a witness at the end. So their policy can stop if it concludes that there exists a violated halfspace (even without knowing which one), whereas our policy can only stop after it identifies a violated halfspace (or determines that all halfspaces are satisfied). We note that our approximation ratio is independent of the number of variables $n$ and holds for arbitrary probabilities.
+
+Finally, we evaluate the empirical performance of our algorithm for score classification. In these experiments, our non-adaptive algorithm performs nearly as well as the previous-best adaptive algorithms, while being an order-of-magnitude faster. In fact, on many instances, our algorithm provides an improvement in both the cost as well as the running time. On most instances, the cost of our algorithm is within $50\%$ of an information-theoretic lower bound on the optimal value.
+
+
+Related Work
+
+The special case of $\mathtt{SSClass}$ with $B=2$ classes is the well-studied stochastic Boolean function evaluation for linear threshold functions ($\mathtt{{SBFT}}$). Here, the goal is to identify whether a single halfspace is satisfied (i.e., the score is above or below a threshold). [DHK16] gave an elegant 3-approximation algorithm for $\mathtt{{SBFT}}$ using an adaptive dual greedy approach. Prior to their work, only an $O(\log W)$-approximation was known: based on the more general stochastic submodular cover problem [INv16, GK17].
+
+The general $\mathtt{SSClass}$ problem was introduced by [GGH+18], who showed that the can be formulated as an instance of stochastic submodular cover. Then, using general results such as [INv16, GK17], they obtained an adaptive $O(\log W)$-approximation algorithm. Furthermore, [GGH+18] obtained an adaptive $3(B-1)$-approximation algorithm for $\mathtt{SSClass}$ by extending the approach of [DHK16] for $\mathtt{{SBFT}}$; recall that $B$ is the number of classes. [GGH+18] also studied the unweighted special case of $\mathtt{SSClass}$ (where all weights $a_{i}=1$) and gave a slightly better $(B-1)$-approximation algorithm. For the further special case with unit weights and costs, they obtained a non-adaptive 4-approximation algorithm. A main open question from this work was the possibility of a constant approximation for the general $\mathtt{SSClass}$ problem. We answer this in the affirmative. Moreover, our algorithm is non-adaptive: so we also bound the adaptivity gap.
+
+The stochastic knapsack cover problem ($\mathtt{{SKC}}$) is closely related to $\mathtt{{SBFT}}$. Given a set of items with random rewards and a target $k$, the goal is to (adaptively) select a subset of items having total reward at least $k$. The objective is to minimize the expected cost of selected items. [DHK16] gave an adaptive 3-approximation algorithm for $\mathtt{{SKC}}$. Later, [JLL+20] gave a non-adaptive$O(1)$-approximation algorithm for $\mathtt{{SKC}}$. In fact, the result in [JLL+20] applied to the more general stochastic $k$-TSP problem [ENS17]. Our algorithm and analysis use some ideas from [JLL+20, ENS17]. We use the notion of a “critical scale” from [JLL+20] to identify the correct reward truncation threshold. The approach of using non-completion probabilities in the analysis is similar to [ENS17]. There are also a number of differences: we exploit additional structure in the (fractional) knapsack problem and obtain a simpler and nearly-linear time algorithm.
+
+More generally, non-adaptive solutions (and adaptivity gaps) have been used in solving various other stochastic optimization problems such as max-knapsack [DGV08, BGK11], matching [BGL+12, BDH20], probing [GN13, GNS17] and orienteering [GM09, GKN+15, BN15]. Our result shows that this approach is also useful for $\mathtt{SSClass}$.
+
+$\mathtt{SSClass}$ and $\mathtt{EX}$-$\mathtt{SFE}$ also fall under the umbrella of designing query strategies for “priced information”, where one wants to evaluate a function by sequentially querying variables (that have costs). There are two lines of work here: comparing to an optimal strategy (as in our model) [KKM05, AHK+15, GGH+18, BLT21], and comparing to the min-cost solution in hindsight (i.e., competitive analysis) [CFG+00, CL05, CL11]. We note that the “explainable” requirement in the $\mathtt{EX}$-$\mathtt{SFE}$ problem (that we solve) is similar to the requirement in [KKM05].
+
+Organization.
+
+The rest of the paper is organized as follows. We state some preliminaries necessary for our proofs in §2. In §3, we formally state our non-adaptive algorithm for stochastic score classification and prove Theorem 1.1. In §4 and §5, we consider the $d$-$\mathtt{SSClass}$ and $\mathtt{EX}$-$\mathtt{SFE}$ problems. We present our computational results in §6.
+
+
+
+
+Preliminaries
+
+We first define the deterministic knapsack problem, and state some basic results required by our algorithm. In an instance of the knapsack problem, we are given a set $T$ of items with non-negative costs $\{c_{i}:i\in T\}$ and rewards $\{r_{i}:i\in T\}$. There is also a budget $D$ on the total cost. The goal is to select a subset of items of total cost at most $D$ that maximizes the total reward. We will use the natural linear program (LP) relaxation of the knapsack problem. It will be convenient to express this as a function of the budget $D$ (where the costs and rewards are fixed).
+
+$g(D)=\max\left\{\sum_{i\in T}r_{i}\cdot x_{i}\,\,\big{|}\,\,\sum_{i\in T}c_{i}%
+\cdot x_{i}\leq D,\,x\in[0,1]^{T}\right\},\qquad\forall D\geq 0.$
+  
+
+The following algorithm $\mathcal{A}_{\mathtt{{KS}}}$ solves the fractional knapsack problem and also obtains an approximate integral solution. Assume that the items are ordered so that $\frac{r_{1}}{c_{1}}\geq\frac{r_{2}}{c_{2}}\geq\cdots$. Let $t$ index the first item (if any) so that $\sum_{i=1}^{t}c_{i}\geq D$. Let $\psi:=\frac{1}{c_{t}}(D-\sum_{i=1}^{t-1}c_{i})$ which lies in $(0,1]$. Define
+
+$x_{i}=\left\{\begin{array}[]{ll}1&\mbox{ if }i\leq t-1\\
+\psi&\mbox{ if }i=t\end{array}\right..$
+  
+
+Return $x$ as the optimal fractional solution and $Q=\{1,\cdots,t\}$ as an integer solution.
+
+  .  Consider algorithm $\mathcal{A}_{\mathtt{{KS}}}$ on any instance of the knapsack problem with budget $D$.  
+
+  1.   $\langle r,x\rangle=\sum_{i=1}^{t-1}r_{i}+\psi\cdot r_{t}=g(D)$   and so   $x$   is an optimal LP solution.  
+
+  
+  2.   The derivative   $g^{\prime}(D)=\frac{r_{t}}{c_{t}}$  .  
+
+  
+  3.   Solution   $Q$   has cost   $c(Q)\leq D+c_{max}$   and reward   $r(Q)\geq g(D)$  .  
+
+  
+  4.   $g(D)$   is a concave function of   $D$  .  
+
+  
+  
+
+We note that this is a well-known result: for completeness, we provide a proof in the appendix.
+
+
+The Stochastic Score Classification Algorithm
+
+Our non-adaptive algorithm creates two lists $L_{0}$ and $L_{1}$ separately. These lists are based on the $R_{0}$ and $R_{1}$ rewards of the variables, where $R_{0}(i)=a_{i}(1-X_{i})$ and $R_{1}(i)=a_{i}X_{i}$. It interleaves lists $L_{0}$ and $L_{1}$ together (by power-of-$2$ costs) and then probes the variables in this non-adaptive order until the class is identified.
+
+The Algorithm
+
+We first explain how to build the lists $L_{0}$ and $L_{1}$. We only consider list $L_{0}$ below (the algorithm/analysis for $L_{1}$ are identical). The list building algorithm operates in phases. For each phase $\ell\geq 0$ it gets a budget of $O(2^{\ell})$, and it solves several instances of the deterministic knapsack problem, where rewards are truncated expectations of $R_{0}$. We will use the following truncation values, also called scales.
+
+${\cal G}:=\left\{\theta^{\ell}\,\,:\,\,0\leq\ell\leq 1+\log_{\theta}W\right\},%
+\mbox{ where }\theta>1\mbox{ is a constant}.$
+
+
+For each scale $\tau$, we find a deterministic knapsack solution with rewards $\mathbb{E}[\min\{R_{0}/\tau,1\}]$ (see Equation 1 for the formal definition) and budget $\approx C2^{\ell}$ (where $C>1$ is a constant). Including solutions for each scale would lead to an $O(\log W)$ loss in the approximation factor. Instead, as in [JLL+20], we identify a “critical scale” and only include solutions based on the critical scale. To this end, each scale $\tau$ is classified as either rich or poor. Roughly, in a rich scale, the knapsack solution after budget $C2^{\ell}$ still has large “incremental” reward (formalized by the derivative of $g$ being at least some constant $\delta$). The critical scale is the smallest scale $\kappa$ that is poor, and so represents a transition from rich to poor. For our analysis, we will choose constant parameters $C$, $\delta$ and $\theta$ so that $\frac{C\delta}{\theta}>1$. We note however, that our algorithm achieves a constant approximation ratio for any constant values $C>1$, $\delta\in(0,1)$ and $\theta>0$.
+
+Subroutine PickReps (Algorithm 3.1) computes the knapsack solution for each scale $\tau$, and classifies the scale as rich/poor. The subroutine $\textsc{BuildList}(R)$ (Algorithm 3.1) builds the list for any set of random rewards $\{R(i):i\in[n]\}$. List $L_{b}$ (for $b=0,1$) is obtained by running $\textsc{BuildList}(R_{b})$. Finally, the non-adaptive algorithm NaCl involves interleaving the variables in lists $L_{0}$ and $L_{1}$; this is described in Algorithm 3.1. The resulting policy probes variables in the order given by NaCl until the observed upper and lower bounds on the score lie within the same class. Note that there are $O(\log(nc_{max}))$ phases and $O(\log W)$ scales: so the total number of deterministic knapsack instances solved is poly-logarithmic. Moreover, the knapsack algorithm $\mathcal{A}_{\mathtt{{KS}}}$ runs in $O(n\log n)$ time. So the overall runtime of our algorithm is nearly linear.
+
+[h] $\textsc{PickReps}(\ell,\tau,\mathbf{r})$    [1]     let $T\subseteq[n]$ denote the variables with non-zero reward and cost at most $2^{\ell}$    run algorithm $\mathcal{A}_{\mathtt{{KS}}}$ (Theorem 2.1) on the knapsack instance with items $T$ and budget $D=C2^{\ell}$    let $f=g^{\prime}(D)$ be the derivative of the LP value and $Q\subseteq T$ the integral solution from $\mathcal{A}_{\mathtt{{KS}}}$    If $f>\delta 2^{-\ell}$ then scale $\tau$ is rich, else it’s poor        $Q$
+
+[h] $\textsc{BuildList}(\{R(i):i\in[n]\})$    [1]     list $\Pi\leftarrow\emptyset$    phase $\ell=0,1,\ldots$    each scale $\tau\in{\cal G}$    define truncated rewards
+
+$r^{\tau}_{i}=\begin{cases}\mathbb{E}\left[\min\left\{\frac{R(i)}{\tau}\,,\,1%
+\right\}\right],\qquad\text{ if }i\notin\Pi\\
+0,\qquad\qquad\qquad\ \ \qquad\qquad\text{ otherwise }\end{cases}$
+
+
+$S_{\ell,\tau}\leftarrow$$\textsc{PickReps}(\ell,\tau,\mathbf{r^{\tau}})$        let $\kappa$ be the smallest poor scale in ${\cal G}$ (this is called the critical scale)     $\Pi_{\ell}\leftarrow S_{\ell,\kappa}$ and $\Pi\leftarrow\Pi\circ\Pi_{\ell}$            list $\Pi$
+
+[h!] NaCl (Non-Adaptive Classifier)    [1]     list $L_{b}\leftarrow\textsc{BuildList}(\{R_{b}(i):i\in[n]\})$ for $b=0,1$    let $L^{\ell}_{b}$ denote the variables in phase $\ell$ for list $L_{b}$    for each phase $\ell$, set $S_{\ell}\leftarrow L^{\ell}_{0}\cup L^{\ell}_{1}$        list $S_{0},S_{1},\cdots,S_{\ell}\cdots$
+
+
+The Analysis
+
+  .  The critical scale $\kappa$ in Step 3.1 of Algorithm 3.1 is always well defined.  
+
+To prove that there is a smallest poor scale, it suffices to show that not all scales can be rich. We claim that the last scale $\tau\geq W$ cannot be rich. Suppose (for a contradiction) that scale $\tau$ is rich. Then, by concavity of $g$ (see property 4 in Theorem 2.1), we have $g(D)\geq D\cdot g^{\prime}(D)>D\cdot\delta 2^{-\ell}=C\delta\geq 1$. On the other hand, the total deterministic reward at this scale, $\sum_{i=1}^{n}r^{\tau}_{i}\leq\frac{W}{\tau}\leq 1$. Thus, $g(D)\leq 1$, a contradiction. ∎
+
+  .  The cost $c(S_{\ell,\tau})\leq(C+1)2^{\ell}$ for any phase $\ell$. Hence, the cost incurred in phase $\ell$ of NaCl is at most $(C+1)2^{\ell+1}$.  
+
+Consider any call to PickReps in phase $\ell$. We have $S_{\ell,\tau}=Q$ where $Q$ is the integer solution from Theorem 2.1. It follows that $c(S_{\ell,\tau})=c(Q)\leq C2^{\ell}+\max_{i\in T}c_{i}\leq(C+1)2^{\ell}$; note that we only consider variables of cost at most $2^{\ell}$ (see Step 3.1 of Algorithm 3.1). Finally, the variables $S_{\ell}$ in phase $\ell$ of NaCl consist of the phase-$\ell$ variables of both $L_{0}$ and $L_{1}$. So the total cost of these variables is at most $(C+1)2^{\ell+1}$. ∎
+
+We now analyze the cost incurred by our non-adaptive strategy NaCl. We denote by $\mathtt{OPT}$ an optimal adaptive solution for $\mathtt{SSClass}$. To analyze the algorithm, we use the following notation.
+
+  • $u_{\ell}$: probability that NaCl is not complete by end of phase $\ell$.
+
+  
+  • $u_{\ell}^{*}$: probability that $\mathtt{OPT}$ costs at least $2^{\ell}$.
+
+  
+  
+
+We can assume by scaling that the minimum cost is $1$. So $u_{0}^{*}=1$. For ease of notation, we use $\mathtt{OPT}$ and $\mathtt{NA}$ to denote the random cost incurred by $\mathtt{OPT}$ and NaCl respectively. We also divide $\mathtt{OPT}$ into phases: phase $\ell$ corresponds to variables in $\mathtt{OPT}$ after which the cumulative cost is between $2^{\ell-1}$ and $2^{\ell}$. The following lemma forms the crux of the analysis.
+
+  .  For any phase $\ell\geq 1$, we have $u_{\ell}\leq q\cdot u_{\ell-1}+u_{\ell}^{*}$ where $q\leq 0.3$.  
+
+Before we prove this lemma, we use it to prove Theorem 1.1.
+
+Proof of Theorem 1.1This proof is fairly standard, see e.g., [ENS17]. By the description of the non-adaptive algorithm, the cost until end of phase$\ell$ (in NaCl) is at most $(C+1)\sum_{j=0}^{\ell}2^{j+1}\leq 4(C+1)\cdot 2^{\ell}$. Let $\gamma=4(C+1)$ below. Moreover, NaCl ends in phase $\ell$ with probability $(u_{\ell-1}-u_{\ell})$. As a consequence of this, we have
+
+$\displaystyle\mathbb{E}[\mathtt{NA}]\ \leq\ \gamma\cdot(1-u_{0})+\sum_{\ell%
+\geq 1}\gamma\cdot 2^{\ell}\cdot(u_{\ell-1}-u_{\ell})=\ \gamma+\gamma\cdot\sum%
+_{\ell\geq 0}2^{\ell}u_{\ell}.$
+  
+
+Similarly, we can bound the cost of the optimal adaptive algorithm as
+
+$\mathbb{E}[{\mathtt{OPT}}]\geq\sum_{\ell\geq 0}2^{\ell}(u_{\ell}^{*}-u_{\ell+1%
+}^{*})\geq u_{0}^{*}+\frac{1}{2}\cdot\sum_{\ell\geq 1}2^{\ell}u_{\ell}^{*}=1+%
+\frac{1}{2}\cdot\sum_{\ell\geq 1}2^{\ell}u_{\ell}^{*},$
+  
+
+where the final equality uses the fact that $u_{0}^{*}=1$. Define $\Gamma:=\sum_{\ell\geq 0}2^{\ell}u_{\ell}$. We have
+
+$\displaystyle\Gamma=\sum_{\ell\geq 0}2^{\ell}u_{\ell}\leq u_{0}+q\cdot\sum_{%
+\ell\geq 1}2^{\ell}\cdot u_{\ell-1}+\sum_{\ell\geq 1}2^{\ell}\cdot u_{\ell}^{*}$
+$\displaystyle\leq u_{0}+q\cdot\sum_{\ell\geq 1}2^{\ell}u_{\ell-1}+2\cdot(%
+\mathbb{E}[{\mathtt{OPT}}]-1)$
+$\displaystyle=u_{0}+2q\cdot\Big{(}\sum_{\ell\geq 0}2^{\ell}u_{\ell}\Big{)}+2%
+\cdot(\mathbb{E}[{\mathtt{OPT}}]-1)$
+$\displaystyle\leq\,\,2q\cdot\Gamma+2\,\mathbb{E}[{\mathtt{OPT}}]-1,$
+  
+
+where the first inequality follows from Lemma 3.3, the second inequality from (3), and the last inequality from the fact that $u_{0}\leq 1$. Thus, $\Gamma\leq\frac{2}{1-2q}\cdot\mathbb{E}[{\mathtt{OPT}}]-1$. From (2), we conclude $\mathbb{E}[\mathtt{NA}]\leq\frac{2\gamma}{1-2q}\cdot\mathbb{E}[{\mathtt{OPT}}]$. Setting $C=O(1)$ and $q=0.3$ completes the proof. ∎
+
+
+Proof of Lemma 3.3
+
+Recall that NaCl denotes the non-adaptive algorithm, and $\mathtt{NA}$ its random cost. Fix any phase $\ell\geq 1$, and let $\sigma$ denote the realization of the variables probed in the first $\ell-1$ phases of NaCl. We further define the following conditioned on $\sigma$:
+
+  • $u_{\ell}(\sigma)$: probability that NaCl is not complete by end of phase $\ell$.
+
+  
+  • $u_{\ell}^{*}(\sigma)$: probability that $\mathtt{OPT}$ costs at least $2^{\ell}$, i.e., $\mathtt{OPT}$ is not complete by end of phase $\ell$.
+
+  
+  
+
+If NaCl does not complete before phase $\ell$ then $u_{\ell-1}(\sigma)=1$, and we will prove
+
+$u_{\ell}(\sigma)\leq u_{\ell}^{*}(\sigma)+0.3.$
+  
+
+We can complete the proof using this. Note that $u_{\ell-1}(\sigma)$ is either $0$ or $1$. If $u_{\ell-1}(\sigma)=0$ then $u_{\ell}(\sigma)=0$ as well. So, Equation (4) implies that $u_{\ell}(\sigma)\leq u_{\ell}^{*}(\sigma)+0.3u_{\ell-1}(\sigma)$ for all $\sigma$. Taking expectation over $\sigma$ gives Lemma 3.3. It remains to prove Equation (4).
+
+We denote by $\mathcal{R}_{0}$ and $\mathcal{R}_{0}^{*}$ the total $R_{0}$ reward obtained in the first $\ell$ phases by NaCl and $\mathtt{OPT}$ respectively. We similarly define $\mathcal{R}_{1}$ and $\mathcal{R}_{1}^{*}$. To prove Equation (4), we will show that the probabilities (conditioned on $\sigma$) $\mathbf{P}(\mathcal{R}_{0}^{*}>\mathcal{R}_{0})$ and $\mathbf{P}(\mathcal{R}_{1}^{*}>\mathcal{R}_{1})$ are small. Intuitively, this implies that with high probability, if $\mathtt{OPT}$ finishes in phase $\ell$, then so does NaCl. Formally, we prove the following key lemma.
+
+(Key Lemma).  For $b\in\{0,1\}$, we have $\mathbf{P}(\mathcal{R}_{b}<\mathcal{R}_{b}^{*}\mid\sigma)\leq 0.15$.  
+
+Using these lemmas, we prove Equation (4).
+
+Proof of Equation (4Recall that we associate a pair $(\beta_{j}^{0},\beta_{j}^{1})$ with every class $j$. If $\mathtt{OPT}$ finishes in phase $\ell$, then there exists some $j$ such that $\mathcal{R}_{0}^{*}\geq\beta^{0}_{j}$ and $\mathcal{R}_{1}^{*}\geq\beta^{1}_{j}$. Thus,
+
+$\mathbf{P}(\mathtt{OPT}\text{ finishes in phase }\ell\mid\sigma)=1-u_{\ell}^{*%
+}(\sigma)=\mathbf{P}(\exists j:\mathcal{R}_{0}^{*}\geq\beta_{j}^{0}\text{ and %
+}\mathcal{R}_{1}^{*}\geq\beta_{j}^{1}\mid\sigma).$
+  
+
+From Lemma 3.4 and union bound, we have $\mathbf{P}(\mathcal{R}_{0}<\mathcal{R}_{0}^{*}\text{ or }\mathcal{R}_{1}<%
+\mathcal{R}_{1}^{*}\mid\sigma)\leq 0.3$. Then, we have
+
+$\displaystyle 1-u_{\ell}(\sigma)=\mathbf{P}(\mathtt{NA}\text{ finishes in %
+phase }\ell\mid\sigma)$
+$\displaystyle\geq\mathbf{P}\left((\mathtt{OPT}\text{ finishes in phase }\ell)%
+\bigwedge\mathcal{R}_{0}\geq\mathcal{R}_{0}^{*}\bigwedge\mathcal{R}_{1}\geq%
+\mathcal{R}_{1}^{*}\,\big{|}\,\sigma\right)$
+$\displaystyle\geq\mathbf{P}(\mathtt{OPT}\text{ finishes in phase }\ell\mid%
+\sigma)-\mathbf{P}(\mathcal{R}_{0}<\mathcal{R}_{0}^{*}\text{ or }\mathcal{R}_{%
+1}<\mathcal{R}_{1}^{*}\mid\sigma)$
+$\displaystyle\geq(1-u_{\ell}^{*}(\sigma))-0.3$
+  
+
+Upon rearranging, this gives $u_{\ell}(\sigma)\leq u^{*}_{\ell}(\sigma)+0.3$ as desired. ∎
+
+
+Proof of the Key Lemma
+
+We now present the proof of Lemma 3.4 with $b=0$ (the case $b=1$ is identical). Henceforth, reward will only refer to $R_{0}$. For ease of notation, let $\sigma$ also represent the set of variables probed in the first $\ell-1$ phases. Observe that in phase $\ell$ of Algorithm 3.1, the previously probed variables $\Pi\subseteq\sigma$. (Note that $\Pi$ only includes variables in $L_{0}$ whereas $\sigma$ includes variables in both $L_{0}$ and $L_{1}$.)
+
+Overview of proof.
+
+Recall that $S_{\ell}$ is the set of variables probed by NaCl in phase $\ell$. Let $O_{\ell}$ be the variables probed by $\mathtt{OPT}$ in phase $\ell$; so the total cost of $O_{\ell}$ is at most $2^{\ell}$. Note that $O_{\ell}$ is a random subset as $\mathtt{OPT}$ is adaptive. On the other hand, $S_{\ell}$ is a deterministic subset as NaCl is a non-adaptive list. We will show that (conditioned on $\sigma$) the probability that $O_{\ell}$ has more reward than $S_{\ell}$ is small. The key idea is to use the critical scale$\kappa$ (in phase $\ell$) to argue that the following hold with constant probability (1) reward of $O_{\ell}\setminus(S_{\ell}\cup\sigma)$ is at most $\kappa$, and (2) reward of $S_{\ell}\setminus O_{\ell}$ is at least $\kappa$. This would imply that with constant probability, NaCl gets at least as much reward as $\mathtt{OPT}$ by the end of phase $\ell$.
+
+We note here that the probabilities and expectations in this proof are conditioned on $\sigma$. For ease of notation, we will drop this conditioning henceforth. For any subset $S\subseteq[n]$ of variables, we use $R_{0}(S):=\sum_{i\in S}R_{0}(i)$ to denote the total observed reward in $S$. We also use $\kappa^{-}$ to be the scale immediately preceding the critical scale $\kappa$. (If $\kappa=1$ then $\kappa^{-}$ is undefined, and all steps involving $\kappa^{-}$ can be ignored.)
+
+
+Upper bounding reward of $O_{\ell}\setminus(S_{\ell}\cup\sigma)$.
+
+Define new rewards:
+
+$U_{i}=\begin{cases}\min\left\{\frac{R_{0}(i)}{\kappa}\,,\,1\right\},\qquad%
+\text{ if }i\notin\sigma\cup S_{\ell}\\
+0,\qquad\qquad\qquad\ \ \qquad\qquad\text{ otherwise }\end{cases}$
+  
+
+Note that $\mathbb{E}[U_{i}]=r^{\kappa}_{i}$ for all $i\not\in\sigma\cup S_{\ell}$. Basically, we use the truncated rewards and ignore the variables probed up to phase $\ell$. We now show that any adaptive policy that selects variables of cost $2^{\ell}$ (outside $S_{\ell}\cup\sigma$) cannot get too much reward.
+
+  .  If ${\cal A}$ is any adaptive policy of selecting variables from $[n]\setminus(S_{\ell}\cup\sigma)$ with total cost $\leq 2^{\ell}$ then $\mathbf{P}\left[R_{0}({\cal A})<\kappa\right]\geq 1-\delta$. Hence, $\mathbf{P}\left[R_{0}(O_{\ell}\setminus(S_{\ell}\cup\sigma))\geq\kappa\right]\leq\delta$.  
+
+Consider Algorithm 3.1 for scale $\kappa$; see also Theorem 2.1 for solving the knapsack problem. Subset $T\subseteq[n]\setminus\sigma$ consists of variables $i$ with reward $r^{\kappa}_{i}>0$ and cost $c_{i}\leq 2^{\ell}$. The variables in $T$ are ordered in non-increasing reward-to-cost ratio. Subset $Q=\{1,2,\cdots t\}\subseteq T$ is the minimal prefix of $T$ with total cost $\geq D=C2^{\ell}$. As $\kappa$ is a poor scale, the derivative $g^{\prime}(D)=\frac{r^{\kappa}_{t}}{c_{t}}\leq\delta 2^{-\ell}$. We now claim:
+
+$\mbox{Any subset $O\subseteq[n]\setminus(Q\cup\sigma)$ with cost $c(O)\leq 2^{%
+\ell}$ has reward }r^{\kappa}(O)\leq\delta.$
+  
+
+Clearly, every variable in $O$ has cost at most $2^{\ell}$: so $O\subseteq T\setminus Q$. Using the fact that $Q$ is a prefix of $T$ in decreasing reward-to-cost order, we have
+
+$\frac{r^{\kappa}(O)}{c(O)}\leq\min_{i\in Q}\frac{r^{\kappa}_{i}}{c_{i}}=\frac{%
+r^{\kappa}_{t}}{c_{t}}\leq\delta 2^{-\ell}.$
+  
+
+Using $c(O)\leq 2^{\ell}$, it now follows that $r^{\kappa}(O)\leq\delta$, proving (6).
+
+Now consider adaptive policy ${\cal A}$. We also use ${\cal A}$ to denote the (random) subset selected. Note that ${\cal A}\subseteq[n]\setminus(S_{\ell}\cup\sigma)\subseteq[n]\setminus(Q\cup\sigma)$ as $S_{\ell}\supseteq S_{\ell,\kappa}=Q$. The expected $U$-reward is:
+
+$A^{*}=\mathbb{E}_{{\cal A},X}\left[\sum_{i\in{\cal A}}U_{i}\right]=\mathbb{E}_%
+{{\cal A},X}\left[\sum_{i=1}^{n}\mathbf{1}_{i\in{\cal A}}\cdot U_{i}\right]=%
+\sum_{i=1}^{n}\mathbf{P}_{{\cal A}}(i\in{\cal A})\cdot\mathbb{E}_{X}[U_{i}]=%
+\mathbb{E}_{{\cal A}}\left[\sum_{i\in{\cal A}}\mathbb{E}_{X}[U_{i}]\right].$
+  
+
+The third equality above uses the fact that $U_{i}$ are independent: so $U_{i}$ is independent of $i\in{\cal A}$. Note that every outcome of ${\cal A}$ has total cost at most $2^{\ell}$. So, for all outcomes of ${\cal A}$, the total expected $U$-reward $\sum_{i\in{\cal A}}\mathbb{E}_{X}[U_{i}]=r^{\kappa}({\cal A})\leq\delta$ by (6). Combined with the above, we get $A^{*}\leq\delta$. By Markov’s inequality, $\mathbf{P}\left[\sum_{i\in{\cal A}}U_{i}\geq 1\right]\leq\delta$, which implies
+
+$\mathbf{P}\left[\sum_{i\in{\cal A}}U_{i}<1\right]\geq 1-\delta.$
+  
+
+Now, observe that $\sum_{i\in{\cal A}}U_{i}<1$ implies $\sum_{i\in{\cal A}}\min(R_{0}(i),\kappa)<\kappa$. Hence, $\sum_{i\in{\cal A}}R_{0}(X_{i})<\kappa$. Combined with (7) this proves the first part of the lemma.
+
+For the second part, consider $O_{\ell}\setminus(S_{\ell}\cup\sigma)$ as the adaptive policy ${\cal A}$. It follows that
+
+$\mathbf{P}\left[R_{0}(O_{\ell}\setminus(S_{\ell}\cup\sigma))\geq\kappa\right]%
+\leq\delta,$
+  
+
+as claimed. ∎
+
+
+Lower bounding reward of $S_{\ell}\setminus O_{\ell}$.
+
+We first lower bound the expected reward.
+
+  .  If $\kappa>1$ then $r^{\kappa}(S_{\ell}\setminus O_{\ell})\geq\frac{\delta(C-1)}{\theta}$.  
+
+As $\kappa>1$, the rich scale $\kappa^{-}$ exists. To reduce notation let $r^{-}_{i}=r^{\kappa^{-}}_{i}$ be the reward at scale $\kappa^{-}$. Recall that the budget $D=C2^{\ell}$. Also, let $h(D)$ and $g(D)$ denote the optimal LP values of the knapsack instances considered in scale $\kappa^{-}$ and $\kappa$ respectively. For any variable $i$, we have $r^{-}_{i}\geq r^{\kappa}_{i}\geq\frac{\kappa^{-}}{\kappa}\cdot r^{-}_{i}=\frac%
+{1}{\theta}\cdot r^{-}_{i}$. Order the variables $T$ according to $\kappa^{-}$, i.e., in decreasing order of $\frac{r^{-}_{i}}{c_{i}}$. Let $t$ index the variable so that the derivative $h^{\prime}(D)=\frac{r^{-}_{t}}{c_{t}}$. Note that we have:
+
+$\frac{r^{\kappa}_{i}}{c_{i}}\geq\frac{1}{\theta}\cdot\frac{r^{-}_{i}}{c_{i}}%
+\geq\frac{1}{\theta}\cdot\frac{r^{-}_{t}}{c_{t}}\mbox{ for all $1\leq i\leq t$%
+, \,\, and\,\, }\sum_{i=1}^{t}c_{i}\geq D.$
+  
+
+This implies that the derivative $g^{\prime}(D)\geq\frac{1}{\theta}\cdot\frac{r^{-}_{t}}{c_{t}}=\frac{h^{\prime}%
+(D)}{\theta}$. Combined with the fact that $\kappa^{-}$ is rich, we have $g^{\prime}(D)\geq\frac{1}{\theta}\delta 2^{-\ell}$. Now, using the concavity of $g$ (see Theorem 2.1) and $D=C2^{\ell}$,
+
+$g(D)\geq g(2^{\ell})+g^{\prime}(D)\cdot(D-2^{\ell})\geq g(2^{\ell})+\frac{1}{%
+\theta}\delta 2^{-\ell}(C-1)2^{\ell}=g(2^{\ell})+\frac{(C-1)\delta}{\theta}.$
+  
+
+Note that the variables in this phase are $S_{\ell}\supseteq Q$ where $Q$ is obtained from Theorem 2.1 (for the knapsack instance at scale $\kappa$). Hence, $r^{\kappa}(S_{\ell})\geq r^{\kappa}(Q)\geq g(D)$.
+
+Now consider any outcome of $O_{\ell}$ (the variables up to cost $2^{\ell}$ in $\mathtt{OPT}$). The total cost $c(O_{\ell})\leq 2^{\ell}$. So, $O_{\ell}$ is always a feasible solution to the knapsack instance with budget $2^{\ell}$. This implies $r^{\kappa}(O_{\ell})\leq g(2^{\ell})$; recall that $g(2^{\ell})$ is the optimal LP value. Therefore,
+
+$r^{\kappa}(S_{\ell}\setminus O_{\ell})\geq r^{\kappa}(S_{\ell})-r^{\kappa}(O_{%
+\ell})\geq g(D)-g(2^{\ell})\geq\frac{(C-1)\delta}{\theta}.$
+  
+
+The last inequality uses (8). ∎
+
+Let $\mu:=(C-1)\delta/\theta$. We will ensure that $\mu>1$. The following is a Chernoff-type bound.
+
+  .  We have $\mathbf{P}\left(R_{0}(S_{\ell}\setminus O_{\ell})<\kappa\right)\leq e^{-({\mu}%
+-\ln{\mu}-1)}$.  
+
+Let $U_{i}:=\min\left\{\frac{R_{0}(i)}{\kappa},1\right\}$ for $i\in S_{\ell}\setminus O_{\ell}$. Below, we drop the range $i\in S_{\ell}\setminus O_{\ell}$ to reduce clutter. By Lemma 3.6, $\sum_{i}\mathbb{E}[U_{i}]=r^{\kappa}(S_{\ell}\setminus O_{\ell})\geq\mu$. Note that $R_{0}(S_{\ell}\setminus O_{\ell})<\kappa$ implies $\sum_{i}U_{i}<1$. So it suffices to upper bound $\mathbf{P}(\sum_{i}U_{i}<1)$.
+
+Let $t>0$ be some parameter. We have:
+
+$\mathbf{P}(\sum_{i}U_{i}<1)=\mathbf{P}\left(e^{-t\sum_{i}U_{i}}>e^{-t}\right)%
+\leq\mathbb{E}\left[e^{-t\sum_{i}U_{i}}\right]\cdot e^{t}=e^{t}\prod_{i}%
+\mathbb{E}\left[e^{-tU_{i}}\right].$
+  
+
+By convexity of $g(u)=e^{-tu}$ we have $e^{-tu}\leq 1-(1-e^{-t})\cdot u$ for all $u\in[0,1]$. Taking expectation over $U_{i}\in[0,1]$, it follows that $\mathbb{E}[e^{-tU_{i}}]\leq 1-(1-e^{-t})\cdot\mathbb{E}[U_{i}]\leq\exp\left(-(%
+1-e^{-t})\cdot\mathbb{E}[U_{i}]\right)$. Combined with the above,
+
+$\mathbf{P}(\sum_{i}U_{i}<1)\leq e^{t}\prod_{i}e^{-(1-e^{-t})\cdot\mathbb{E}[U_%
+{i}]}=e^{t-(1-e^{-t})\cdot{\mu}}.$
+  
+
+Setting $t=\ln{\mu}>0$, the right-hand-side above is $e^{-{\mu}+1+\ln{\mu}}$ which completes the proof. ∎
+
+We are now ready to finish the proof.
+
+  .  Consider any parameters $\delta>0$, $C>1$ and $\theta>1$ with $\mu=(C-1)\delta/\theta>1$. Then, $\mathbf{P}\left(R_{0}(S_{\ell}\setminus O_{\ell})\geq R_{0}(O_{\ell}\setminus(%
+S_{\ell}\cup\sigma))\right)\geq 1-\delta-e^{-{\mu}+1+\ln{\mu}}$.  
+
+By Lemma 3.5, $\mathbf{P}\left[R_{0}(O_{\ell}\setminus(S_{\ell}\cup\sigma))\geq\kappa\right]\leq\delta$. By Lemma 3.7, $\mathbf{P}\left(R_{0}(S_{\ell}\setminus O_{\ell})<\kappa\right)\leq e^{-({\mu}%
+-\ln{\mu}-1)}$. The lemma now follows by union bound. ∎
+
+Setting $\delta=0.1$, $C=70$ and $\theta=1.1$, and using Lemma 3.8, we get
+
+$\mathbf{P}\left[R_{0}(S_{\ell}\cup\sigma)\geq R_{0}(O_{\ell})\right]=\mathbf{P%
+}\left[R_{0}(S_{\ell}\setminus O_{\ell})\geq R_{0}(O_{\ell}\setminus(S_{\ell}%
+\cup\sigma))\right]\geq 0.85.$
+  
+
+This completes the proof of Lemma 3.4.
+
+
+
+
+$d$-Dimensional Stochastic Score Classification
+
+In this section, we consider $d$-$\mathtt{SSClass}$ and prove Theorem 1.2. Recall that $d$-$\mathtt{SSClass}$ is a generalization of $\mathtt{SSClass}$ to $d$ “dimensions” where $d\geq 2$. An instance of $d$-$\mathtt{SSClass}$ consists of $n$ binary variables $X=X_{1},\ldots,X_{n}$, and a $d$-dimensional score function$r(X)=\sum_{i=1}^{n}\mathbf{a}_{i}X_{i}$; $\mathbf{a_{i}}\in\mathbb{Z}_{+}^{d}$. We denote the $k^{th}$ component of $r(X)$ by $r_{k}(X)$. The input also specifies intervals $\{I^{(k)}_{j}\}_{j}$ for each of these dimensions $k\in[d]$, which in turn define score classification functions$\{h_{k}\}_{k\in[d]}$, such that $h_{k}(X)=j$ if $r_{k}(X)\in I^{(k)}_{j}$. The goal is to design a strategy to simultaneously evaluate $h_{1},\ldots,h_{d}$ with minimum expected cost. We let the pair $(\alpha_{j}^{(k)},\alpha^{(k)}_{j+1}-1)$ denote the lower and upper bound for interval $I^{(k)}_{j}$. For each dimension $k$ and class $j$, define $\beta^{0}_{k,j}=\sum_{i=1}^{n}a_{ik}-\alpha^{(k)}_{j+1}+1$ and $\beta^{1}_{k,j}=\alpha_{j}^{(k)}$. If $S\subseteq[n]$ denotes the set of variables selected at some point then, in order to conclude that the class in dimension $k$ is $j$, we need $\sum_{i\in S}a_{ik}(1-X_{i})\geq\beta^{0}_{k,j}$ and $\sum_{i\in S}a_{ik}X_{i}\geq\beta^{1}_{k,j}$.
+
+We now give an overview of our algorithm (see Section 4 for a formal description). It is easy to state and follows the same overall idea as the algorithm for $\mathtt{SSClass}$ (see §3 for details).
+
+1. The algorithm creates two lists $L_{k,0}$ and $L_{k,1}$ for each dimension $k\in[d]$. These lists are based on the rewards $R_{k,0}(i):=a_{ik}(1-X_{i})$ and $R_{k,1}(i):=a_{ik}X_{i}$.
+
+
+2. These $2d$ lists are interleaved together by power-of-2 costs, and then probed non-adaptively until the algorithm can determine the correct class with respect to every dimension.
+
+
+
+
+$d$-NaCl        list $L_{k,b}\leftarrow$BuildList($R_{k,b}$) for $k\in[d]$, $b=0,1$    Let $L_{k,b}^{\ell}$ denote the variables in phase $\ell$ for list $L_{k,b}$    For each phase ${\ell}$, set $S_{\ell}\leftarrow\bigcup_{k\in[d]}(L_{k,0}^{\ell}\cup L_{k,1}^{\ell})$        list $S_{0}$, $S_{1}$, …, $S_{\ell}$, …
+
+Recall that the list building algorithm (BuildList) uses parameters $C,\delta$ and $\theta$. For $d$-$\mathtt{SSClass}$, we use $\delta\approx\frac{1}{d}$, $C\approx d\log d$ and $\theta=2$. This algorithm operates in phases: in phase ${\ell}\geq 0$, the algorithm gets a budget $\approx C2^{\ell}$ to select variables to add to the list. From Lemma 3.2, the cost of the phase-${\ell}$ variables for any list $L_{k,b}$ is at most $(C+1)2^{\ell}$. Then, the cost of the variables in $S_{\ell}$ is at most $2d\cdot(C+1)2^{{\ell}}$. We formalize this in the following lemma.
+
+.The cost incurred in phase ${\ell}$ of $d$-NaCl is at most $2d\cdot(C+1)2^{\ell}$.
+
+The Analysis
+
+The overall analysis is similar to the analysis of NaCl in §3. We denote by $\mathtt{OPT}$ an optimal adaptive solution for $d$-$\mathtt{SSClass}$. The analysis relies on comparing the non-completion probabilities of $\mathtt{OPT}$ and $d$-NaCl. Towards this end, we define:
+
+• $u_{\ell}$: probability that $d$-NaCl is not complete by end of phase ${\ell}$.
+
+
+• $u_{\ell}^{*}$: probability that $\mathtt{OPT}$ costs at least $2^{\ell}$.
+
+
+
+
+We can assume by scaling that the minimum cost is $1$. So $u_{0}^{*}=1$. For ease of notation, we use $\mathtt{OPT}$ and $\mathtt{NA}$ to denote the random cost incurred by $\mathtt{OPT}$ and $d$-NaCl respectively. We also divide $\mathtt{OPT}$ into phases: phase ${\ell}$ corresponds to variables in $\mathtt{OPT}$ after which the cumulative cost is between $2^{{\ell}-1}$ and $2^{\ell}$. We set $C=O(d\log d)$, $\delta=\frac{0.05}{d}$ and $\theta=2$. Recall that $C,\delta$ and $\theta$ are parameters of BuildList (Section 3.1). The following lemma forms the crux of the analysis.
+
+.For any phase ${\ell}\geq 1$, we have $u_{{\ell}}\leq q\cdot u_{{\ell}-1}+u_{{\ell}}^{*}$ where $q\leq 0.3$
+
+Before we prove this lemma, we use it to prove Theorem 1.2.
+
+Proof of Theorem 1.2By the description of the non-adaptive algorithm, the cost until end of phase${\ell}$ (in $d$-NaCl) is at most $2d\cdot(C+1)\sum_{j=0}^{\ell}2^{j}\leq 4d\cdot(C+1)\cdot 2^{\ell}$. Let $\gamma=4d(C+1)$ below. Following the proof of Theorem 1.1, we conclude $\mathbb{E}[\mathtt{NA}]\leq\frac{2\gamma}{1-2q}\cdot\mathbb{E}[{\mathtt{OPT}}]$. The proof follows since $C=O(d\log d)$ and $q\leq 0.3$. ∎
+
+
+Proof of Lemma 4.2
+
+Recall that $d$-NaCl denotes the non-adaptive algorithm, and $\mathtt{NA}$ its random cost. Fix any phase ${\ell}\geq 1$, and let $\sigma$ denote the realization of the variables probed in the first $\ell-1$ phases of $d$-NaCl. We further define the following conditioned on $\sigma$:
+
+• $u_{{\ell}}(\sigma)$: probability that $d$-NaCl is not complete by end of phase ${\ell}$.
+
+
+• $u_{{\ell}}^{*}(\sigma)$: probability that $\mathtt{OPT}$ costs at least $2^{{\ell}}$, i.e., $\mathtt{OPT}$ is not complete by end of phase ${\ell}$.
+
+
+
+
+If $d$-NaCl does not complete before phase ${\ell}$ then $u_{{\ell}-1}(\sigma)=1$, and we will prove
+
+$u_{\ell}(\sigma)\leq u_{\ell}^{*}(\sigma)+0.3.$
+
+
+We can complete the proof using this. Note that $u_{{\ell}-1}(\sigma)$ is either $0$ or $1$. If $u_{{\ell}-1}(\sigma)=0$ then $u_{{\ell}}(\sigma)=0$ as well. So, Equation (9) implies that $u_{\ell}(\sigma)\leq u_{\ell}^{*}(\sigma)+0.3u_{{\ell}-1}(\sigma)$ for all $\sigma$. Taking expectation over $\sigma$ gives Lemma 4.2. It remains to prove Equation (9).
+
+We denote by $\mathcal{R}_{k,0}$ and $\mathcal{R}_{k,0}^{*}$ the $R_{k,0}$ rewards obtained in dimension $k$ in the first ${\ell}$ phases by $d$-NaCl and $\mathtt{OPT}$ respectively. We similarly define $\mathcal{R}_{k,1}$ and $\mathcal{R}_{k,1}^{*}$. To prove Equation (9), we will show that the probabilities (conditioned on $\sigma$) $\mathbf{P}(\mathcal{R}_{k,0}^{*}>\mathcal{R}_{k,0})$ and $\mathbf{P}(\mathcal{R}_{k,1}^{*}>\mathcal{R}_{k,1})$ over all dimensions $k$ are small. This implies that with good probability, if $\mathtt{OPT}$ finishes in phase ${\ell}$, then so does $d$-NaCl. Formally,
+
+(Key Lemma).For $k\in[d]$, and $b\in\{0,1\}$ we have $\mathbf{P}(\mathcal{R}_{k,b}<\mathcal{R}_{k,b}^{*}\mid\sigma)\leq\frac{0.15}{d}$.
+
+Proof of Equation (9If $\mathtt{OPT}$ finishes in phase ${\ell}$, then there exists some $j_{k}$ for every dimension $k$ such that $\mathcal{R}_{k,0}^{*}\geq\beta^{0}_{k,j_{k}}$ and $\mathcal{R}_{k,1}^{*}\geq\beta^{1}_{k,j_{k}}$. Thus,
+
+$\mathbf{P}(\mathtt{OPT}\text{ finishes in phase }{\ell}\mid\sigma)=1-u_{\ell}^%
+{*}(\sigma)=\mathbf{P}(\exists(j_{k})_{k\in[d]}:\mathcal{R}_{k,0}^{*}\geq\beta%
+_{k,j_{k}}^{0}\text{ and }\mathcal{R}_{k,1}^{*}\geq\beta_{k,j_{k}}^{1}\forall k%
+\mid\sigma).$
+
+
+From Lemma 4.3 and union bound, we have $\mathbf{P}(\exists k,b:\mathcal{R}_{k,b}<\mathcal{R}_{k,b}^{*}\mid\sigma)\leq 0.3$. Then, we have
+
+$\displaystyle 1-u_{\ell}(\sigma)=\mathbf{P}(\mathtt{NA}\text{ finishes in %
+phase }{\ell}\mid\sigma)\geq\mathbf{P}\left((\mathtt{OPT}\text{ finishes in %
+phase }{\ell})\bigwedge\wedge_{k,b}(\mathcal{R}_{k,b}\geq\mathcal{R}_{k,b}^{*}%
+)\big{|}\,\sigma\right)$
+$\displaystyle\geq\mathbf{P}(\mathtt{OPT}\text{ finishes in phase }{\ell}\mid%
+\sigma)-\mathbf{P}(\exists k,b:\mathcal{R}_{k,b}<\mathcal{R}_{k,b}^{*}\mid\sigma)$
+$\displaystyle\geq(1-u_{\ell}^{*}(\sigma))-0.3$
+
+
+Upon rearranging, this gives $u_{\ell}(\sigma)\leq u^{*}_{\ell}(\sigma)+0.3$ as desired. ∎
+
+We now prove Lemma 4.3. Using Lemma 3.8,
+
+.We have $\mathbf{P}(\mathcal{R}_{k,b}<\mathcal{R}^{*}_{k,b}\mid\sigma)=\delta+e^{-\mu+1%
++\ln\mu}$ where $\mu:=\frac{(C-1)\delta}{\theta}$.
+
+We set $C=400d\ln d+1=O(d\log d)$, $\delta=\frac{0.05}{d}$, and $\theta=2$. Then, we have $\mu=10\ln d$, and from Lemma 4.4, we have
+
+$\displaystyle\mathbf{P}(\mathcal{R}_{k,b}<\mathcal{R}^{*}_{k,b}\mid\sigma)=%
+\delta+e^{-\mu+1+\ln\mu}=\frac{0.05}{d}+\exp\left(-10\ln d+1+\ln 10\ln d\right)$
+$\displaystyle=\frac{0.05}{d}+\frac{1}{d^{10}}\cdot\exp(1+\ln 10+\ln\ln d)\,%
+\leq\,\frac{0.15}{d},$
+
+
+where the last inequality uses $d\geq 2$.
+
+
+
+Explainable Stochastic Halfspace Evaluation
+
+We consider $\mathtt{EX}$-$\mathtt{SFE}$ and prove Theorem 1.3 in this section. Recall that an instance of $\mathtt{EX}$-$\mathtt{SFE}$ is similar to that of $d$-$\mathtt{SSClass}$, but where each dimension $k$ has only two intervals $I^{(k)}_{0},I^{(k)}_{1}$, specified by a single threshold $\alpha_{k}$. So, the score classification functions $h_{k}:\{0,1\}^{n}\to\{0,1\}$ are halfspaces. Additionally, there is an aggregation function$f:\{0,1\}^{d}\to\{0,1\}$, and we want to evaluate $f(h_{1}(X),\ldots,h_{d}(X))$. Letting $h(X):=(h_{1}(X),h_{2}(X),\ldots,h_{d}(X))$, we want to evaluate $(f\circ h)(X)$.
+
+Moreover, the problem asks for a witness of this evaluation. Recall that a witness is a tuple $(X^{\prime},v(X^{\prime}),T)$, where $X^{\prime}\subseteq X$ is the subset of probed variables, $v(X^{\prime})$ are the realizations for these variables, and $T\subseteq[d]$ is a subset of the dimensions, satisfying the following conditions:
+
+  • The realizations $v(X^{\prime})$ of the probed variables $X^{\prime}$ determine $h_{k}(X)$ for all dimensions $k\in T$. In other words, we can evaluate all the halfspaces corresponding to subset $T\subseteq[d]$.
+
+  
+  • The values of $\{h_{k}(X)\}_{k\in T}$ completely determine $(f\circ h)(X)$; i.e., all realizations of the remaining variables $X\setminus X^{\prime}$ give the same value for $f\circ h$.
+
+  
+  
+
+The goal is to design a probing strategy of minimum expected cost that determines $f\circ h$ along with a witness. Before describing our algorithm, we highlight the role of a witness in stochastic halfspace evaluation (by comparing to a model without witnesses). We also discuss the complexity of verifying witnesses for $f\circ h$.
+
+Solutions with/without witness. Solutions that are not required to provide a witness for their evaluation stop when they can infer that the function $f\circ h$ remains constant irrespective of the realizations of the remaining variables. For example, consider the stochastic intersection of halfspaces problem (as studied in [BLT21]). A feasible solution without a witness can stop probing when it determines that, with probability one, either halfspace $h_{1}$ or halfspace $h_{2}$ is violated (though the solution does not know precisely which halfspace is violated). Such a “stopping rule” may not be useful in situations where one also wants to know the identity of a violated halfspace (say, in order to take some corrective action). In contrast, a solution with a witness (as required in our model) would provide one specific violated halfspace or conclude that all halfspaces are satisfied.
+
+Verifying witnesses. We now address the issue of verifying whether a tuple $(X^{\prime},v(X^{\prime}),T)$ is a witness for $f\circ h$. Note that it is easy to check whether $v(X^{\prime})$ determines $\{h_{k}(X)\}_{k\in T}$, and the challenge in verifying witnesses lies in confirming whether the values of $\{h_{k}(X)\}_{k\in T}$ completely determine $(f\circ h)(X)$. For certain special functions, such as intersection of half-spaces or $p$-of-$d$ functions (where we require at least $p$ of the $d$ halfspaces to be satisfied), this can be done efficiently. However, for a general aggregation function $f$ (without any structure to exploit), verifying a witness may require the evaluation of $f$ at $2^{d}$ points (corresponding to all outcomes of the halfspaces $[d]\setminus T$). While our algorithm works for any aggregation function $f$, for a polynomial running time, we need to assume an efficient oracle $O$ for verifying witnesses. Our algorithm for $\mathtt{EX}$-$\mathtt{SFE}$ is the same as for $d$-$\mathtt{SSClass}$ (Algorithm 4). However, there is a different stopping condition for probing variables on the non-adaptive list. We use Ex-NaCl to denote the non-adaptive algorithm for $\mathtt{EX}$-$\mathtt{SFE}$: this continues probing variables until the observed realizations form a witness for $f\circ h$ (which is verfied using the oracle $O$). The analysis is also essentially the same as in §4, except for the difference in the stopping rule.
+
+Recall that the list building algorithm (BuildList) uses parameters $C,\delta$ and $\theta$. As in $d$-$\mathtt{SSClass}$, we use $\delta\approx\frac{1}{d}$, $C\approx d\log d$ and $\theta=2$. Recall that Algorithm 4 operates in phases. By Lemma 4.1, the cost of variables in any phase ${\ell}$ is at most $2d\cdot(C+1)2^{\ell}$.
+
+We denote by $\mathtt{OPT}$ an optimal adaptive solution for $\mathtt{EX}$-$\mathtt{SFE}$. As before, we define :
+
+  • $u_{\ell}$: probability that Ex-NaCl is not complete by end of phase ${\ell}$.
+
+  
+  • $u_{\ell}^{*}$: probability that $\mathtt{OPT}$ costs at least $2^{\ell}$.
+
+  
+  
+
+We will show that Lemma 4.2 continues to hold for Ex-NaCl, which would imply Theorem 1.3.
+
+In order to prove Lemma 4.2 for Ex-NaCl, fix any phase ${\ell}\geq 1$ and let $\sigma$ denote the realization of the variables probed in the first $i-1$ phases of Ex-NaCl. Define the following conditioned on $\sigma$:
+
+  • $u_{{\ell}}(\sigma)$: probability that Ex-NaCl is not complete by end of phase ${\ell}$.
+
+  
+  • $u_{{\ell}}^{*}(\sigma)$: probability that $\mathtt{OPT}$ costs at least $2^{{\ell}}$, i.e., $\mathtt{OPT}$ is not complete by end of phase ${\ell}$.
+
+  
+  
+
+If Ex-NaCl does not complete before phase ${\ell}$ then $u_{{\ell}-1}(\sigma)=1$, and we will prove
+
+$u_{\ell}(\sigma)\leq u_{\ell}^{*}(\sigma)+0.3.$
+  
+
+This would imply Lemma 4.2 (as shown in §4).
+
+It just remains to prove Equation (10). We denote by $\mathcal{R}_{k,0}$ and $\mathcal{R}_{k,0}^{*}$ the $R_{k,0}$ rewards obtained in the first ${\ell}$ phases by Ex-NaCl and $\mathtt{OPT}$ respectively. We similarly define $\mathcal{R}_{k,1}$ and $\mathcal{R}_{k,1}^{*}$. We note that Lemma 4.3 continues to hold here.
+
+Proof of Equation (10If $\mathtt{OPT}$ finishes in phase ${\ell}$, then there exists some witness $(X^{\star},v(X^{\star}),T^{\star})$ such that (i) the realizations $v(X^{\star})$ of the variables $X^{\star}$ probed by $\mathtt{OPT}$ determine $h_{k}(X)$ for all dimensions $k\in T^{\star}$, and (ii) the values $\{h_{k}(X)\}_{k\in T^{\star}}$ completely determine $f\circ h$. We further partition $T^{\star}$ into $T^{\star}_{0}=\{k\in T^{\star}:h_{k}(X)=0\}$ and $T^{\star}_{1}=\{k\in T^{\star}:h_{k}(X)=1\}$. Using the definition of the thresholds $\beta^{0}_{k,j}$ and $\beta^{1}_{k,j}$ (see §4), we have:
+
+  C1. $\mathcal{R}_{k,0}^{*}\geq\beta^{0}_{k,0}$ and $\mathcal{R}_{k,1}^{*}\geq\beta^{1}_{k,0}$ for each $k\in T^{\star}_{0}$, and
+
+  
+  C2. $\mathcal{R}_{k,0}^{*}\geq\beta^{0}_{k,1}$ and $\mathcal{R}_{k,1}^{*}\geq\beta^{1}_{k,1}$ for each $k\in T^{\star}_{1}$.
+
+  
+  
+
+Let ${\cal T}$ denote the set of 3-way-partitions $(T_{0},T_{1},[d]\setminus T_{0}\setminus T_{1})$ where $f$ is completely determined by setting the coordinates in $T_{0}$ (resp. $T_{1}$) to $0$ (resp. $1$). Note that for any witness as above, we have $(T^{\star}_{0},T^{\star}_{1},[d]\setminus T^{\star}_{0}\setminus T^{\star}_{1}%
+)\in{\cal T}$. Thus,
+
+$\displaystyle 1-u_{\ell}^{*}(\sigma)\,=\,\mathbf{P}(\mathtt{OPT}\text{ %
+finishes in phase }{\ell}\mid\sigma)$
+$\displaystyle=\mathbf{P}(\exists(T^{\star}_{0},T^{\star}_{1},[d]\setminus T^{%
+\star}_{0}\setminus T^{\star}_{1})\in{\cal T}\,:\,\text{ conditions C1 and C2 %
+hold }\mid\,\sigma).$
+  
+
+Note that if $\mathtt{OPT}$ finishes in phase ${\ell}$ and $\mathcal{R}_{k,b}\geq\mathcal{R}_{k,b}^{*}$ for all $k$ and $b$, then we can conclude that Ex-NaCl also finishes in phase ${\ell}$ (with the same witness as $\mathtt{OPT}$). From Lemma 4.3 and union bound, we have $\mathbf{P}(\exists k,b:\mathcal{R}_{k,b}<\mathcal{R}_{k,b}^{*}\mid\sigma)\leq 0.3$. Hence,
+
+$\displaystyle 1-u_{\ell}(\sigma)=\mathbf{P}(\textsc{Ex-NaCl}\text{ finishes in%
+ phase }{\ell}\mid\sigma)\geq\mathbf{P}\left((\mathtt{OPT}\text{ finishes in %
+phase }{\ell})\bigwedge\wedge_{k,b}(\mathcal{R}_{k,b}\geq\mathcal{R}_{k,b}^{*}%
+)\big{|}\,\sigma\right)$
+$\displaystyle\geq\mathbf{P}(\mathtt{OPT}\text{ finishes in phase }{\ell}\mid%
+\sigma)-\mathbf{P}(\exists k,b:\mathcal{R}_{k,b}<\mathcal{R}_{k,b}^{*}\mid\sigma)$
+$\displaystyle\geq(1-u_{\ell}^{*}(\sigma))-0.3$
+  
+
+Upon rearranging, this gives $u_{\ell}(\sigma)\leq u^{*}_{\ell}(\sigma)+0.3$ as desired. ∎
+
+
+Computational Results
+
+We provide a summary of computational results of our non-adaptive algorithm for the stochastic score classification problem. We conducted all of our computational experiments using Python 3.8 with a 2.3 Ghz Intel Corei5 processor and 16 GB 2133MHz LPDDR3 memory. We use synthetic data to generate instances of $\mathtt{SSClass}$ for our experiments.
+
+Instance Generation.
+
+We test our algorithm on synthetic data generated as follows. We first set $n\in\{100,200,\ldots,1000\}$. Given $n$, we generate $n$ Bernoulli variables, each with probability chosen uniformly from $(0,1)$. We set the costs of each variable to be an integer in $[10,100]$. The cutoffs and the weights for the score function are selected based on the type of instance being generated and will be specified later. For each $n$ we generate $10$ instances. For each instance, we sample $50$ realizations in order to calculate the average cost and average runtime.
+
+
+Algorithms.
+
+We compare our non-adaptive $\mathtt{SSClass}$ algorithm (Theorem 1.1) against a number of prior algorithms. For $\mathtt{SBFT}$ instances, we compare to the adaptive 3-approximation algorithm from [DHK16]. For unweighted$\mathtt{SSClass}$ instances, we compare to the non-adaptive $2(B-1)$-approximation algorithm from [GGH+18]. For general $\mathtt{SSClass}$ instances, we compare to the adaptive$O(\log W)$-approximation algorithm from [GGH+18]. As a benchmark, we also compare to a naive non-adaptive algorithm that probes variables in a random order. We also compare to an information-theoretic lower bound (no adaptive policy can do better than this lower bound). We obtain this lower bound by using an integer linear program to compute the (offline) optimal probing cost for a given realization (see §6.1 for details), and then taking an average over $50$ realizations.
+
+
+Parameters $C$, $\delta$, and $\theta$.
+
+As noted in §3, our algorithm achieves a constant factor approximation guarantee for any constant $C>1$, $\delta\in(0,1)$ and $\theta>1$. For our final computations, we (arbitrarily) choose values $C=2$, $\delta=0.01$, and $\theta=2$.
+
+
+Reported quantities.
+
+For every instance, we compute the cost and runtime of each algorithm by taking an average over $50$ independent realizations. For the non-adaptive algorithms, note that we only need one probing sequence for each instance. On the other hand, adaptive algorithms need to find the probing sequence afresh for each realization. As seen in all the runtime plots, the non-adaptive algorithms are significantly faster.
+
+For each instance type ($\mathtt{SBFT}$, Unweighted $\mathtt{SSClass}$ and $\mathtt{SSClass}$), the plots in Figures 2-5 show the averages (for both cost and runtime) against the number of variables $n$. Note that each point in these plots corresponds to an average over (i) the 10 instances of its type and (ii) the 50 sampled realizations for each instance.
+
+In Table 1, we report the average performance ratio (cost of the algorithm divided by the information-theoretic lower bound) of the various algorithms. For each instance type ($\mathtt{SBFT}$, Unweighted $\mathtt{SSClass}$ and $\mathtt{SSClass}$), we report the performance ratio averaged over all values of $n$ (10 choices) and all instances (10 each). Note that values closer to $1$ demonstrate better performance.
+
+
+Table: Average performance ratios relative to the lower bound, by instance type.
+
+	Instance Type	Our Alg.	GGHK Alg.	Random List
+Unweighted $\mathtt{SSClass}$, $B=5$	  $1.50$	    $1.48$	    $1.80$	  
+Unweighted $\mathtt{SSClass}$, $B=10$	  $1.25$	    $1.24$	    $1.33$	  
+Unweighted $\mathtt{SSClass}$, $B=15$	  $1.13$	    $1.13$	    $1.19$	  
+$\mathtt{SSClass}$, $B=5$	  $1.59$	    $1.94$	    $2.43$	  
+$\mathtt{SSClass}$, $B=10$	  $1.34$	    $1.45$	    $1.73$	  
+$\mathtt{SSClass}$, $B=15$	  $1.22$	    $1.39$	    $1.47$	  
+	Instance Type	Our Alg.	DHK Alg.	Random List
+  $\mathtt{SBFT}$	    $2.18$	    $1.74$	    $5.63$	  
+
+Stochastic Boolean Function Evaluation for Linear Threshold Functions.
+
+To generate an instance of $\mathtt{SBFT}$ from synthetic data, we set $a_{i}\in[10]$ uniformly for all $i\in[n]$ and select a cutoff value uniformly in the score interval. We plot the results in Figure 2. Our cost is about $20\%$ more than that of [DHK16], but our runtime is over $100\times$ faster for large instances.
+
+Results for $\mathtt{SBFT}$ (Cost and Runtime)
+
+
+Unweighted Stochastic Score Classification.
+
+To generate instances of unweighted $\mathtt{SSClass}$ from synthetic data, we set $a_{i}=1$ for all $i\in[n]$. We choose $B\in\{5,10,15\}$, and then select the cutoffs (based on the value of $B$) uniformly at random in the score interval. We test our non-adaptive algorithm against the non-adaptive algorithm of [GGH+18] and a random query order. Since, all the algorithms are non-adaptive, there is no difference in their running time. So, we focus on the average cost comparison among the algorithms. We observe that the average cost incurred by our non-adaptive algorithm is comparable to that of the non-adaptive algorithm of [GGH+18], and both algorithms outperform a random query order. We plot the results in Figure 3
+
+Results for Unweighted $\mathtt{SSClass}$ (Cost)
+
+
+(Weighted) Stochastic Score Classification.
+
+We test on synthetic $\mathtt{SSClass}$ instances with $B\in\{5,10,15\}$. The cutoff values $\alpha_{j}$ are selected uniformly at random in the score interval. We plot results in Figures 4 and 5. In all cases, we observe that our non-adaptive algorithm beats the adaptive algorithm in both query cost and runtime; for e.g., when $B=10$ and $n=900$ our cost is $10\%$ less and our runtime is about $100\times$ faster.
+
+Results for $\mathtt{SSClass}$ (Cost)
+
+Results for $\mathtt{SSClass}$ (Runtime)
+
+
+An Information-Theoretic Lower Bound for $\mathtt{SSClass}$
+
+Here, we present an information theoretic lower bound for $\mathtt{SSClass}$. Recall that an instance of $\mathtt{SSClass}$ consists of $n$ independent Bernoulli random variables $X=X_{1},\ldots,X_{n}$, where variable $X_{i}$ is $1$ with probability $p_{i}$, and its realization can be probed at cost $c_{i}\in\mathbb{R}_{+}$. The score of the outcome $X=(X_{1},\ldots,X_{n})$ is $r(X)=\sum_{i=1}^{n}a_{i}X_{i}$ where $a_{i}\in\mathbb{Z}_{+}$ for all $i\in[n]$. Additionally, we are given $B+1$ thresholds $\alpha_{1},\ldots,\alpha_{B+1}$ which define intervals $I_{1},\ldots,I_{B}$ where $I_{j}=\{\alpha_{j},\ldots,\alpha_{j+1}-1\}$. These intervals define a score classification function$h:\{0,1\}^{n}\to\{1,\ldots,B\}$; $h(X)=j$ precisely when $r(X)\in I_{j}$. The goal is to determine $h(X)$ at minimum expected cost.
+
+Let $\widehat{X}=(\widehat{X}_{1},\ldots,\widehat{X}_{n})$ correspond to a realization of the variables $X$. Furthermore, suppose that $h(\widehat{X})=j$; that is, under realization $\widehat{X}$, the score $h(\widehat{X})$ lies in $I_{j}$. Let $S\subseteq[n]$ correspond to the set of probed variables. Recall that $S$ is a feasible solution for $\mathtt{SSClass}$ under realization $\widehat{X}$ when the following conditions on the $R_{0}$ and $R_{1}$ rewards of $S$ hold: $\sum_{i\in S}R_{0}(i)=\sum_{i\in S}a_{i}\cdot(1-\widehat{X}_{i})\geq\beta_{j}^%
+{0}$ and $\sum_{i\in S}R_{1}(i)=\sum_{i\in S}a_{i}\cdot\widehat{X}_{i}\geq\beta_{j}^{1}$ where $\beta_{j}^{0}=W-\alpha_{j+1}+1$ and $\beta_{j}^{1}=\alpha_{j}$. Thus, the following integer program computes a lower bound on the probing cost needed to conclude that $h(\widehat{X})=j$.
+
+$\displaystyle\text{minimize}\sum_{i=1}^{n}c_{i}\widehat{X}_{i}\cdot z_{i}$
+$\displaystyle\text{subject to}\sum_{i=1}^{n}a_{i}\widehat{X}_{i}\cdot z_{i}%
+\geq\beta_{j}^{1}$
+$\displaystyle\sum_{i=1}^{n}a_{i}(1-\widehat{X}_{i})\cdot z_{i}\geq\beta_{j}^{0}$
+$\displaystyle z_{i}\in\{0,1\}\quad i\in[n]$
+  
+
+where $z_{i}$, for $i\in[n]$, is a binary variable denoting whether $X_{i}$ is probed. Let $\widehat{\mathtt{LB}}$ denote the optimal value of (11). Then, $\mathtt{LB}=\mathbb{E}[\widehat{\mathtt{LB}}]$ is an information-theoretic lower bound for the given $\mathtt{SSClass}$ instance. We note that (11) only provides a lower bound on the probing cost for realization $\widehat{X}$, and is not a formulation for the given $\mathtt{SSClass}$ instance.
+
+
+
+Non-Adaptive Stochastic Score Classification and Explainable Halfspace Evaluation
+
+References
+
+Allen et al.. Evaluation of monotone dnf formulas. .Cited by: §1.3.
+Bansal et al.. When LP is the cure for your matching woes: improved bounds for stochastic matchings. .Cited by: §1.3.
+Bansal and Nagarajan. On the adaptivity gap of stochastic orienteering. .Cited by: §1.3.
+Behnezhad et al.. Stochastic matching with few queries: (1-$\epsilon$) approximation. )Stochastic matching with few queries: (1-$\epsilon$.Cited by: §1.3.
+Bhalgat et al.. Improved approximation results for stochastic knapsack problems. .Cited by: §1.3.
+Blanc et al.. Query strategies for priced information, revisited. .Cited by: §1.2, §1.3, §5.
+Charikar et al.. Query strategies for priced information (extended abstract). .External Links: DocumentCited by: §1.3.
+Cicalese and Laber. A new strategy for querying priced information. .Cited by: §1.3.
+Cicalese and Laber. On the competitive ratio of evaluating priced functions.  (3).Cited by: §1.3.
+Dean et al.. Approximating the stochastic knapsack problem: the benefit of adaptivity. .Cited by: §1.3.
+Deshpande et al.. Approximation algorithms for stochastic submodular set cover with applications to boolean function evaluation and min-knapsack.  (3).External Links: ISSN 1549-6325, Link, DocumentCited by: §1.2, §1.3, §1.3, §1.3, §1, §6, §6.
+Ene et al.. Approximation algorithms for stochastic k-tsp. .Cited by: §1.2, §1.3, §3.2.
+Gkenosis et al.. The Stochastic Score Classification Problem. .Cited by: §1.2, §1.3, §1.3, §1, §1, §6, §6.
+Golovin and Krause. Adaptive submodularity: A new approach to active learning and stochastic optimization. .Cited by: §1.3, §1.3.
+Guha and Munagala. Multi-armed bandits with metric switching costs. .Cited by: §1.3.
+Gupta et al.. Running errands in time: approximation algorithms for stochastic orienteering. .Cited by: §1.3.
+Gupta et al.. Adaptivity gaps for stochastic probing: submodular and XOS functions. .Cited by: §1.3.
+Gupta and Nagarajan. A stochastic probing problem with applications. .Cited by: §1.3.
+Im et al.. Minimum latency submodular cover. .Cited by: §1.3, §1.3.
+Jiang et al.. Algorithms and Adaptivity Gaps for Stochastic k-TSP. .Cited by: §1.2, §1.3, §3.1.
+Kaplan et al.. Learning with attribute costs. .External Links: ISBN 1581139608Cited by: §1.3.
+Ünlüyurt. Sequential testing of complex systems: a review. .Cited by: §1.
+
+Handling Negative Weights
+
+We now show how our results can be extended to the case where the weights $a_{i}$ may be positive or negative. For the stochastic score classification problem ($\mathtt{SSClass}$), we provide a reduction from any instance (with aribtrary weights) to one with positive weights. Let ${\cal I}$ be any instance of $\mathtt{SSClass}$, and let $P\subseteq[n]$ (resp. $N\subseteq[n]$) denote the variables with positive (resp. negative) weight. Note that we can re-write the score as follows:
+
+$r(X)=\sum_{i=1}^{n}a_{i}X_{i}=\sum_{i\in P}a_{i}X_{i}-\sum_{i\in N}|a_{i}|X_{i%
+}=-\sum_{i\in N}|a_{i}|\,+\,\sum_{i\in P}a_{i}X_{i}+\sum_{i\in N}|a_{i}|(1-X_{%
+i}).$
+  
+
+Consider now a new $\mathtt{SSClass}$ instance with the $n$ variables $X^{\prime}_{i}=X_{i}$ for ${i\in P}$ and $X^{\prime}_{i}=1-X_{i}$ for ${i\in N}$. The probabilities are $p^{\prime}_{i}=p_{i}$ for ${i\in P}$ and $p^{\prime}_{i}=1-p_{i}$ for ${i\in N}$. The weights are $a^{\prime}_{i}=a_{i}$ for ${i\in P}$ and $a^{\prime}_{i}=-a_{i}$ for ${i\in N}$; note that all weights are now positive. The costs remain the same as before. For any realization $X$, the new score is $\sum_{i=1}^{n}a^{\prime}_{i}X^{\prime}_{i}=\sum_{i\in N}|a_{i}|+r(X)$, using (12). Finally the class boundaries for the new instance are $\alpha^{\prime}_{j}=\alpha_{j}+\sum_{i\in N}|a_{i}|$. It is easy to check that a realization $X^{\prime}$ in the new instance has class $j$ if and only if the corresponding realization $X$ has class $j$ in the original instance ${\cal I}$.
+
+$d$-Dimensional score classification and explainable stochastic halfspace evaluation.
+
+To handle negative weights in $d$-$\mathtt{SSClass}$ (and $\mathtt{EX}$-$\mathtt{SFE}$), we need to apply the above idea within the algorithm (it is not a black-box reduction to positive weights). At a high level, we use the fact that the algorithm simply interleaves the separate lists for each dimension.
+
+As above, we introduce a new score for each dimension $k$ that only has positive weights:
+
+$r^{\prime}_{k}(X)=\sum_{i\in P_{k}}a_{ik}X_{i}+\sum_{i\in N_{k}}|a_{ik}|(1-X_{%
+i}),\mbox{ where }r_{k}(X)=r^{\prime}_{k}(X)-\sum_{i\in N_{k}}|a_{ik}|.$
+  
+
+Correspondingly, we redefine the two rewards as follows.
+
+$R_{k,0}(i)=\begin{cases}a_{ik}(1-X_{i})&\text{ if }i\in P_{k}\\
+-a_{ik}X_{i}&\text{ if }i\in N_{k}\end{cases},\qquad R_{k,1}(i)=\begin{cases}a%
+_{ik}X_{i}&\text{ if }i\in P_{k}\\
+-a_{ik}(1-X_{i})&\text{ if }i\in N_{k}\end{cases}$
+  
+
+Note that after probing a subset $S\subseteq[n]$, the total $R_{k,0}$ (resp. $R_{k,1}$) reward corresponds to a lower (resp. upper) bound on the score $r^{\prime}_{k}(X)$. This also implies lower/upper bounds on the original score $r_{k}(X)$ by a linear shift. The rest of the algorithm remains the same as Section 4. The analysis also remains the same.
+
+
+Proof of Theorem 2.1
+
+Recall the setting of Theorem 2.1. We are given a set $T$ of items with non-negative costs $\{c_{k}\}$ and rewards $\{r_{k}\}$, along with a budget $D$. The goal is to select a subset of items of total cost at most $D$ that maximizes the total reward. The following is a natural LP relaxation of the knapsack problem where the objective is expressed as a function of the budget $D$.
+
+$g(D)=\max\left\{\sum_{k\in T}r_{k}\cdot x_{k}\,\,\big{|}\,\,\sum_{k\in T}c_{k}%
+\cdot x_{k}\leq D,\,x\in[0,1]^{T}\right\},\qquad\forall D\geq 0.$
+  
+
+The following algorithm $\mathcal{A}_{\mathtt{{KS}}}$ solves the fractional knapsack problem and also obtains an approximate integral solution. Assume that the items are ordered so that $\frac{r_{1}}{c_{1}}\geq\frac{r_{2}}{c_{2}}\geq\cdots$. Let $t$ index the first item (if any) so that $\sum_{k=1}^{t}c_{k}\geq D$. Let $\psi:=\frac{1}{c_{t}}(D-\sum_{k=1}^{t-1}c_{k})$ which lies in $(0,1]$. Define
+
+$x_{k}=\left\{\begin{array}[]{ll}1&\mbox{ if }k\leq t-1\\
+\psi&\mbox{ if }k=t\end{array}\right..$
+  
+
+Return $x$ as the optimal fractional solution and $Q=\{1,\cdots,t\}$ as an integer solution. We restate Theorem 2.1 for completeness.
+
+  .  Consider algorithm $\mathcal{A}_{\mathtt{{KS}}}$ on any instance of the knapsack problem with budget $D$.  
+
+  1.   $g(D)=\sum_{k=1}^{t-1}r_{k}+\psi\cdot r_{t}=\langle r,x\rangle$   and so   $x$   is an optimal LP solution.  
+
+  
+  2.   The derivative   $g^{\prime}(D)=\frac{r_{t}}{c_{t}}$  .  
+
+  
+  3.   Solution   $Q$   has cost   $c(Q)\leq D+c_{max}$   and reward   $r(Q)\geq g(D)$  .  
+
+  
+  4.   $g(D)$   is a concave function of   $D$  .  
+
+  
+  
+
+Let $x^{*}$ be an optimal LP solution. If $x^{*}=x$, we are done. Suppose that $x^{*}\neq x$, and assume without loss of generality that $\sum_{k=1}^{n}c_{k}\cdot x_{k}^{*}=D$; else we can obtain a greater reward by raising $x^{*}$. Let $j$ be the smallest index such that $x_{j}^{*}<x_{j}$: note that $j\leq t$ is well defined by the definition of $x$. Let $h$ be the largest index with $x^{*}_{h}>x_{h}$: note that such an index must exist as $\sum_{k=1}^{n}c_{k}\cdot x_{k}^{*}=\sum_{k=1}^{n}c_{k}\cdot x_{k}$. Moreover, $h\geq t$ by definition of our solution $x$. As $j\neq h$, we have $j<h$ from above. Define a new solution
+
+$x_{k}^{\prime}=\left\{\begin{array}[]{ll}x^{*}_{k}&\mbox{ if }k\neq j,h\\
+x^{*}_{j}+\delta&\mbox{ if }k=j\\
+x^{*}_{h}-\frac{c_{j}}{c_{h}}\delta&\mbox{ if }k=h\end{array}\right..$
+  
+
+Above, $\delta=\min\{1-x^{*}_{j},\frac{c_{h}}{c_{j}}x^{*}_{h}\}>0$. Intuitively, we are redistributing cost from item $h$ to $j$. Note that the cost of the new solution $\sum_{k=1}^{n}c_{k}\cdot x_{k}^{\prime}=\sum_{k=1}^{n}c_{k}\cdot x_{k}^{*}=D$. Moreover, the reward
+
+$\sum_{k=1}^{n}r_{k}\cdot x^{\prime}_{k}=\sum_{k=1}^{n}r_{k}\cdot x^{*}_{k}+%
+\delta r_{j}-\delta\frac{c_{j}}{c_{h}}r_{h}\geq\sum_{k=1}^{n}r_{k}\cdot x^{*}_%
+{k},$
+  
+
+where we used $\frac{r_{j}}{c_{j}}\geq\frac{r_{h}}{c_{h}}$ which follows from $j<h$ and the ordering of items. Finally, by choice of $\delta$, either $x^{\prime}_{j}=1$ or $x^{\prime}_{h}=0$. It follows that $x^{\prime}$ is also an optimal LP solution. Repeating this process, we obtain that $x$ is also an optimal LP solution. This completes the proof of property (1).
+
+For property (2), observe that
+
+$g^{\prime}(D)=\lim_{\epsilon\to 0}\frac{g(D+\epsilon)-g(D)}{\epsilon}=\lim_{%
+\epsilon\to 0}\frac{g(D)+\epsilon\cdot\frac{r_{t}}{c_{t}}-g(D)}{\epsilon}=%
+\frac{r_{t}}{c_{t}},$
+  
+
+as desired.
+
+Since $\psi\in(0,1]$, we have $c(Q)=D+(1-\psi)\cdot c_{t}\leq D+c_{\max}$ and $r(Q)=(1-\psi)\cdot r_{t}+g(D)\geq g(D)$, proving property (3).
+
+Finally, using property (2) and the non-increasing $\frac{r_{k}}{c_{k}}$ order of the items, it follows that $g(D)$ is a concave function. This proves property (4). ∎
+

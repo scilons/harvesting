@@ -1,0 +1,993 @@
+Brown Eric G. 
+  
+Martín-Martínez Eduardo 
+  
+Menicucci Nicolas C. 
+  
+Mann Robert B. 
+  
+Detectors for probing relativistic quantum physics beyond perturbation theory
+
+
+We develop a general formalism for a non-perturbative treatment of harmonic-oscillator particle detectors in relativistic quantum field theory using continuous-variables techniques. By means of this we forgo perturbation theory altogether and reduce the complete dynamics to a readily solvable set of first-order, linear differential equations. The formalism applies unchanged to a wide variety of physical setups, including arbitrary detector trajectories, any number of detectors, arbitrary time-dependent quadratic couplings, arbitrary Gaussian initial states, and a variety of background spacetimes. As a first set of concrete results, we prove non-perturbatively—and without invoking Bogoliubov transformations—that an accelerated detector in a cavity evolves to a state that is very nearly thermal with a temperature proportional to its acceleration, allowing us to discuss the universality of the Unruh effect. Additionally we quantitatively analyze the problems of considering single-mode approximations in cavity field theory and show the emergence of causal behaviour when we include a sufficiently large number of field modes in the analysis. Finally, we analyze how the harmonic particle detector can harvest entanglement from the vacuum. We also study the effect of noise in time dependent problems introduced by suddenly switching on the interaction versus ramping it up slowly (adiabatic activation).
+
+Introduction
+
+For many years, the well-known Unruh-Dewitt model DeWitt (1980) has been used to explore aspects of quantum field theory in curved spacetimes. The great success of this model, which couples a qubit to a quantum field using a simple monopole interaction, has been its use in analyzing the observer dependence of relativistic quantum phenomena. For example, it has provided satisfactory results in the study of phenomena like the Unruh effect Unruh (1976), meaning that the response of an accelerated qubit detector is thermal with the characteristic Unruh temperature. This result does not require the use of Bogoliubov transformations between inequivalent field expansions and the subsequent tracing over degrees of freedom beyond a horizon. It is instead a consequence of a direct calculation of the response of the detector when traversing a timelike hyperbolic trajectory in spacetime Birrell and Davies (1984). Additionally, the Unruh-Dewitt model is actually a very good basic description of the light-matter interaction and reproduces quite well the interaction between atoms and light when no exchange of angular momentum is involved Martín-Martínez et al. (2013a).
+
+The main shortcoming of this model is that it is limited to perturbation theory. One is therefore barred from using it to study problems in which a perturbative expansion is not a good approximation. These include strong coupling, long times and high-average-energy exchange processes.
+
+We propose here to model a detector as a quantum harmonic oscillator rather than a qubit, an idea that has been proposed before in other contexts Unruh and Zurek (1989); Hu and Matacz (1994); Massar and Spindel (2006); Lin and Hu (2007); Martín-Martínez et al. (2011); Dragan and Fuentes (2011). In other words, we simply replace two energy levels with infinitely many evenly-spaced levels. Nevertheless, qubits are, in many cases, just approximations to systems with many more levels, so in some ways our description for a particle detector is more natural. Given that most symmetric potentials in nature can be approximated by a harmonic potential for low energies, a harmonic-oscillator detector can model a wide range of detectors, from atomic electromagnetic levels to the molecular vibrational spectrum. In particular, we will consider such detectors in the context of cavity fields (i.e. the fields they interact with will present an IR cutoff), meaning that the field modes are discrete.
+
+Using an oscillator detector has significant advantages over the standard Unruh-DeWitt (qubit-based) detector. First, the quantum evolution can be solved nonperturbatively. This results from using the symplectic formalism for Gaussian states and operations Schumaker (1986). Many of the scenarios of interest in relativistic quantum theory involve quadratic Hamiltonians, making this formalism widely applicable.
+
+Second, the evolution can be evaluated by simply solving (in general numerically) a set of coupled, ordinary, first-order, linear differential equations. Furthermore, the form of this ODE is universal, meaning that one can solve a large range of problems with a very minimal effort. In particular, this approach can be used to solve (a) arbitrary time-dependent trajectories, (b) arbitrary quadratic, time-dependent interaction Hamiltonians and boundary conditions, (c) arbitrary Gaussian initial states of the field modes and detectors, (d) any number of cavity modes, and (e) any number of detectors. As we will see, a wide range of different scenarios can therefore be solved non-perturbatively by the same simple differential equation, which implies considerable explanatory power and computational gain. For example, as we will see, there is no need to repeat the numeric calculation whenever we want to change a given initial state if the time-dependent Hamiltonian mediating the interaction is the same. This is rather unlike the perturbative Unruh-DeWitt model in which considerably more effort is required. This universality, plus the ability to sidestep perturbation theory, is the true power of this approach to detector models. We will demonstrate this in Section IV.
+
+One obvious limitation of this approach is that to solve the equations in practice, one is forced to apply an infrared cutoff to the field. However, an infrared cutoff naturally appears when studying quantum field theories in finite volumes (e.g., optical cavities, periodic waveguides, etc.), and so this formalism enables us to non-perturbatively solve problems of quantum field theories in curved spacetimes inside cavities, a matter of great interest that has not been thoroughly explored to date. If a tabletop experiment in which relativistic quantum phenomena is to appear, discrete systems Menicucci et al. (2010) or superconducting circuits Sabín et al. (2010, 2012) have an edge on experimental feasibility.
+
+Although in practice one is also forced to use a UV cutoff (namely, computing with only a finite number of modes), in the results presented in this paper we have been careful to find a convergent solution with respect to the number of field modes. Specifically, we run the simulation with more and more modes until the results do not change anymore. As such, this is not a practical limitation. These aspects are especially important in section IV.2, where we study explicitly the effects of an UV cutoff on the causal structure of our setting.
+
+The idea of using harmonic oscillators in relativistic quantum field theory as particle detectors to obtain non-perturbative results was explored by Bei-Lok Hu and collaborators, who reported interesting analytical results in Lin and Hu (2007). Along with its considerable technical accomplishments, this approach emphasized that the Unruh effect is not reliant on gravitational or geometrical arguments, but can be understood as a dynamical effect insofar as it indicates how the quantum vacuum affects the response of a detector contingent on its motion. In general, a detector detects field quanta with a nonthermal spectrum, where the degree of nonthermality is governed by the parameter that measures the deviation from uniform acceleration Raval et al. (1997). However the practical scope of this approach remains to be seen—thus far it has been limited to very concrete problems in relativistic quantum theory Lin et al. (2008); Lin and Hu (2010); Ostapchuk et al. (2012) due to their complexity and the number of assumptions and approximations required to obtain quantitative results.
+
+In performing our analysis we shall employ a more powerful Gaussian formalism, which provides a more efficient way to address problems of time evolution when considering quadratic Hamiltonian and Gaussian states. In this sense our approach is similar to that of Dragan and Fuentes Dragan and Fuentes (2011), who made use of the Gaussian formalism to study a multimode time independent quadratic Hamiltonian of two coupled harmonic oscillators. This approach had some advantages insofar as it did not require any perturbative approximations. However, their analysis was limited to 1) a single field mode and 2) time-independent Hamiltonian. Under that proviso, only stationary scenarios and very simple trajectories of detectors can be considered. To study a particular non-inertial scenario (namely eternal uniform acceleration) they relied on the existence of Bogoliubov transformations between inertial modes and Rindler modes, rendering thermality an a-priori assumption instead of a consequence. Furthermore, by applying free Bogoliubov transformations to a single field mode, they were unable to see border effects when analyzing the Unruh effect in cavities. Indeed, the applicability/validity of continuum Bogolibov transformations for eternally accelerating observers in cavity settings in any regime is a rather obscure topic that has not been thoroughly understood to date.
+
+In what follows, we present a way to work with an arbitrary time dependent quadratic Hamiltonian and an arbitrary number of modes, being able to analyze scenarios in cavities for arbitrary trajectories of an arbitrary number of detectors coupled to the field in the cavity without the need to assume any Bogoliubov transformations. Furthermore, we can overcome causality violation problems Benincasa et al. (2012) of single mode detectors undergoing general trajectories. We will see that our results are devoid of faster-than-light signalling, unlike previous results limited to single mode approaches.
+
+Far from being a mere presentation of some mathematical tools, we here obtain non-perturbative answers in very interesting and yet unstudied cavity scenarios:
+
+(1) Effects of sudden switching: It is known that the response of a detector that is very carefully switched on is very different compared to the interaction being suddenly turned on Satz (2007). We present a brief non-perturbative analysis of this problem showing in a very direct way that it is possible to smoothly switch on the interaction without exciting the detector.
+
+(2) Causal signaling inside cavities: It is well known that imposing a cutoff in the number of field modes allows for acausal signaling Benincasa et al. (2012). This is not surprising since a propagating perturbation in a cavity cannot be expanded in terms of a finite number of stationary waves. By starting one of the detectors in an excited state and seeing how long it takes the other one to notice its presence we will demonstrate how causality is recovered in our setting as we increase the number of modes of the cavity. We find the minimum number of cavity modes that must be modelled in order to ensure causality for a given setup. Note that to completely analyze this kind of process perturbatively would require an analysis up to fourth order.
+
+(3) The Unruh effect in a cavity: The question as to what the response of an accelerated particle detector would be inside a cavity has not been properly explored yet. We will show that the response of an accelerated detector inside a cavity is still thermal, with some corrections coming from boundary effects. Our work provides evidence indicating that the Unruh effect occurs not only for the standard Unruh-DeWitt model, but also for a discretized harmonic oscillator model. Note that we will not rely on any Bogoliubov transformations or quantization process in any accelerated frame. We just answer the question of what the response of an accelerated detector is inside a cavity. We thereby obtain the Unruh effect inside cavities with a derivation similar to the well-known Unruh-DeWitt result for the continuum of modes Birrell and Davies (1984) that additionally fully sees the appearance of border effects. Furthermore, we see that the Unruh effect is also present in a completely non-perturbative calculation. The fact that we can easily modify trajectories and interaction types means that we can easily test the model dependence/independence of phenomena like the Unruh effect and entanglement harvesting. Such knowledge is very important for understanding the true physicality of such effects in further research.
+
+(4) Vacuum entanglement harvesting: We use the harmonic oscillator detector model to analyze a scenario previously studied in the standard Unruh-Dewitt setup: the extraction of vacuum entanglement by two inertial detectors Reznik et al. (2005); Ver Steeg and Menicucci (2009). We will also comment on the differences from the harmonic oscillator model and the qubit model in order to see spacelike entanglement.
+
+
+The Model
+
+Physical setup
+
+One might suspect that replacing a qubit (two energy levels) with an oscillator (infinite energy levels) in our detector model would complicate the problem, but instead it simplifies it, a fact that has been pointed out previously Dragan and Fuentes (2011). The essential feature that makes this possible is that all states in the problem are Gaussian with no displacement, and all evolutions are homogeneous Gaussian unitaries. This means that all states have Wigner functions that are Gaussian with zero mean, and all evolutions are generated by Hamiltonians that are quadratic in ladder operators with no linear terms. Such Hamiltonians preserve the Gaussian nature of the states Schumaker (1986). This means that we don’t have to keep track of the entire Wigner function; all we need to evolve is the covariance matrix, whose size scales quadratically with the number of modes (rather than exponentially, as is the case for general states). Similarly, all evolutions can be represented by symplectic matrices, which has the same scaling Weedbrook et al. (2012).
+
+For calculational purposes, we assume that an IR cutoff of some length $L$This is necessary because we want to use matrix algebra to numerically solve the resulting differential equations, although a formal generalization of our method to the continuum limit may be possible in the form of integro-differential equations resembling those in Section III. A complete formulation of this is left to future work.
+
+ As such, our physical model is that of a detector moving around in a large cavity. There is an important distinction to be made here with other models that consider the cavity itself as being in motion Friis et al. (2012). In our work, by contrast, the cavity is large and fixed, and the detector moves within it (if it moves at all). See Fig. 1.
+
+Harmonic-oscillator detector (red dot) moving through a fixed cavity. This is to illustrate the difference between our setup and those in which the cavity itself is in motion Friis et al. (2012). Note that any number of detectors may be present. This particular case of an accelerated detector is treated in Sec. IV.3.
+
+The Hamiltonian that we propose below is very similar to one already discussed in the literature in which a (not fully general) Hamiltonian that describes the interaction of a harmonic-oscillator detector with a finite number of field modes was presented Dragan and Fuentes (2011). Although their focus was on an approximation of time-independent coupling to just a single field mode (a special case of our approach), the advantages of the Gaussian formalism and the generality of this approach was made evident. The time-independent single-mode approximation Dragan and Fuentes (2011) has the advantage of simplifying the obtention of analytic solutions but at a price of relying on Bogoliubov transformations for uniformly accelerated detectors and limiting to regimes where a single mode approximation can be valid, whereas our results are generally numeric but arise from an approach that has much greater applicability.
+
+
+Hamiltonians generating evolution with respect to different time parameters
+
+In relativistic scenarios it is important to keep in mind that Hamiltonians generate evolution with respect to a given time parameter that does not necessarily coincide with the proper time of some (or any) of the proper times of the physical subsystems that are in interaction. When we consider the global Hamiltonian of multipartite systems we would need to express it in terms of a common time parametrization. Due to this, we also wish to provide a discussion of how to generate evolution with respect to an arbitrary time parameter. In particular it can be in general useful to evolve in a global time coordinate $t$, particularly in the case where there are multiple detectors in which each detector $j$ has a different proper time coordinate $\tau_{j}$ associated with it. The calculation is most straightforward in the Heisenberg picture, although applies equally well in the Schrödinger or interaction pictures. In this way we provide a “dictionary” by which we can transform to any other time coordinate. In Sec. II.3 we continue by introducing the general form of Hamiltonians that can be used with our approach.
+
+Let us proceed, then, by considering a general time-dependent Hamiltonian $\hat{H}(t)$, which generates translations of the entire system in the global time coordinate $t$. This Hamiltonian includes the free Hamiltonian for each system, as well as interactions. With respect to $t$, the Heisenberg equation of motion for a general operator $\hat{A}(t)$, possibly having explicit dependence on $t$, is
+
+$\displaystyle\frac{d}{dt}\hat{A}(t)=\frac{i}{\hbar}\bigl{[}\hat{H}(t),\hat{A}(%
+t)\bigr{]}+\frac{\partial\hat{A}(t)}{\partial t}.$
+  
+
+A different choice of time coordinate can be taken into account by applying the chain rule. For the moment, let us choose the new time variable to be the local proper time $\tau_{j}$ that parametrizes the worldline $(x(\tau_{j}),t(\tau_{j}))$ traversed by detector $j$. Applying the chain rule gives
+
+$\displaystyle\frac{d}{d\tau_{j}}\hat{A}\bigl{[}t(\tau_{j})\bigr{]}=\left.\frac%
+{dt}{d\tau_{j}}\frac{d}{dt}\hat{A}(t)\right\rvert_{t=t(\tau_{j})}$
+$\displaystyle\qquad=\left.\frac{dt}{d\tau_{j}}\frac{i}{\hbar}\bigl{[}\hat{H}(t%
+),\hat{A}(t)\bigr{]}+\frac{dt}{d\tau_{j}}\frac{\partial\hat{A}(t)}{\partial t}%
+\right\rvert_{t=t(\tau_{j})}$
+$\displaystyle\qquad=\frac{i}{\hbar}\left[\left(\frac{dt}{d\tau_{j}}\hat{H}%
+\bigl{[}t(\tau_{j})\bigr{]}\right),\hat{A}\bigl{[}t(\tau_{j})\bigr{]}\right]+%
+\frac{\partial\hat{A}\bigl{[}t(\tau_{j})\bigr{]}}{\partial\tau_{j}}\,.$
+  
+
+Thus, we can start with the Hamiltonian $\hat{H}(t)$, which generates translations in the global time coordinate $t$, and then define
+
+$\displaystyle\hat{H}_{j}(\tau_{j})\coloneqq\frac{dt}{d\tau_{j}}\hat{H}\bigl{[}%
+t(\tau_{j})\bigr{]}$
+  
+
+as the Hamiltonian (for the entire system) as seen by detector $j$, which generates evolution for the entire system with respect to the proper time coordinate $\tau_{j}$. The derivative $dt/d\tau_{j}$ is the redshift factor for an observer in the detector’s reference frame, which provides an overall scaling of all energies in the combined system (because this is what such an observer would experience). Notice that although the notion of proper time is local, we need to be able to evolve the entire system with respect to this coordinate because we are working in the Heisenberg picture. This is not a problem as long as $t(\tau_{j})$ is an invertible function over the range of times of interest. The equivalence of the two pictures is made explicit by defining Heisenberg operators that are more natural to the detector’s frame:
+
+$\displaystyle\hat{A}_{j}(\tau_{j})\coloneqq\hat{A}\bigl{[}t(\tau_{j})\bigr{]}\,.$
+  
+
+We can now use Eqs. (3) and (4) to rewrite Eq. (II.2) as
+
+$\displaystyle\frac{d}{d\tau_{j}}\hat{A}_{j}(\tau_{j})=\frac{i}{\hbar}\bigl{[}%
+\hat{H}_{j}(\tau_{j}),\hat{A}_{j}(\tau_{j})\bigr{]}+\frac{\partial\hat{A}_{j}(%
+\tau_{j})}{\partial\tau_{j}}\,.$
+  
+
+For example, if $\hat{A}(t)$ were to represent the position of the second hand on a wristwatch worn by an observer traveling with detector $j$, then it would make more sense to consider $\hat{A}_{j}(\tau_{j})$ because this operator would have a simpler evolution with respect to $\tau_{j}$ than $\hat{A}(t)$ would with respect to $t$ (since the wristwatch evolves more simply with respect to $\tau_{j}$ than with respect to $t$). Similarly, it will be easier to start with the simple version of the wristwatch’s Hamiltonian $\hat{H}_{j}(\tau_{j})$ and then invert Eq. (3) to obtain
+
+$\displaystyle\hat{H}(t)=\frac{d\tau_{j}}{dt}\hat{H}_{j}\bigl{[}\tau_{j}(t)%
+\bigr{]}$
+  
+
+(which will be more complicated) for use in the global Hamiltonian.
+
+The upshot of all of this is that we can define a single Hamiltonian $\hat{H}(t)$ for the whole system with respect to some global time coordinate $t$ and then use Eq. (3) to transform it to any other time coordinate we wish to use for the evolution. Furthermore, when building up this Hamiltonian, it will sometimes be easier to start by defining a piece of it with respect to local proper time and then use Eq. (6) to figure out what this piece looks like in the global time coordinate.
+
+
+The Unruh-DeWitt Hamiltonian in general scenarios
+
+We have to be careful when we want to deal with Hamiltonians generating translations with respect to different time parameters, above all when we want to describe the interaction of systems that have different proper times.
+
+Indeed, in general scenarios it is not trivial to define either the interaction nor the free Hamiltonian in different pictures. To guide the reader through this section let us introduce the following notation: We will call $\hat{H}^{\text{S}},\hat{H}^{\text{D}},\hat{H}^{\text{H}}$ respectively the complete Hamiltonian in the Schrödinger, interaction (Dirac) and Heisenberg pictures. We will denote with the subscript ‘0’ the free part of the Hamiltonian and ‘1’ the interaction part. Also, we will include a superindex $t$ or $\tau$ denoting with respect to which time the Hamiltonian is a generator of translations.
+
+We will consider the interaction of a number of particle detectors with a quantum field. To model this interaction we will consider an X-X coupling of the form of the Unruh-DeWitt Hamiltonian DeWitt (1980). Note, however, that the formalism we present is much more general than this, and we can in fact use any quadratic Hamiltonian that we like. For our immediate purposes we choose to use the X-X coupling in order to compare with previous works.
+
+For every detector coupled to the field, the Unruh-DeWitt interaction will be described by the following Hamiltonian
+
+$H_{1}=\lambda(\tau)\hat{\mu}\,\hat{\phi}[x(\tau)],$
+  
+
+where $\lambda(\tau)$ is the switching function, $\hat{\mu}$ is the monopole moment of the detector and $\hat{\phi}[x(\tau)]$ is the field operator evaluated along the worldline of the detector parametrized in terms of the time $\tau$ with respect to which the Hamiltonian generates translations .
+
+For the sake of clarity, let us start our reasoning with a very simple scenario: let us consider a single detector undergoing general motion in flat spacetime with an associated proper time $\tau$ and a scalar quantum field that we will choose to expand in terms of plane-wave solutions in terms of a global Minkowskian time $t$, as is commonplace in quantum field theory.
+
+To derive the correct form of the Hamiltonian in the interaction and Heisenberg pictures let us first write the field and monopole operators in the Schrödinger picture:
+
+$\displaystyle\hat{\phi}^{\text{S}}[x(\tau)]=\sum_{n}\!\Big{(}\hat{a}_{n}v_{n}[%
+x(\tau)]+\hat{a}^{\dagger}_{n}v_{n}[x(\tau)]\Big{)},$
+$\displaystyle\hat{\mu}^{\text{S}}=(\hat{a}_{d}+\hat{a}^{\dagger}_{d}),$
+  
+
+where $v_{n}(x)$ are the spatial part of the solutions to the field equations, i.e. the mode functions. For instance, in the case of reflecting boundary conditions these would be $v_{n}(x)=\sin(k_{n}x)$, whereas in the case of periodic ones $v_{n}(x)=e^{\mathrm{i}k_{n}x}$. Here $k_{n}$ is the wavevector for field mode $n$; we will specify its form below.
+
+Let us start from a very well known result from first principles: we can write the the free Hamiltonian for the field, and the free Hamiltonian of the detector in their respective times in the Schrödinger picture:
+
+$\displaystyle\hat{H}_{0,\text{field}}^{\text{S},t}=\sum_{n}\omega_{n}\hat{a}_{%
+n}^{\dagger}\hat{a}_{n}\,,$
+$\displaystyle\hat{H}_{0,\text{det}}^{\text{S},\tau}=\Omega\hat{a}_{d}^{\dagger%
+}\hat{a}_{d}\,.$
+  
+
+Now, to write the complete free Hamiltonian we cannot just naively sum these two terms together because they generate translations with respect to different time parameters. We would need first to transform them to a common time parameterization. We will see that in order to recover the correct form of the well-known Unruh-Dewitt Hamiltonian in the interaction picture, we must transform the field Hamiltonian to generate translations in the proper time of the detectors. In this way, using (6) we have that
+
+$\displaystyle\hat{H}_{0,\text{field}}^{\text{S},\tau}=\frac{d}{d\tau}t(\tau)%
+\sum_{n}\omega_{n}\hat{a}_{n}^{\dagger}\hat{a}_{n}\,,$
+  
+
+so that we can write the complete Hamiltonian in the Schrödinger picture generating translations in $\tau$ as
+
+$\hat{H}^{\text{S},\tau}=\hat{H}_{0}^{\text{S},\tau}+H^{\text{S},\tau}_{1},$
+  
+
+where
+
+$\displaystyle\hat{H}_{0}^{\text{S},\tau}=\frac{d}{d\tau}t(\tau)\sum_{n}\omega_%
+{n}\hat{a}_{n}^{\dagger}\hat{a}_{n}+\Omega\hat{a}_{d}^{\dagger}\hat{a}_{d}$
+$\displaystyle\hat{H}_{1}^{\text{S},\tau}=\lambda(\tau)(\hat{a}_{d}+\hat{a}^{%
+\dagger}_{d})\sum_{n}\!\Big{(}\hat{a}_{n}v_{n}[x(\tau)]+\hat{a}^{\dagger}_{n}v%
+_{n}[x(\tau)]\Big{)}$
+  
+
+Note that the free Hamiltonian is not time independent as it was in the case where the detector is inertial.
+
+In most textbooks Birrell and Davies (1984), calculations involving non-inertial detectors coupled to the field are dealt with in the interaction picture. We will see that we recover the well-known form of the interaction Unruh-DeWitt Hamiltonian by changing from the Schrödinger to the interaction picture.
+
+Recall the transformation between the Schrödinger and the Interaction pictures:
+
+$\displaystyle\hat{H}^{\text{D},\tau}=\hat{U}_{0}^{\dagger}(\tau)\hat{H}^{\text%
+{S},\tau}\hat{U}_{0}(\tau)\,,$
+  
+
+where $\hat{U}_{0}(\tau)$ is the solution to the Schrödinger equation in $\tau$ using just the free Hamiltonian $\hat{H}_{0}^{\text{S},\tau}$:
+
+$\displaystyle i\frac{d}{d\tau}\hat{U}_{0}(\tau)=\hat{H}_{0}^{\text{S},\tau}%
+\hat{U}_{0}(\tau)\,,$
+  
+
+Notice that in this case the transformation is non-trivial due to the non-trivial dependence on $\tau$ of the global time parameter $t(\tau)$. This yields an explicit time dependence of the field’s free Hamiltonian. Since $\hat{H}_{0}^{\text{S},\tau}$ commutes with itself at different times, we can solve Eq. (16) explicitly without needing to worry about time ordering:
+
+$\displaystyle\hat{U}_{0}(\tau)=\exp\left[-\mathrm{i}\int_{0}^{\tau}d\tau\,\hat%
+{H}_{0}^{\text{S}}\right]$
+$\displaystyle=\exp\Big{[}-\mathrm{i}\int_{0}^{\tau}d\tau\Big{(}\frac{d[t(\tau)%
+]}{d\tau}\sum_{n}\omega_{n}\hat{a}_{n}^{\dagger}\hat{a}_{n}+\Omega\hat{a}_{d}^%
+{\dagger}\hat{a}_{d}\Big{)}\Big{]}$
+$\displaystyle=\exp\Big{[}-\mathrm{i}\Big{(}\sum_{n}\omega_{n}\hat{a}_{n}^{%
+\dagger}\hat{a}_{n}\Big{)}t(\tau)-\mathrm{i}\Omega\hat{a}_{d}^{\dagger}\hat{a}%
+_{d}\tau\Big{]},$
+  
+
+This operator leaves invariant the free parts of the Hamiltonian, and its action on the $\hat{a}_{n}$ and $\hat{a}_{d_{j}}$ operators is
+
+$\displaystyle\hat{U}_{0}^{\dagger}(\tau)\hat{a}_{n}\hat{U}_{0}(\tau)=e^{-%
+\mathrm{i}\omega_{n}t(\tau)}\hat{a}_{n}\,,$
+$\displaystyle\hat{U}_{0}^{\dagger}(\tau)\hat{a}_{d}\hat{U}_{0}(\tau)=e^{-%
+\mathrm{i}\Omega\tau}\hat{a}_{d}\,,$
+  
+
+allowing us to write the Unruh-Dewitt Hamiltonian in the interaction picture with respect to the parameter $\tau$ as
+
+$\displaystyle\hat{H}^{\text{D},\tau}=\frac{dt(\tau)}{d\tau}\sum_{n}\omega_{n}%
+\hat{a}_{n}^{\dagger}\hat{a}_{n}+\Omega\hat{a}_{d}^{\dagger}\hat{a}_{d}+(\hat{%
+a}_{d}e^{-\mathrm{i}\Omega\tau}+\hat{a}^{\dagger}_{d}e^{\mathrm{i}\Omega\tau})$
+$\displaystyle\times\lambda(\tau)\sum_{n}\!\Big{(}\hat{a}_{n}u_{n}[x(\tau),t(%
+\tau)]+\hat{a}^{\dagger}_{n}u^{*}_{n}[x(\tau),t(\tau)]\Big{)}\,,$
+  
+
+where
+
+$u_{n}[x(\tau),t(\tau)]=e^{-\mathrm{i}\omega_{n}t(\tau)}v_{n}[x(\tau)]\,.$
+  
+
+Thus we recover the standard form of the Unruh-Dewitt Hamiltonian Birrell and Davies (1984) in the interaction picture that generates translations with respect to time $\tau$ starting from the well known free Hamiltonians (in the Schrödinger pictures, with respect to their respective natural time parameters) after transforming to a common time $\tau$ and changing to the interaction picture.
+
+Notice that the (real-valued) coupling parameters $\lambda(\tau)$ can be time dependent. This allows for, among other things, switching the detector on and off with a particular temporal profile known as the switching function or time window function. The last pair of terms indicates that the detector interacts with the field with a strength (and phase) governed by the mode functions $u_{n}(x,t)$. In order to determine these mode functions, we need to establish boundary conditions for the cavity. These can include, for example, Dirichlet boundary conditions, in which the field strength vanishes at the boundary (as in a physically realistic optical cavity) or periodic conditions (as in a physically realistic periodic waveguide). The mode functions for these cases take the forms
+
+$\displaystyle u_{n}(x,t)\xmapsto{\text{Dirichlet}}\exp\left(-\mathrm{i}\omega_%
+{n}t\right)\sin\left(k_{n}x\right)$
+and
+
+$\displaystyle u_{n}(x,t)\xmapsto{\text{periodic}}\exp\left(-i\omega_{n}t\right%
+)\exp\left(ik_{n}x\right)\,,$
+  
+
+where, as we are going to work with massless fields, $\omega_{n}=|k_{n}|$ and $k_{n}=n\pi/L$ or $k_{n}=2n\pi/L$ respectively for the Dirichlet or periodic boundary conditions.
+
+Now, we will find it convenient for use in the next section to work in the Heisenberg picture. We will use the fact that the form of the complete Hamiltonian in the Heisenberg picture coincides with the form of the Hamiltonian in the Schrödinger picture. To see this, note that the transformation between the two pictures is by the full time-evolution operator $\hat{U}(\tau)$, which satisfies the full Schrödinger equation
+
+$\displaystyle i\frac{d}{d\tau}\hat{U}(\tau)=\hat{H}^{\text{S},\tau}\hat{U}(%
+\tau)\,.$
+  
+
+The Hamiltonian in the Heisenberg picture is obtained from its Schrödinger-picture counterpart by the usual transformation between the two pictures for any operator:
+
+$\displaystyle\hat{H}^{\text{H},\tau}=\hat{U}(\tau)^{\dagger}\hat{H}^{\text{S},%
+\tau}\hat{U}(\tau)\,.$
+  
+
+This means that we do not have to do any work to modify the Schrödinger-picture Hamiltonian in order to use it in the Heisenberg picture. All we have to do is reinterpret all operators within it as being Heisenberg-picture operators instead of Schrödinger-picture ones.
+
+After all these simple steps, it is straightforward to write the most general X-X type Hamiltonian for an arbitrary number of detectors undergoing general trajectories with different proper times $\tau_{j}$ and with time dependent couplings. However, if multiple detectors have different proper times then we again need to be careful. One must always make a choice of time, and in this more general case it makes sense to use the global Minkowski time $t$. Transforming the Hamiltonian to time $t$ and reinterpreting all operators in the Heisenberg picture yields
+
+$\displaystyle\hat{H}^{\text{H},t}=\sum_{n=1}^{N}\omega_{n}\hat{a}_{n}^{\dagger%
+}\hat{a}_{n}+\sum_{j=1}^{M}\frac{d\tau_{j}(t)}{dt}\Big{[}\Omega_{j}\hat{a}_{d_%
+{j}}^{\dagger}\hat{a}_{d_{j}}$
+$\displaystyle+\sum_{n=1}^{N}\lambda_{nj}(t)(\hat{a}_{d_{j}}+\hat{a}^{\dagger}_%
+{d_{j}})\big{(}\hat{a}_{n}v_{n}[x_{j}(t)]+\hat{a}^{\dagger}_{n}v_{n}[x_{j}(t)]%
+\big{)}\Big{]}$
+  
+
+where $x_{j}(t)$ is the trajectory of the $j$-th detector parametrized in terms of the global Minkowskian time $t$, and all operators are now understood to be in their Heisenberg representation. We will see in the next section how working in this representation allows us to derive a simple, number-valued equation of motion that describes the full evolution of the detectors+field state.
+
+To recapitulate, the Hamiltonian above represents a set of ${N+M}$ time-dependent coupled harmonic oscillators. $M$ of them are oscillator-based Unruh-DeWitt detector modes (labeled with the index $d_{j}$), and the other $N$ are modes of the quantum field inside a cavity (labeled with an integer index $n$). Notice that the there is no direct detector-detector coupling, and the field is a free field, meaning there is no coupling directly between field modes either.
+
+We emphasize that Eq. (II.3) is not the most general form of the Hamiltonian that could be imagined in this scenario. It is simply the same as the original Unruh-DeWitt detector model. The connection is made by choosing no relative phase between $\hat{a}_{d_{j}}$ and $\hat{a}_{d_{j}}^{\dagger}$ in the interaction term, which makes their sum proportional to the position (monopole moment) of the oscillator. In general, our formalism, to be presented now, is capable of solving far more general interaction models, provided they are quadratic.
+
+Our problem is now this: given detector worldlines $\bigl{[}t(\tau_{j}),x(\tau_{j})\bigr{]}$ and an initial (Gaussian) state for the detectors and field, evolve the detectors and the field using the Hamiltonian in Eq. (II.3), and consider the reduced state of the detectors after the evolution. In order to make use of the simplification afforded by the use of Gaussian states and quadratic Hamiltonians, in the next section we will derive a differential equation using the symplectic formalism for the Heisenberg picture and another differential equation using the Hilbert space evolution in the Interaction picture. Working with either of these pictures will let us compute the covariance matrix for the field and detectors throughout the evolution, and since the state remains Gaussian the whole time, this is equivalent to tracking the evolution of the full state itself.
+
+
+
+Solving the Evolution
+
+In the case of an oscillator detector the great advantage is that one is able to utilize the Gaussian formalism Schumaker (1986); Adesso et al. (2012); Menicucci et al. (2011); Weedbrook et al. (2012). In this solution method we will find it convenient to use the Heisenberg picture. As discussed in Section II.3, there are subtleties involved because of the different time coordinates available (proper time for each detector, plus the global time coordinate of the field).
+
+In section III.1 we will use the Heisenberg-picture Hamiltonian, which generates translations in the global coordinate time $t$, to derive a simple linear differential equation using the symplectic formalism for Gaussian evolutions. This is the simplest, most straightforward, and computationally most efficient approach.
+
+In section III.2, we describe another method that directly calculates using the interaction Hamiltonian in the interaction picture. This method is more complicated than the symplectic method and yields a non-linear system of ODEs, but because it is independently derived, and because the resulting differential equations are completely different (second-order instead of first-order), this provides an independent check of our numerical results.
+
+The purpose of presenting in parallel both approaches is dual: on the one hand we can tackle problems with two different approaches (which provides a way to optimize our computational strategy in order to solve a given problem). On the other hand we see that the same results can be obtained via independent methods. This serves as a connection between the two formalisms, and a consistency check.
+
+Phase-space evolution
+
+We will use the Hamiltonian (II.3) in the Heisenberg picture to evolve Heisenberg quadrature operators $(\hat{q}_{d_{j}}(t),\hat{p}_{d_{j}}(t))$ for each detector and $(\hat{q}_{n}(t),\hat{p}_{n}(t))$ for each field mode. To streamline calculations, we stack these operators on top of each other to form the following vector of operators, while omitting the explicit $t$-dependence for clarity:
+
+$\hat{\bm{\mathrm{x}}}\coloneqq\left(\hat{q}_{d_{1}},\dots,\hat{q}_{d_{M}},\hat%
+{q}_{1},\dots,\hat{q}_{N},\hat{p}_{d_{1}},\dots,\hat{p}_{d_{M}},\hat{p}_{1},%
+\dots,\hat{p}_{N}\right)^{\mathrm{T}}\,,$
+  
+
+where
+
+$\hat{q}_{i}=\frac{1}{\sqrt{2}}\big{(}\hat{a}_{i}+\hat{a}_{i}^{\dagger}\big{)},%
+\quad\hat{p}_{i}=\frac{\mathrm{i}}{\sqrt{2}}\big{(}\hat{a}_{i}^{\dagger}-\hat{%
+a}_{i}\big{)}$
+  
+
+are respectively the canonical position and momentum of every single oscillator in the Heisenberg picture. Note that the transpose operation ${}^{\mathrm{T}}$ merely transposes the shape of an operator-valued vector; it does nothing to the operators themselves.
+
+A Gaussian state is one that can be expressed purely in terms of its first and second quadrature moments. If we neglect phase-space displacements, this means that such a state is fully characterized by a covariance matrix $\bm{\mathrm{\sigma}}$, the entries of which are
+
+$\displaystyle\sigma_{ij}\equiv\langle\hat{x}_{i}\hat{x}_{j}+\hat{x}_{j}\hat{x}%
+_{i}\rangle-2\langle\hat{x}_{i}\rangle\langle\hat{x}_{j}\rangle\,.$
+  
+
+Specifically, the Wigner function for the zero-mean Gaussian state associated with $\bm{\mathrm{\sigma}}$ is
+
+$\displaystyle W(\bm{\mathrm{x}})=\pi^{-(N+M)}(\det\bm{\mathrm{\sigma}})^{-1/2}%
+\exp(-\bm{\mathrm{x}}^{\mathrm{T}}{\bm{\mathrm{\sigma}}}^{-1}\bm{\mathrm{x}})\,,$
+  
+
+where $\bm{\mathrm{x}}$ is the vector of c-number-valued coordinates corresponding to $\hat{\bm{\mathrm{x}}}$:
+
+$\bm{\mathrm{x}}\coloneqq\left(q_{d_{1}},\dots,q_{d_{M}},q_{1},\dots,q_{N},p_{d%
+_{1}},\dots,p_{d_{M}},p_{1},\dots,p_{N}\right)^{\mathrm{T}}\,,$
+  
+
+Although in general, displacements will be required for a full description of Gaussian states and evolution, if we start with a zero-mean initial field state (such as the Minkowski vacuum) and a zero-mean initial detector state as well, then the lack of linear terms in our Hamiltonian means that the state remains at zero mean at all times.
+
+To compute the evolution, we utilize the fact that quadratic Hamiltonians preserve Gaussianity Schumaker (1986). This means that quadrature operators get mapped to linear combinations of quadrature operators:
+
+$\displaystyle\hat{\bm{\mathrm{x}}}^{\prime}=\hat{U}^{\dagger}\hat{\bm{\mathrm{%
+x}}}\hat{U}=\bm{\mathrm{S}}\hat{\bm{\mathrm{x}}}\,,$
+  
+
+where $\hat{U}$ is a Gaussian unitary (i.e., a unitary transformation generated by a quadratic Hamiltonian). In this equation, $\bm{\mathrm{S}}$ is a symplectic matrix of c-numbers that acts via matrix multiplication on $\hat{\bm{\mathrm{x}}}$ as a vector, while $\hat{U}$ is a unitary operator that acts on the individual operators within $\hat{\bm{\mathrm{x}}}$. Specifically,
+
+$\displaystyle\hat{x}_{j}^{\prime}=\hat{U}^{\dagger}\hat{x}_{j}\hat{U}=\sum_{k=%
+1}^{2(N+M)}S_{jk}\hat{x}_{k}\,.$
+  
+
+Notice that in general there would be a phase-space displacement term, which would give $\hat{\bm{\mathrm{x}}}^{\prime}=\bm{\mathrm{S}}\hat{\bm{\mathrm{x}}}+\bm{%
+\mathrm{y}}$, but we are neglecting this as justified above. The symplectic nature of $\bm{\mathrm{S}}$ is guaranteed because the commutation relations must be preserved, giving rise to a symplectic form $\bm{\mathrm{\Omega}}$ to be preserved by the Heisenberg matrix action. The explicit form of $\bm{\mathrm{\Omega}}$ may be deduced by writing out the commutation relations for $\hat{\bm{\mathrm{x}}}$ and requiring them to be unchanged under the Gaussian unitary operation. Using the notation of Ref. Menicucci et al. (2011), the canonical commutation relations $[\hat{q}_{j},\hat{p}_{k}]=i\delta_{jk}$ (with $\hbar=1$) can be written succinctly as
+
+$\displaystyle[\hat{\bm{\mathrm{x}}},\hat{\bm{\mathrm{x}}}^{\mathrm{T}}]=i%
+\begin{pmatrix}\bm{\mathrm{0}}&\bm{\mathrm{I}}\\
+-\bm{\mathrm{I}}&\bm{\mathrm{0}}\end{pmatrix}=:i\bm{\mathrm{\Omega}}\,,$
+  
+
+where the commutator of two operator-valued vectors is defined as
+
+$\displaystyle[\hat{\bm{\mathrm{r}}},\hat{\bm{\mathrm{s}}}^{\mathrm{T}}]:=\hat{%
+\bm{\mathrm{r}}}\hat{\bm{\mathrm{s}}}^{\mathrm{T}}-(\hat{\bm{\mathrm{s}}}\hat{%
+\bm{\mathrm{r}}}^{\mathrm{T}})^{\mathrm{T}}\,.$
+  
+
+Therefore, $\bm{\mathrm{\Omega}}$ has elements $\Omega_{ij}=-i\big{[}\hat{x}_{i},\hat{x}_{j}\big{]}$. That $\bm{\mathrm{S}}$ is symplectic means that $\bm{\mathrm{S}}\bm{\mathrm{\Omega}}\bm{\mathrm{S}}^{\mathrm{T}}=\bm{\mathrm{%
+\Omega}}$, which follows from requiring that the new commutation relations must equal the old ones: $[\bm{\mathrm{S}}\hat{\bm{\mathrm{x}}},(\bm{\mathrm{S}}\hat{\bm{\mathrm{x}}})^{%
+\mathrm{T}}]=i\bm{\mathrm{\Omega}}$. (See Ref. Menicucci et al. (2011) for more details.)
+
+A general quadratic Hamiltonian generates a Gaussian unitary $\hat{U}(t)=e^{-i\int\hat{H}^{\text{H},t}dt}$ that is associated, by Eq. (32), with a symplectic matrix $\bm{\mathrm{S}}(t)$, which satisfies
+
+$\displaystyle\hat{\bm{\mathrm{x}}}(t)=\hat{U}(t)^{\dagger}\hat{\bm{\mathrm{x}}%
+}_{0}\hat{U}(t)=\bm{\mathrm{S}}(t)\hat{\bm{\mathrm{x}}}_{0}\,,$
+  
+
+where all time dependence (or lack thereof) is indicated explicitly, and $\hat{\bm{\mathrm{x}}}_{0}$ is the initial vector of quadratures at ${t=0}$. Correspondingly, the Schrödinger evolution of the state, as given by the evolution of the covariance matrix, takes the form
+
+$\displaystyle\bm{\mathrm{\sigma}}(t)=\bm{\mathrm{S}}(t)\bm{\mathrm{\sigma}}_{0%
+}\bm{\mathrm{S}}(t)^{\mathrm{T}},$
+  
+
+where $\bm{\mathrm{\sigma}}_{0}$ is the initial state. Our goal in this section is thus to find a differential equation for $\bm{\mathrm{S}}(t)$ that represents the evolution generated by a quadratic Hamiltonian.
+
+A general time-dependent, quadratic, Heisenberg-picture Hamiltonian $H$ with generated time coordinate $t$ can be written as
+
+$\hat{H}=\hat{\bm{\mathrm{x}}}^{\mathrm{T}}\bm{\mathrm{F}}(t)\hat{\bm{\mathrm{x%
+}}}\,,$
+  
+
+where $\bm{\mathrm{F}}(t)$ is a Hermitian matrix of c-numbers containing any explicit time-dependence of the Hamiltonian. We can now write the Heisenberg equation for the time evolution of the quadratures:
+
+$\frac{d}{dt}\hat{\bm{\mathrm{x}}}=i\big{[}\hat{H},\hat{\bm{\mathrm{x}}}\big{]}$
+  
+
+Writing this out in components and using Eqs. (36) and (40) gives
+
+$\displaystyle\frac{d}{dt}\hat{x}_{j}=i\big{[}\hat{H},\hat{x}_{j}\big{]}=i\sum_%
+{mn}{F}_{mn}(t)\big{[}\hat{x}_{m}\hat{x}_{n},\hat{x}_{j}\big{]}$
+$\displaystyle=\sum_{mn}{F}_{mn}(t)\Bigl{(}\hat{x}_{m}\Omega_{jn}+\Omega_{jm}%
+\hat{x}_{n}\Bigr{)}\,,$
+  
+
+which can be collected back into vector form as
+
+$\displaystyle\frac{d}{dt}\hat{\bm{\mathrm{x}}}=\bm{\mathrm{\Omega}}\bm{\mathrm%
+{F}}^{\text{sym}}(t)\hat{\bm{\mathrm{x}}}\,,$
+  
+
+where $\bm{\mathrm{F}}^{\text{sym}}=(\bm{\mathrm{F}}+\bm{\mathrm{F}}^{\mathrm{T}})$. We now plug in Eq. (38), giving
+
+$\frac{d}{dt}\big{[}\bm{\mathrm{S}}(t)\big{]}\hat{\bm{\mathrm{x}}}_{0}=\bm{%
+\mathrm{\Omega}}\bm{\mathrm{F}}^{\text{sym}}(t)\bm{\mathrm{S}}(t)\hat{\bm{%
+\mathrm{x}}}_{0}\,,$
+  
+
+where we used the fact that $\hat{\bm{\mathrm{x}}}_{0}$ is time independent. Now we use Eqs. (36) and (37) to eliminate the operators by taking commutators with $\hat{\bm{\mathrm{x}}}_{0}^{\mathrm{T}}$ on both sides:
+
+$\displaystyle\left[\left(\frac{d}{dt}\bm{\mathrm{S}}(t)\right)\hat{\bm{\mathrm%
+{x}}}_{0},\hat{\bm{\mathrm{x}}}_{0}^{\mathrm{T}}\right]=\Bigl{[}\bm{\mathrm{%
+\Omega}}\bm{\mathrm{F}}^{\text{sym}}(t)\bm{\mathrm{S}}(t)\hat{\bm{\mathrm{x}}}%
+_{0},\hat{\bm{\mathrm{x}}}_{0}^{\mathrm{T}}\Bigr{]}$
+$\displaystyle\frac{d}{dt}\bm{\mathrm{S}}(t)[\hat{\bm{\mathrm{x}}}_{0},\hat{\bm%
+{\mathrm{x}}}_{0}^{\mathrm{T}}]=\bm{\mathrm{\Omega}}\bm{\mathrm{F}}^{\text{sym%
+}}(t)\bm{\mathrm{S}}(t)[\hat{\bm{\mathrm{x}}}_{0},\hat{\bm{\mathrm{x}}}_{0}^{%
+\mathrm{T}}]\,,$
+  
+
+where we have factored out the c-number matrices multiplying $\hat{\bm{\mathrm{x}}}_{0}$ Menicucci et al. (2011). Since $[\hat{\bm{\mathrm{x}}}_{0},\hat{\bm{\mathrm{x}}}_{0}^{\mathrm{T}}]=i\bm{%
+\mathrm{\Omega}}$, which is an invertible matrix of c-numbers, we can cancel it, yielding the following first-order, linear, ordinary differential equation for the symplectic matrix:
+
+$\frac{d}{dt}\bm{\mathrm{S}}(t)=\bm{\mathrm{\Omega}}\bm{\mathrm{F}}^{\text{sym}%
+}(t)\bm{\mathrm{S}}(t).$
+  
+
+Solving this equation with the initial condition $\bm{\mathrm{S}}(0)=\bm{\mathrm{I}}$ such that $\hat{\bm{\mathrm{x}}}_{0}=\bm{\mathrm{S}}(0)\hat{\bm{\mathrm{x}}}_{0}$ is completely equivalent to solving the standard Hilbert space evolution with the Hamiltonian-unitary formalism after taking advantage of the quadratic nature of the Hamiltonian, as we will see in the next section.
+
+It will be convenient to know the form of the Hamiltonian in terms of the annihilation and creation operators of the system, since this is how the monopole-monopole coupling is typically given. To this end, let us stack ladder operators on top of each other to form the following column vectors:
+
+$\displaystyle\hat{\bm{\mathrm{a}}}\coloneqq(\hat{a}_{d_{1}},\dots,\hat{a}_{d_{%
+M}},\hat{a}_{1},\dots\hat{a}_{N})^{\mathrm{T}},$
+$\displaystyle\hat{\bm{\mathrm{a}}}^{\dagger}\coloneqq(\hat{a}_{d_{1}}^{\dagger%
+},\dots,\hat{a}_{d_{M}}^{\dagger},\hat{a}_{1}^{\dagger},\dots\hat{a}_{N}^{%
+\dagger})^{\mathrm{T}}.$
+  
+
+The Hamiltonian from Eq. (40) can be put into the form
+
+$\displaystyle\hat{H}=(\hat{\bm{\mathrm{a}}}^{\dagger})^{\mathrm{T}}\bm{\mathrm%
+{w}}(t)\hat{\bm{\mathrm{a}}}+(\hat{\bm{\mathrm{a}}}^{\dagger})^{\mathrm{T}}\bm%
+{\mathrm{g}}(t)\hat{\bm{\mathrm{a}}}^{{\dagger}}+\hat{\bm{\mathrm{a}}}^{%
+\mathrm{T}}\bm{\mathrm{g}}(t)^{\mathrm{H}}\hat{\bm{\mathrm{a}}}\,,$
+  
+
+where $\bm{\mathrm{w}}(t)$ and $\bm{\mathrm{g}}(t)$ are coefficient matrices, and $\bm{\mathrm{M}}^{\mathrm{H}}=\bm{\mathrm{M}}^{*\mathrm{T}}=\bm{\mathrm{M}}^{%
+\mathrm{T}*}$ denotes the conjugate transpose of any matrix $\bm{\mathrm{M}}$.
+
+By equating (48) to (40) and comparing coefficients it is easy to obtain the form of the matrix $\bm{\mathrm{F}}(t)$, which takes the following block form:
+
+$\bm{\mathrm{F}}(t)=\left(\begin{array}[]{cc}\bm{\mathrm{A}}(t)&\bm{\mathrm{X}}%
+(t)\\
+\bm{\mathrm{X}}(t)^{\mathrm{H}}&\bm{\mathrm{B}}(t)\end{array}\right)\,,$
+  
+
+where
+
+$\displaystyle\bm{\mathrm{A}}(t)=\frac{1}{2}\left(\bm{\mathrm{w}}(t)+\bm{%
+\mathrm{g}}(t)+\bm{\mathrm{g}}(t)^{\mathrm{H}}\right)\,,$
+$\displaystyle\bm{\mathrm{B}}(t)=\frac{1}{2}\left(\bm{\mathrm{w}}(t)-\bm{%
+\mathrm{g}}(t)-\bm{\mathrm{g}}(t)^{\mathrm{H}}\right)\,,$
+$\displaystyle\bm{\mathrm{X}}(t)=\frac{i}{2}\left(\bm{\mathrm{w}}(t)-\bm{%
+\mathrm{g}}(t)+\bm{\mathrm{g}}(t)^{\mathrm{H}}\right)\,.$
+  
+
+Note that in the simple particular cases where the Hamiltonian at different times commute the solution of (46) can be obtained analytically and it is simply $\bm{\mathrm{S}}(t)=\exp(\bm{\mathrm{\Omega}}\bm{\mathrm{F}}^{\text{sym}}t)$.
+
+As a final note, we would like to point out that we derived these results using global Minkowski time $t$ because it is the least biased time coordinate when there are multiple detectors involved. But any time coordinate can be used instead—such as some particular detector’s proper time—as long as the appropriate transformation is made to the Hamiltonian via Eq. (3). Doing so would define a new differential equation of the same form as Eq. (46) but evolving in the new time coordinate instead of in $t$. In fact, this is the most direct way to calculate detector responses, and it is the method that we use in Section IV.
+
+
+Hilbert-space evolution
+
+Although the formalism presented in the section above is elegant and fully general for quadratic Hamiltonians, it is useful to compare our results with an independent method. This section outlines the supplementary method that we used for this purpose. Without invoking the full machinery of symplectic transformations, we can still take advantage of the quadratic nature of the interaction to derive the same results by numerically calculating the unitary time evolution operator directly in the interaction picture, an approach that is more standard within quantum field theory. Here we give only an outline of the method; details can be found in Appendix A.
+
+For a quadratic Hamiltonian, time evolution can be expressed in terms of displacements, squeezing, and rotation unitary operations Ma and Rhodes (1990). In particular, the unitary evolution we are looking to solve for can then be put into the form
+
+$\displaystyle\hat{U}(\tau)=e^{i\gamma(t)}\hat{S}(\bm{\mathrm{z}}(t))\hat{D}(%
+\bm{\mathrm{\beta}}(t))\hat{R}(\bm{\mathrm{\phi}}(t))\,,$
+  
+
+where $\gamma$ is number valued and the squeezing, rotation and displacement operators are respectively defined as
+
+$\displaystyle\hat{S}(\bm{\mathrm{z}})=e^{\frac{1}{2}\big{[}(\hat{\bm{\mathrm{a%
+}}}^{\dagger})^{\mathrm{T}}\bm{\mathrm{z}}\hat{\bm{\mathrm{a}}}^{\dagger}-\hat%
+{\bm{\mathrm{a}}}^{\mathrm{T}}\bm{\mathrm{z}}^{\text{H}}{\hat{\bm{\mathrm{a}}}%
+}\big{]}},$
+$\displaystyle\hat{R}(\bm{\mathrm{\phi}})=e^{i(\hat{\bm{\mathrm{a}}}^{\dagger})%
+^{\mathrm{T}}{\bm{\mathrm{\phi}}}{\hat{\bm{\mathrm{a}}}}},$
+$\displaystyle\hat{D}(\bm{\mathrm{\beta}})=e^{\bm{\mathrm{\beta}}^{\mathrm{T}}%
+\hat{\bm{\mathrm{a}}}^{\dagger}-\bm{\mathrm{\beta}}^{\mathrm{H}}\hat{\bm{%
+\mathrm{a}}}},$
+  
+
+where $\bm{\mathrm{z}}$ and $\bm{\mathrm{\phi}}$ are matrices, and $\bm{\mathrm{\beta}}$ is a column vector. The notation $\bm{\mathrm{z}}^{\text{H}}$ is used to represent the conjugate transpose of $\bm{\mathrm{z}}$, the elements of which are number valued. Note that without loss of generality we can consider $\bm{\mathrm{z}}$ to be symmetric because it is only the symmetric part that contributes to $\hat{S}(\bm{\mathrm{z}})$. Also note that $\bm{\mathrm{\phi}}$ must be a Hermitian matrix $(\bm{\mathrm{\phi}}=\bm{\mathrm{\phi}}^{\text{H}})$ to ensure unitarity of $\hat{R}(\bm{\mathrm{\phi}})$.
+
+The exact form of these transformations can be obtained nonperturbatively by employing a technique introduced by Heffner and Louisell Heffner and Louisell (1965). For the cases of interests (for the family of Hamiltonians (II.3)), and as it is thoroughly detailed in appendix A, due to the algebraic nature of the interaction, the evolution can be reduced to
+
+$\displaystyle\hat{U}=e^{i\gamma}\hat{S}(\bm{\mathrm{z}})\hat{R}(\bm{\mathrm{%
+\phi}}),$
+  
+
+and the problem of solving the dynamics can then be reduced to solving the following system of coupled differential equations
+
+$\displaystyle i\dot{\bm{\mathrm{C}}}(t)=4\bm{\mathrm{C}}_{s}(t)\bm{\mathrm{g}}%
+^{\text{H}}(t)\bm{\mathrm{C}}_{s}(t)+2\bm{\mathrm{w}}(t)\bm{\mathrm{C}}_{s}(t)%
++\bm{\mathrm{g}}(t),$
+$\displaystyle i\dot{\bm{\mathrm{D}}}(t)=(4\bm{\mathrm{C}}_{s}(t)\bm{\mathrm{g}%
+}^{\text{H}}(t)+\bm{\mathrm{w}}(t))(\bm{\mathrm{D}}(t)+\bm{\mathrm{I}}),$
+  
+
+where $\bm{\mathrm{w}}(t)$ and $\bm{\mathrm{g}}(t)$ are the Hamiltonian coefficient matrices as defined in Eq. (48), evaluated in any picture one chooses (for example this can be done directly with the interaction Hamiltonian in the interaction picture). We have defined $\bm{\mathrm{C}}_{s}\equiv(\bm{\mathrm{C}}+\bm{\mathrm{C}}^{\text{T}})/2$, where the matrices $\bm{\mathrm{C}}_{s}$ and $\bm{\mathrm{D}}$ are identified with the squeezing and rotation by
+
+$\displaystyle\bm{\mathrm{C}}_{s}=\frac{1}{2}\tanh(\bm{\mathrm{r}})e^{i\bm{%
+\mathrm{\theta}}},$
+$\displaystyle\bm{\mathrm{D}}+\bm{\mathrm{I}}=\text{sech}(\bm{\mathrm{r}})e^{i%
+\bm{\mathrm{\phi}}}.$
+  
+
+where $\bm{\mathrm{z}}=\bm{\mathrm{r}}e^{i\bm{\mathrm{\theta}}}=e^{i\bm{\mathrm{%
+\theta}}^{\mathrm{T}}}\bm{\mathrm{r}}^{\mathrm{T}}$. Therefore, numerically solving the equations (58), (59) with the initial conditions $\bm{\mathrm{C}}(0)=\bm{\mathrm{D}}(0)=\bm{\mathrm{0}}$ we can non-perturbatively solve the time evolution.
+
+The covariance matrix $\bm{\mathrm{\sigma}}$ of the detector+field state is defined as in the previous section. Once we have solved for the squeezing and rotation operators, in the sense that we have solved for $\bm{\mathrm{z}}(t)$ and $\bm{\mathrm{\phi}}(t)$, it is then straightforward to compute the evolved covariance matrix Heffner and Louisell (1965). If we split the covariance matrix into the block form
+
+$\displaystyle\bm{\mathrm{\sigma}}=\begin{pmatrix}\bm{\mathrm{\sigma}}_{qq}&\bm%
+{\mathrm{\sigma}}_{qp}\\
+\bm{\mathrm{\sigma}}_{qp}^{\mathrm{T}}&\bm{\mathrm{\sigma}}_{pp}\end{pmatrix},$
+  
+
+then straightforward algebraic operations (See Appendix A, Eqs. (91) and (94)) allow one to determine the form of these blocks. For example if our detector+field state starts in the vacuum state then the evolved state is simply given by a multi-mode squeezed state $\hat{S}(\bm{\mathrm{z}})\ket{0}$, since the vacuum is invariant under rotations. In this case, the blocks of the evolved covariance matrix take the form
+
+$\displaystyle\bm{\mathrm{\sigma}}_{qq}=\frac{1}{2}(\cosh(2\bm{\mathrm{r}})+%
+\sinh(2\bm{\mathrm{r}})e^{i\bm{\mathrm{\theta}}}+\cosh(2\bm{\mathrm{r}}^{%
+\mathrm{T}})$
+$\displaystyle+\sinh(2\bm{\mathrm{r}}^{\mathrm{T}})e^{-i\bm{\mathrm{\theta}}^{%
+\mathrm{T}}}),$
+$\displaystyle\bm{\mathrm{\sigma}}_{pp}=\frac{1}{2}(\cosh(2\bm{\mathrm{r}})-%
+\sinh(2\bm{\mathrm{r}})e^{i\bm{\mathrm{\theta}}}+\cosh(2\bm{\mathrm{r}}^{%
+\mathrm{T}})$
+$\displaystyle-\sinh(2\bm{\mathrm{r}}^{\mathrm{T}})e^{-i\bm{\mathrm{\theta}}^{%
+\mathrm{T}}}),$
+$\displaystyle\bm{\mathrm{\sigma}}_{qp}=\frac{i}{2}(\cosh(2\bm{\mathrm{r}})-%
+\sinh(2\bm{\mathrm{r}})e^{i\bm{\mathrm{\theta}}}-\cosh(2\bm{\mathrm{r}}^{%
+\mathrm{T}})$
+$\displaystyle+\sinh(2\bm{\mathrm{r}}^{\mathrm{T}})e^{-i\bm{\mathrm{\theta}}^{%
+\mathrm{T}}}).$
+  
+
+Once this is obtained then computing the covariance matrix for the detector(s) alone is trivial: one must simply isolate the rows and columns of $\bm{\mathrm{\sigma}}$ corresponding to the detector modes. Both methods give the same time evolution and the same covariance matrix applied to the same scenarios, and we used them both independently to check our calculations.
+
+
+
+Results
+
+As discussed in the introduction, we will see below how these tools can be used to observe relativistic quantum phenomena. After examining effects due to sharp switching Louko and Satz (2006); Satz (2007); Sriramkumar and Padmanabhan (1996) we will go on to study the emergence of causal signaling with increased number of field modes Benincasa et al. (2012), the Unruh effect Unruh (1976); Birrell and Davies (1984) and vacuum entanglement harvesting Reznik et al. (2005); Ver Steeg and Menicucci (2009). We will be considering these effects in the context of optical cavities. Cavities are in fact excellent systems to study since experimental physicists have developed tools for the precise production and control of optical states inside cavities, superconducting SQUIDs, or microwave guides, and therefore such systems are likely to be key in the experimental verification of relativistic phenomena Sabín et al. (2012).
+
+In all of the scenarios we consider here, we will simplify the calculations by using the detector’s proper time $\tau$ as our preferred time coordinate, as is done in the majority of the literature concerning Unruh-DeWitt detectors. Doing this is acceptable here because all of the cases we consider either involve only a single detector or two detectors that share the same proper time. In particular we will take for our interaction Hamiltonian the usual Unruh-DeWitt interaction, namely monopole-monopole coupling, but of course with the usual qubit operators replaced by their corresponding oscillator operators.
+
+Using the notation of section II.3, in the interaction picture the interaction Hamiltonian is therefore
+
+$\displaystyle\hat{H}^{\text{D},\tau}_{1}(\tau)=\lambda(\tau)\sum_{j}(e^{-i%
+\Omega_{j}\tau}\hat{a}_{d_{j}}+e^{i\Omega_{j}\tau}\hat{a}_{d_{j}}^{\dagger})$
+$\displaystyle\times\sum_{n}(u_{n}[x(\tau),t(\tau)]\hat{a}_{n}+u_{n}^{*}[x(\tau%
+),t(\tau)]\hat{a}_{n}^{\dagger}),$
+  
+
+where $u_{n}$ is given by either Eq. (22) or (23), depending on the boundary conditions we impose. Since it is numerically simpler to change to the Heisenberg picture and use the equation of motion as presented in section III.1, we use this method for all calculations and use a second numerical method based on the formalism presented in section III.2 as an independent check of our results.
+
+As a note, it is important to realize that some of the following scenarios are actually solved exactly analytically (not numerically). We can do this in the cases where we have stationary detectors with constant (sharp) switching functions since in these cases the Hamiltonian commute with itself at different times. Equivalently, in these cases the solution to Eq. (46) is simply $\bm{\mathrm{S}}(\tau)=\exp(\bm{\mathrm{\Omega}}\bm{\mathrm{F}}^{\text{sym}}\tau)$.
+
+Stimulation of noise due to sudden switching
+
+Before examining more involved settings such as the effect of non-inertial motion on our detector or the vacuum entanglement harvesting, let us discuss first what happens for a single inertial detector in a vacuum background. As is known, the use of sufficiently sharp switching functions $\lambda(\tau)$ can stimulate excitation of the detector even when it is inertial Sriramkumar and Padmanabhan (1996). This stimulated vacuum fluctuations can be reduced by increasing the interaction time and using smooth switching functions, for example, Gaussian time profiles. Indeed, we see non-negligible inertial excitation when the time of integration is small enough, but we will confirm that this vanishes for long duration Gaussian switching functions, as it corresponds to the detection of quantum noise in the vacuum state of a quantum field.
+
+Excitation probability of an inertial detector: In (a) we consider a sharp switching function that jumps suddenly from 0 to a constant value $\lambda$ and remains at that value thereafter. We consider the resulting final excitation probability of the detector if it were to be examined at proper time $\tau$ after being switched on (at $\tau=0$). Even when $\tau$ becomes much larger than the values shown in the plot, the probability remains nonzero. In (b) we consider Gaussian switching functions of standard deviation $\delta$, and we plot the excitation probability after the detector has finished evolving (i.e., when the Gaussian tail has become negligible); hence, $\delta$ in that plot is a measure of smoothness. For sharp switching, we observe excitation as expected, and for Gaussian switching, we observe excitation only when the Gaussian is sharp enough, which is also as expected. The parameters used are $\lambda=1/100$, $L=2\pi$, $\Omega=9/2$ (resonant with the ninth mode), and the detector is placed at position $x=L/2=\pi$.
+
+There have been some studies on the effect of the smoothness of the switching function on the probability of excitation of the Unruh-DeWitt detector and the stimulation of quantum noise Louko and Satz (2006); Satz (2007). These studies showed that the quantum noise that a detector will observe for short interaction times is strongly influenced by the way in which the detector is switched on. These studies were done within perturbation theory and only for the case of fields in free space. It would be interesting to show these effects in cavity settings and in a non-perturbative calculation.
+
+To this end, we consider a single detector sitting inertially in the center of a cavity of length $L$, such that $t(\tau)=\tau$ and $x(\tau)=L/2$. Seeing as we are considering an optical cavity, we will use reflecting boundary conditions for the field. We then solve for the evolution generated by the Hamiltonian (48) with some switching function $\lambda(\tau)$. After the evolution, our detector+field acquires a multi-mode squeezed, pure-state covariance matrix $\bm{\mathrm{\sigma}}$. The $2\times 2$ covariance matrix $\bm{\mathrm{\sigma}}_{d}$ corresponding to the oscillator detector is then obtained by taking the detector-detector elements of $\bm{\mathrm{\sigma}}$:
+
+$\displaystyle\bm{\mathrm{\sigma}}_{d}=\begin{pmatrix}\sigma^{(d)}_{qq}&\sigma^%
+{(d)}_{qp}\\
+\sigma^{(d)}_{qp}&\sigma^{(d)}_{pp}\end{pmatrix}.$
+  
+
+A useful quantity, the symplectic eigenvalue $\nu$ of this state, can easily be computed as the absolute value of either of the eigenvalues of the matrix $i\bm{\mathrm{\Omega}}\bm{\mathrm{\sigma}}_{d}$ (they come in a $\pm$ pair), where $\bm{\mathrm{\Omega}}$ is the single-mode symplectic form
+
+$\displaystyle\bm{\mathrm{\Omega}}=\begin{pmatrix}0&1\\
+-1&0\end{pmatrix}.$
+  
+
+The value of $\nu$ gives the mixedness of the state, with $\nu=1$ corresponding to a pure state. To be precise, the purity is given by $\text{Tr}\hat{\rho}_{d}^{2}=\nu^{-1}$. In general it is somewhat nontrivial to compute the excitation probabilities $p_{n}=\bra{n}_{d}\hat{\rho}_{d}\ket{n}_{d}$ of a given Gaussian state Dodonov and Man’ko (1994), but for our purposes we will find it sufficient to only consider the probability of no excitation, $p_{0}$. In the case of a zero-mean state (i.e. the Gaussian Wigner function is centered at the origin of phase space), which includes the states we consider (as shown in the appendix A), this probability is given by Dodonov and Man’ko (1994)
+
+$\displaystyle p_{0}=2/\sqrt{\text{det}\,\bm{\mathrm{\sigma}}_{d}+\text{Tr}\,%
+\bm{\mathrm{\sigma}}_{d}+1}.$
+  
+
+To examine the stimulated excitation of the detector due to the activation of the interaction we will consider two different switching functions. The first will represent sharp switching on and off, in which we set the switching function to a constant $\lambda(\tau)=\lambda$ for $\tau>0$ and zero otherwise, and track the evolution through time. In the second case we will use a Gaussian switching function of the form $\lambda(\tau)=\lambda\exp(-\tau^{2}/2\delta^{2})$ and will integrate from time $\tau_{i}=-4\delta$ to $\tau_{f}=4\delta$. $\delta$ is in this case a measure of the smoothness of the time profile. Note that for sharp switching, considerably more field modes must be included before we observe solution convergence than in the case of Gaussian switching. This is expected since a sharp $\lambda(\tau)$ can excite field modes significantly higher than those near resonance. This is because the off-resonant rotating wave terms become important (as well as the counter-rotating wave terms) if the interaction suddenly changes in characteristic times faster than $\sim 1/\Omega$; see Satz (2007). We then use Eq. (75) to compute the probability of excitation, $1-p_{0}$, for both the sharp switching as a function of $\tau$ and Gaussian switching as a function of $\delta$. The results are plotted in Fig. 2.
+
+In both cases we see that the excitation probability tends to zero as the interaction time goes to zero, as it must since this is the limit of no evolution. Note that these results can also be easily computed perturbatively, giving the same answer (up to higher than second order corrections) as that shown in Fig. 2. For the Gaussian switching function we see that the excitation becomes negligible for larger $\delta$; this results from the switching function becoming smoother with increasing $\delta$ and is exactly what should be expected. For sharp switching however we see that the excitation probability does not decay with increasing time because in this case it is the initial discontinuity in $\lambda(\tau)$ at $\tau=0$ that causes the excitation.
+
+
+Emergence of Causal Signaling
+
+The causal behaviour of the probability of excitation of spacelike separated atoms have been thoroughly studied in the continuum in the context of the so-called Fermi problem Fermi (1932); Hegerfeldt (1994), where satisfactory answers have been provided (see among others Sabín et al. (2010); del Rey et al. (2012)).
+
+Regarding IR cutoff settings, it has been pointed out that a single mode approximation in the Unruh-Dewitt model (namely, considering a system of detectors interacting only with a single mode of the quantum field) leads to superluminal signaling Benincasa et al. (2012). This is not surprising: a complete set of solutions to the field equations inside a cavity are the stationary waves inside it. A propagating signal cannot be expressed in terms of a finite number of stationary waves. Strictly speaking, to completely recover causality one should consider the infinite number of modes inside the cavity.
+
+However, it is also known from quantum optics Scully and Zubairy (1997) that the Jaynes-Cummings model (basically a single-mode-approximated Unruh-DeWitt model) produces accurate results if the evolution times are long. This is so because for long times (much longer than the light crossing time of the cavity) a stationary regime is reached, and for infinite times there is, of course, no signal propagation issues. Hence, if we are to study quantum information-related topics with this model we need to take seriously the issue of causality. This is one reason why, for certain scenarios, the use of only a single mode is highly unphysical.
+
+Excitation probability as a function of time of an inertial detector (detector 1) in the presence of another in a highly excited state (detector 2) considering (a) 10, (b) 13, and (c) 16 field modes. Both detectors are sharply switched on at the same time, and the distance between them is such that the light-crossing time from one to the other is $\tau_{C}$. The vertical lines represent the time at which this mutual influence between detectors should becomes possible. In each plot we consider what happens when we include a different number of field modes in the calculation. Detector 1 begins its evolution in its ground state. The solid (blue) lines represent the excitation probability of detector 1 when detector 2 is also started in its ground state, whereas the dashed (red) lines are when detector 2 is started in an excited state (squeezed with $r=5$). As expected, the initial squeezing of detector 2 contributes to the subsequent excitation of detector 1. However, this influence should not be able to reach detector 1 until $\tau/\tau_{C}=1$. By considering different numbers of field modes, we explicitly observe the emergence of causal signaling as the number of field modes is increased. The parameter values are $L=2\pi$, $\lambda=1/100$ and $\Omega=9/2$ (resonant with the 9th mode).
+
+Here we point out the fact that, using our work, we can very easily observe the emergence of causal signaling by considering our detector to be coupled to different numbers of field modes. Although, rigorously speaking, we would need to add up the infinite number of modes to completely guarantee causality, we will discuss that, for a given arbitrarily high time precision, it is possible to find an effective model with a finite number of modes such that acausal signaling does not happen within the required time precision. To do so, we will consider two inertial detectors in the same cavity, and our goal is to examine how long it takes one detector to observe the effects of the other via propagating excitation in the field. We will choose sharp switching functions for both of the detectors. We will furthermore take the initial state of one of the detectors, say detector 2, to be highly excited, specifically a single mode squeezed state with a covariance matrix of the form
+
+$\displaystyle\bm{\mathrm{\sigma}}_{2}=\begin{pmatrix}e^{2r}&0\\
+0&e^{-2r}\end{pmatrix},$
+  
+
+where $r$ is the squeezing parameter. Aside from this, we take the other detector and the field to be in their vacuum states. The entire initial detectors+field covariance matrix is therefore equal to the identity except for the two diagonal entries corresponding to detector 2. We then switch on both detectors at time $\tau=0$ and compute the excitation probability of detector 1 via Eq. (75).
+
+We place the two detectors at positions $x_{1}=L/4$ and $x_{2}=3L/4$, such that they are a distance $L/2$ apart. Since we are taking the speed of light $c=1$ this means that the time from the initial switching required for the detectors to come into causal contact is $\tau_{c}=L/2$. In Fig. 3 we display the excitation probability of detector 1 as a function of $\tau/\tau_{c}$, where we show the results including $10$, $13$ and $16$ field modes.
+
+The vertical line in Fig. 3 represents the moment in time $\tau=\tau_{c}$ at which the two detectors come into causal contact. In each of the plots the solid blue curve is the excitation probability for detector 1 when detector 2 is initially in its ground state $(r=0)$, whereas for the dashed (red) curve we initialize detector 2 in a squeezed state with squeezing parameter $r=5$. As expected, we observe increased excitations in detector 1 that are caused by the propagating field quanta emitted from the squeezed detector 2. We see however that if one does not include enough field modes, then the additional excitation occurs before the two detectors should be in causal contact, therefore implying superluminal signaling. It is only when we include enough field modes that we find the two curves diverging only at $\tau=\tau_{c}$, implying that this is when they have mutual influence. Note that, of course, even with 16 modes the signaling can be seen to be slightly acausal. Further increasing the number of modes further improves the causality, although it quickly becomes the case that one must include many more modes to see a slight improvement. It is only in the limit of infinite modes that we have causality in the strict sense.
+
+As a final word on this, we point out that examining this emergence is easy using our method. First, the symplectic evolution $\bm{\mathrm{S}}(\tau)$ can be solved analytically since we use stationary detectors with sharp switching functions. Second, in each individual plot from Fig. (3), the two different curves, solid and dashed, are computed using the same transformation $\bm{\mathrm{S}}(\tau)$. The only difference is the initial state $\bm{\mathrm{\sigma}}(0)$ that we evolve via $\bm{\mathrm{\sigma}}(\tau)=\bm{\mathrm{S}}(\tau)\bm{\mathrm{\sigma}}(0)\bm{%
+\mathrm{S}}(\tau)^{T}$. Here we have only briefly examined the emergence of causal signaling—our formalism is very well suited for a more complete and encompassing study of the effect.
+
+
+Non-perturbative Detection of the Unruh Effect and Thermalization
+
+In this section, we will use the formalism developed above to study, beyond perturbation theory, the Unruh effect inside a cavity. For a detector with uniform acceleration $a$, the worldline $(t(\tau),x(\tau))$ to be used in our Hamiltonian (IV) is given by
+
+$\displaystyle t(\tau)=a^{-1}\sinh(a\tau),\;\;\;x(\tau)=a^{-1}(\cosh(a\tau)-1),$
+  
+
+such that the detector is at position $x=0$ at proper time $\tau=0$Martín-Martínez et al. (2013b).
+
+The excitation stimulated by insufficiently smooth switching functions can be somewhat of a problem in attempting to observe the Unruh effect in cavities. This is because for a given acceleration the crossing time of the detector from one side of the cavity to the other may be small enough to induce significant noise and wash out the Unruh noise. Increasing the acceleration (and therefore the Unruh noise) does not fix the problem because then the integration time is even less, and that means an increased amount of stimulated fluctuations. One way of overcoming this difficulty would be to simply increase the length $L$ of the cavity, however doing so also increases the number of significant modes that must be included in the integration and so greatly increases the computational effort required.
+
+For this reason we have opted for a simpler solution. Namely, rather than using reflecting (Dirichlet) boundary conditions as would be the case in a linear cavity we will instead use periodic boundary conditions, as would be the case in a periodic waveguide Sabín et al. (2012). In this setting it is physically acceptable for us to arbitrarily increase the interaction time to values large enough that the stimulated noise becomes negligible and thus allowing a clearly observation of the Unruh effect. Although in taking this approach we are forced to include more modes (because we must now include the zero- and negative-frequency modes of the field), this is still more efficient than increasing the length of the cavity. Whatever method we utilize, considering long interaction times provides the desired results. Note that the problem can still be relatively challenging from the computational point of view since for extremely large accelerations the coupling matrices $\bm{\mathrm{w}}(\tau)$ and $\bm{\mathrm{g}}(\tau)$ from Eq. (48) become highly oscillatory very quickly.
+
+As an aside, there is further reason to use periodic boundary conditions instead of reflecting ones when studying accelerated detectors: In a reflecting cavity an accelerated detector will observe the field modes becoming increasingly blueshifted as it travels faster. Eventually even the fundamental mode will be shifted beyond the detector’s resonance frequency, meaning that it no longer resonates with any of the modes, at which point the detector effectively decouples from the field. If we instead use periodic boundary conditions then this effective decoupling does not occur. To see why this is so, consider a detector accelerating to the right. According to this detector the left-moving modes of the field undergo an increasing blueshift as in the reflecting cavity. The right-moving modes however experience a red-shift, meaning that the detector resonates with higher right-moving modes over time rather than lower. Thus, as long as we include enough field modes in our calculation, the detector will continue experiencing resonance throughout its evolution. Using periodic boundary conditions we therefore avoid the blue-shift induced decoupling. This is better for studying the Unruh effect inside cavities since it is more similar to the physics of free space.
+
+In order to test the Unruh effect with our model, we must ask two questions. First, after the interaction is complete, is our accelerated oscillator in a thermal state? Second, if so, does the temperature depend linearly on the acceleration? To answer the first question let us recall the definition of a thermal state in the Gaussian formalism Adesso et al. (2012). In the case of a single-mode thermal state, the covariance matrix is diagonal: $\bm{\mathrm{\sigma}}_{d}^{\text{therm}}=\text{diag}(\nu,\nu)$, where $\nu$ is the state’s symplectic eigenvalue. The excitation probabilities in this case follow a Boltzmann distribution:
+
+$\displaystyle p_{n}^{\text{therm}}=\frac{2}{\nu+1}\left(\frac{\nu-1}{\nu+1}%
+\right)^{n},$
+  
+
+with corresponding temperature
+
+$\displaystyle T=\Omega\left[\ln\left(1+\frac{2}{\nu-1}\right)\right]^{-1}.$
+  
+
+As explained in appendix A the time evolution generated by Eq. (IV) is given by a multi-mode squeezing unitary $\hat{S}$. The means that the detector+field state after evolution is a multi-mode squeezed state of the form $\hat{S}\ket{0}$. It is known that the reduced state corresponding to a subsystem of a multi-mode squeezed state is not in general given by a thermal state. Rather, it is given by a squeezed thermal state Schumaker (1986). This is because the squeezing operation $\hat{S}$ generally includes both inter-mode squeezing (which produces thermal subsystems) as well as single-mode squeezing.
+
+The following question then arises: in our specific scenario, does the detector evolve into purely a thermal state, or has it also been squeezed? To answer this we compute the symplectic eigenvalue $\nu$ of our detector state $\bm{\mathrm{\sigma}}_{d}$, as given by the absolute value of either of the eigenvalues of the matrix $i\bm{\mathrm{\Omega}}\bm{\mathrm{\sigma}}_{d}$, and compare the probability spectrum of this state with that of a thermal state that is given the same symplectic eigenvalue Adesso et al. (2012). From the cases that we have examined, it appears the answer is that while the detector does not become exactly thermal, it is very nearly so. That is, the multimode squeezing between the detector and the field modes is much greater than the single-mode squeeze undergone by the detector. To conclude this, we computed the probability of no excitation from Eq. (75), as well as $p_{0}^{\text{therm}}$ and $p_{1}^{\text{therm}}$ from Eq. (80), i.e. what the probabilities of zero and first excitation would be were our state a thermal state with the same symplectic eigenvalue. For small temperatures and therefore small excitation probability, which is what we will consider here, a good test for thermality is whether or not we have $p_{0}-p_{0}^{\text{therm}}\ll p_{1}^{\text{therm}}$. If this is satisfied, then the detector is very nearly thermal. For the cases we have examined, we have found that $p_{0}-p_{0}^{\text{therm}}$ is approximately seven orders of magnitude less than $p_{1}^{\text{therm}}$, and we therefore conclude that our model does indeed produce the detector thermality expected. With this first question answered, we are free to examine the temperature dependence on acceleration, where the temperature is given by Eq. (81).
+
+In the following example, we start with a negative initial value for the proper time, $\tau_{i}<0$, and evolve to the positive time $\tau_{f}=-\tau_{i}$. This lets us use a long interaction time while minimizing the computational effort. That is, we imagine that the detector is injected at high velocity into our waveguide such that the acceleration is in the opposite direction to its motion. The detector then slows down, comes to a stop at $\tau=0$, and then begins looping around in the other direction before exiting at the same speed it entered with. Again, we are using periodic boundary conditions for the field so that this setup makes physical sense. We use a Gaussian switching function $\lambda(\tau)=\lambda\exp(-\tau^{2}/2\delta^{2})$ with $\delta$ large enough that the switching stimulation is negligible. It is after this evolution is finished that we compute the temperature of the detector.
+
+For a given set of parameters (see caption), we plot in Fig. (4) the temperature of the detector as a function of its acceleration.
+
+Temperature (after evolution) of an accelerated detector as a function of its acceleration. We observe a linear dependence as expected from the Unruh effect. The parameters used were $L=4\pi$, $\lambda(\tau)=\lambda\exp(-\tau^{2}/2\delta^{2})$ with $\lambda=1/100$ and $\delta=8/7$, and the detector gap was $\Omega=4$ (resonant with the 8th field modes).
+
+We see that the detector temperature indeed depends linearly on its acceleration, in concurrence with the prediction of the Unruh effect. This is excellent since the question of the response of an accelerated detector inside a cavity has previously been unexplored and indeed has generated some debate in discussion. Our result represents, to the knowledge of the authors, the first confirmation of the Unruh effect occurring inside of a cavity and, moreover, in a nonperturbative fashion.
+
+One may worry that extrapolating our data backwards it seems that the temperature does not vanish at $a=0$. This is due to a couple of factors. First, since we are in a cavity we should not expect the Unruh effect to hold for very low accelerations. For very low accelerations, the characteristic length $c^{2}/a$ of the acceleration will be much greater than the length of the cavity, at which point we expect to see significant border effects, so the response of the detector will not necessarily be thermal. Second, as one goes to very low temperature, the corresponding probability of excitation is exponentially suppressed. This means that for very small temperatures the Unruh effect will be washed out by the switching noise even if the switching function is very smooth.
+
+
+Vacuum Entanglement Harvesting
+
+In addition to the Unruh effect, another relativistic quantum phenomenon that is of great interest is the extraction of entanglement from the vacuum field. That is, two detectors can become entangled by each interacting locally with a quantum field, even if they remain spacelike separated Reznik et al. (2005); Ver Steeg and Menicucci (2009); del Rey et al. (2012); Sabín et al. (2012). Of course, it is well known that no local operations can increase entanglement between two quantum systems Nielsen and Chuang (2000). In the case at hand however there is already entanglement present in the vacuum state of the field between spatially separated degrees of freedom, and so by interacting with the field locally, multiple detectors can extract this entanglement to become entangled themselves. This is true even if the detectors remain spacelike separated throughout their evolution, meaning that they can become entangled without any direct causal mutual influence.
+
+In our detector model, we can consider multiple detectors very easily by simply adding their respective field interactions into the coupling matrices $\bm{\mathrm{w}}$ and $\bm{\mathrm{g}}$ used in Eq. (48). Once the evolution has been solved and the detectors+field covariance matrix $\bm{\mathrm{\sigma}}$ obtained, the multi-detector covariance matrix $\bm{\mathrm{\sigma}}_{d}$ is obtained by deleting the rows and columns corresponding to the field. In the case of two detectors, we obtain a $4\times 4$ covariance matrix that can be arranged in the form
+
+$\displaystyle\bm{\mathrm{\sigma}}_{d}=\begin{pmatrix}\bm{\mathrm{\sigma}}_{1}&%
+\bm{\mathrm{\sigma}}_{12}\\
+\bm{\mathrm{\sigma}}^{\mathrm{T}}_{12}&\bm{\mathrm{\sigma}}_{2}\end{pmatrix},$
+  
+
+where $\bm{\mathrm{\sigma}}_{1}$ and $\bm{\mathrm{\sigma}}_{2}$ are the $2\times 2$ covariance matrices of the detector-1 and detector-2 subsystems, and are of the same form as Eq. (71). $\bm{\mathrm{\sigma}}_{12}$ is a $2\times 2$ matrix that provides the correlations between the two detectors. For a two-mode Gaussian state such as this, the entanglement between the detectors, as measured by the logarithmic negativity, is given by Adesso et al. (2012)
+
+$\displaystyle E_{N}=\text{max}(0,-\log\nu_{-}^{\Gamma}),$
+  
+
+where $\nu_{\pm}^{\Gamma}=\sqrt{(\Delta\pm\sqrt{\Delta^{2}-4\text{det}\bm{\mathrm{%
+\sigma}}_{d}})/2}$ are the symplectic eigenvalues of the partially-transposed covariance matrix, and $\Delta=\text{det}\bm{\mathrm{\sigma}}_{1}+\text{det}\bm{\mathrm{\sigma}}_{2}-2%
+\text{det}\bm{\mathrm{\sigma}}_{12}$.
+
+Extraction of vacuum entanglement with two detectors. Notice that the entanglement harvesting starts close to the time $\tau/\tau_{c}=1$, where the detectors come into causal contact but still before they reach this time. The parameters used are $L=2\pi$, $\lambda=1/100$ and $\Omega=9$ (resonant with the 18th mode).
+
+Using this, we plot in Fig. (5) an example of the logarithmic negativity between two detectors as a function of $\tau/\tau_{C}$, where $\tau_{C}$ is the time it takes for the detectors to come into causal contact. We used sharp switching functions for both detectors, as we observed that the stimulation incurred by switching aided in generating entanglement. Note that due to this sharp switching, we needed to include many modes, up to $100$, in order to find convergence of our solution. The positions of the detectors in this case were chosen to be $x_{1}=L/4$ and $x_{2}=3L/4$, implying that $\tau_{C}=L/2$. We indeed observe that, given enough time to locally interact with the field, the two detectors become entangled. Furthermore, we see in this example that entanglement is produced before the detectors come into causal contact, although just barely.
+
+As a final note, if we compare a harmonic-oscillator particle detector with the standard qubit detector, one can easily show that to second order in perturbation theory (leading order in this phenomenon) the only difference between the evolution of a single qubit and that of a single oscillator is that the oscillator develops off-diagonal coherence terms in its density matrix. In view of this fact, one might hypothesize that oscillators are less efficient at extracting spacelike entanglement than are qubits, which would make two-level systems more appropriate for analysis of field entanglement harvesting. This remains an open question.
+
+
+
+Conclusions
+
+By applying the Gaussian formalism, we have addressed the problem of time evolution of a particle detector undergoing relativistic movement inside of a cavity. With this, we are able to tackle arbitrary multimode time-dependent problems and solve them nonperturbatively. This is markedly different from the standard Unruh-DeWitt model that can generally only be solved perturbatively. Remarkably, the only fundamental change between the standard approach and our work is that we use a harmonic oscillator to describe a detector, rather than a qubit.
+
+In addition to being nonperturbative, the methods we have presented lead to a computationally efficient way of solving a great range of problems involving an arbitrary number particle detectors coupled to quantum fields inside a cavity. The flexibility of the model extends to the following: (1) the detectors can undergo arbitrary relativistic motion; (2) they can have arbitrary quadratic interaction with the field; (3) the field and detectors can begin in any Gaussian initial state; and (4) our description of the field can include any number of modes with arbitrary time-dependent boundary conditions. The vast range of scenarios that this can encompass are all solved by the same number-valued, linear, first-order ordinary differential equation. We have the additional advantage that for a given evolution, we do not need to solve the equation again if we decide to change the initial state. To demonstrate this wide applicability, we have analyzed a range of different problems of interest in general relativistic quantum field theory, obtaining several results.
+
+One of our most important findings is that an accelerated harmonic-oscillator detector in a cavity exhibits a thermal response with temperature proportional to its acceleration. Namely, we have demonstrated that the Unruh effect occurs inside cavities, a scenario that we believe has not been previously explored. We emphasize that we obtain the thermal response from the movement of the detector, as opposed to assuming a different quantization scheme for accelerated observers and going through Bogoliubov transformations. We thereby show evidence pointing towards the universality of the Unruh effect: a thermal response proportional to the detector s acceleration appears even (1) considering a different model instead of a standard Unruh-DeWitt detector, (2) inside a cavity, and (3) nonperturbatively. Also, we are able to analyze the border effects appearing due to the finite size of the cavity.
+
+We have been able to quantify the effects of sudden switching for inertial detectors, determining the excitation probability in different scenarios. The results obtained are as expected: the sharper the switching function, the greater the stimulation generated. Remarkably, we also quantitatively address the problem of recovering causality in the context of fully relativistic cavity field theory in which there is a UV cutoff. We have shown that whereas a single-mode model strongly violates causality, causal signaling emerges as more modes in the field are included. Although rigorously speaking, an infinite number of discrete modes are required to recover causality, we can determine how many modes are necessary to include in the problem to have causal signaling for a given time precision.
+
+We also analyzed the problem of vacuum entanglement harvesting. We have shown that indeed, harmonic-oscillator detectors inside a cavity can extract entanglement from the vacuum field and can achieve this entanglement while they are spacelike separated.
+
+We close emphasizing again the immense applicability of our model. There are many problems of interest that can now be easily addressed, and we hope that our work will be used in the future to explore the problems of relativistic quantum physics. For example, these methods are well suited to studying the Unruh effect in a variety of models since it is straightforward to modify the detector-field interaction and to consider arbitrary detector trajectories in flat spacetime. Applications to cavity settings in curved spacetimes can be also considered. For instance, it could be easily shown how to translate some of the results to cavities close to the event horizon of a stationary black hole Martín-Martínez et al. (2010a), and it would be undoubtedly interesting to analyze what would be the behaviour of these quantum systems when they experience a dynamical gravitational collapse Martín-Martínez et al. (2010b, 2012).
+
+Note added: During the final stages of this project, we became aware of another research group working along similar lines Bruschi et al. (2013). We both agreed to release our completed work simultaneously.
+
+We are grateful to Achim Kempf for invaluable discussions during the development of this work. We also thank Ivette Fuentes for pointing out previous literature on the subject and Tim Ralph for hosting the RQI6 conference, which provided valuable feedback and an opportunity to fine-tune our work. N.C.M. is grateful to The University of Waterloo Department of Applied Mathematics, Department of Physics and Astronomy, and Institute for Quantum Computing for hospitality during several visits that provided crucial collaboration opportunities for this project. E.M.-M. and E.G.B. similarly thank The University of Sydney School of Physics for hospitality during their visit. This work was supported in part by the Natural Sciences and Engineering Research Council of Canada. E.M.-M. acknowledges the support of the NSERC Banting Postdoctoral Fellowship programme. N.C.M. is supported by ARC Discovery Early Career Researcher Award DE120102204, which also provided partial support for E.M.-M.’s and E.G.B.’s visit to Sydney. 
+
+
+
+Detectors for probing relativistic quantum physics beyond perturbation theory
+
+References
+
+DeWitt. B. DeWitt, General Relativity; an Einstein Centenary Survey (Cambridge University Press, Cambridge, UK, 1980). 
+Unruh. W. G. Unruh, Phys. Rev. D 14, 870 (1976). 
+Birrell and Davies. N. D. Birrell and P. C. W. Davies, Quantum Fields in Curved Space (Cambridge University Press, 1984). 
+Martín-Martínez et al.. E. Martín-Martínez, M. Montero, and M. del Rey, Phys. Rev. D 87, 064038 (2013a). 
+Unruh and Zurek. W. G. Unruh and W. H. Zurek, Phys. Rev. D 40, 1071 (1989). 
+Hu and Matacz. B. L. Hu and A. Matacz, Phys. Rev. D 49, 6612 (1994). 
+Massar and Spindel. S. Massar and P. Spindel, Phys. Rev. D 74, 085031 (2006). 
+Lin and Hu. S.-Y. Lin and B. L. Hu, Phys. Rev. D 76, 064008 (2007). 
+Martín-Martínez et al.. E. Martín-Martínez, I. Fuentes, and R. B. Mann, Phys. Rev. Lett. 107, 131301 (2011). 
+Dragan and Fuentes. A. Dragan and I. Fuentes, (2011), arXiv:1105.1192 . 
+Schumaker. B. L. Schumaker, Physics Reports 135, 317 (1986). 
+Menicucci et al.. N. C. Menicucci, S. J. Olson, and G. J. Milburn, New J. Phys. 12, 095019 (2010). 
+Sabín et al.. C. Sabín, J. J. García-Ripoll, E. Solano, and J. León, Phys. Rev. B 81, 184501 (2010). 
+Sabín et al.. C. Sabín, B. Peropadre, M. del Rey,  and E. Martín-Martínez, Phys. Rev. Lett. 109, 033602 (2012). 
+Raval et al.. A. Raval, B. Hu, and D. Koks, Phys. Rev. D 55, 4795 (1997). 
+Lin et al.. S.-Y. Lin, C.-H. Chou, and B. Hu, Phys. Rev. D 78, 125025 (2008). 
+Lin and Hu. S.-Y. Lin and B. L. Hu, Phys. Rev. D 81, 045019 (2010). 
+Ostapchuk et al.. D. C. Ostapchuk, S.-Y. Lin, R. B. Mann, and B. Hu, JHEP 1207, 072 (2012). 
+Benincasa et al.. D. M. T. Benincasa, L. Borsten, M. Buck, and F. Dowker, arXiv:1206.5205 (2012). 
+Satz. A. Satz, Class. Quant. Grav. 24, 1719 (2007). 
+Reznik et al.. B. Reznik, A. Retzker, and J. Silman, Phys. Rev. A 71, 042104 (2005). 
+Ver Steeg and Menicucci. G. Ver Steeg and N. C. Menicucci, Phys. Rev. D 79, 044027 (2009). 
+Weedbrook et al.. C. Weedbrook, S. Pirandola, R. Garcí a Patrón, N. J. Cerf, T. C. Ralph, J. H. Shapiro, and S. Lloyd, Rev. Mod. Phys. 84, 621 (2012). 
+Friis et al.. N. Friis, M. Huber, I. Fuentes, and D. E. Bruschi, Phys. Rev. D 86, 105003 (2012). 
+Adesso et al.. G. Adesso, S. Ragy, and D. Girolami, Classical and Quantum Gravity 29, 224002 (2012). 
+Menicucci et al.. N. C. Menicucci, S. T. Flammia, and P. van Loock, Phys. Rev. A 83, 042335 (2011). 
+Ma and Rhodes. X. Ma and W. Rhodes, Phys. Rev. A. 41, 4625 (1990). 
+Heffner and Louisell. H. Heffner and W. H. Louisell, J. Math. Phys. 6, 474 (1965). 
+Louko and Satz. J. Louko and A. Satz, Class. Quant. Grav. 23, 6321 (2006). 
+Sriramkumar and Padmanabhan. L. Sriramkumar and T. Padmanabhan, Class. Quant. Grav. 13, 2061 (1996). 
+Dodonov and Man’ko. V. V. Dodonov and O. V. Man’ko, Phys. Rev. A 49, 2993 (1994). 
+Fermi. E. Fermi, Rev. Mod. Phys. 4, 87 (1932). 
+Hegerfeldt. G. C. Hegerfeldt, Phys. Rev. Lett. 72, 596 (1994). 
+del Rey et al.. M. del Rey, C. Sabín, and J. León, Phys. Rev. A 85, 045802 (2012). 
+Scully and Zubairy. M. O. Scully and M. S. Zubairy, Quantum Optics (Cambridge University Press, 1997). 
+Martín-Martínez et al.. E. Martín-Martínez, D. Aasen, and A. Kempf, Phys. Rev. Lett. 110, 160501 (2013b). 
+Nielsen and Chuang. M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 1st ed. (Cambridge University Press, 2000). 
+Martín-Martínez et al.. E. Martín-Martínez, L. J. Garay, and J. León, Phys. Rev. D 82, 064006 (2010a). 
+Martín-Martínez et al.. E. Martín-Martínez, L. J. Garay, and J. León, Phys. Rev. D 82, 064028 (2010b). 
+Martín-Martínez et al.. E. Martín-Martínez, L. J. Garay, and J. Leon, Class. Quantum Grav. 29, 224006 (2012). 
+Bruschi et al.. D. Bruschi, A. Lee, and I. Fuentes, J. Phys. A 46, 165303 (2013). 
+
+Detailed derivation of the calculation of the Hilbert space evolution
+
+We will provide here the full detail of the derivation of the results presented in section III.2.
+
+As said in the main text, for a quadratic Hamiltonian, time evolution can be expressed in terms of displacements, squeezing, and rotation unitary operations. In particular, the unitary evolution we are looking to solve for can then be put into the form
+
+$\displaystyle\hat{U}(\tau)=e^{i\gamma(\tau)}\hat{S}(\bm{\mathrm{z}}(\tau))\hat%
+{D}(\bm{\mathrm{\beta}}(\tau))\hat{R}(\bm{\mathrm{\phi}}(\tau))\,,$
+  
+
+where $\gamma$ is number valued and the squeezing, rotation and displacement operators are respectively defined as Ma and Rhodes (1990)
+
+$\displaystyle\hat{S}(\bm{\mathrm{z}})=e^{\frac{1}{2}\big{[}(\hat{\bm{\mathrm{a%
+}}}^{\dagger})^{\mathrm{T}}\bm{\mathrm{z}}\hat{\bm{\mathrm{a}}}^{\dagger}-\hat%
+{\bm{\mathrm{a}}}^{\mathrm{T}}\bm{\mathrm{z}}^{\text{H}}{\hat{\bm{\mathrm{a}}}%
+}\big{]}},$
+$\displaystyle\hat{R}(\bm{\mathrm{\phi}})=e^{i(\hat{\bm{\mathrm{a}}}^{\dagger})%
+^{\mathrm{T}}{\bm{\mathrm{\phi}}}{\hat{\bm{\mathrm{a}}}}},$
+$\displaystyle\hat{D}(\bm{\mathrm{\beta}})=e^{\bm{\mathrm{\beta}}^{\mathrm{T}}%
+\hat{\bm{\mathrm{a}}}^{\dagger}-\bm{\mathrm{\beta}}^{\mathrm{H}}\hat{\bm{%
+\mathrm{a}}}},$
+  
+
+where $\bm{\mathrm{z}}$ and $\bm{\mathrm{\phi}}$ are matrices, and $\bm{\mathrm{\beta}}$ is a column vector. The notation $\bm{\mathrm{z}}^{\text{H}}$ is used to represent the conjugate transpose of $\bm{\mathrm{z}}$, the elements of which are number valued. Note that we without loss of generality we can consider $\bm{\mathrm{z}}$ to be symmetric because it is only the symmetric part that contributes to $\hat{S}(\bm{\mathrm{z}})$. Also note that $\bm{\mathrm{\phi}}$ must be a Hermitian matrix ($\bm{\mathrm{\phi}}=\bm{\mathrm{\phi}}^{\text{H}}$) to ensure unitarity of $\hat{R}(\bm{\mathrm{\phi}})$.
+
+The exact form of these transformations can be obtained nonperturbatively by employing a technique introduced by Heffner and Louisell Heffner and Louisell (1965). We will utilize the polar decomposition of $\bm{\mathrm{z}}$ into a product of a hermitian and a unitary matrix, which can always be achieved. This takes the form
+
+$\displaystyle\bm{\mathrm{z}}=\bm{\mathrm{r}}e^{i\bm{\mathrm{\theta}}}=e^{i\bm{%
+\mathrm{\theta}}^{\mathrm{T}}}\bm{\mathrm{r}}^{\mathrm{T}}\,,$
+  
+
+where $\bm{\mathrm{r}}$ and $\bm{\mathrm{\theta}}$ are hermitian matrices, and the second equality results from the assumed symmetry of $\bm{\mathrm{z}}$. From here we wish to evaluate how such operators evolve the ladder operators of our system so that we can determine their corresponding symplectic transformations on the phase space and therefore the covariance matrix ascribed to, for example, a multimode squeezed state. Using the BCH’s Hadamard lemma, $e^{A}Be^{-A}=B+[A,B]+[A,[A,B]]/2!+\dots$, it is straightforward to obtain
+
+$\displaystyle\hat{S}^{\dagger}(\bm{\mathrm{z}})\hat{\bm{\mathrm{a}}}\hat{S}(%
+\bm{\mathrm{z}})=\cosh(\bm{\mathrm{r}})\hat{\bm{\mathrm{a}}}+\sinh(\bm{\mathrm%
+{r}})e^{i\bm{\mathrm{\theta}}}\hat{\bm{\mathrm{a}}}^{\dagger},$
+$\displaystyle\hat{R}^{\dagger}(\bm{\mathrm{\phi}})\hat{\bm{\mathrm{a}}}\hat{R}%
+(\bm{\mathrm{\phi}})=e^{i\bm{\mathrm{\phi}}}\hat{\bm{\mathrm{a}}},$
+$\displaystyle\hat{D}^{\dagger}(\bm{\mathrm{\beta}})\hat{\bm{\mathrm{a}}}\hat{D%
+}(\bm{\mathrm{\beta}})=\hat{\bm{\mathrm{a}}}+\bm{\mathrm{\beta}},$
+  
+
+and similarly
+
+$\displaystyle\hat{S}^{\dagger}(\bm{\mathrm{z}})\hat{\bm{\mathrm{a}}}^{\dagger}%
+\hat{S}(\bm{\mathrm{z}})=\cosh(\bm{\mathrm{r}}^{\mathrm{T}})\hat{\bm{\mathrm{a%
+}}}^{\dagger}+\sinh(\bm{\mathrm{r}}^{\mathrm{T}})e^{-i\bm{\mathrm{\theta}}^{%
+\mathrm{T}}}\hat{\bm{\mathrm{a}}},$
+$\displaystyle\hat{R}^{\dagger}(\bm{\mathrm{\phi}})\hat{\bm{\mathrm{a}}}^{%
+\dagger}\hat{R}(\bm{\mathrm{\phi}})=e^{-i\bm{\mathrm{\phi}}^{\mathrm{T}}}\hat{%
+\bm{\mathrm{a}}}^{\dagger},$
+$\displaystyle\hat{D}^{\dagger}(\bm{\mathrm{\beta}})\hat{\bm{\mathrm{a}}}^{%
+\dagger}\hat{D}(\bm{\mathrm{\beta}})=\hat{\bm{\mathrm{a}}}^{\dagger}+\bm{%
+\mathrm{\beta}}^{*},$
+  
+
+For our purposes, throughout the rest of this appendix we will ignore the contribution from the displacement operator. This is because we typically interested here in Hamiltonians that are quadratic and without linear terms. Since linear terms are what drive displacements, we need not consider them here. Generalizing to include displacements is however quite straightforward.
+
+We will consider an interaction Hamiltonian in the interaction picture that takes the form
+
+$\displaystyle\hat{H}^{\text{D}}_{1}=(\hat{\bm{\mathrm{a}}}^{\dagger})^{\mathrm%
+{T}}\bm{\mathrm{w}}(\tau)\hat{\bm{\mathrm{a}}}+(\hat{\bm{\mathrm{a}}}^{\dagger%
+})^{\mathrm{T}}\bm{\mathrm{g}}(\tau)\hat{\bm{\mathrm{a}}}^{{\dagger}}+\hat{\bm%
+{\mathrm{a}}}^{\mathrm{T}}\bm{\mathrm{g}}(\tau)^{\mathrm{H}}\hat{\bm{\mathrm{a%
+}}}\,$
+  
+
+and we wish to solve for the unitary evolution $\hat{U}(\hat{\bm{\mathrm{a}}}^{\dagger},\hat{\bm{\mathrm{a}}},\tau)$ that it generates.
+
+Consider now this unitary operator in its normal-ordered form $\hat{U}^{(n)}(\hat{\bm{\mathrm{a}}}^{\dagger},\hat{\bm{\mathrm{a}}},\tau)=\hat%
+{U}(\hat{\bm{\mathrm{a}}}^{\dagger},\hat{\bm{\mathrm{a}}},\tau)$, where, for example, $(\hat{a}_{d}\hat{a}_{d}^{\dagger})^{(n)}=\hat{a}_{d}^{\dagger}\hat{a}_{d}+1$. As explained in Heffner and Louisell (1965), we can equally well represent this using a number-valued function corresponding to $\hat{U}^{(n)}$ of the form $\hat{U}^{(n)}(\hat{\bm{\mathrm{a}}}^{\dagger},\hat{\bm{\mathrm{a}}},\tau)%
+\rightarrow\bar{U}^{(n)}(\bm{\mathrm{\alpha}}^{*},\bm{\mathrm{\alpha}},\tau)$, where $\bm{\mathrm{\alpha}}$ and $\bm{\mathrm{\alpha}}^{*}$ are taken to be column vectors consisting of real, independent variables. That is, we put $\hat{U}$ into normal form and replace $\hat{\bm{\mathrm{a}}}$ and $\hat{\bm{\mathrm{a}}}^{\dagger}$ by vectors of number-valued entries $\bm{\mathrm{\alpha}}$ and $\bm{\mathrm{\alpha}}^{*}$. In this representation, Schr$\ddot{\text{o}}$dinger’s equation $i\partial_{\tau}\hat{U}(\tau)=H_{I}(\hat{\bm{\mathrm{a}}}^{\dagger},\hat{\bm{%
+\mathrm{a}}},\tau)\hat{U}(\tau)$ becomes
+
+$\displaystyle i\frac{\partial}{\partial\tau}\bar{U}^{(n)}(\bm{\mathrm{\alpha}}%
+^{*}\!\!,\bm{\mathrm{\alpha}},\tau)\!=\!\bar{H}_{I}^{(n)}\!\left(\bm{\mathrm{%
+\alpha}}^{*}\!\!,\bm{\mathrm{\alpha}}+\frac{\partial}{\partial\bm{\mathrm{%
+\alpha}}^{*}},\tau\right)\bar{U}^{(n)}(\bm{\mathrm{\alpha}}^{*}\!\!,\bm{%
+\mathrm{\alpha}},\tau),$
+  
+
+where $\bar{H}_{I}^{(n)}(\bm{\mathrm{\alpha}}^{*},\bm{\mathrm{\alpha}}+\partial/%
+\partial\bm{\mathrm{\alpha}}^{*},\tau)$ is obtained by putting $\hat{H}_{I}$ into normal-ordered form (which in our case it already is) and replacing $\hat{\bm{\mathrm{a}}}$ and $\hat{\bm{\mathrm{a}}}^{\dagger}$ by $\bm{\mathrm{\alpha}}+\partial/\partial\bm{\mathrm{\alpha}}^{*}$ and $\bm{\mathrm{\alpha}}^{*}$ respectively. What we now have is a set of coupled, ordinary differential equations. An ansatz for the solution that we will use is $\bar{U}^{(n)}=e^{G(\bm{\mathrm{\alpha}}^{*},\bm{\mathrm{\alpha}},\tau)}$, turning the equation into one for $G$. Once the solution has been found, we can then obtain the normal ordered unitary by replacing back $\bm{\mathrm{\alpha}}$ and $\bm{\mathrm{\alpha}}^{*}$ by $\hat{\bm{\mathrm{a}}}$ and $\hat{\bm{\mathrm{a}}}^{\dagger}$ and applying the normal ordering operator $\hat{U}^{(n)}=\,\mathopen{:}e^{G(\hat{\bm{\mathrm{a}}}^{\dagger},\hat{\bm{%
+\mathrm{a}}},\tau)}\mathclose{:}\,$ where, for example, $\,\mathopen{:}\hat{a}_{d}\hat{a}_{d}^{\dagger}\mathclose{:}\,=\hat{a}_{d}^{%
+\dagger}\hat{a}_{d}$.
+
+Following the prescription of Heffner and Louisell (1965), we now want to find the evolution equation of the number-valued function $\bar{U}^{(n)}$. From Eq. (98), we have
+
+$\displaystyle i\frac{\partial\bar{U}^{(n)}}{\partial\tau}=\bigg{[}(\bm{\mathrm%
+{\alpha}}^{*})^{\mathrm{T}}\bm{\mathrm{w}}\left(\bm{\mathrm{\alpha}}+\frac{%
+\partial}{\partial\bm{\mathrm{\alpha}}^{*}}\right)+(\bm{\mathrm{\alpha}}^{*})^%
+{\mathrm{T}}\bm{\mathrm{g}}\bm{\mathrm{\alpha}}^{*}$
+$\displaystyle+\left(\bm{\mathrm{\alpha}}^{\mathrm{T}}+\frac{\partial}{\partial%
+(\bm{\mathrm{\alpha}}^{*})^{\mathrm{T}}}\right)\bm{\mathrm{g}}^{\text{H}}\left%
+(\bm{\mathrm{\alpha}}+\frac{\partial}{\partial\bm{\mathrm{\alpha}}^{*}}\right)%
+\bigg{]}\bar{U}^{(n)},$
+  
+
+and making the ansatz $\bar{U}^{(n)}=e^{G}$, we have the equation for $G$:
+
+$\displaystyle i\frac{\partial G}{\partial\tau}=(\bm{\mathrm{\alpha}}^{*})^{%
+\mathrm{T}}\bm{\mathrm{w}}\bm{\mathrm{\alpha}}+(\bm{\mathrm{\alpha}}^{*})^{%
+\mathrm{T}}\bm{\mathrm{w}}\frac{\partial G}{\partial(\bm{\mathrm{\alpha}}^{*})%
+^{\mathrm{T}}}+(\bm{\mathrm{\alpha}}^{*})^{\mathrm{T}}\bm{\mathrm{g}}\bm{%
+\mathrm{\alpha}}^{*}$
+$\displaystyle+\bm{\mathrm{\alpha}}^{\mathrm{T}}\bm{\mathrm{g}}^{\text{H}}\bm{%
+\mathrm{\alpha}}+\bm{\mathrm{\alpha}}^{\mathrm{T}}\bm{\mathrm{g}}^{\text{H}}%
+\frac{\partial G}{\partial\bm{\mathrm{\alpha}}^{*}}+\frac{\partial G}{\partial%
+(\bm{\mathrm{\alpha}}^{*})^{\mathrm{T}}}\bm{\mathrm{g}}^{\text{H}}\bm{\mathrm{%
+\alpha}}$
+$\displaystyle+\frac{\partial G}{\partial(\bm{\mathrm{\alpha}}^{*})^{\mathrm{T}%
+}}\bm{\mathrm{g}}^{\text{H}}\frac{\partial G}{\partial\bm{\mathrm{\alpha}}^{*}%
+}+\frac{\partial}{\partial(\bm{\mathrm{\alpha}}^{*})^{\mathrm{T}}}\bm{\mathrm{%
+g}}^{\text{H}}\frac{\partial G}{\partial\bm{\mathrm{\alpha}}^{*}}.$
+  
+
+Additionally, we can make the educated ansatz
+
+$\displaystyle G=(\bm{\mathrm{\alpha}}^{*})^{\mathrm{T}}\bm{\mathrm{D}}(\tau)%
+\bm{\mathrm{\alpha}}+(\bm{\mathrm{\alpha}}^{*})^{\mathrm{T}}\bm{\mathrm{C}}(%
+\tau)\bm{\mathrm{\alpha}}^{*}+\bm{\mathrm{\alpha}}^{\mathrm{T}}\bm{\mathrm{F}}%
+(\tau)\bm{\mathrm{\alpha}}+A(\tau),$
+  
+
+where $\bm{\mathrm{D}}$, $\bm{\mathrm{C}}$ and $\bm{\mathrm{F}}$ are matrices. In general, we should also include terms linear in $\bm{\mathrm{\alpha}}$ and $\bm{\mathrm{\alpha}}^{*}$, corresponding to phase space displacements, but in our case they will be absent due to the lack of linear terms in the relevant Hamiltonians and so we will not consider them. From here it is easy to show that
+
+$\displaystyle\frac{\partial G}{\partial\bm{\mathrm{\alpha}}^{*}}=\bm{\mathrm{D%
+}}\bm{\mathrm{\alpha}}+2\bm{\mathrm{C}}_{s}\bm{\mathrm{\alpha}}^{*},$
+  
+
+where $\bm{\mathrm{C}}_{s}=(\bm{\mathrm{C}}+\bm{\mathrm{C}}^{\mathrm{T}})/2$ is the symmetric part of $\bm{\mathrm{C}}$. The transposed version of this relation follows trivially. Lastly, it is easily shown that
+
+$\displaystyle\frac{\partial}{\partial(\bm{\mathrm{\alpha}}^{*})^{\mathrm{T}}}%
+\bm{\mathrm{g}}^{\text{H}}\frac{\partial G}{\partial\bm{\mathrm{\alpha}}^{*}}=%
+2\text{Tr}(\bm{\mathrm{g}}^{\text{H}}\bm{\mathrm{C}}_{s}).$
+  
+
+Given these relations it is now a simple matter of comparing coefficients between the right and left sides of Eq. (A). Doing so, we find the coupled set of differential equations
+
+$\displaystyle i\dot{A}=2\text{Tr}(\bm{\mathrm{g}}^{\text{H}}\bm{\mathrm{C}}_{s%
+}),$
+$\displaystyle i\dot{\bm{\mathrm{C}}}=4\bm{\mathrm{C}}_{s}\bm{\mathrm{g}}^{%
+\text{H}}\bm{\mathrm{C}}_{s}+2\bm{\mathrm{w}}\bm{\mathrm{C}}_{s}+\bm{\mathrm{g%
+}},$
+$\displaystyle i\dot{\bm{\mathrm{D}}}=(4\bm{\mathrm{C}}_{s}\bm{\mathrm{g}}^{%
+\text{H}}+\bm{\mathrm{w}})(\bm{\mathrm{D}}+\bm{\mathrm{I}}),$
+$\displaystyle i\dot{\bm{\mathrm{F}}}=(\bm{\mathrm{D}}^{\mathrm{T}}+\bm{\mathrm%
+{I}})\bm{\mathrm{g}}^{\text{H}}(\bm{\mathrm{D}}+\bm{\mathrm{I}}),$
+  
+
+where $\bm{\mathrm{I}}$ is the identity matrix, and we have initial conditions $A(0)=0$ and $\bm{\mathrm{C}}(0)=\bm{\mathrm{D}}(0)=\bm{\mathrm{F}}(0)=\bm{\mathrm{0}}$.
+
+These equations can be numerically solved, although we will find that for our purposes the only one that actually needs to be solved is the equation for $\bm{\mathrm{C}}$. This is because $\bm{\mathrm{C}}$ fully determines the squeezing matrix $\bm{\mathrm{z}}=\bm{\mathrm{r}}e^{i\bm{\mathrm{\theta}}}$, which, since our system is initially in the vacuum state, is all that we need (since the vacuum is invariant under rotations). That is why we can thus ignore the rotation and effectively set $\bm{\mathrm{\phi}}=\bm{\mathrm{0}}$. For a more general initial state, one would need to additionally solve for $\bm{\mathrm{D}}$ in order to compute $\bm{\mathrm{\phi}}$. Note also that one will never have to solve Eq. (107) for $\bm{\mathrm{F}}$; it can be expressed purely in terms of $\bm{\mathrm{C}}$ and $\bm{\mathrm{D}}$ and is therefore a redundant variable.
+
+Note that the form of these equations are entirely independent of the specific coupling matrices $\bm{\mathrm{w}}$ and $\bm{\mathrm{g}}$ that we choose. We are therefore free to choose an entirely different interaction Hamiltonian, and the evolution will still be represented by these equations. Once solutions have been found, we can return the (normal ordered) unitary to its operator form via $\hat{U}^{(n)}=\,\mathopen{:}e^{G(\hat{\bm{\mathrm{a}}}^{\dagger},\bm{\mathrm{%
+\hat{a}}})}\mathclose{:}\,$, which from Eq. (101) gives us
+
+$\displaystyle\hat{U}^{(n)}(\tau)=e^{A(\tau)}e^{(\hat{\bm{\mathrm{a}}}^{\dagger%
+})^{\mathrm{T}}\bm{\mathrm{C}}(\tau)\hat{\bm{\mathrm{a}}}^{\dagger}}\,%
+\mathopen{:}e^{(\hat{\bm{\mathrm{a}}}^{\dagger})^{\mathrm{T}}\bm{\mathrm{D}}(%
+\tau)\hat{\bm{\mathrm{a}}}}\mathclose{:}\,e^{\hat{\bm{\mathrm{a}}}^{\mathrm{T}%
+}\bm{\mathrm{F}}(\tau)\hat{\bm{\mathrm{a}}}}.$
+  
+
+Our problem is thus essentially solved; the last task required is to overcome the normal ordering and to put this unitary into a form that we are familiar with. The procedure for doing this is given in Ma and Rhodes (1990), but we will reiterate it here in somewhat more detail. We know that $\hat{U}$ should be a product of rotation and squeezing operators, along with possible phases:
+
+$\displaystyle\hat{U}=e^{i\gamma}\hat{S}(\bm{\mathrm{z}})\hat{R}(\bm{\mathrm{%
+\phi}}),$
+  
+
+where $\hat{S}$ and $\hat{R}$ are given by Eqs. (87,88). Note that in our case $\hat{U}$ contains no displacement operator because $\hat{H}_{1}^{\text{D}}$ contains no linear terms. We know that the solutions Eqs. (108) and (109) must be equivalent, and the task is now to find the relation between $\gamma$, $\bm{\mathrm{z}}$, and $\bm{\mathrm{\phi}}$ and the results obtained for $A$, $\bm{\mathrm{C}}$, $\bm{\mathrm{D}}$ and $\bm{\mathrm{F}}$. Trivially, we see that $i\gamma=A$ and from Eq. (104), however this merely contributes an overall phase to the evolution, and we will therefore ignore this contribution henceforth since it does not contribute to the physics
+
+In order to find $\bm{\mathrm{z}}=\bm{\mathrm{r}}e^{i\bm{\mathrm{\theta}}}=e^{i\bm{\mathrm{%
+\theta}}^{\mathrm{T}}}\bm{\mathrm{r}}^{\mathrm{T}}$ and $\bm{\mathrm{\phi}}$ we recall the action that Eq. (109) will have on the ladder operator:
+
+$\displaystyle\hat{U}^{\dagger}\hat{\bm{\mathrm{a}}}\hat{U}=\cosh(\bm{\mathrm{r%
+}})e^{i\bm{\mathrm{\phi}}}\hat{\bm{\mathrm{a}}}+\sinh(\bm{\mathrm{r}})e^{i\bm{%
+\mathrm{\theta}}}e^{-i\bm{\mathrm{\phi}}^{\mathrm{T}}}\hat{\bm{\mathrm{a}}}^{%
+\dagger},$
+$\displaystyle\hat{U}^{\dagger}\hat{\bm{\mathrm{a}}}^{\dagger}\hat{U}=\cosh(\bm%
+{\mathrm{r}}^{\mathrm{T}})e^{-i\bm{\mathrm{\phi}}^{\mathrm{T}}}\hat{\bm{%
+\mathrm{a}}}^{\dagger}+\sinh(\bm{\mathrm{r}}^{\mathrm{T}})e^{-i\bm{\mathrm{%
+\theta}}^{\mathrm{T}}}e^{i\bm{\mathrm{\phi}}}\hat{\bm{\mathrm{a}}}.$
+  
+
+We now need to compute $\hat{U}^{\dagger}\hat{\bm{\mathrm{a}}}\hat{U}$ and $\hat{U}^{\dagger}\hat{\bm{\mathrm{a}}}^{\dagger}\hat{U}$ from the unitary in Eq. (108) in order to compare. To this end, we use the identities $[\hat{\bm{\mathrm{a}}},\hat{U}]=\partial\hat{U}/\partial\hat{\bm{\mathrm{a}}}^%
+{\dagger}$ and $[\hat{\bm{\mathrm{a}}}^{\dagger},\hat{U}]=-\partial\hat{U}/\partial\hat{\bm{%
+\mathrm{a}}}$, or equivalently
+
+$\displaystyle\hat{U}^{\dagger}\hat{\bm{\mathrm{a}}}\hat{U}=\hat{U}^{\dagger}%
+\frac{\partial\hat{U}}{\partial\hat{\bm{\mathrm{a}}}^{\dagger}}+\hat{\bm{%
+\mathrm{a}}},\;\;\;\hat{U}^{\dagger}\hat{\bm{\mathrm{a}}}^{\dagger}\hat{U}=-%
+\hat{U}^{\dagger}\frac{\partial\hat{U}}{\partial\hat{\bm{\mathrm{a}}}}+\hat{%
+\bm{\mathrm{a}}}^{\dagger}$
+  
+
+To evaluate the right-hand sides, we use the identities:
+
+$\displaystyle\frac{\partial}{\partial\hat{\bm{\mathrm{a}}}}\,\mathopen{:}e^{(%
+\hat{\bm{\mathrm{a}}}^{\dagger})^{\mathrm{T}}\bm{\mathrm{D}}\hat{\bm{\mathrm{a%
+}}}}\mathclose{:}\,=\bm{\mathrm{D}}^{\mathrm{T}}\hat{\bm{\mathrm{a}}}^{\dagger%
+}\,\mathopen{:}e^{(\hat{\bm{\mathrm{a}}}^{\dagger})^{\mathrm{T}}\bm{\mathrm{D}%
+}\hat{\bm{\mathrm{a}}}}\mathclose{:}\,,$
+$\displaystyle\frac{\partial}{\partial\hat{\bm{\mathrm{a}}}^{\dagger}}\,%
+\mathopen{:}e^{(\hat{\bm{\mathrm{a}}}^{\dagger})^{\mathrm{T}}\bm{\mathrm{D}}%
+\hat{\bm{\mathrm{a}}}}\mathclose{:}\,=\,\mathopen{:}e^{(\hat{\bm{\mathrm{a}}}^%
+{\dagger})^{\mathrm{T}}\bm{\mathrm{D}}\hat{\bm{\mathrm{a}}}}\mathclose{:}\,\bm%
+{\mathrm{D}}\hat{\bm{\mathrm{a}}},$
+$\displaystyle(I+\bm{\mathrm{D}}^{\mathrm{T}})\hat{\bm{\mathrm{a}}}^{\dagger}\,%
+\mathopen{:}e^{(\hat{\bm{\mathrm{a}}}^{\dagger})^{\mathrm{T}}\bm{\mathrm{D}}%
+\hat{\bm{\mathrm{a}}}}\mathclose{:}\,=\,\mathopen{:}e^{(\hat{\bm{\mathrm{a}}}^%
+{\dagger})^{\mathrm{T}}\bm{\mathrm{D}}\hat{\bm{\mathrm{a}}}}\mathclose{:}\,%
+\hat{\bm{\mathrm{a}}}^{\dagger},$
+$\displaystyle\hat{\bm{\mathrm{a}}}^{\dagger}e^{\hat{\bm{\mathrm{a}}}^{\mathrm{%
+T}}\bm{\mathrm{F}}\hat{\bm{\mathrm{a}}}}=e^{\hat{\bm{\mathrm{a}}}^{\mathrm{T}}%
+\bm{\mathrm{F}}\hat{\bm{\mathrm{a}}}}(\hat{\bm{\mathrm{a}}}^{\dagger}-2\bm{%
+\mathrm{F}}\hat{\bm{\mathrm{a}}}),$
+  
+
+along with the fact that $\bm{\mathrm{F}}$ is symmetric, as can be seen from Eq. (107). With these, Eq. (112) gives us
+
+$\displaystyle\hat{U}^{\dagger}\hat{\bm{\mathrm{a}}}\hat{U}=[(\bm{\mathrm{D}}+%
+\bm{\mathrm{I}})-4\bm{\mathrm{C}}_{s}(\bm{\mathrm{D}}^{\mathrm{T}}+\bm{\mathrm%
+{I}})^{-1}\bm{\mathrm{F}}]\hat{\bm{\mathrm{a}}}$
+$\displaystyle+2\bm{\mathrm{C}}_{s}(\bm{\mathrm{D}}^{\mathrm{T}}+\bm{\mathrm{I}%
+})^{-1}\hat{\bm{\mathrm{a}}}^{\dagger},$
+$\displaystyle\hat{U}^{\dagger}\hat{\bm{\mathrm{a}}}^{\dagger}\hat{U}=(\bm{%
+\mathrm{D}}^{\mathrm{T}}+\bm{\mathrm{I}})^{-1}(-2\bm{\mathrm{F}}\hat{\bm{%
+\mathrm{a}}}+\hat{\bm{\mathrm{a}}}^{\dagger}).$
+  
+
+Since these equations are just the adjoints of each other, we are able to compare the two and determine the additional relations
+
+$\displaystyle\bm{\mathrm{F}}=-(\bm{\mathrm{D}}^{*}+\bm{\mathrm{I}})^{-1}\bm{%
+\mathrm{C}}_{s}^{*}(\bm{\mathrm{D}}+\bm{\mathrm{I}}),$
+$\displaystyle\bm{\mathrm{I}}-4\bm{\mathrm{C}}_{s}\bm{\mathrm{C}}_{s}^{*}=(\bm{%
+\mathrm{D}}+\bm{\mathrm{I}})(\bm{\mathrm{D}}^{\dagger}+\bm{\mathrm{I}}).$
+  
+
+Given all of this, we find indeed that $\hat{U}^{\dagger}\hat{\bm{\mathrm{a}}}\hat{U}$ and $\hat{U}^{\dagger}\hat{\bm{\mathrm{a}}}^{\dagger}\hat{U}$ are of the form given in Eqs. (110,111), where we identify
+
+$\displaystyle\bm{\mathrm{C}}_{s}=\frac{1}{2}\tanh(\bm{\mathrm{r}})e^{i\bm{%
+\mathrm{\theta}}},$
+$\displaystyle\bm{\mathrm{D}}+\bm{\mathrm{I}}=\text{sech}(\bm{\mathrm{r}})e^{i%
+\bm{\mathrm{\phi}}}.$
+  
+
+Thus, once we have integrated Eqs. (105,106) for $\bm{\mathrm{C}}$ and $\bm{\mathrm{D}}$ we can use this result to solve for the corresponding squeezing and rotation matrices $\bm{\mathrm{r}}$, $\bm{\mathrm{\theta}}$, and $\bm{\mathrm{\phi}}$ and, via Eq. (65), obtain the covariance matrix in which all properties of the final state are encoded.
+

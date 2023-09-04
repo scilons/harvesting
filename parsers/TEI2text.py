@@ -1,0 +1,563 @@
+"""
+    Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID, 
+    Pub2TEI and LaTeXML into simple serialized text.
+
+    The textual format can be used and adapted to training/fine tuning of LLM.
+
+    Derived from the TEI to JSON transformation originally here:
+    https://github.com/howisonlab/softcite-dataset/blob/master/code/corpus/TEI2LossyJSON.py
+"""
+
+import argparse
+import ntpath
+import os
+import zipfile
+from pathlib import Path
+import xml
+from xml.sax import make_parser
+import re
+
+try:
+    import StringIO
+except ImportError:
+    from io import StringIO
+
+class TEIContentHandler(xml.sax.ContentHandler):
+    """
+    TEI XML SAX handler for reading sections/paragraph with mixed content within xml text tags
+    """
+    LATEXML_FAILURE_MSG = "An error in the conversion from LaTeX to XML has occurred here."
+
+    inline_elements = ["ref", "hi", "label", "rs"]    
+
+    # working variables
+
+    # stringIO for current text read in the XML before the parsing event
+    accumulated = None
+    
+    # true if we are in the abstract section
+    in_abstract = False
+
+    # true if we are in a foot note
+    is_footnote = False
+
+    # true if we have a raw text version (not parsed) for the current element, we might
+    # prefered to use such raw text when serializing because it is identical with the original text
+    is_raw = False
+
+    # true if we are in a section header
+    in_head_section = False
+
+    # true if we are in the source description part of a document header
+    in_sourceDesc = False
+
+    # true if we are in the header part
+    in_header = False
+
+    # true if we are in the bibliographical reference section
+    in_references = False
+
+    # true if the current section has sentence segmentation
+    has_s_element = False
+
+    # true if the current formula is inline
+    is_inline_formula = False
+
+    # true if we are in a formula
+    in_formula = False
+
+    # flag to print list of keywords
+    is_first_term = True
+
+    # keep track of the type of the current parsed idno (DOI, PMID, etc.)
+    idno_type = None
+
+    # true if the bibliographical reference is expressed as a bibl element (inline reference
+    # with mark-up), in contrast to fully structured bibliographical element (<listBibl>)
+    in_bibl = False
+
+    # true if we are within a table
+    in_table = False
+
+    # for itemized list, we keep track if a bullet/number label has been serialized or not inside a given item
+    in_item = False
+    in_list = False
+    label_out = False
+
+    # if no raw reference string is available, we create one from the parsed reference, this is
+    # very short string so no need to use StringIO
+    reference_string = None
+
+    # formula is a bit tricky with different notations, so we pre-build it
+    formula_string = None
+
+    # stringIO corresponding to the converted text document
+    document = None
+
+    def __init__(self):
+        xml.sax.ContentHandler.__init__(self)
+
+    def startElement(self, name, attrs):
+        if _is_not_empty_stream(self.accumulated) and name in self.inline_elements and not self.in_header:
+            self.document.write(self.accumulated.getvalue())
+
+        # formula can be inline or not
+        if name == "formula":
+            self.is_inline_formula = False
+            self.formula_string = None
+            if attrs.getLength() != 0:
+                if "rend" in attrs and attrs.getValue("rend") == "inline":
+                    # this is inline formula
+                    self.document.write(self.accumulated.getvalue())
+                    self.is_inline_formula = True
+
+        # we serialize latex equation currently
+        if name == "m:math":
+            if "alttext" in attrs:
+                self.formula_string = "$" + attrs.getValue("alttext") + "$"
+
+        # reset read text in XML
+        self.clear()
+
+        if name == 'TEI' or name == 'tei':
+            # beginning of a document, so reinit everything
+            if self.document != None:
+                self.document.close()
+            self.document = StringIO()
+            self.accumulated = StringIO()
+
+            self.in_abstract = False
+            self.is_footnote = False
+            self.in_head_section = False
+            self.in_sourceDesc = False
+            self.in_header = False
+            self.has_s_element = False
+            self.in_references = False
+            self.is_inline_formula = False
+            self.in_formula = False
+            self.is_first_term = True
+            self.idno_type = None
+            self.in_bibl = False
+            self.in_item = False
+            self.in_list = False
+            self.label_out = False
+
+        elif name == "teiHeader":
+            self.in_header = True
+
+        elif name == "abstract":
+            self.in_abstract = True
+            self.document.write(os.linesep)
+
+        elif name == "sourceDesc":
+            self.in_sourceDesc = True
+
+        elif name == "head":
+            self.in_head_section = True
+
+        elif name == "s":
+            self.has_s_element = True
+
+        elif name == "note":
+            # footnotes will be considered as paragraphs, other notes are not relevant (in header or recurring head notes)
+            self.is_footnote = False
+            if attrs.getLength() != 0:
+                if "place" in attrs and attrs.getValue("place") == "foot":
+                    # this is a foot note that can usually be serialized
+                    self.is_footnote = True
+                if "type" in attrs and (attrs.getValue("type") == "raw_affiliation" or attrs.getValue("type") == "raw_reference"):
+                    # this is note element for the raw text content of affiliation or references
+                    self.is_raw = True
+
+        elif name == "keywords":
+            self.document.write("Keywords: ")
+            self.is_first_term = True
+
+        elif name == "listBibl":
+            self.in_references = True
+            self.document.write("References")
+            self.document.write(os.linesep)
+            self.document.write(os.linesep)
+
+        elif name == "biblStruct" and self.in_references:
+            self.reference_string = ""
+
+        elif name == "title" and self.in_sourceDesc:
+            if attrs.getLength() != 0:
+                if "level" in attrs and attrs.getValue("level") == "j":
+                    if "type" in attrs and attrs.getValue("type") == "abbrev":
+                        self.document.write("Journal abbrev.: ")
+                    else:
+                        self.document.write("Journal: ")
+
+        elif name == "idno" and self.in_references:
+            if attrs.getLength() != 0:
+                if "type" in attrs:
+                    self.idno_type = attrs.getValue("type")
+
+        elif name == "bibl" and self.in_references:
+            self.in_bibl = True
+
+        elif name == "item" and not self.in_references and not self.in_header:
+            self.in_item = True
+
+        elif name == "list" and not self.in_references and not self.in_header:
+            self.in_list = True
+
+        elif name == "table":
+            self.in_table = True
+
+    def endElement(self, name):
+        if name == "head":
+            local_header = self.accumulated.getvalue()
+            # avoid double reference section header via Pub2TEI
+            if local_header.lower() != "references":
+                if self.in_table:
+                    self.document.write("\nTable: " + local_header)
+                else:
+                    self.document.write(local_header)
+                self.document.write(os.linesep)
+                self.document.write(os.linesep)
+            self.in_head_section = False
+
+        elif name == "div":
+            self.document.write(os.linesep)
+
+        elif name == "title" and self.in_sourceDesc:
+            self.document.write(self.accumulated.getvalue())
+            self.document.write(os.linesep)
+            self.document.write(os.linesep)
+
+        elif name == "title" and self.in_references:
+            local_string = self.accumulated.getvalue().strip()
+            if self.reference_string != None:
+                self.reference_string += local_string
+                if local_string.endswith("."):
+                    self.reference_string += " "
+                else:
+                    self.reference_string += ". "
+            elif self.in_bibl:
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(". ")
+
+        elif name == "author" and self.in_sourceDesc:
+            self.document.write(self.accumulated.getvalue())
+            self.document.write(os.linesep)
+
+        elif name == "author" and self.in_references:
+            if self.reference_string != None:
+                self.reference_string += ", "
+            elif self.in_bibl:
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(". ")
+
+        elif name == "note":
+            if self.is_footnote or self.is_raw:
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(os.linesep)
+                self.reference_string = None
+
+            self.is_footnote = False
+            self.is_raw = False
+
+        elif name == "hi":
+            if not self.in_references:
+                self.document.write(self.accumulated.getvalue())
+            elif self.reference_string != None:
+                local_string = self.accumulated.getvalue().strip()
+                if self.reference_string != None:
+                    self.reference_string += local_string
+                    if local_string.endswith("."):
+                        self.reference_string += " "
+                    else:
+                        self.reference_string += ". "
+            elif self.in_bibl:
+                self.document.write(self.accumulated.getvalue())
+
+        elif name == "rs":
+            self.document.write(self.accumulated.getvalue())
+
+        elif name == "p" or name == 'figDesc' or (name == 'note' and self.is_footnote):
+            # end of paragraph
+            if not self.in_header or self.in_abstract:
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(os.linesep)
+                if not self.has_s_element:
+                    self.document.write(os.linesep)
+
+            if name == 'note' and self.is_footnote:
+                self.is_footnote = False
+
+        elif name == "s":
+            self.document.write(self.accumulated.getvalue())
+            #self.document.write(os.linesep)
+            self.document.write(" ")
+
+        elif name == "abstract":
+            self.in_abstract = False
+
+        elif name == 'ref' and not self.in_header:
+            self.document.write(self.accumulated.getvalue())
+
+        elif name == 'item' and not self.in_header:
+            if not self.label_out:
+                self.document.write("- ")
+            self.document.write(self.accumulated.getvalue())
+            self.document.write(os.linesep)
+            self.label_out = False
+            self.in_item = False
+
+        elif name == 'list':
+            self.in_list = False
+
+        elif name == 'label':
+            if self.in_list:
+                # the label is used to encode the "bullet" or number of an itemized list in certain TEI
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(" ")
+                self.label_out = True
+            else:
+                # the general case, where the label can be defined inline in a formula, table or figure    
+                self.document.write(" ")
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(" ")
+
+        elif name == 'formula':
+            if self.formula_string != None:
+                self.document.write(self.formula_string)
+                self.formula_string = None
+            else:
+                self.document.write(self.accumulated.getvalue())
+            if not self.is_inline_formula:
+                self.document.write(os.linesep)
+
+        elif name == "sourceDesc":
+            self.in_sourceDesc = False
+
+        elif name == "teiHeader":
+            self.in_header = False
+
+        elif name == "keywords":
+            self.document.write(os.linesep)
+
+        elif name == "term":
+            if not self.is_first_term:
+                self.document.write(", ")
+            else:
+                self.is_first_term = False
+            self.document.write(self.accumulated.getvalue())
+
+        elif name == "surname" or name == "forename" or name == "roleName":
+            if self.in_sourceDesc:
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(" ")
+            elif self.in_references and self.reference_string != None:
+                self.reference_string += self.accumulated.getvalue() + " "    
+
+        elif (name == "date" or name == "year") and self.in_references and self.reference_string != None:
+            self.reference_string += self.accumulated.getvalue() + ". "
+
+        elif name == "email" and self.in_sourceDesc:
+            self.document.write("email: ")
+            self.document.write(self.accumulated.getvalue())
+            self.document.write(os.linesep)
+
+        elif name == "persName" and self.in_sourceDesc:
+            self.document.write(os.linesep)
+
+        elif name == "listBibl":
+            self.in_references = False
+
+        elif name == "biblStruct" and self.in_references and self.reference_string != None:
+            self.reference_string = self.reference_string.replace(" , ", ", ")
+            self.document.write(self.reference_string)
+            self.document.write(os.linesep)
+            self.reference_string = None
+
+        elif name == "bibl" and self.in_references:
+            self.document.write(self.accumulated.getvalue())
+            self.document.write(os.linesep)
+            self.reference_string = None
+            self.in_bibl = False
+
+        elif name == "idno" and self.in_references and self.reference_string != None:
+            if self.idno_type != None:
+                self.reference_string += " " + self.idno_type + ": "
+            self.reference_string += self.accumulated.getvalue() + ". "
+            self.idno_type = None
+
+        elif name == "biblScope" and self.in_references and self.reference_string != None:
+            self.reference_string += self.accumulated.getvalue() + ", "
+
+        elif name == "table":
+            self.document.write("\n")
+            self.in_table = False
+
+        elif name == "row":
+            self.document.write("\n")
+
+        elif name == "cell":
+            self.document.write("\t" + self.accumulated.getvalue())
+
+        self.clear()
+
+    def characters(self, content):
+        content = content.replace("\n", " ")
+        # replace non-breakable space by normal space
+        #content = content.replace("\xa0", " ")
+        content = re.sub(r"\s", " ", content)
+
+        content = content.replace(self.LATEXML_FAILURE_MSG, " ")
+        content = re.sub("( )+", " ", content)
+        self.accumulated.write(content)
+
+    def getDocument(self):
+        return self.document.getvalue()
+
+    def clear(self):  # clear the accumulator for re-use
+        if self.accumulated != None:
+            self.accumulated.close()
+        self.accumulated = StringIO()
+
+def _is_not_empty_stream(string_stream):
+    if string_stream == None:
+        return False
+    pos = string_stream.tell()
+    string_stream.seek(0, os.SEEK_END)
+    newpos = string_stream.tell()
+    string_stream.seek(pos)
+    if newpos != 0:
+        return True
+    else:
+        return False
+
+def convert_tei_string(stringXml):
+    # as we have XML mixed content, we need a real XML parser...
+    parser = make_parser()
+    handler = TEIContentHandler()
+    parser.setContentHandler(handler)
+    parser.parseString(stringXml)
+    return handler.getDocument()
+
+
+def convert_tei_file(tei_file):
+    # as we have XML mixed content, we need a real XML parser...
+    parser = make_parser()
+    handler = TEIContentHandler()
+    parser.setContentHandler(handler)
+    print(tei_file)
+    parser.parse(tei_file)
+    return handler.getDocument()
+
+
+def get_output_filename(input_file, output_path):
+    if output_path is None:
+        output_file = input_file.replace(".tei.xml", ".txt")
+    else:
+        output_file = os.path.join(output_path, ntpath.basename(input_file).replace(".tei.xml", ".txt"))
+
+    return output_file
+
+
+def convert_batch_tei_files(path_to_tei_files, output_path=None):
+    for root, directories, filenames in os.walk(path_to_tei_files, followlinks=False):
+        for filename in filenames:
+            if not (filename.endswith(".xml") or filename.endswith(".zip")):
+                continue
+            input_file_path = os.path.join(root, filename)
+            if filename.endswith(".xml"):
+                txt_content = convert_tei_file(input_file_path)
+                if output_path is not None:
+                    only_suffix_path = input_file_path.replace(
+                        os.path.commonprefix([input_file_path, path_to_tei_files]), "")
+                    output_path_file = os.path.join(output_path, Path(only_suffix_path).parent)
+                    os.makedirs(output_path_file, exist_ok=True)
+                else:
+                    output_path_file = root
+                output_file = os.path.join(output_path_file, filename.replace(".tei.xml", ".txt"))
+                print("Output:", output_file)
+                with open(output_file, 'w') as outfile:
+                    outfile.write(txt_content)
+            elif filename.endswith(".zip"):
+                if output_path is None:
+                    print("When working with zip files, it's mandatory to supply an output directory with --output")
+                    parser.print_help()
+                    exit(-1)
+                with zipfile.ZipFile(input_file_path, 'r') as archive:
+                    for info in archive.infolist():
+                        tei_file_in_zip = info.filename
+                        if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
+                            continue
+                        with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
+                            txt_content = convert_tei_file(tei_content_in_zip)
+                            output_file = get_output_file_zip(tei_file_in_zip, input_file_path, output_path)
+                            print("Output:", output_file)
+                            with open(output_file, 'w') as outfile:
+                                outfile.write(txt_content)
+
+
+def get_output_file_zip(filename_in_zip, input_zip_file, output_path):
+    if output_path is None:
+        output_path = Path(input_zip_file).parent
+    output_dir = os.path.join(output_path, Path(filename_in_zip).parent)
+    os.makedirs(output_dir, exist_ok=True)
+    output_file_name = Path(filename_in_zip).name
+    output_file = os.path.join(output_dir, output_file_name.replace(".tei.xml", ".txt"))
+
+    return output_file
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Convert a TEI XML file into plain text format. Supports input as compressed Zip file.")
+    parser.add_argument("--tei-file", type=str, help="path to a TEI XML file to convert (as XML or zip file)")
+    parser.add_argument("--tei-corpus", type=str, help="path to a directory containing XML or ZIP files.")
+    parser.add_argument("--output", type=str,
+                        help="path to an output directory where to write the converted TEI XML file, "
+                             "default is the same directory as the input file")
+
+    args = parser.parse_args()
+    tei_file = args.tei_file
+    tei_corpus_path = args.tei_corpus
+    output_path = args.output
+
+    # check path and call methods
+    if tei_file is not None:
+        if not os.path.isfile(tei_file):
+            print("the path to the TEI XML file is not valid: ", tei_file)
+            exit(-1)
+        else:
+            if tei_file.endswith("xml"):
+                txt_content = convert_tei_file(tei_file)
+                output_file = get_output_filename(tei_file, output_path)
+                print("Output:", output_file)
+                with open(output_file, 'w') as outfile:
+                    outfile.write(txt_content)
+            elif tei_file.endswith("zip") or zipfile.is_zipfile(tei_file):
+                if output_path is None:
+                    print("When working with zip files, it's mandatory to supply an output directory with --output")
+                    parser.print_help()
+                    exit(-1)
+                with zipfile.ZipFile(tei_file, 'r') as archive:
+                    for info in archive.infolist():
+                        tei_file_in_zip = info.filename
+                        if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
+                            continue
+                        with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
+                            txt_content = convert_tei_file(tei_content_in_zip)
+                            output_file = get_output_file_zip(tei_file_in_zip, tei_file, output_path)
+                            print("Output:", output_file)
+                            with open(output_file, 'w') as outfile:
+                                outfile.write(txt_content)
+
+            exit(1)
+    elif tei_corpus_path is not None:
+        if not os.path.isdir(tei_corpus_path):
+            print("the path to the directory of TEI files is not valid: ", tei_corpus_path)
+            exit(-1)
+        else:
+            convert_batch_tei_files(tei_corpus_path, output_path=output_path)
+            exit(1)
+    else:
+        print("The supplied arguments were not sufficient. ")
+        parser.print_help()

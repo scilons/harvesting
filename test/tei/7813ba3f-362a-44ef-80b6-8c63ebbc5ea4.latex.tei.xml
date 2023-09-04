@@ -1,0 +1,1484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title level="a" type="main">Scalar meson exchange and the baryon spectra</title>
+        <author>
+          <persName>
+            <surname>Stancu</surname>
+            <forename>P. Stassart and Fl.</forename>
+          </persName>
+          <address>
+            <addrLine>Université de Liège, Institut de Physique, B 5, Sart
+Tilman,
+B-4000 Liège 1, Belgium</addrLine>
+          </address>
+        </author>
+        <author>
+          <persName>
+            <surname>Richard</surname>
+            <forename>J.-M.</forename>
+          </persName>
+          <address>
+            <addrLine>Institut des Sciences Nucléaires, Université Joseph
+Fourier–IN2P3-CNRS,53, avenue des Martyrs, F-38026 Grenoble Cedex,
+France</addrLine>
+          </address>
+        </author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher/>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <author>
+              <persName>
+                <surname>Stancu</surname>
+                <forename>P. Stassart and Fl.</forename>
+              </persName>
+              <address>
+                <addrLine>Université de Liège, Institut de Physique, B 5, Sart
+Tilman,
+B-4000 Liège 1, Belgium</addrLine>
+              </address>
+            </author>
+            <author>
+              <persName>
+                <surname>Richard</surname>
+                <forename>J.-M.</forename>
+              </persName>
+              <address>
+                <addrLine>Institut des Sciences Nucléaires, Université Joseph
+Fourier–IN2P3-CNRS,53, avenue des Martyrs, F-38026 Grenoble Cedex,
+France</addrLine>
+              </address>
+            </author>
+            <title level="a" type="main">Scalar meson exchange and the baryon spectra</title>
+          </analytic>
+          <monogr>
+            <imprint>
+              <date type="published" when="2023"/>
+            </imprint>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <abstract>
+        <p>We explore the role of a scalar meson exchange interaction between
+quarks in a semirelativistic constituent quark model where the quarks
+are also subject to a linear confinement. We search for a variational
+solution and study how the spectrum evolves when the strength of the
+scalar meson exchange increases. Our results have good implications
+on the description of the low-lying baryon masses, especially on the
+long-standing problem of the relative position of the first
+positive-parity (Roper resonance) and the first orbitally excited
+states.</p>
+      </abstract>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>ISN 99–36</p>
+      <p>nucl-th/9905015</p>
+      <p xml:id="p1">It has been suggested [<ref target="#bib.bib1">1</ref>, <ref target="#bib.bib2">2</ref>] that for energies below the
+scale of spontaneous chiral symmetry breaking, nonstrange and strange
+baryons can be viewed as systems of three quarks interacting via
+exchange of Goldstone bosons (pseudoscalar mesons). It has also been
+shown that a properly parametrized interaction provides good baryon
+spectra with a correct order of positive and negative parity levels
+both in a nonrelativistic [<ref target="#bib.bib3">3</ref>] or in a semirelativistic
+[<ref target="#bib.bib4">4</ref>] treatment. In both parametrizations, the pseudoscalar
+meson exchange interaction has two distinct parts: a long-range Yukawa
+potential tail and a short-range part having opposite sign as compared
+to the Yukawa potential tail. It is the latter which plays a major
+role in describing the baryon spectra in the frame of Goldstone boson
+exchange (GBE) models.</p>
+      <p xml:id="p2">The underlying symmetry of the GBE model is related to the flavour–spin
+<formula notation="mathml" rend="inline" xml:id="p2.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mathrm{SU}_{F}(3)\times\mathrm{SU}_{S}(2)" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:msub><m:mi>SU</m:mi><m:mi>F</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>3</m:mn><m:mo rspace="0.055em" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo rspace="0.222em">×</m:mo><m:msub><m:mi>SU</m:mi><m:mi>S</m:mi></m:msub></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>2</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\mathrm{SU}_{F}(3)\times\mathrm{SU}_{S}(2)</m:annotation></m:semantics></m:math></formula> group combined with the S<formula notation="mathml" rend="inline" xml:id="p2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="{}_{3}" display="inline"><m:semantics><m:msub><m:mi/><m:mn>3</m:mn></m:msub><m:annotation encoding="application/x-tex">{}_{3}</m:annotation></m:semantics></m:math></formula>
+symmetry required
+by a system of three identical quarks. A thorough independent analysis
+of this model, recently performed for <formula notation="mathml" rend="inline" xml:id="p2.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle L=1" display="inline"><m:semantics><m:mrow><m:mi>L</m:mi><m:mo>=</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle L=1</m:annotation></m:semantics></m:math></formula> baryons, has shown
+[<ref target="#bib.bib5">5</ref>]
+that within the chiral picture one can obtain more satisfactory fits to
+the
+observed spectrum than with one-gluon exchange (OGE)
+models.</p>
+      <p xml:id="p3">Although the models [<ref target="#bib.bib2">2</ref>, <ref target="#bib.bib3">3</ref>, <ref target="#bib.bib4">4</ref>] are thought to be a
+consequence of the spontaneous chiral symmetry breaking, the chiral
+partner of the pion, the <formula notation="mathml" rend="inline" xml:id="p3.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>-meson, is not considered explicitly.
+One can think of having mocked up its contribution in the parameters
+of the Hamiltonian [<ref target="#bib.bib3">3</ref>, <ref target="#bib.bib4">4</ref>], e.g., in the regularisation
+parameter of the short-range spin–spin term. The price which could
+have been paid is the large role played by the <formula notation="mathml" rend="inline" xml:id="p3.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\eta^{\prime}" display="inline"><m:semantics><m:msup><m:mi>η</m:mi><m:mo>′</m:mo></m:msup><m:annotation encoding="application/x-tex">\displaystyle\eta^{\prime}</m:annotation></m:semantics></m:math></formula> meson exchange
+which comes into the interaction with a strength <formula notation="mathml" rend="inline" xml:id="p3.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{0}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mn>0</m:mn><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{0}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula> about
+equal [<ref target="#bib.bib4">4</ref>] or larger [<ref target="#bib.bib3">3</ref>] than the strength
+<formula notation="mathml" rend="inline" xml:id="p3.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{8}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mn>8</m:mn><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{8}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula> associated with the pseudoscalar octet <formula notation="mathml" rend="inline" xml:id="p3.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\left(\pi,K,\eta\right)" display="inline"><m:semantics><m:mrow><m:mo>(</m:mo><m:mi>π</m:mi><m:mo>,</m:mo><m:mi>K</m:mi><m:mo>,</m:mo><m:mi>η</m:mi><m:mo>)</m:mo></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\left(\pi,K,\eta\right)</m:annotation></m:semantics></m:math></formula>.</p>
+      <p xml:id="p4">Meson exchange potentials including <formula notation="mathml" rend="inline" xml:id="p4.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>-exchange have been considered
+in the so-called “hybrid” models where both meson and
+gluon exchanges contribute to the quark–quark interaction.
+However these studies were mainly devoted to the baryon–baryon
+interaction [<ref target="#bib.bib6">6</ref>, <ref target="#bib.bib7">7</ref>] and little conclusion has been explicitly
+drawn about the role of the <formula notation="mathml" rend="inline" xml:id="p4.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>-exchange to the baryon spectrum.
+Moreover these models are all nonrelativistic.</p>
+      <p xml:id="p5">Here we study the explicit role of a <formula notation="mathml" rend="inline" xml:id="p5.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>-exchange interaction by
+considering the following semirelativistic Hamiltonian</p>
+      <p>
+        <formula notation="mathml" xml:id="S0.E1">
+          <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="H_{0}=\sum\limits_{i}\left(m_{i}^{2}+p_{i}^{2}\right)^{1/2}+\frac{1}{2}\sqrt{%&#10;\sigma}\sum\limits_{i&lt;j}r_{ij}-\frac{g_{\sigma}^{2}}{4\pi}\sum\limits_{i&lt;j}%&#10;\left[\frac{\exp(-\mu_{\sigma}r_{ij})}{r_{ij}}-\frac{\exp(-\Lambda r_{ij})}{r_%&#10;{ij}}\right]," display="block">
+            <m:semantics>
+              <m:mrow>
+                <m:mrow>
+                  <m:msub>
+                    <m:mi>H</m:mi>
+                    <m:mn>0</m:mn>
+                  </m:msub>
+                  <m:mo rspace="0.111em">=</m:mo>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:munder>
+                          <m:mo movablelimits="false" rspace="0em">∑</m:mo>
+                          <m:mi>i</m:mi>
+                        </m:munder>
+                        <m:msup>
+                          <m:mrow>
+                            <m:mo>(</m:mo>
+                            <m:mrow>
+                              <m:msubsup>
+                                <m:mi>m</m:mi>
+                                <m:mi>i</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:msubsup>
+                              <m:mo>+</m:mo>
+                              <m:msubsup>
+                                <m:mi>p</m:mi>
+                                <m:mi>i</m:mi>
+                                <m:mn>2</m:mn>
+                              </m:msubsup>
+                            </m:mrow>
+                            <m:mo>)</m:mo>
+                          </m:mrow>
+                          <m:mrow>
+                            <m:mn>1</m:mn>
+                            <m:mo>/</m:mo>
+                            <m:mn>2</m:mn>
+                          </m:mrow>
+                        </m:msup>
+                      </m:mrow>
+                      <m:mo>+</m:mo>
+                      <m:mrow>
+                        <m:mfrac>
+                          <m:mn>1</m:mn>
+                          <m:mn>2</m:mn>
+                        </m:mfrac>
+                        <m:mo>⁢</m:mo>
+                        <m:msqrt>
+                          <m:mi>σ</m:mi>
+                        </m:msqrt>
+                        <m:mo>⁢</m:mo>
+                        <m:mrow>
+                          <m:munder>
+                            <m:mo movablelimits="false">∑</m:mo>
+                            <m:mrow>
+                              <m:mi>i</m:mi>
+                              <m:mo>&lt;</m:mo>
+                              <m:mi>j</m:mi>
+                            </m:mrow>
+                          </m:munder>
+                          <m:msub>
+                            <m:mi>r</m:mi>
+                            <m:mrow>
+                              <m:mi>i</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>j</m:mi>
+                            </m:mrow>
+                          </m:msub>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mo>−</m:mo>
+                    <m:mrow>
+                      <m:mfrac>
+                        <m:msubsup>
+                          <m:mi>g</m:mi>
+                          <m:mi>σ</m:mi>
+                          <m:mn>2</m:mn>
+                        </m:msubsup>
+                        <m:mrow>
+                          <m:mn>4</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>π</m:mi>
+                        </m:mrow>
+                      </m:mfrac>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:munder>
+                          <m:mo movablelimits="false" rspace="0em">∑</m:mo>
+                          <m:mrow>
+                            <m:mi>i</m:mi>
+                            <m:mo>&lt;</m:mo>
+                            <m:mi>j</m:mi>
+                          </m:mrow>
+                        </m:munder>
+                        <m:mrow>
+                          <m:mo>[</m:mo>
+                          <m:mrow>
+                            <m:mfrac>
+                              <m:mrow>
+                                <m:mi>exp</m:mi>
+                                <m:mo>⁡</m:mo>
+                                <m:mrow>
+                                  <m:mo stretchy="false">(</m:mo>
+                                  <m:mrow>
+                                    <m:mo>−</m:mo>
+                                    <m:mrow>
+                                      <m:msub>
+                                        <m:mi>μ</m:mi>
+                                        <m:mi>σ</m:mi>
+                                      </m:msub>
+                                      <m:mo>⁢</m:mo>
+                                      <m:msub>
+                                        <m:mi>r</m:mi>
+                                        <m:mrow>
+                                          <m:mi>i</m:mi>
+                                          <m:mo>⁢</m:mo>
+                                          <m:mi>j</m:mi>
+                                        </m:mrow>
+                                      </m:msub>
+                                    </m:mrow>
+                                  </m:mrow>
+                                  <m:mo stretchy="false">)</m:mo>
+                                </m:mrow>
+                              </m:mrow>
+                              <m:msub>
+                                <m:mi>r</m:mi>
+                                <m:mrow>
+                                  <m:mi>i</m:mi>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>j</m:mi>
+                                </m:mrow>
+                              </m:msub>
+                            </m:mfrac>
+                            <m:mo>−</m:mo>
+                            <m:mfrac>
+                              <m:mrow>
+                                <m:mi>exp</m:mi>
+                                <m:mo>⁡</m:mo>
+                                <m:mrow>
+                                  <m:mo stretchy="false">(</m:mo>
+                                  <m:mrow>
+                                    <m:mo>−</m:mo>
+                                    <m:mrow>
+                                      <m:mi mathvariant="normal">Λ</m:mi>
+                                      <m:mo>⁢</m:mo>
+                                      <m:msub>
+                                        <m:mi>r</m:mi>
+                                        <m:mrow>
+                                          <m:mi>i</m:mi>
+                                          <m:mo>⁢</m:mo>
+                                          <m:mi>j</m:mi>
+                                        </m:mrow>
+                                      </m:msub>
+                                    </m:mrow>
+                                  </m:mrow>
+                                  <m:mo stretchy="false">)</m:mo>
+                                </m:mrow>
+                              </m:mrow>
+                              <m:msub>
+                                <m:mi>r</m:mi>
+                                <m:mrow>
+                                  <m:mi>i</m:mi>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mi>j</m:mi>
+                                </m:mrow>
+                              </m:msub>
+                            </m:mfrac>
+                          </m:mrow>
+                          <m:mo>]</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                </m:mrow>
+                <m:mo>,</m:mo>
+              </m:mrow>
+              <m:annotation encoding="application/x-tex">H_{0}=\sum\limits_{i}\left(m_{i}^{2}+p_{i}^{2}\right)^{1/2}+\frac{1}{2}\sqrt{%
+\sigma}\sum\limits_{i&lt;j}r_{ij}-\frac{g_{\sigma}^{2}}{4\pi}\sum\limits_{i&lt;j}%
+\left[\frac{\exp(-\mu_{\sigma}r_{ij})}{r_{ij}}-\frac{\exp(-\Lambda r_{ij})}{r_%
+{ij}}\right],</m:annotation>
+            </m:semantics>
+          </m:math>
+        </formula>
+      </p>
+      <p xml:id="p5">where <formula notation="mathml" rend="inline" xml:id="p5.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle r_{ij}=|\vec{r}_{ij}|=|\vec{r}_{i}-\vec{r}_{j}|" display="inline"><m:semantics><m:mrow><m:msub><m:mi>r</m:mi><m:mrow><m:mi>i</m:mi><m:mo>⁢</m:mo><m:mi>j</m:mi></m:mrow></m:msub><m:mo>=</m:mo><m:mrow><m:mo stretchy="false">|</m:mo><m:msub><m:mover accent="true"><m:mi>r</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mrow><m:mi>i</m:mi><m:mo>⁢</m:mo><m:mi>j</m:mi></m:mrow></m:msub><m:mo stretchy="false">|</m:mo></m:mrow><m:mo>=</m:mo><m:mrow><m:mo stretchy="false">|</m:mo><m:mrow><m:msub><m:mover accent="true"><m:mi>r</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mi>i</m:mi></m:msub><m:mo>−</m:mo><m:msub><m:mover accent="true"><m:mi>r</m:mi><m:mo stretchy="false">→</m:mo></m:mover><m:mi>j</m:mi></m:msub></m:mrow><m:mo stretchy="false">|</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle r_{ij}=|\vec{r}_{ij}|=|\vec{r}_{i}-\vec{r}_{j}|</m:annotation></m:semantics></m:math></formula>. The
+second term is the confinement potential with a string tension
+[<ref target="#bib.bib8">8</ref>]</p>
+      <p>
+        <formula notation="mathml" xml:id="S0.E2">
+          <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\sqrt{\sigma}=1\;\mathrm{GeV}\;\mathrm{fm}^{-1}." display="block">
+            <m:semantics>
+              <m:mrow>
+                <m:mrow>
+                  <m:msqrt>
+                    <m:mi>σ</m:mi>
+                  </m:msqrt>
+                  <m:mo>=</m:mo>
+                  <m:mrow>
+                    <m:mn>1</m:mn>
+                    <m:mo lspace="0.280em">⁢</m:mo>
+                    <m:mi>GeV</m:mi>
+                    <m:mo lspace="0.280em">⁢</m:mo>
+                    <m:msup>
+                      <m:mi>fm</m:mi>
+                      <m:mrow>
+                        <m:mo>−</m:mo>
+                        <m:mn>1</m:mn>
+                      </m:mrow>
+                    </m:msup>
+                  </m:mrow>
+                </m:mrow>
+                <m:mo lspace="0em">.</m:mo>
+              </m:mrow>
+              <m:annotation encoding="application/x-tex">\sqrt{\sigma}=1\;\mathrm{GeV}\;\mathrm{fm}^{-1}.</m:annotation>
+            </m:semantics>
+          </m:math>
+        </formula>
+      </p>
+      <p xml:id="p5">The third term is the <formula notation="mathml" rend="inline" xml:id="p5.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>-exchange interaction, the form of
+which corresponds to the Pauli–Villars regularisation. In this term
+we fixed the <formula notation="mathml" rend="inline" xml:id="p5.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>-meson mass to
+<formula notation="mathml" rend="inline" xml:id="p5.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mu_{\sigma}=600\;" display="inline"><m:semantics><m:mrow><m:msub><m:mi>μ</m:mi><m:mi>σ</m:mi></m:msub><m:mo>=</m:mo><m:mn>600</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\mu_{\sigma}=600\;</m:annotation></m:semantics></m:math></formula>MeV. The coupling constant <formula notation="mathml" rend="inline" xml:id="p5.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mi>σ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula>
+and the regularization parameter <formula notation="mathml" rend="inline" xml:id="p5.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\Lambda</m:annotation></m:semantics></m:math></formula> are taken as variable
+parameters.
+The interaction is attractive inasmuch as we view <formula notation="mathml" rend="inline" xml:id="p5.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula> as
+a pair of correlated pions, as in the nucleon–nucleon interaction.
+In practice this is achieved whenever <formula notation="mathml" rend="inline" xml:id="p5.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mu_{\sigma}&lt;\Lambda" display="inline"><m:semantics><m:mrow><m:msub><m:mi>μ</m:mi><m:mi>σ</m:mi></m:msub><m:mo>&lt;</m:mo><m:mi mathvariant="normal">Λ</m:mi></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\mu_{\sigma}&lt;\Lambda</m:annotation></m:semantics></m:math></formula>.</p>
+      <p xml:id="p6">From the pion–nucleon coupling constant <formula notation="mathml" rend="inline" xml:id="p6.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\pi NN}^{2}/4\pi\simeq" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:msubsup><m:mi>g</m:mi><m:mrow><m:mi>π</m:mi><m:mo>⁢</m:mo><m:mi>N</m:mi><m:mo>⁢</m:mo><m:mi>N</m:mi></m:mrow><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mn>4</m:mn></m:mrow><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo>≃</m:mo><m:mi/></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\pi NN}^{2}/4\pi\simeq</m:annotation></m:semantics></m:math></formula>
+14, one obtains a pion–quark coupling constant <formula notation="mathml" rend="inline" xml:id="p6.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\pi qq}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mrow><m:mi>π</m:mi><m:mo>⁢</m:mo><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mi>q</m:mi></m:mrow><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\pi qq}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula> =
+0.67 which has been used in [<ref target="#bib.bib3">3</ref>, <ref target="#bib.bib4">4</ref>]. Assuming a
+<formula notation="mathml" rend="inline" xml:id="p6.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>–nucleon coupling <formula notation="mathml" rend="inline" xml:id="p6.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma NN}^{2}/4\pi\simeq" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:msubsup><m:mi>g</m:mi><m:mrow><m:mi>σ</m:mi><m:mo>⁢</m:mo><m:mi>N</m:mi><m:mo>⁢</m:mo><m:mi>N</m:mi></m:mrow><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mn>4</m:mn></m:mrow><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo>≃</m:mo><m:mi/></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma NN}^{2}/4\pi\simeq</m:annotation></m:semantics></m:math></formula> 8 [<ref target="#bib.bib9">9</ref>]
+one obtains, by scaling, <formula notation="mathml" rend="inline" xml:id="p6.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma qq}^{2}/4\pi\simeq" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:msubsup><m:mi>g</m:mi><m:mrow><m:mi>σ</m:mi><m:mo>⁢</m:mo><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mi>q</m:mi></m:mrow><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mn>4</m:mn></m:mrow><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo>≃</m:mo><m:mi/></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma qq}^{2}/4\pi\simeq</m:annotation></m:semantics></m:math></formula> 0.4. We found
+that the values used in the literature [<ref target="#bib.bib6">6</ref>, <ref target="#bib.bib7">7</ref>] are larger.
+A recent evaluation [<ref target="#bib.bib10">10</ref>] of the <formula notation="mathml" rend="inline" xml:id="p6.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>–quark coupling constant
+from the two-pion exchange interaction between constituent
+quarks leads to <formula notation="mathml" rend="inline" xml:id="p6.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma qq}^{2}/4\pi\simeq 1" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:msubsup><m:mi>g</m:mi><m:mrow><m:mi>σ</m:mi><m:mo>⁢</m:mo><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mi>q</m:mi></m:mrow><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mn>4</m:mn></m:mrow><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo>≃</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma qq}^{2}/4\pi\simeq 1</m:annotation></m:semantics></m:math></formula>. In
+the following we study the role of the <formula notation="mathml" rend="inline" xml:id="p6.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>-meson exchange for
+various ranges of <formula notation="mathml" rend="inline" xml:id="p6.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma qq}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mrow><m:mi>σ</m:mi><m:mo>⁢</m:mo><m:mi>q</m:mi><m:mo>⁢</m:mo><m:mi>q</m:mi></m:mrow><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma qq}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula> as shown below.</p>
+      <p xml:id="p7">We search for a variational solution of the Hamiltonian (<ref target="#S0.E1">1</ref>).
+Its
+general form is</p>
+      <p>
+        <formula notation="mathml" xml:id="S0.E3">
+          <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\psi_{n}\left(\vec{r}_{12},\vec{r}_{23},\vec{r}_{31}\right)=\prod\limits_{i&lt;j}%&#10;f\left(r_{ij}\right)\phi_{n}\left(\vec{r}_{12},\vec{r}_{23},\vec{r}_{31}\right)." display="block">
+            <m:semantics>
+              <m:mrow>
+                <m:mrow>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mi>ψ</m:mi>
+                      <m:mi>n</m:mi>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:mrow>
+                      <m:mo>(</m:mo>
+                      <m:msub>
+                        <m:mover accent="true">
+                          <m:mi>r</m:mi>
+                          <m:mo stretchy="false">→</m:mo>
+                        </m:mover>
+                        <m:mn>12</m:mn>
+                      </m:msub>
+                      <m:mo>,</m:mo>
+                      <m:msub>
+                        <m:mover accent="true">
+                          <m:mi>r</m:mi>
+                          <m:mo stretchy="false">→</m:mo>
+                        </m:mover>
+                        <m:mn>23</m:mn>
+                      </m:msub>
+                      <m:mo>,</m:mo>
+                      <m:msub>
+                        <m:mover accent="true">
+                          <m:mi>r</m:mi>
+                          <m:mo stretchy="false">→</m:mo>
+                        </m:mover>
+                        <m:mn>31</m:mn>
+                      </m:msub>
+                      <m:mo>)</m:mo>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo rspace="0.111em">=</m:mo>
+                  <m:mrow>
+                    <m:munder>
+                      <m:mo movablelimits="false">∏</m:mo>
+                      <m:mrow>
+                        <m:mi>i</m:mi>
+                        <m:mo>&lt;</m:mo>
+                        <m:mi>j</m:mi>
+                      </m:mrow>
+                    </m:munder>
+                    <m:mrow>
+                      <m:mi>f</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo>(</m:mo>
+                        <m:msub>
+                          <m:mi>r</m:mi>
+                          <m:mrow>
+                            <m:mi>i</m:mi>
+                            <m:mo>⁢</m:mo>
+                            <m:mi>j</m:mi>
+                          </m:mrow>
+                        </m:msub>
+                        <m:mo>)</m:mo>
+                      </m:mrow>
+                      <m:mo>⁢</m:mo>
+                      <m:msub>
+                        <m:mi>ϕ</m:mi>
+                        <m:mi>n</m:mi>
+                      </m:msub>
+                      <m:mo>⁢</m:mo>
+                      <m:mrow>
+                        <m:mo>(</m:mo>
+                        <m:msub>
+                          <m:mover accent="true">
+                            <m:mi>r</m:mi>
+                            <m:mo stretchy="false">→</m:mo>
+                          </m:mover>
+                          <m:mn>12</m:mn>
+                        </m:msub>
+                        <m:mo>,</m:mo>
+                        <m:msub>
+                          <m:mover accent="true">
+                            <m:mi>r</m:mi>
+                            <m:mo stretchy="false">→</m:mo>
+                          </m:mover>
+                          <m:mn>23</m:mn>
+                        </m:msub>
+                        <m:mo>,</m:mo>
+                        <m:msub>
+                          <m:mover accent="true">
+                            <m:mi>r</m:mi>
+                            <m:mo stretchy="false">→</m:mo>
+                          </m:mover>
+                          <m:mn>31</m:mn>
+                        </m:msub>
+                        <m:mo>)</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                </m:mrow>
+                <m:mo lspace="0em">.</m:mo>
+              </m:mrow>
+              <m:annotation encoding="application/x-tex">\psi_{n}\left(\vec{r}_{12},\vec{r}_{23},\vec{r}_{31}\right)=\prod\limits_{i&lt;j}%
+f\left(r_{ij}\right)\phi_{n}\left(\vec{r}_{12},\vec{r}_{23},\vec{r}_{31}\right).</m:annotation>
+            </m:semantics>
+          </m:math>
+        </formula>
+      </p>
+      <p xml:id="p7">where <formula notation="mathml" rend="inline" xml:id="p7.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle f" display="inline"><m:semantics><m:mi>f</m:mi><m:annotation encoding="application/x-tex">\displaystyle f</m:annotation></m:semantics></m:math></formula> is an orbital two-body correlation function
+and <formula notation="mathml" rend="inline" xml:id="p7.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\phi_{n}" display="inline"><m:semantics><m:msub><m:mi>ϕ</m:mi><m:mi>n</m:mi></m:msub><m:annotation encoding="application/x-tex">\displaystyle\phi_{n}</m:annotation></m:semantics></m:math></formula> with <formula notation="mathml" rend="inline" xml:id="p7.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle n\neq 0" display="inline"><m:semantics><m:mrow><m:mi>n</m:mi><m:mo>≠</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle n\neq 0</m:annotation></m:semantics></m:math></formula> includes orbital excitations [<ref target="#bib.bib11">11</ref>].
+The function <formula notation="mathml" rend="inline" xml:id="p7.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle f" display="inline"><m:semantics><m:mi>f</m:mi><m:annotation encoding="application/x-tex">\displaystyle f</m:annotation></m:semantics></m:math></formula> is parametrized as</p>
+      <p>
+        <formula notation="mathml" xml:id="S0.E4">
+          <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="f\left(r\right)=r^{\delta}\exp\left\{-W\left(r\right)\gamma r-\left[1-W\left(r%&#10;\right)\right]\gamma^{\prime}r^{1.5}\right\},\\&#10;" display="block">
+            <m:semantics>
+              <m:mrow>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mi>f</m:mi>
+                    <m:mo>⁢</m:mo>
+                    <m:mrow>
+                      <m:mo>(</m:mo>
+                      <m:mi>r</m:mi>
+                      <m:mo>)</m:mo>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>=</m:mo>
+                  <m:mrow>
+                    <m:msup>
+                      <m:mi>r</m:mi>
+                      <m:mi>δ</m:mi>
+                    </m:msup>
+                    <m:mo lspace="0.167em">⁢</m:mo>
+                    <m:mrow>
+                      <m:mi>exp</m:mi>
+                      <m:mo>⁡</m:mo>
+                      <m:mrow>
+                        <m:mo>{</m:mo>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:mrow>
+                              <m:mi>W</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:mrow>
+                                <m:mo>(</m:mo>
+                                <m:mi>r</m:mi>
+                                <m:mo>)</m:mo>
+                              </m:mrow>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>γ</m:mi>
+                              <m:mo>⁢</m:mo>
+                              <m:mi>r</m:mi>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo>−</m:mo>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mo>[</m:mo>
+                              <m:mrow>
+                                <m:mn>1</m:mn>
+                                <m:mo>−</m:mo>
+                                <m:mrow>
+                                  <m:mi>W</m:mi>
+                                  <m:mo>⁢</m:mo>
+                                  <m:mrow>
+                                    <m:mo>(</m:mo>
+                                    <m:mi>r</m:mi>
+                                    <m:mo>)</m:mo>
+                                  </m:mrow>
+                                </m:mrow>
+                              </m:mrow>
+                              <m:mo>]</m:mo>
+                            </m:mrow>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>γ</m:mi>
+                              <m:mo>′</m:mo>
+                            </m:msup>
+                            <m:mo>⁢</m:mo>
+                            <m:msup>
+                              <m:mi>r</m:mi>
+                              <m:mn>1.5</m:mn>
+                            </m:msup>
+                          </m:mrow>
+                        </m:mrow>
+                        <m:mo>}</m:mo>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                </m:mrow>
+                <m:mo>,</m:mo>
+              </m:mrow>
+              <m:annotation encoding="application/x-tex">f\left(r\right)=r^{\delta}\exp\left\{-W\left(r\right)\gamma r-\left[1-W\left(r%
+\right)\right]\gamma^{\prime}r^{1.5}\right\},\\
+</m:annotation>
+            </m:semantics>
+          </m:math>
+        </formula>
+      </p>
+      <p xml:id="p7">with</p>
+      <p>
+        <formula notation="mathml" xml:id="S0.E5">
+          <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="W\left(r\right)=\frac{1+\exp\left(-r_{0}/a\right)}{1+\exp\left[\left(r-r_{0}%&#10;\right)/a\right]}." display="block">
+            <m:semantics>
+              <m:mrow>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mi>W</m:mi>
+                    <m:mo>⁢</m:mo>
+                    <m:mrow>
+                      <m:mo>(</m:mo>
+                      <m:mi>r</m:mi>
+                      <m:mo>)</m:mo>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:mo>=</m:mo>
+                  <m:mfrac>
+                    <m:mrow>
+                      <m:mn>1</m:mn>
+                      <m:mo>+</m:mo>
+                      <m:mrow>
+                        <m:mi>exp</m:mi>
+                        <m:mo>⁡</m:mo>
+                        <m:mrow>
+                          <m:mo>(</m:mo>
+                          <m:mrow>
+                            <m:mo>−</m:mo>
+                            <m:mrow>
+                              <m:msub>
+                                <m:mi>r</m:mi>
+                                <m:mn>0</m:mn>
+                              </m:msub>
+                              <m:mo>/</m:mo>
+                              <m:mi>a</m:mi>
+                            </m:mrow>
+                          </m:mrow>
+                          <m:mo>)</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                    <m:mrow>
+                      <m:mn>1</m:mn>
+                      <m:mo>+</m:mo>
+                      <m:mrow>
+                        <m:mi>exp</m:mi>
+                        <m:mo>⁡</m:mo>
+                        <m:mrow>
+                          <m:mo>[</m:mo>
+                          <m:mrow>
+                            <m:mrow>
+                              <m:mo>(</m:mo>
+                              <m:mrow>
+                                <m:mi>r</m:mi>
+                                <m:mo>−</m:mo>
+                                <m:msub>
+                                  <m:mi>r</m:mi>
+                                  <m:mn>0</m:mn>
+                                </m:msub>
+                              </m:mrow>
+                              <m:mo>)</m:mo>
+                            </m:mrow>
+                            <m:mo>/</m:mo>
+                            <m:mi>a</m:mi>
+                          </m:mrow>
+                          <m:mo>]</m:mo>
+                        </m:mrow>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mfrac>
+                </m:mrow>
+                <m:mo lspace="0em">.</m:mo>
+              </m:mrow>
+              <m:annotation encoding="application/x-tex">W\left(r\right)=\frac{1+\exp\left(-r_{0}/a\right)}{1+\exp\left[\left(r-r_{0}%
+\right)/a\right]}.</m:annotation>
+            </m:semantics>
+          </m:math>
+        </formula>
+      </p>
+      <p xml:id="p7">The quantities <formula notation="mathml" rend="inline" xml:id="p7.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\gamma" display="inline"><m:semantics><m:mi>γ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\gamma</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="p7.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\gamma^{\prime}" display="inline"><m:semantics><m:msup><m:mi>γ</m:mi><m:mo>′</m:mo></m:msup><m:annotation encoding="application/x-tex">\displaystyle\gamma^{\prime}</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="p7.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle a" display="inline"><m:semantics><m:mi>a</m:mi><m:annotation encoding="application/x-tex">\displaystyle a</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="p7.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle r_{0}" display="inline"><m:semantics><m:msub><m:mi>r</m:mi><m:mn>0</m:mn></m:msub><m:annotation encoding="application/x-tex">\displaystyle r_{0}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="p7.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\delta" display="inline"><m:semantics><m:mi>δ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\delta</m:annotation></m:semantics></m:math></formula> are
+variational parameters.</p>
+      <p xml:id="p8">It is instructive to discuss the limit <formula notation="mathml" rend="inline" xml:id="p8.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda\rightarrow\infty" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Λ</m:mi><m:mo stretchy="false">→</m:mo><m:mi mathvariant="normal">∞</m:mi></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\Lambda\rightarrow\infty</m:annotation></m:semantics></m:math></formula>
+first. In this case the second term in the <formula notation="mathml" rend="inline" xml:id="p8.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>-exchange
+interaction vanishes. Such a simplified form can be justified through
+arguments related to the differences appearing in the scalar and
+pseudoscalar propagators [<ref target="#bib.bib12">12</ref>] in a Nambu–Jona-Lasinio model. From
+there one can argue that the Fourier transform would lead to a
+Yukawa plus a contact term for a scalar exchange, and a Yukawa
+minus a contact term for a pseudoscalar exchange. The latter is
+consistent with Refs. [<ref target="#bib.bib3">3</ref>, <ref target="#bib.bib4">4</ref>]. Due to the addition of the
+long and short range contributions in the scalar case, the two
+contributions can be combined in a single attractive term. In the
+minimization procedure for <formula notation="mathml" rend="inline" xml:id="p8.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda\rightarrow\infty" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Λ</m:mi><m:mo stretchy="false">→</m:mo><m:mi mathvariant="normal">∞</m:mi></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\Lambda\rightarrow\infty</m:annotation></m:semantics></m:math></formula>, we found that
+the ground-state expectation value of (<ref target="#S0.E1">1</ref>) varies smoothly
+with all parameters but <formula notation="mathml" rend="inline" xml:id="p8.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\delta" display="inline"><m:semantics><m:mi>δ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\delta</m:annotation></m:semantics></m:math></formula>. This is quite natural because
+<formula notation="mathml" rend="inline" xml:id="p8.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\delta" display="inline"><m:semantics><m:mi>δ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\delta</m:annotation></m:semantics></m:math></formula> cares for the behaviour of the wave function near the origin,
+typical for the solution of a relativistic equation with a singular
+potential. The dependence of the first three expectation values of
+(<ref target="#S0.E1">1</ref>) on the coupling constant is displayed in
+Fig. <ref target="#S0.F1">1</ref>. Alternatively, Table <ref target="#S0.T1">1</ref> shows the
+energies of the first excited states <formula notation="mathml" rend="inline" xml:id="p8.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{1p}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mrow><m:mn>1</m:mn><m:mo>⁢</m:mo><m:mi>p</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\displaystyle E_{1p}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="p8.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{2s}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>s</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\displaystyle E_{2s}</m:annotation></m:semantics></m:math></formula> for a
+ground state energy <formula notation="mathml" rend="inline" xml:id="p8.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{1s}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mrow><m:mn>1</m:mn><m:mo>⁢</m:mo><m:mi>s</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\displaystyle E_{1s}</m:annotation></m:semantics></m:math></formula> set to 940 MeV. One can see that the energy
+difference between the first radially excited state and the negative
+parity state is positive up to the coupling constant value of 0.20 but
+tends to vanish. Note also that the difference between the radially
+excited state and the ground state remains practically constant as a
+function of the coupling constant, while the mass difference between
+the orbitally excited state and the ground state increases with
+<formula notation="mathml" rend="inline" xml:id="p8.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mi>σ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula>. The reason for this is that at
+<formula notation="mathml" rend="inline" xml:id="p8.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma}^{2}/4\pi\neq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:msubsup><m:mi>g</m:mi><m:mi>σ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mn>4</m:mn></m:mrow><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo>≠</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma}^{2}/4\pi\neq 0</m:annotation></m:semantics></m:math></formula>, every <formula notation="mathml" rend="inline" xml:id="p8.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle s" display="inline"><m:semantics><m:mi>s</m:mi><m:annotation encoding="application/x-tex">\displaystyle s</m:annotation></m:semantics></m:math></formula> state is lowered with respect
+to the <formula notation="mathml" rend="inline" xml:id="p8.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle p" display="inline"><m:semantics><m:mi>p</m:mi><m:annotation encoding="application/x-tex">\displaystyle p</m:annotation></m:semantics></m:math></formula> states. The wave function of the latter is small around
+the origin, so that it reduces some of the attraction in the
+expectation value.</p>
+      <p xml:id="p9">Our results show that the mass difference <formula notation="mathml" rend="inline" xml:id="p9.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{2s}-E_{1p}" display="inline"><m:semantics><m:mrow><m:msub><m:mi>E</m:mi><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>s</m:mi></m:mrow></m:msub><m:mo>−</m:mo><m:msub><m:mi>E</m:mi><m:mrow><m:mn>1</m:mn><m:mo>⁢</m:mo><m:mi>p</m:mi></m:mrow></m:msub></m:mrow><m:annotation encoding="application/x-tex">\displaystyle E_{2s}-E_{1p}</m:annotation></m:semantics></m:math></formula>
+becomes
+negative for <formula notation="mathml" rend="inline" xml:id="p9.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma}^{2}/4\pi\gtrsim 0.20" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:msubsup><m:mi>g</m:mi><m:mi>σ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mn>4</m:mn></m:mrow><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo>≳</m:mo><m:mn>0.20</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma}^{2}/4\pi\gtrsim 0.20</m:annotation></m:semantics></m:math></formula>.
+This is precisely the desired behaviour
+for reproducing the correct order of the experimental spectrum,
+as in Ref. [<ref target="#bib.bib3">3</ref>]. These calculations indicate that a model
+incorporating a potential, the Laplacian of which is negative in a
+region around the origin, can yield the right ordering
+of the lowest positive and negative parity states.
+For the potential of Eq. (<ref target="#S0.E1">1</ref>) such a situation is achieved
+for suitable values of the coupling constant <formula notation="mathml" rend="inline" xml:id="p9.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mi>σ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula>.
+Indeed the sign of the Laplacian governs the relative magnitude of
+radial vs. orbital excitations, as shown rigorously in the two-body
+case [<ref target="#bib.bib13">13</ref>] and approximately in the three-body case [<ref target="#bib.bib14">14</ref>].</p>
+      <p xml:id="p10">Realistically we expect <formula notation="mathml" rend="inline" xml:id="p10.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\Lambda</m:annotation></m:semantics></m:math></formula> to be finite. We illustrate this
+case by taking <formula notation="mathml" rend="inline" xml:id="p10.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda=2\;" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Λ</m:mi><m:mo>=</m:mo><m:mn>2</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\Lambda=2\;</m:annotation></m:semantics></m:math></formula>GeV, consistent with the cut-off used in
+the Bonn nucleon–nucleon potential [<ref target="#bib.bib9">9</ref>]. In this case, we let
+the coupling constant vary up to 1.34, the latter being
+twice the value of the pion coupling constant. Fig. <ref target="#S0.F2">2</ref> shows
+that the expectation value of
+the <formula notation="mathml" rend="inline" xml:id="p10.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle L=1" display="inline"><m:semantics><m:mrow><m:mi>L</m:mi><m:mo>=</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle L=1</m:annotation></m:semantics></m:math></formula> state decreases slightly slower than that
+of the first radially excited state.
+The latter remains practically parallel to the expectation value of the
+ground state.</p>
+      <p xml:id="p11">It is important to understand the effects incorporated in the
+Hamiltonian (<ref target="#S0.E1">1</ref>). For the sake of the discussion, we introduce
+the quantity</p>
+      <p>
+        <formula notation="mathml" xml:id="S0.E6">
+          <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="R=(E_{1p}-E_{1s})/(E_{2s}-E_{1s})" display="block">
+            <m:semantics>
+              <m:mrow>
+                <m:mi>R</m:mi>
+                <m:mo>=</m:mo>
+                <m:mrow>
+                  <m:mrow>
+                    <m:mo stretchy="false">(</m:mo>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi>E</m:mi>
+                        <m:mrow>
+                          <m:mn>1</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>p</m:mi>
+                        </m:mrow>
+                      </m:msub>
+                      <m:mo>−</m:mo>
+                      <m:msub>
+                        <m:mi>E</m:mi>
+                        <m:mrow>
+                          <m:mn>1</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>s</m:mi>
+                        </m:mrow>
+                      </m:msub>
+                    </m:mrow>
+                    <m:mo stretchy="false">)</m:mo>
+                  </m:mrow>
+                  <m:mo>/</m:mo>
+                  <m:mrow>
+                    <m:mo stretchy="false">(</m:mo>
+                    <m:mrow>
+                      <m:msub>
+                        <m:mi>E</m:mi>
+                        <m:mrow>
+                          <m:mn>2</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>s</m:mi>
+                        </m:mrow>
+                      </m:msub>
+                      <m:mo>−</m:mo>
+                      <m:msub>
+                        <m:mi>E</m:mi>
+                        <m:mrow>
+                          <m:mn>1</m:mn>
+                          <m:mo>⁢</m:mo>
+                          <m:mi>s</m:mi>
+                        </m:mrow>
+                      </m:msub>
+                    </m:mrow>
+                    <m:mo stretchy="false">)</m:mo>
+                  </m:mrow>
+                </m:mrow>
+              </m:mrow>
+              <m:annotation encoding="application/x-tex">R=(E_{1p}-E_{1s})/(E_{2s}-E_{1s})</m:annotation>
+            </m:semantics>
+          </m:math>
+        </formula>
+      </p>
+      <p xml:id="p11">where <formula notation="mathml" rend="inline" xml:id="p11.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{1s}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mrow><m:mn>1</m:mn><m:mo>⁢</m:mo><m:mi>s</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\displaystyle E_{1s}</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="p11.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{1p}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mrow><m:mn>1</m:mn><m:mo>⁢</m:mo><m:mi>p</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\displaystyle E_{1p}</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="p11.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{2s}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>s</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\displaystyle E_{2s}</m:annotation></m:semantics></m:math></formula> are the expectation values for
+the ground state, the first negative parity state and the first
+radially excited state, respectively. So that if <formula notation="mathml" rend="inline" xml:id="p11.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R\gtrsim 1" display="inline"><m:semantics><m:mrow><m:mi>R</m:mi><m:mo>≳</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle R\gtrsim 1</m:annotation></m:semantics></m:math></formula>, the
+desired order is obtained. It is well known that the “naive”
+potentials of harmonic oscillator type have <formula notation="mathml" rend="inline" xml:id="p11.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R&lt;1" display="inline"><m:semantics><m:mrow><m:mi>R</m:mi><m:mo>&lt;</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle R&lt;1</m:annotation></m:semantics></m:math></formula> (see
+e.g.[<ref target="#bib.bib15">15</ref>]), and no tuning could improve the situation. It is also
+known that the addition of the OGE interaction with reasonable
+strength does not improve the situation either, the Roper resonance
+always appearing above the first negative parity states, in
+contradiction to the experimental situation. The fact that <formula notation="mathml" rend="inline" xml:id="p11.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R&lt;1" display="inline"><m:semantics><m:mrow><m:mi>R</m:mi><m:mo>&lt;</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle R&lt;1</m:annotation></m:semantics></m:math></formula>
+for “naive” potentials is not surprising, at least for the 2-body
+problem. There are general theorems stating that <formula notation="mathml" rend="inline" xml:id="p11.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula> is smaller than
+unity if <formula notation="mathml" rend="inline" xml:id="p11.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\triangle V\geq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi mathvariant="normal">△</m:mi><m:mo>⁢</m:mo><m:mi>V</m:mi></m:mrow><m:mo>≥</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\triangle V\geq 0</m:annotation></m:semantics></m:math></formula>[<ref target="#bib.bib13">13</ref>]. This happens for most
+empirical potentials and in particular for the celebrated Coulomb +
+linear potential of heavy quarkonia. Although there do not exist
+rigorous theorems in the 3-body case, within the approximation of the
+lowest hyperspherical partial wave, one can also show that <formula notation="mathml" rend="inline" xml:id="p11.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R&lt;1" display="inline"><m:semantics><m:mrow><m:mi>R</m:mi><m:mo>&lt;</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle R&lt;1</m:annotation></m:semantics></m:math></formula> if
+<formula notation="mathml" rend="inline" xml:id="p11.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\triangle V\geq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi mathvariant="normal">△</m:mi><m:mo>⁢</m:mo><m:mi>V</m:mi></m:mrow><m:mo>≥</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\triangle V\geq 0</m:annotation></m:semantics></m:math></formula>. [<ref target="#bib.bib14">14</ref>].</p>
+      <p xml:id="p12">Actually we studied in detail several distinct effects contributing to
+the position and ordering of levels:</p>
+      <p xml:id="p13">i) In our potential we introduce components with <formula notation="mathml" rend="inline" xml:id="p13.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\triangle V\leq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi mathvariant="normal">△</m:mi><m:mo>⁢</m:mo><m:mi>V</m:mi></m:mrow><m:mo>≤</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\triangle V\leq 0</m:annotation></m:semantics></m:math></formula> through the Yukawa-type potential. This is the case of
+Fig. <ref target="#S0.F1">1</ref> or Table <ref target="#S0.T1">1</ref>. When a regularizing term
+with a finite <formula notation="mathml" rend="inline" xml:id="p13.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda" display="inline"><m:semantics><m:mi mathvariant="normal">Λ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\Lambda</m:annotation></m:semantics></m:math></formula> is subtracted from the Yukawa type potential
+it is not surprising that <formula notation="mathml" rend="inline" xml:id="p13.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula> decreases because the regularization
+term leads to a <formula notation="mathml" rend="inline" xml:id="p13.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\triangle V\geq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi mathvariant="normal">△</m:mi><m:mo>⁢</m:mo><m:mi>V</m:mi></m:mrow><m:mo>≥</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\triangle V\geq 0</m:annotation></m:semantics></m:math></formula> contribution at small values of
+<formula notation="mathml" rend="inline" xml:id="p13.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle r" display="inline"><m:semantics><m:mi>r</m:mi><m:annotation encoding="application/x-tex">\displaystyle r</m:annotation></m:semantics></m:math></formula>.</p>
+      <p xml:id="p14">ii) We adopt a relativistic kinematics. In the 2-body case
+(Herbst equation) we find that <formula notation="mathml" rend="inline" xml:id="p14.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula> is closer to unity with a
+relativistic kinematics than if we treat the same problem
+nonrelativistically (NR). For clarity in Table <ref target="#S0.T2">2</ref> we show
+results obtained in the 2-body case with the interaction</p>
+      <p>
+        <formula notation="mathml" xml:id="S0.E7">
+          <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="V=\lambda r-g\exp{(-\mu r)}/r," display="block">
+            <m:semantics>
+              <m:mrow>
+                <m:mrow>
+                  <m:mi>V</m:mi>
+                  <m:mo>=</m:mo>
+                  <m:mrow>
+                    <m:mrow>
+                      <m:mi>λ</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mi>r</m:mi>
+                    </m:mrow>
+                    <m:mo>−</m:mo>
+                    <m:mrow>
+                      <m:mrow>
+                        <m:mi>g</m:mi>
+                        <m:mo lspace="0.167em">⁢</m:mo>
+                        <m:mrow>
+                          <m:mi>exp</m:mi>
+                          <m:mo>⁡</m:mo>
+                          <m:mrow>
+                            <m:mo stretchy="false">(</m:mo>
+                            <m:mrow>
+                              <m:mo>−</m:mo>
+                              <m:mrow>
+                                <m:mi>μ</m:mi>
+                                <m:mo>⁢</m:mo>
+                                <m:mi>r</m:mi>
+                              </m:mrow>
+                            </m:mrow>
+                            <m:mo stretchy="false">)</m:mo>
+                          </m:mrow>
+                        </m:mrow>
+                      </m:mrow>
+                      <m:mo>/</m:mo>
+                      <m:mi>r</m:mi>
+                    </m:mrow>
+                  </m:mrow>
+                </m:mrow>
+                <m:mo>,</m:mo>
+              </m:mrow>
+              <m:annotation encoding="application/x-tex">V=\lambda r-g\exp{(-\mu r)}/r,</m:annotation>
+            </m:semantics>
+          </m:math>
+        </formula>
+      </p>
+      <p xml:id="p14">where the parameters <formula notation="mathml" rend="inline" xml:id="p14.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\lambda" display="inline"><m:semantics><m:mi>λ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\lambda</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="p14.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g" display="inline"><m:semantics><m:mi>g</m:mi><m:annotation encoding="application/x-tex">\displaystyle g</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="p14.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mu" display="inline"><m:semantics><m:mi>μ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\mu</m:annotation></m:semantics></m:math></formula> are taken in units of
+the quark mass m. One can see that with or without Yukawa-type
+potential, the ratio <formula notation="mathml" rend="inline" xml:id="p14.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula> is systematically larger in the
+semirelativistic case than in the nonrelativistic case. The case
+<formula notation="mathml" rend="inline" xml:id="p14.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\lambda=0.01" display="inline"><m:semantics><m:mrow><m:mi>λ</m:mi><m:mo>=</m:mo><m:mn>0.01</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\lambda=0.01</m:annotation></m:semantics></m:math></formula> tests that relativistic effects disappear in the
+weak-coupling limit.</p>
+      <p xml:id="p15">iii) We looked comparatively at the 2- and 3-body cases to see
+if there are differences in the value of <formula notation="mathml" rend="inline" xml:id="p15.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula>. In the NR case it was
+shown[<ref target="#bib.bib14">14</ref>] that <formula notation="mathml" rend="inline" xml:id="p15.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula> is very similar for the 2-body and the 3-body
+problem for potentials of type <formula notation="mathml" rend="inline" xml:id="p15.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle V\propto r^{\beta}" display="inline"><m:semantics><m:mrow><m:mi>V</m:mi><m:mo>∝</m:mo><m:msup><m:mi>r</m:mi><m:mi>β</m:mi></m:msup></m:mrow><m:annotation encoding="application/x-tex">\displaystyle V\propto r^{\beta}</m:annotation></m:semantics></m:math></formula> with <formula notation="mathml" rend="inline" xml:id="p15.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\beta\geq-1" display="inline"><m:semantics><m:mrow><m:mi>β</m:mi><m:mo>≥</m:mo><m:mrow><m:mo>−</m:mo><m:mn>1</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\beta\geq-1</m:annotation></m:semantics></m:math></formula>. It occurs however that <formula notation="mathml" rend="inline" xml:id="p15.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula> might be larger in the 3-body case
+than in the 2-body one when the potential <formula notation="mathml" rend="inline" xml:id="p15.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle V" display="inline"><m:semantics><m:mi>V</m:mi><m:annotation encoding="application/x-tex">\displaystyle V</m:annotation></m:semantics></m:math></formula> is such that <formula notation="mathml" rend="inline" xml:id="p15.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\triangle V\leq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi mathvariant="normal">△</m:mi><m:mo>⁢</m:mo><m:mi>V</m:mi></m:mrow><m:mo>≤</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\triangle V\leq 0</m:annotation></m:semantics></m:math></formula>. In our case, this is more delicate. We have a linear term
+with a positive Laplacian, and a Yukawa term with a negative Laplacian.
+The latter being however of short-range character, it is
+less easily felt by baryons which, in first a approximation, obey a
+two-body dynamics with an effective angular momentum <formula notation="mathml" rend="inline" xml:id="p15.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle J=3/2" display="inline"><m:semantics><m:mrow><m:mi>J</m:mi><m:mo>=</m:mo><m:mrow><m:mn>3</m:mn><m:mo>/</m:mo><m:mn>2</m:mn></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle J=3/2</m:annotation></m:semantics></m:math></formula>[<ref target="#bib.bib14">14</ref>]. For instance, for the non-relativistic version of our
+Hamiltonian (<ref target="#S0.E1">1</ref>) with <formula notation="mathml" rend="inline" xml:id="p15.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle m_{i}=1" display="inline"><m:semantics><m:mrow><m:msub><m:mi>m</m:mi><m:mi>i</m:mi></m:msub><m:mo>=</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle m_{i}=1</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="p15.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sqrt{\sigma}=2" display="inline"><m:semantics><m:mrow><m:msqrt><m:mi>σ</m:mi></m:msqrt><m:mo>=</m:mo><m:mn>2</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\sqrt{\sigma}=2</m:annotation></m:semantics></m:math></formula>,
+<formula notation="mathml" rend="inline" xml:id="p15.m11"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g^{2}_{\sigma}/(4\pi)=0.2" display="inline"><m:semantics><m:mrow><m:mrow><m:msubsup><m:mi>g</m:mi><m:mi>σ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo>=</m:mo><m:mn>0.2</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g^{2}_{\sigma}/(4\pi)=0.2</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="p15.m12"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mu_{\sigma}=1" display="inline"><m:semantics><m:mrow><m:msub><m:mi>μ</m:mi><m:mi>σ</m:mi></m:msub><m:mo>=</m:mo><m:mn>1</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\mu_{\sigma}=1</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="p15.m13"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda=\infty" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Λ</m:mi><m:mo>=</m:mo><m:mi mathvariant="normal">∞</m:mi></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\Lambda=\infty</m:annotation></m:semantics></m:math></formula>,
+the ratio <formula notation="mathml" rend="inline" xml:id="p15.m14"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula> is found equal to <formula notation="mathml" rend="inline" xml:id="p15.m15"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R\simeq 0.67" display="inline"><m:semantics><m:mrow><m:mi>R</m:mi><m:mo>≃</m:mo><m:mn>0.67</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle R\simeq 0.67</m:annotation></m:semantics></m:math></formula> for the 3-body case, to
+be compared to <formula notation="mathml" rend="inline" xml:id="p15.m16"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R\simeq 0.60" display="inline"><m:semantics><m:mrow><m:mi>R</m:mi><m:mo>≃</m:mo><m:mn>0.60</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle R\simeq 0.60</m:annotation></m:semantics></m:math></formula>
+the 2-body case.</p>
+      <p xml:id="p16">An interesting finding is that the three effects above, <formula notation="mathml" rend="inline" xml:id="p16.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\triangle V\leq 0" display="inline"><m:semantics><m:mrow><m:mrow><m:mi mathvariant="normal">△</m:mi><m:mo>⁢</m:mo><m:mi>V</m:mi></m:mrow><m:mo>≤</m:mo><m:mn>0</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\triangle V\leq 0</m:annotation></m:semantics></m:math></formula>, the relativistic kinematics and the 3-body effect cumulate
+together and lead to the result shown in Tables <ref target="#S0.T1">1</ref>
+and <ref target="#S0.T2">2</ref>.</p>
+      <p xml:id="p17">A correct level ordering of the first positive parity and the first
+orbitally excited states has been achieved in Refs. [<ref target="#bib.bib3">3</ref>, <ref target="#bib.bib4">4</ref>]
+not at the level of the spin-independent Hamiltonian — as discussed
+above — but through adding the GBE interaction. As mentioned in the
+beginning of this study, this interaction contains flavour–spin
+operators, i.e., it is related to the <formula notation="mathml" rend="inline" xml:id="p17.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mathrm{SU}_{F}(3)\times\mathrm{SU}_{S}(2)" display="inline"><m:semantics><m:mrow><m:mrow><m:mrow><m:msub><m:mi>SU</m:mi><m:mi>F</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>3</m:mn><m:mo rspace="0.055em" stretchy="false">)</m:mo></m:mrow></m:mrow><m:mo rspace="0.222em">×</m:mo><m:msub><m:mi>SU</m:mi><m:mi>S</m:mi></m:msub></m:mrow><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>2</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\mathrm{SU}_{F}(3)\times\mathrm{SU}_{S}(2)</m:annotation></m:semantics></m:math></formula> group. In a simpler version, one can use
+<formula notation="mathml" rend="inline" xml:id="p17.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mathrm{SU}_{I}(2)" display="inline"><m:semantics><m:mrow><m:msub><m:mi>SU</m:mi><m:mi>I</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>2</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\mathrm{SU}_{I}(2)</m:annotation></m:semantics></m:math></formula> instead of <formula notation="mathml" rend="inline" xml:id="p17.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mathrm{SU}_{F}(3)" display="inline"><m:semantics><m:mrow><m:msub><m:mi>SU</m:mi><m:mi>F</m:mi></m:msub><m:mo>⁢</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mn>3</m:mn><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\mathrm{SU}_{F}(3)</m:annotation></m:semantics></m:math></formula>. Then one can easily
+understand the role of the GBE interaction by considering the
+following operator</p>
+      <p>
+        <formula notation="mathml" xml:id="S0.E8">
+          <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="O^{IS}=-\sum\limits_{i\ &lt;\ j}{\vec{\tau}}_{i}\cdot{\vec{\tau}}_{j}\ {\vec{%&#10;\sigma}}_{i}\cdot{\vec{\sigma}}_{j}," display="block">
+            <m:semantics>
+              <m:mrow>
+                <m:mrow>
+                  <m:msup>
+                    <m:mi>O</m:mi>
+                    <m:mrow>
+                      <m:mi>I</m:mi>
+                      <m:mo>⁢</m:mo>
+                      <m:mi>S</m:mi>
+                    </m:mrow>
+                  </m:msup>
+                  <m:mo>=</m:mo>
+                  <m:mrow>
+                    <m:mo>−</m:mo>
+                    <m:mrow>
+                      <m:munder>
+                        <m:mo movablelimits="false">∑</m:mo>
+                        <m:mrow>
+                          <m:mi>i</m:mi>
+                          <m:mo lspace="0.628em" rspace="0.628em">&lt;</m:mo>
+                          <m:mi>j</m:mi>
+                        </m:mrow>
+                      </m:munder>
+                      <m:mrow>
+                        <m:mrow>
+                          <m:mrow>
+                            <m:msub>
+                              <m:mover accent="true">
+                                <m:mi>τ</m:mi>
+                                <m:mo stretchy="false">→</m:mo>
+                              </m:mover>
+                              <m:mi>i</m:mi>
+                            </m:msub>
+                            <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                            <m:msub>
+                              <m:mover accent="true">
+                                <m:mi>τ</m:mi>
+                                <m:mo stretchy="false">→</m:mo>
+                              </m:mover>
+                              <m:mi>j</m:mi>
+                            </m:msub>
+                          </m:mrow>
+                          <m:mo>⁢</m:mo>
+                          <m:msub>
+                            <m:mover accent="true">
+                              <m:mi>σ</m:mi>
+                              <m:mo stretchy="false">→</m:mo>
+                            </m:mover>
+                            <m:mi>i</m:mi>
+                          </m:msub>
+                        </m:mrow>
+                        <m:mo lspace="0.222em" rspace="0.222em">⋅</m:mo>
+                        <m:msub>
+                          <m:mover accent="true">
+                            <m:mi>σ</m:mi>
+                            <m:mo stretchy="false">→</m:mo>
+                          </m:mover>
+                          <m:mi>j</m:mi>
+                        </m:msub>
+                      </m:mrow>
+                    </m:mrow>
+                  </m:mrow>
+                </m:mrow>
+                <m:mo>,</m:mo>
+              </m:mrow>
+              <m:annotation encoding="application/x-tex">O^{IS}=-\sum\limits_{i\ &lt;\ j}{\vec{\tau}}_{i}\cdot{\vec{\tau}}_{j}\ {\vec{%
+\sigma}}_{i}\cdot{\vec{\sigma}}_{j},</m:annotation>
+            </m:semantics>
+          </m:math>
+        </formula>
+      </p>
+      <p xml:id="p17">for a three-quark system. The effect of this interaction is similar
+to that shown in Fig. <ref target="#S0.F1">1</ref> as suggested by Table <ref target="#S0.T3">3</ref>
+where three expectation values of <formula notation="mathml" rend="inline" xml:id="p17.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle O^{IS}" display="inline"><m:semantics><m:msup><m:mi>O</m:mi><m:mrow><m:mi>I</m:mi><m:mo>⁢</m:mo><m:mi>S</m:mi></m:mrow></m:msup><m:annotation encoding="application/x-tex">\displaystyle O^{IS}</m:annotation></m:semantics></m:math></formula> are indicated. One can see
+that the ground state and the first radially excited state, both of
+orbital symmetry <formula notation="mathml" rend="inline" xml:id="p17.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle[3]_{O}" display="inline"><m:semantics><m:msub><m:mrow><m:mo stretchy="false">[</m:mo><m:mn>3</m:mn><m:mo stretchy="false">]</m:mo></m:mrow><m:mi>O</m:mi></m:msub><m:annotation encoding="application/x-tex">\displaystyle[3]_{O}</m:annotation></m:semantics></m:math></formula> are lowered by 15 units while the first
+negative parity state of either spin 1/2 (i.e., <formula notation="mathml" rend="inline" xml:id="p17.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle[21]_{S}" display="inline"><m:semantics><m:msub><m:mrow><m:mo stretchy="false">[</m:mo><m:mn>21</m:mn><m:mo stretchy="false">]</m:mo></m:mrow><m:mi>S</m:mi></m:msub><m:annotation encoding="application/x-tex">\displaystyle[21]_{S}</m:annotation></m:semantics></m:math></formula>) or 3/2 (i.e.,
+<formula notation="mathml" rend="inline" xml:id="p17.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle[3]_{S}" display="inline"><m:semantics><m:msub><m:mrow><m:mo stretchy="false">[</m:mo><m:mn>3</m:mn><m:mo stretchy="false">]</m:mo></m:mrow><m:mi>S</m:mi></m:msub><m:annotation encoding="application/x-tex">\displaystyle[3]_{S}</m:annotation></m:semantics></m:math></formula>) are shifted up or down by a quantity five times smaller. Then
+the ground state and the Roper resonance are both lowered while the
+negative parity states are much less affected by the GBE interaction,
+leading in practice [<ref target="#bib.bib3">3</ref>, <ref target="#bib.bib4">4</ref>] to a good level ordering.</p>
+      <p xml:id="p18">In Ref. [<ref target="#bib.bib10">10</ref>] it was found that the two-pion exchange plays also
+a significant role in the quark-quark interaction. The obtained
+interaction
+has a spin independent central component, which, averaged over the
+isospin part of the nucleon wave function, gives rise to an attractive
+spin independent interaction. The <formula notation="mathml" rend="inline" xml:id="p18.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\sigma" display="inline"><m:semantics><m:mi>σ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\sigma</m:annotation></m:semantics></m:math></formula>-exchange represents in fact
+a good approximation of such a central interaction. Here we have shown
+that
+a scalar attractive interaction cooperates together with
+the flavour-spin operator (8). In this respect our findings are
+consistent with those of Ref. [<ref target="#bib.bib10">10</ref>].</p>
+      <p xml:id="p19">Other important results of Ref. [<ref target="#bib.bib10">10</ref>], relevant for hadron
+spectroscopy, are that the spin-orbit components of the two-pion exchange
+interaction provide a cancelling mechanism for the spin-orbit
+interaction resulting from the confinement potential and that its tensor
+component cancels out the one-pion exchange tensor component.</p>
+      <p xml:id="p20">The conclusion is that Goldstone boson exchange models should include
+explicitly the chiral partner of the pseudoscalar mesons. It might be
+misleading to mock up its effect in some nontrivial parameters of the
+model. Our next step will be to study the case of a potential with
+both scalar and pseudoscalar terms. However the question still
+remains about the role of the chromomagnetic interaction.</p>
+      <head>List of Tables</head>
+      <ref target="#S0.T1">Energies (in MeV) of the first orbitally
+excited state <formula notation="mathml" rend="inline" xml:id="S0.T1.m1aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{1p}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mrow><m:mn>1</m:mn><m:mo>⁢</m:mo><m:mi>p</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\displaystyle E_{1p}</m:annotation></m:semantics></m:math></formula>
+and the first radially excited state <formula notation="mathml" rend="inline" xml:id="S0.T1.m2aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{2s}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>s</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\displaystyle E_{2s}</m:annotation></m:semantics></m:math></formula>
+obtained variationally for a <formula notation="mathml" rend="inline" xml:id="S0.T1.m3aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle 3q" display="inline"><m:semantics><m:mrow><m:mn>3</m:mn><m:mo>⁢</m:mo><m:mi>q</m:mi></m:mrow><m:annotation encoding="application/x-tex">\displaystyle 3q</m:annotation></m:semantics></m:math></formula> system described by the Hamiltonian
+(1)
+with <formula notation="mathml" rend="inline" xml:id="S0.T1.m4aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda\rightarrow\infty" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Λ</m:mi><m:mo stretchy="false">→</m:mo><m:mi mathvariant="normal">∞</m:mi></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\Lambda\rightarrow\infty</m:annotation></m:semantics></m:math></formula>. The last column gives the values of
+<formula notation="mathml" rend="inline" xml:id="S0.T1.m5aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula> defined by Eq. (6).</ref>
+      <ref target="#S0.T2">Values of <formula notation="mathml" rend="inline" xml:id="S0.T2.m1aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula>, Eq. (6), for the
+nonrelativistic (NR) and the semirelativistic (SR) 2-body equation
+with the potential (7). The parameters <formula notation="mathml" rend="inline" xml:id="S0.T2.m2aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\lambda" display="inline"><m:semantics><m:mi>λ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\lambda</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S0.T2.m3aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g" display="inline"><m:semantics><m:mi>g</m:mi><m:annotation encoding="application/x-tex">\displaystyle g</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S0.T2.m4aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mu" display="inline"><m:semantics><m:mi>μ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\mu</m:annotation></m:semantics></m:math></formula> are
+dimensionless, as explained in the text</ref>
+      <ref target="#S0.T3">The expectation value of the interaction
+(8) for a colour singlet 3q system</ref>
+      <head>List of Figures</head>
+      <ref target="#S0.F1">
+Energies of the first three eigenvalues of Hamiltonian (1)
+for increasing values of the coupling constant <formula notation="mathml" rend="inline" xml:id="S0.F1.m1aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mi>σ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula>
+in the limit <formula notation="mathml" rend="inline" xml:id="S0.F1.m2aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda\rightarrow\infty" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Λ</m:mi><m:mo stretchy="false">→</m:mo><m:mi mathvariant="normal">∞</m:mi></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\Lambda\rightarrow\infty</m:annotation></m:semantics></m:math></formula>.</ref>
+      <ref target="#S0.F2">
+Same as Fig. 1 but for a finite cut-off <formula notation="mathml" rend="inline" xml:id="S0.F2.m1aa"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda=2\;" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Λ</m:mi><m:mo>=</m:mo><m:mn>2</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\Lambda=2\;</m:annotation></m:semantics></m:math></formula>GeV.</ref>
+      <table xml:id="S0.T1">
+        <head>Energies (in MeV) of the first orbitally
+excited state <formula notation="mathml" rend="inline" xml:id="S0.T1.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{1p}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mrow><m:mn>1</m:mn><m:mo>⁢</m:mo><m:mi>p</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\displaystyle E_{1p}</m:annotation></m:semantics></m:math></formula>
+and the first radially excited state <formula notation="mathml" rend="inline" xml:id="S0.T1.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{2s}" display="inline"><m:semantics><m:msub><m:mi>E</m:mi><m:mrow><m:mn>2</m:mn><m:mo>⁢</m:mo><m:mi>s</m:mi></m:mrow></m:msub><m:annotation encoding="application/x-tex">\displaystyle E_{2s}</m:annotation></m:semantics></m:math></formula>
+obtained variationally for a <formula notation="mathml" rend="inline" xml:id="S0.T1.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle 3q" display="inline"><m:semantics><m:mrow><m:mn>3</m:mn><m:mo>⁢</m:mo><m:mi>q</m:mi></m:mrow><m:annotation encoding="application/x-tex">\displaystyle 3q</m:annotation></m:semantics></m:math></formula> system described by the Hamiltonian
+(<ref target="#S0.E1">1</ref>)
+with <formula notation="mathml" rend="inline" xml:id="S0.T1.m9"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda\rightarrow\infty" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Λ</m:mi><m:mo stretchy="false">→</m:mo><m:mi mathvariant="normal">∞</m:mi></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\Lambda\rightarrow\infty</m:annotation></m:semantics></m:math></formula>. The last column gives the values of
+<formula notation="mathml" rend="inline" xml:id="S0.T1.m10"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula> defined by Eq. (<ref target="#S0.E6">6</ref>).</head>
+        <row>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T1.m11">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma}^{2}/(4\pi)" display="inline">
+                <m:semantics>
+                  <m:mrow>
+                    <m:msubsup>
+                      <m:mi>g</m:mi>
+                      <m:mi>σ</m:mi>
+                      <m:mn>2</m:mn>
+                    </m:msubsup>
+                    <m:mo>/</m:mo>
+                    <m:mrow>
+                      <m:mo stretchy="false">(</m:mo>
+                      <m:mrow>
+                        <m:mn>4</m:mn>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>π</m:mi>
+                      </m:mrow>
+                      <m:mo stretchy="false">)</m:mo>
+                    </m:mrow>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\displaystyle g_{\sigma}^{2}/(4\pi)</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T1.m12">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{1p}" display="inline">
+                <m:semantics>
+                  <m:msub>
+                    <m:mi>E</m:mi>
+                    <m:mrow>
+                      <m:mn>1</m:mn>
+                      <m:mo>⁢</m:mo>
+                      <m:mi>p</m:mi>
+                    </m:mrow>
+                  </m:msub>
+                  <m:annotation encoding="application/x-tex">\displaystyle E_{1p}</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T1.m13">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E_{2s}" display="inline">
+                <m:semantics>
+                  <m:msub>
+                    <m:mi>E</m:mi>
+                    <m:mrow>
+                      <m:mn>2</m:mn>
+                      <m:mo>⁢</m:mo>
+                      <m:mi>s</m:mi>
+                    </m:mrow>
+                  </m:msub>
+                  <m:annotation encoding="application/x-tex">\displaystyle E_{2s}</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T1.m14">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline">
+                <m:semantics>
+                  <m:mi>R</m:mi>
+                  <m:annotation encoding="application/x-tex">\displaystyle R</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+        </row>
+        <row>
+          <cell>  0.00</cell>
+          <cell>    1287</cell>
+          <cell>    1444</cell>
+          <cell>0.688</cell>
+        </row>
+        <row>
+          <cell>  0.05</cell>
+          <cell>    1309</cell>
+          <cell>    1444</cell>
+          <cell>0.732</cell>
+        </row>
+        <row>
+          <cell>  0.10</cell>
+          <cell>    1333</cell>
+          <cell>    1444</cell>
+          <cell>0.780</cell>
+        </row>
+        <row>
+          <cell>  0.15</cell>
+          <cell>    1380</cell>
+          <cell>    1445</cell>
+          <cell>0.871</cell>
+        </row>
+        <row>
+          <cell>  0.20</cell>
+          <cell>    1431</cell>
+          <cell>    1446</cell>
+          <cell>0.970</cell>
+        </row>
+      </table>
+      <table xml:id="S0.T2">
+        <head>Values of <formula notation="mathml" rend="inline" xml:id="S0.T2.m5"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle R" display="inline"><m:semantics><m:mi>R</m:mi><m:annotation encoding="application/x-tex">\displaystyle R</m:annotation></m:semantics></m:math></formula>, Eq. (<ref target="#S0.E6">6</ref>), for the
+nonrelativistic (NR) and the semirelativistic (SR) 2-body equation
+with the potential (7). The parameters <formula notation="mathml" rend="inline" xml:id="S0.T2.m6"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\lambda" display="inline"><m:semantics><m:mi>λ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\lambda</m:annotation></m:semantics></m:math></formula>, <formula notation="mathml" rend="inline" xml:id="S0.T2.m7"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g" display="inline"><m:semantics><m:mi>g</m:mi><m:annotation encoding="application/x-tex">\displaystyle g</m:annotation></m:semantics></m:math></formula> and <formula notation="mathml" rend="inline" xml:id="S0.T2.m8"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mu" display="inline"><m:semantics><m:mi>μ</m:mi><m:annotation encoding="application/x-tex">\displaystyle\mu</m:annotation></m:semantics></m:math></formula> are
+dimensionless, as explained in the text</head>
+        <row>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T2.m9">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\lambda" display="inline">
+                <m:semantics>
+                  <m:mi>λ</m:mi>
+                  <m:annotation encoding="application/x-tex">\displaystyle\lambda</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>g</cell>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T2.m10">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\mu" display="inline">
+                <m:semantics>
+                  <m:mi>μ</m:mi>
+                  <m:annotation encoding="application/x-tex">\displaystyle\mu</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>NR</cell>
+          <cell>SR</cell>
+        </row>
+        <row>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T2.m11">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle 0.01" display="inline">
+                <m:semantics>
+                  <m:mn>0.01</m:mn>
+                  <m:annotation encoding="application/x-tex">\displaystyle 0.01</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>0</cell>
+          <cell>-</cell>
+          <cell>0.585</cell>
+          <cell>0.588</cell>
+        </row>
+        <row>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T2.m12">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle 0.865" display="inline">
+                <m:semantics>
+                  <m:mn>0.865</m:mn>
+                  <m:annotation encoding="application/x-tex">\displaystyle 0.865</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>0</cell>
+          <cell>-</cell>
+          <cell>0.585</cell>
+          <cell>0.628</cell>
+        </row>
+        <row>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T2.m13">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle 2.0" display="inline">
+                <m:semantics>
+                  <m:mn>2.0</m:mn>
+                  <m:annotation encoding="application/x-tex">\displaystyle 2.0</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>0</cell>
+          <cell>-</cell>
+          <cell>0.585</cell>
+          <cell>0.644</cell>
+        </row>
+        <row>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T2.m14">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle 0.865" display="inline">
+                <m:semantics>
+                  <m:mn>0.865</m:mn>
+                  <m:annotation encoding="application/x-tex">\displaystyle 0.865</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>0.2</cell>
+          <cell>1.765</cell>
+          <cell>0.597</cell>
+          <cell>0.655</cell>
+        </row>
+      </table>
+      <table xml:id="S0.T3">
+        <head>The expectation value of the interaction
+(<ref target="#S0.E8">8</ref>) for a colour singlet 3q system</head>
+        <row>
+          <cell>state</cell>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T3.m1">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\langle O^{IS}\rangle" display="inline">
+                <m:semantics>
+                  <m:mrow>
+                    <m:mo stretchy="false">⟨</m:mo>
+                    <m:msup>
+                      <m:mi>O</m:mi>
+                      <m:mrow>
+                        <m:mi>I</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>S</m:mi>
+                      </m:mrow>
+                    </m:msup>
+                    <m:mo stretchy="false">⟩</m:mo>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\displaystyle\langle O^{IS}\rangle</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+        </row>
+        <row>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T3.m2">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle[3]_{O}[3]_{FS}[21]_{F}[21]_{S}" display="inline">
+                <m:semantics>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>3</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mi>O</m:mi>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>3</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mrow>
+                        <m:mi>F</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>S</m:mi>
+                      </m:mrow>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>21</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mi>F</m:mi>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>21</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mi>S</m:mi>
+                    </m:msub>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\displaystyle[3]_{O}[3]_{FS}[21]_{F}[21]_{S}</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>–15</cell>
+        </row>
+        <row>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T3.m3">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle[21]_{O}[21]_{FS}[21]_{F}[21]_{S}" display="inline">
+                <m:semantics>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>21</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mi>O</m:mi>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>21</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mrow>
+                        <m:mi>F</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>S</m:mi>
+                      </m:mrow>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>21</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mi>F</m:mi>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>21</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mi>S</m:mi>
+                    </m:msub>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\displaystyle[21]_{O}[21]_{FS}[21]_{F}[21]_{S}</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>–3</cell>
+        </row>
+        <row>
+          <cell>
+            <formula notation="mathml" rend="inline" xml:id="S0.T3.m4">
+              <m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle[21]_{O}[21]_{FS}[21]_{F}[3]_{S}" display="inline">
+                <m:semantics>
+                  <m:mrow>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>21</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mi>O</m:mi>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>21</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mrow>
+                        <m:mi>F</m:mi>
+                        <m:mo>⁢</m:mo>
+                        <m:mi>S</m:mi>
+                      </m:mrow>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>21</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mi>F</m:mi>
+                    </m:msub>
+                    <m:mo>⁢</m:mo>
+                    <m:msub>
+                      <m:mrow>
+                        <m:mo stretchy="false">[</m:mo>
+                        <m:mn>3</m:mn>
+                        <m:mo stretchy="false">]</m:mo>
+                      </m:mrow>
+                      <m:mi>S</m:mi>
+                    </m:msub>
+                  </m:mrow>
+                  <m:annotation encoding="application/x-tex">\displaystyle[21]_{O}[21]_{FS}[21]_{F}[3]_{S}</m:annotation>
+                </m:semantics>
+              </m:math>
+            </formula>
+          </cell>
+          <cell>3</cell>
+        </row>
+      </table>
+      <figure xml:id="S0.F1"><head>
+Energies of the first three eigenvalues of Hamiltonian (<ref target="#S0.E1">1</ref>)
+for increasing values of the coupling constant <formula notation="mathml" rend="inline" xml:id="S0.F1.m3"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mi>σ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula>
+in the limit <formula notation="mathml" rend="inline" xml:id="S0.F1.m4"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda\rightarrow\infty" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Λ</m:mi><m:mo stretchy="false">→</m:mo><m:mi mathvariant="normal">∞</m:mi></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\Lambda\rightarrow\infty</m:annotation></m:semantics></m:math></formula>.</head><hr/>2.5<hr/><hr/>2.7<hr/><hr/>2.9<hr/><hr/>3.1<hr/><hr/>0<hr/><hr/>0.05<hr/><hr/>0.1<hr/><hr/>0.15<hr/><hr/>0.2<hr/><hr/><hr/><hr/><formula notation="mathml" rend="inline" xml:id="S0.F1.pic1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E" display="inline"><m:semantics><m:mi>E</m:mi><m:annotation encoding="application/x-tex">\displaystyle E</m:annotation></m:semantics></m:math></formula><formula notation="mathml" rend="inline" xml:id="S0.F1.pic1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mi>σ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula><hr/>2S<hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/>1P<hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/>1S<hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/></figure>
+      <figure xml:id="S0.F2"><head>
+Same as Fig. <ref target="#S0.F1">1</ref> but for a finite cut-off <formula notation="mathml" rend="inline" xml:id="S0.F2.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle\Lambda=2\;" display="inline"><m:semantics><m:mrow><m:mi mathvariant="normal">Λ</m:mi><m:mo>=</m:mo><m:mn>2</m:mn></m:mrow><m:annotation encoding="application/x-tex">\displaystyle\Lambda=2\;</m:annotation></m:semantics></m:math></formula>GeV. </head><hr/>2.2<hr/><hr/>2.4<hr/><hr/>2.6<hr/><hr/>2.8<hr/><hr/>3<hr/><hr/>3.2<hr/><hr/>0<hr/><hr/>0.3<hr/><hr/>0.6<hr/><hr/>0.9<hr/><hr/>1.2<hr/><hr/><hr/><hr/><formula notation="mathml" rend="inline" xml:id="S0.F2.pic1.m1"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle E" display="inline"><m:semantics><m:mi>E</m:mi><m:annotation encoding="application/x-tex">\displaystyle E</m:annotation></m:semantics></m:math></formula><formula notation="mathml" rend="inline" xml:id="S0.F2.pic1.m2"><m:math xmlns:m="http://www.w3.org/1998/Math/MathML" alttext="\displaystyle g_{\sigma}^{2}/(4\pi)" display="inline"><m:semantics><m:mrow><m:msubsup><m:mi>g</m:mi><m:mi>σ</m:mi><m:mn>2</m:mn></m:msubsup><m:mo>/</m:mo><m:mrow><m:mo stretchy="false">(</m:mo><m:mrow><m:mn>4</m:mn><m:mo>⁢</m:mo><m:mi>π</m:mi></m:mrow><m:mo stretchy="false">)</m:mo></m:mrow></m:mrow><m:annotation encoding="application/x-tex">\displaystyle g_{\sigma}^{2}/(4\pi)</m:annotation></m:semantics></m:math></formula><hr/>2S<hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/>1P<hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/>1S<hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/><hr/></figure>
+      <head>Scalar meson exchange and the baryon spectra</head>
+    </body>
+    <back>
+      <div type="acknowledgements">
+        <p>We are grateful to L. Glozman and W. Plessas for very useful discussions.
+We also thank C. Semay and F. Brau for providing some eigenvalues of the
+Herbst equation obtained with their method [<ref target="#bib.bib16">16</ref>] for testing our
+variational algorithm, and M. Mangin-Brinet and J. Carbonell for
+checking accurately some 3-body calculations and for interesting
+discussions.
+</p>
+      </div>
+      <div type="references">
+        <listBibl>
+          <head>References</head>
+          <bibl xml:id="bib.bib1"> A. Manohar and H. Georgi, Nucl. Phys. B <hi rend="bold">234</hi> (1984)
+189.
+</bibl>
+          <bibl xml:id="bib.bib2"> L.Ya. Glozman and D.O. Riska, Phys. Rep. <hi rend="bold">268</hi>
+(1996) 263.
+</bibl>
+          <bibl xml:id="bib.bib3"> L.Ya. Glozman, Z. Papp and W. Plessas, Phys. Lett.
+B<hi rend="bold">381</hi> (1996) 311; L.Ya. Glozman, Z. Papp, W. Plessas, K. Varga
+and R.F. Wagenbrunn, Nucl. Phys. A <hi rend="bold">623</hi> (1997) 90c.
+</bibl>
+          <bibl xml:id="bib.bib4"> L.Ya. Glozman, W. Plessas, K. Varga and R.F. Wagenbrunn,
+Phys. Rev. D <hi rend="bold">58</hi> (1998) 094030.
+</bibl>
+          <bibl xml:id="bib.bib5">
+H. Collins and H. Georgi,
+Phys. Rev. <hi rend="bold">D59</hi>, (1999) 094010.
+</bibl>
+          <bibl xml:id="bib.bib6"> F. Fernandez, A. Valcarce, U. Straub and A. Faessler,
+J. Phys. G: Nucl. Part. Phys. <hi rend="bold">19</hi> (1993) 2013 ; Z. Y. Zhang,
+A. Faessler, U. Straub and L. Ya. Glozman, Nucl. Phys. A <hi rend="bold">578</hi> (1994)
+573 ; A. Valcarce, A. Buchmann, F. Fernandez and A. Faessler, Phys. Rev.
+C <hi rend="bold">50</hi> (1994) 2246 ; A. Valcarce, A. Faessler and F. Fernandez,
+Phys. Lett. B <hi rend="bold">345</hi> (1995) 367.
+</bibl>
+          <bibl xml:id="bib.bib7"> K. Shimizu and M. Koyama, Nucl. Phys. A , to be published.
+</bibl>
+          <bibl xml:id="bib.bib8"> J. Carlson, J. Kogut and V.R. Pandharipande, Phys. Rev.
+D <hi rend="bold">28</hi> (1983) 2808.
+</bibl>
+          <bibl xml:id="bib.bib9"> R. Machleidt, K. Holinde and Ch. Elster, Phys.Rep.
+<hi rend="bold">149</hi> (1987) 1.
+</bibl>
+          <bibl xml:id="bib.bib10"> D. O. Riska and G. E. Brown, hep-ph/9902319
+</bibl>
+          <bibl xml:id="bib.bib11"> R. Sartor and Fl. Stancu, Phys. Rev. D <hi rend="bold">31</hi> (1985)
+128.
+</bibl>
+          <bibl xml:id="bib.bib12"> M. Jaminon, G. Ripka and P. Stassart, Nucl. Phys. A
+<hi rend="bold">504</hi> (1989) 733.
+</bibl>
+          <bibl xml:id="bib.bib13"> B. Baumgartner, H. Grosse and A. Martin,
+Phys. Lett <hi rend="bold">146 B</hi> (1984) 363; Nucl. Phys. B <hi rend="bold">254</hi> (1985)
+528; see, also, H. Grosse and A. Martin, <hi rend="italic">Particle Physics and the
+Schrödinger equation</hi>, Cambridge University Press, 1997.
+</bibl>
+          <bibl xml:id="bib.bib14"> H. Høgaasen and J.-M. Richard, Phys. Lett. B
+<hi rend="bold">124</hi> (1983) 520.
+</bibl>
+          <bibl xml:id="bib.bib15"> D. Gromes and I.O. Stamatescu, Z. Phys. C <hi rend="bold">3</hi> (1979 43.
+</bibl>
+          <bibl xml:id="bib.bib16"> F. Brau and C. Semay, J. Comp. Phys. <hi rend="bold">139</hi> (1998) 127.
+</bibl>
+        </listBibl>
+      </div>
+    </back>
+  </text>
+</TEI>
