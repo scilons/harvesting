@@ -1,4 +1,6 @@
 """
+    The following TEI parsing script is included for reference.
+
     Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID into 
     something similar to CORD-19 degraded JSON format (let's call it a working format)
 

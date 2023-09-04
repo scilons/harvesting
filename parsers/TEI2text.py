@@ -2,6 +2,8 @@
     Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID, 
     Pub2TEI and LaTeXML into simple serialized text.
 
+    The textual format can be used and adapted to training/fine tuning of LLM.
+
     Derived from the TEI to JSON transformation originally here:
     https://github.com/howisonlab/softcite-dataset/blob/master/code/corpus/TEI2LossyJSON.py
 """
