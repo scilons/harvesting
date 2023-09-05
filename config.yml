@@ -9,7 +9,7 @@ bibliographical_section: true
 
 # serialization of reference markers, one of "original" for original callout or "author_title" for replacing reference
 # markers by these two metadata (like Galactic)
-reference_markers: "original"
+reference_markers: "author_title"
 
 # table formatting, one of "text" or "markdown" (not implemented yet)
 table: "text"

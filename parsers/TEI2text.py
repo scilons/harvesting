@@ -26,7 +26,8 @@ except ImportError:
 
 class TEIContentHandler(xml.sax.ContentHandler):
     """
-    TEI XML SAX handler for reading sections/paragraph with mixed content within xml text tags
+    TEI XML SAX handler for reading sections/paragraph with mixed content within xml text tags. 
+    As the XML content is read, we write the serialized text
     """
     LATEXML_FAILURE_MSG = "An error in the conversion from LaTeX to XML has occurred here."
 
@@ -85,6 +86,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
     in_item = False
     in_list = False
     label_out = False
+
+    # if needed a bibliographical reference map associating reference index with reference structure
+    reference_map = None
 
     # if no raw reference string is available, we create one from the parsed reference, this is
     # very short string so no need to use StringIO
@@ -218,6 +222,40 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "table":
             self.in_table = True
 
+        elif name == "ref" and not self.in_header:
+            if self.config["reference_markers"] != "original":
+                # we need the target of the reference to build an alternative reference marker
+                if attrs.getLength() != 0:
+                    is_biblio_ref = False
+                    current_ref = None
+                    if "type" in attrs and attrs.getValue("type") == "bibr":
+                        # this is a ref of type bibr, so bibliographical reference
+                        is_biblio_ref = True
+                    else:
+                        # no @type in <ref> with latex source, but we can get the type by the prefix of @target
+                        if "target" in attrs:
+                            current_ref = attrs.getValue("target")
+                            # remove starting "#" for the @target
+                            if current_ref.startswith("#"):
+                                current_ref = current_ref[1:]
+                            if current_ref.startswith("bib."):
+                                is_biblio_ref = True
+
+                    if "target" in attrs:
+                        if current_ref == None:
+                            current_ref = attrs.getValue("target")
+                            # remove starting "#" for the @target
+                            if current_ref.startswith("#"):
+                                current_ref = current_ref[1:]
+
+                            if current_ref in self.reference_map:
+                                reference_struct = self.reference_map[current_ref]
+                                # serialize the reference as indicated in the config
+                                if self.config["reference_markers"] == "author_title":
+                                    ref_string = _serialize_author_title(reference_struct)
+                                    if ref_string != None:
+                                        self.document.write(_serialize_author_title(reference_struct))
+
     def endElement(self, name):
         if name == "head":
             local_header = self.accumulated.getvalue()
@@ -307,10 +345,11 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "abstract":
             self.in_abstract = False
 
-        elif name == 'ref' and not self.in_header:
-            self.document.write(self.accumulated.getvalue())
+        elif name == "ref" and not self.in_header:
+            if self.config["reference_markers"] == "original":
+                self.document.write(self.accumulated.getvalue())
 
-        elif name == 'item' and not self.in_header:
+        elif name == "item" and not self.in_header:
             if not self.label_out:
                 self.document.write("- ")
             self.document.write(self.accumulated.getvalue())
@@ -318,10 +357,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.label_out = False
             self.in_item = False
 
-        elif name == 'list':
+        elif name == "list":
             self.in_list = False
 
-        elif name == 'label':
+        elif name == "label":
             if self.in_list:
                 # the label is used to encode the "bullet" or number of an itemized list in certain TEI
                 self.document.write(self.accumulated.getvalue())
@@ -333,7 +372,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(" ")
 
-        elif name == 'formula':
+        elif name == "formula":
             if self.formula_string != None:
                 self.document.write(self.formula_string)
                 self.formula_string = None
@@ -445,6 +484,128 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.accumulated.close()
         self.accumulated = StringIO()
 
+
+class TEIReferenceMapHandler(xml.sax.ContentHandler):
+    '''
+    This simpler XML handler creates a map of bibliographical references for injecting alternative
+    reference markers based on the cited reference. 
+    All other elements outside the bibliographical reference block are ignored. 
+    '''
+
+    # stringIO for current text read in the XML before the parsing event
+    accumulated = None
+
+    # map xml reference index to basic reference structure
+    reference_map = {}
+
+    # working variables
+    in_references = False
+    current_reference = {}
+    current_author_str = None
+    current_ref_index = None
+    idno_type = None
+    title_type = None
+    in_bibl = False
+
+    def __init__(self, config=None):
+        xml.sax.ContentHandler.__init__(self)
+        self.config = config
+
+    def startElement(self, name, attrs):
+        # reset read text in XML
+        self.clear()
+
+        if name == 'TEI' or name == 'tei':
+            self.accumulated = StringIO()
+
+        if name == "listBibl":
+            self.in_references = True
+
+        elif (name == "biblStruct" or name == "bibl") and self.in_references:
+            self.current_reference = {}
+            if attrs.getLength() != 0:
+                if "xml:id" in attrs:
+                    self.current_ref_index = attrs.getValue("xml:id")
+            if name == "bibl":
+                self.in_bibl = True
+
+        elif name == "title" and self.in_references:
+            if attrs.getLength() != 0:
+                if "level" in attrs:
+                    if attrs.getValue("level") == "j":
+                        if "type" in attrs and attrs.getValue("type") == "abbrev":
+                            self.title_type = "journal_abbrev"
+                        else:
+                            self.title_type = "journal"
+                    elif attrs.getValue("level") == "a":
+                        self.title_type = "article"
+                    elif attrs.getValue("level") == "s":
+                        self.title_type = "serials"
+                    elif attrs.getValue("level") == "m":
+                        self.title_type = "monograph"
+
+        elif name == "idno" and self.in_references:
+            if attrs.getLength() != 0:
+                if "type" in attrs:
+                    self.idno_type = attrs.getValue("type")
+
+    def endElement(self, name):
+        if name == "biblStruct" and self.current_ref_index != None:
+            self.reference_map[self.current_ref_index] = self.current_reference
+
+        elif name == "title" and self.in_references:
+            if self.title_type == "article":
+                self.current_reference["article_title"] = self.accumulated.getvalue()
+            elif self.title_type == "journal":
+                self.current_reference["journal_title"] = self.accumulated.getvalue()
+            elif self.title_type == "journal_abbrev" and "journal_title" not in self.current_reference:
+                self.current_reference["journal_title"] = self.accumulated.getvalue()
+            elif self.title_type == "serials":
+                self.current_reference["serials_title"] = self.accumulated.getvalue()
+            elif self.title_type == "monograph":
+                self.current_reference["monograph_title"] = self.accumulated.getvalue()
+
+        elif name == "author" and self.in_references:
+            if "authors" not in self.current_reference:
+                self.current_reference["authors"] = []
+            if self.in_bibl:
+                self.current_reference["authors"].append(self.accumulated.getvalue())
+            elif self.current_author_str != None:
+                self.current_reference["authors"].append(self.current_author_str)
+                self.current_author_str = None
+
+        elif name == "surname":
+            self.current_author_str = self.accumulated.getvalue()
+            # note: we skip name == "forename"
+
+        elif (name == "date" or name == "year") and self.in_references:
+            self.current_reference["date"] = self.accumulated.getvalue()
+
+        elif name == "idno" and self.in_references:
+            self.current_reference["idno_type"] = self.accumulated.getvalue()
+
+        elif name == "bibl":
+            self.in_bibl = False
+
+    def characters(self, content):
+        content = content.replace("\n", " ")
+        # replace non-breakable space by normal space
+        #content = content.replace("\xa0", " ")
+        content = re.sub(r"\s", " ", content)
+
+        #content = content.replace(self.LATEXML_FAILURE_MSG, " ")
+        content = re.sub("( )+", " ", content)
+        self.accumulated.write(content)
+
+    def clear(self):  # clear the accumulator for re-use
+        if self.accumulated != None:
+            self.accumulated.close()
+        self.accumulated = StringIO()
+
+    def getReferenceMap(self):
+        return self.reference_map
+
+
 def _is_not_empty_stream(string_stream):
     if string_stream == None:
         return False
@@ -457,10 +618,44 @@ def _is_not_empty_stream(string_stream):
     else:
         return False
 
+def _serialize_author_title(reference_struct):
+    '''
+    Serialization of a reference marker based on the corresponding full bibliographical reference,
+    similar to the Galactica paper - change as needed 
+    '''
+    first_author = None
+    title = None
+    if "authors" in reference_struct and len(reference_struct["authors"])>0:
+        first_author = reference_struct["authors"][0]
+    if "article_title" in reference_struct:
+        title = reference_struct["article_title"]
+    elif "monograph_title" in reference_struct:
+        title = reference_struct["monograph_title"]
+
+    if title == None:
+        return None
+    if first_author == None:
+        return title
+    else:
+        return " " + first_author + " | " + title
+
 def convert_tei_string(stringXml, config=None):
+    # de we need to create a reference map to serialize the reference marker ? 
+    reference_map = None
+    if config["reference_markers"] != "original":
+        parser = make_parser()
+        handler = TEIReferenceMapHandler(config=config)
+        parser.setContentHandler(handler)
+        try:
+            parser.parse(tei_file)
+            reference_map = handler.getReferenceMap()
+        except Exception as e:
+            print(e)
+
     # as we have XML mixed content, we need a real XML parser...
     parser = make_parser()
     handler = TEIContentHandler(config=config)
+    handler.reference_map = reference_map
     parser.setContentHandler(handler)
     try:
         parser.parseString(stringXml)
@@ -471,9 +666,22 @@ def convert_tei_string(stringXml, config=None):
 
 
 def convert_tei_file(tei_file, config=None):
+    # de we need to create a reference map to serialize the reference marker ? 
+    reference_map = None
+    if config["reference_markers"] != "original":
+        parser = make_parser()
+        handler = TEIReferenceMapHandler(config=config)
+        parser.setContentHandler(handler)
+        try:
+            parser.parse(tei_file)
+            reference_map = handler.getReferenceMap()
+        except Exception as e:
+            print(e)
+
     # as we have XML mixed content, we need a real XML parser...
     parser = make_parser()
     handler = TEIContentHandler(config=config)
+    handler.reference_map = reference_map
     parser.setContentHandler(handler)
     print(tei_file)
     try:
