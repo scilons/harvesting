@@ -11,6 +11,7 @@
 import argparse
 import ntpath
 import os
+import sys
 import zipfile
 from pathlib import Path
 import xml
@@ -28,13 +29,13 @@ class TEIContentHandler(xml.sax.ContentHandler):
     """
     LATEXML_FAILURE_MSG = "An error in the conversion from LaTeX to XML has occurred here."
 
-    inline_elements = ["ref", "hi", "label", "rs"]    
+    inline_elements = ["ref", "hi", "label", "rs"]
 
     # working variables
 
     # stringIO for current text read in the XML before the parsing event
     accumulated = None
-    
+
     # true if we are in the abstract section
     in_abstract = False
 
@@ -352,7 +353,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(" ")
             elif self.in_references and self.reference_string != None:
-                self.reference_string += self.accumulated.getvalue() + " "    
+                self.reference_string += self.accumulated.getvalue() + " "
 
         elif (name == "date" or name == "year") and self.in_references and self.reference_string != None:
             self.reference_string += self.accumulated.getvalue() + ". "
@@ -442,7 +443,7 @@ def convert_tei_string(stringXml):
         parser.parseString(stringXml)
     except Exception as e:
         print(e)
-        return None    
+        return None
     return handler.getDocument()
 
 
@@ -477,7 +478,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None):
             input_file_path = os.path.join(root, filename)
             if filename.endswith(".xml"):
                 txt_content = convert_tei_file(input_file_path)
-                if txt_content == None:
+                if txt_content is None:
                     continue
                 if output_path is not None:
                     only_suffix_path = input_file_path.replace(
@@ -506,7 +507,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None):
                                 continue
                             with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
                                 txt_content = convert_tei_file(tei_content_in_zip)
-                                if txt_content == None:
+                                if txt_content is None:
                                     continue
                                 output_file = get_output_file_zip(tei_file_in_zip, input_file_path, output_path)
                                 zip_output.writestr(output_file, txt_content)
@@ -526,11 +527,17 @@ def get_output_file_zip(filename_in_zip, input_zip_file, output_path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Convert TEI XML files into plain text format. Supports input as compressed Zip file.")
-    parser.add_argument("--input-file", type=str, help="path to a TEI XML file or a Zip file containing TEI XML files to convert")
-    parser.add_argument("--input-corpus", type=str, help="path to a directory containing XML or ZIP files.")
-    parser.add_argument("--output", type=str,
+    parser.add_argument("--input-file",
+                        type=str,
+                        help="path to a TEI XML file or a Zip file containing TEI XML files to convert")
+    parser.add_argument("--input-corpus",
+                        type=str,
+                        help="path to a directory containing XML or ZIP files.")
+    parser.add_argument("--output",
+                        type=str,
                         help="path to an output directory where to write a zip file containing the converted text file, "
-                             "default is the same directory as the input file")
+                             "default is the same directory as the input file. "
+                             "If the output directory does not exists will be created. ")
 
     args = parser.parse_args()
     input_file = args.input_file
@@ -543,6 +550,7 @@ if __name__ == "__main__":
             print("the path to the TEI XML or Zip file is not valid: ", input_file)
             exit(-1)
         else:
+            os.makedirs(output_path, exist_ok=True)
             if input_file.endswith("xml"):
                 txt_content = convert_tei_file(input_file)
                 if txt_content != None:
@@ -555,7 +563,11 @@ if __name__ == "__main__":
                 input_file_dir = Path(input_file).parent
                 if output_path is None:
                     output_path = input_file_dir
+
                 output_zip_file = os.path.join(output_path, output_zip_file_name)
+                if os.path.exists(output_zip_file):
+                    print("It seems that the input file will be overwritten by the output file. Please select a different path.")
+                    sys.exit(-1)
                 with zipfile.ZipFile(input_file, 'r') as archive:
                     with zipfile.ZipFile(output_zip_file, 'w', zipfile.ZIP_DEFLATED) as zip_output:
                         for info in archive.infolist():
@@ -572,7 +584,7 @@ if __name__ == "__main__":
             exit(1)
     elif input_corpus_path is not None:
         if not os.path.isdir(input_corpus_path):
-            print("the path to the directory of TEI files is not valid: ", input_corpus_path)
+            print("The path to the directory of TEI files is not valid: ", input_corpus_path)
             exit(-1)
         else:
             convert_batch_tei_files(input_corpus_path, output_path=output_path)
