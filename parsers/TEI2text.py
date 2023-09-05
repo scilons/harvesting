@@ -550,24 +550,24 @@ if __name__ == "__main__":
             print("the path to the TEI XML or Zip file is not valid: ", input_file)
             exit(-1)
         else:
-            os.makedirs(output_path, exist_ok=True)
-            if input_file.endswith("xml"):
+            if output_path != None and not os.path.exists(output_path):
+                os.makedirs(output_path, exist_ok=True)
+            if input_file.endswith(".xml"):
                 txt_content = convert_tei_file(input_file)
                 if txt_content != None:
                     output_file = get_output_filename(input_file, output_path)
                     with open(output_file, 'w') as outfile:
                         outfile.write(txt_content)
-            elif input_file.endswith("zip") or zipfile.is_zipfile(input_file):
+            elif input_file.endswith(".zip") or zipfile.is_zipfile(input_file):
                 output_zip_file_name = Path(input_file).name
                 output_zip_file_name = output_zip_file_name.replace("tei", "txt")
+                if output_zip_file_name == input_file and output_path == None:
+                    output_zip_file_name = output_zip_file_name.replace(".zip", "_txt.zip")
                 input_file_dir = Path(input_file).parent
                 if output_path is None:
                     output_path = input_file_dir
 
                 output_zip_file = os.path.join(output_path, output_zip_file_name)
-                if os.path.exists(output_zip_file):
-                    print("It seems that the input file will be overwritten by the output file. Please select a different path.")
-                    sys.exit(-1)
                 with zipfile.ZipFile(input_file, 'r') as archive:
                     with zipfile.ZipFile(output_zip_file, 'w', zipfile.ZIP_DEFLATED) as zip_output:
                         for info in archive.infolist():
@@ -587,6 +587,8 @@ if __name__ == "__main__":
             print("The path to the directory of TEI files is not valid: ", input_corpus_path)
             exit(-1)
         else:
+            if output_path != None and not os.path.exists(output_path):
+                os.makedirs(output_path, exist_ok=True)
             convert_batch_tei_files(input_corpus_path, output_path=output_path)
             exit(1)
     else:
