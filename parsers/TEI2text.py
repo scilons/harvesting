@@ -13,6 +13,7 @@ import ntpath
 import os
 import sys
 import zipfile
+import yaml
 from pathlib import Path
 import xml
 from xml.sax import make_parser
@@ -95,8 +96,11 @@ class TEIContentHandler(xml.sax.ContentHandler):
     # stringIO corresponding to the converted text document
     document = None
 
-    def __init__(self):
+    config = None
+
+    def __init__(self, config=None):
         xml.sax.ContentHandler.__init__(self)
+        self.config = config
 
     def startElement(self, name, attrs):
         if _is_not_empty_stream(self.accumulated) and name in self.inline_elements and not self.in_header:
@@ -112,10 +116,15 @@ class TEIContentHandler(xml.sax.ContentHandler):
                     self.document.write(self.accumulated.getvalue())
                     self.is_inline_formula = True
 
-        # we serialize latex equation currently
+        # we serialize latex equation here based on @alttext
         if name == "m:math":
-            if "alttext" in attrs:
+            if "alttext" in attrs and self.config["formula"] == "tex":
                 self.formula_string = "$" + attrs.getValue("alttext") + "$"
+
+        if name == "m:mi" or name == "m:mo" or name == "m:mn" or name == "m:ms" or name == "m:mtext" or name == "m:mspace":
+            if self.config["formula"] == "semantics":
+                if self.formula_string == None:
+                    self.formula_string = "";
 
         # reset read text in XML
         self.clear()
@@ -176,9 +185,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
         elif name == "listBibl":
             self.in_references = True
-            self.document.write("References")
-            self.document.write(os.linesep)
-            self.document.write(os.linesep)
+            if self.config["bibliographical_section"]:
+                self.document.write("References")
+                self.document.write(os.linesep)
+                self.document.write(os.linesep)
 
         elif name == "biblStruct" and self.in_references:
             self.reference_string = ""
@@ -237,7 +247,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                     self.reference_string += " "
                 else:
                     self.reference_string += ". "
-            elif self.in_bibl:
+            elif self.in_bibl and self.config["bibliographical_section"]:
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(". ")
 
@@ -248,7 +258,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "author" and self.in_references:
             if self.reference_string != None:
                 self.reference_string += ", "
-            elif self.in_bibl:
+            elif self.in_bibl and self.config["bibliographical_section"]:
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(". ")
 
@@ -272,7 +282,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                         self.reference_string += " "
                     else:
                         self.reference_string += ". "
-            elif self.in_bibl:
+            elif self.in_bibl and self.config["bibliographical_section"]:
                 self.document.write(self.accumulated.getvalue())
 
         elif name == "rs":
@@ -371,13 +381,15 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
         elif name == "biblStruct" and self.in_references and self.reference_string != None:
             self.reference_string = self.reference_string.replace(" , ", ", ")
-            self.document.write(self.reference_string)
-            self.document.write(os.linesep)
+            if self.config["bibliographical_section"]:
+                self.document.write(self.reference_string)
+                self.document.write(os.linesep)
             self.reference_string = None
 
         elif name == "bibl" and self.in_references:
-            self.document.write(self.accumulated.getvalue())
-            self.document.write(os.linesep)
+            if self.config["bibliographical_section"]:
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(os.linesep)
             self.reference_string = None
             self.in_bibl = False
 
@@ -391,14 +403,25 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.reference_string += self.accumulated.getvalue() + ", "
 
         elif name == "table":
-            self.document.write("\n")
-            self.in_table = False
+            if self.config["table"] == "text":
+                self.document.write("\n")
+                self.in_table = False
 
         elif name == "row":
-            self.document.write("\n")
+            if self.config["table"] == "text":
+                self.document.write("\n")
 
         elif name == "cell":
-            self.document.write("\t" + self.accumulated.getvalue())
+            if self.config["table"] == "text":
+                self.document.write("\t" + self.accumulated.getvalue())
+
+        if name == "m:mi" or name == "m:mo" or name == "m:mn" or name == "m:ms" or name == "m:mtext":
+            if self.config["formula"] == "semantics":
+                self.formula_string += self.accumulated.getvalue();
+
+        if name == "m:mspace":
+            if self.config["formula"] == "semantics":
+                self.formula_string += " ";
 
         self.clear()
 
@@ -434,10 +457,10 @@ def _is_not_empty_stream(string_stream):
     else:
         return False
 
-def convert_tei_string(stringXml):
+def convert_tei_string(stringXml, config=None):
     # as we have XML mixed content, we need a real XML parser...
     parser = make_parser()
-    handler = TEIContentHandler()
+    handler = TEIContentHandler(config=config)
     parser.setContentHandler(handler)
     try:
         parser.parseString(stringXml)
@@ -447,10 +470,10 @@ def convert_tei_string(stringXml):
     return handler.getDocument()
 
 
-def convert_tei_file(tei_file):
+def convert_tei_file(tei_file, config=None):
     # as we have XML mixed content, we need a real XML parser...
     parser = make_parser()
-    handler = TEIContentHandler()
+    handler = TEIContentHandler(config=config)
     parser.setContentHandler(handler)
     print(tei_file)
     try:
@@ -470,14 +493,14 @@ def get_output_filename(input_file, output_path):
     return output_file
 
 
-def convert_batch_tei_files(path_to_tei_files, output_path=None):
+def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None):
     for root, directories, filenames in os.walk(path_to_tei_files, followlinks=False):
         for filename in filenames:
             if not (filename.endswith(".xml") or filename.endswith(".zip")):
                 continue
             input_file_path = os.path.join(root, filename)
             if filename.endswith(".xml"):
-                txt_content = convert_tei_file(input_file_path)
+                txt_content = convert_tei_file(input_file_path, config=config)
                 if txt_content is None:
                     continue
                 if output_path is not None:
@@ -508,7 +531,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None):
                             if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
                                 continue
                             with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
-                                txt_content = convert_tei_file(tei_content_in_zip)
+                                txt_content = convert_tei_file(tei_content_in_zip, config=config)
                                 if txt_content is None:
                                     continue
                                 output_file = get_output_file_zip(tei_file_in_zip, input_file_path, output_path)
@@ -525,6 +548,12 @@ def get_output_file_zip(filename_in_zip, input_zip_file, output_path):
 
     return output_file
 
+def _load_config(config_path):
+    yaml_settings = dict()
+    yaml_config_file = os.path.abspath(config_path)
+    with open(yaml_config_file) as f:
+        yaml_settings.update(yaml.load(f, Loader=yaml.FullLoader))
+    return yaml_settings
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
@@ -540,11 +569,21 @@ if __name__ == "__main__":
                         help="path to an output directory where to write a zip file containing the converted text file, "
                              "default is the same directory as the input file. "
                              "If the output directory does not exists will be created. ")
+    parser.add_argument("--config", type=Path, required=False, help="configuration file to be used", default='./config.yml')
+
 
     args = parser.parse_args()
     input_file = args.input_file
     input_corpus_path = args.input_corpus
     output_path = args.output
+    config_path = args.config
+
+    print("used configuration:", config_path)
+
+    the_config = None
+    if config_path != None and os.path.exists(config_path) and os.path.isfile(config_path):
+        the_config = _load_config(config_path)
+        print(the_config)
 
     # check path and call methods
     if input_file is not None:
@@ -555,7 +594,7 @@ if __name__ == "__main__":
             if output_path != None and not os.path.exists(output_path):
                 os.makedirs(output_path, exist_ok=True)
             if input_file.endswith(".xml"):
-                txt_content = convert_tei_file(input_file)
+                txt_content = convert_tei_file(input_file, config=the_config)
                 if txt_content != None:
                     output_file = get_output_filename(input_file, output_path)
                     with open(output_file, 'w') as outfile:
@@ -577,7 +616,7 @@ if __name__ == "__main__":
                             if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
                                 continue
                             with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
-                                txt_content = convert_tei_file(tei_content_in_zip)
+                                txt_content = convert_tei_file(tei_content_in_zip, config=the_config)
                                 if txt_content == None:
                                     continue
                                 output_file = get_output_file_zip(tei_file_in_zip, input_file, output_path)
@@ -591,7 +630,7 @@ if __name__ == "__main__":
         else:
             if output_path != None and not os.path.exists(output_path):
                 os.makedirs(output_path, exist_ok=True)
-            convert_batch_tei_files(input_corpus_path, output_path=output_path)
+            convert_batch_tei_files(input_corpus_path, output_path=output_path, config=the_config)
             exit(1)
     else:
         print("The supplied arguments were not sufficient. ")

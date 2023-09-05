@@ -135,7 +135,7 @@ huggingface-cli login
 
 ### Config file
 
-Enter your HuggingFace repo token in the config file `config.yaml`:
+Enter your HuggingFace repo token in the config file `config.yml`:
 
 ```yaml
 token: ~
@@ -173,7 +173,7 @@ python3 -m harvesting.upload --input ~/huggingface/test_dataset/sandbox2.tar.gz
 Upload the archive files recursively in a repository and specify a config file containing the HuggingFace access token:
 
 ```console
-python3 -m harvesting.upload --input ~/huggingface/test_dataset --config myconfig.yaml
+python3 -m harvesting.upload --input ~/huggingface/test_dataset --config myconfig.yml
 ```
 
 All the files with extensions `.tar.gz`, `.zip` and `.bz2` are considered as archives.

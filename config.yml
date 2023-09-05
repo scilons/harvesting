@@ -1,0 +1,18 @@
+# configuration for the transformation of full text TEI XML into txt
+
+# formula serialization, one of "tex" (original latex formula) or "semantics" (series of symbols rendered in the 
+# right encoding, e.g. n−∑j=β)  
+formula: "semantics"
+
+# bibliographical reference section, if true it will be serialized too
+bibliographical_section: true
+
+# serialization of reference markers, one of "original" for original callout or "author_title" for replacing reference
+# markers by these two metadata (like Galactic)
+reference_markers: "original"
+
+# table formatting, one of "text" or "markdown" (not implemented yet)
+table: "text"
+
+# HuggingFace account token to upload stuff on HuggingFace dataset storage, however not used in this project
+hf_token: ~
