@@ -11,6 +11,7 @@
 import argparse
 import ntpath
 import os
+import sys
 import zipfile
 from pathlib import Path
 import xml
@@ -28,13 +29,13 @@ class TEIContentHandler(xml.sax.ContentHandler):
     """
     LATEXML_FAILURE_MSG = "An error in the conversion from LaTeX to XML has occurred here."
 
-    inline_elements = ["ref", "hi", "label", "rs"]    
+    inline_elements = ["ref", "hi", "label", "rs"]
 
     # working variables
 
     # stringIO for current text read in the XML before the parsing event
     accumulated = None
-    
+
     # true if we are in the abstract section
     in_abstract = False
 
@@ -352,7 +353,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(" ")
             elif self.in_references and self.reference_string != None:
-                self.reference_string += self.accumulated.getvalue() + " "    
+                self.reference_string += self.accumulated.getvalue() + " "
 
         elif (name == "date" or name == "year") and self.in_references and self.reference_string != None:
             self.reference_string += self.accumulated.getvalue() + ". "
@@ -412,6 +413,8 @@ class TEIContentHandler(xml.sax.ContentHandler):
         self.accumulated.write(content)
 
     def getDocument(self):
+        if self.document == None:
+            return None
         return self.document.getvalue()
 
     def clear(self):  # clear the accumulator for re-use
@@ -436,7 +439,11 @@ def convert_tei_string(stringXml):
     parser = make_parser()
     handler = TEIContentHandler()
     parser.setContentHandler(handler)
-    parser.parseString(stringXml)
+    try:
+        parser.parseString(stringXml)
+    except Exception as e:
+        print(e)
+        return None
     return handler.getDocument()
 
 
@@ -446,7 +453,11 @@ def convert_tei_file(tei_file):
     handler = TEIContentHandler()
     parser.setContentHandler(handler)
     print(tei_file)
-    parser.parse(tei_file)
+    try:
+        parser.parse(tei_file)
+    except Exception as e:
+        print(e)
+        return None
     return handler.getDocument()
 
 
@@ -467,6 +478,8 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None):
             input_file_path = os.path.join(root, filename)
             if filename.endswith(".xml"):
                 txt_content = convert_tei_file(input_file_path)
+                if txt_content is None:
+                    continue
                 if output_path is not None:
                     only_suffix_path = input_file_path.replace(
                         os.path.commonprefix([input_file_path, path_to_tei_files]), "")
@@ -479,28 +492,34 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None):
                 with open(output_file, 'w') as outfile:
                     outfile.write(txt_content)
             elif filename.endswith(".zip"):
+                output_zip_file_name = Path(input_file_path).name
+                output_zip_file_name = output_zip_file_name.replace("tei", "txt")
+                if output_zip_file_name == input_file and output_path == None:
+                    output_zip_file_name = output_zip_file_name.replace(".zip", "_txt.zip")
+                input_file_dir = Path(input_file_path).parent
                 if output_path is None:
-                    print("When working with zip files, it's mandatory to supply an output directory with --output")
-                    parser.print_help()
-                    exit(-1)
-                with zipfile.ZipFile(input_file_path, 'r') as archive:
-                    for info in archive.infolist():
-                        tei_file_in_zip = info.filename
-                        if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
-                            continue
-                        with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
-                            txt_content = convert_tei_file(tei_content_in_zip)
-                            output_file = get_output_file_zip(tei_file_in_zip, input_file_path, output_path)
-                            print("Output:", output_file)
-                            with open(output_file, 'w') as outfile:
-                                outfile.write(txt_content)
+                    output_path = input_file_dir
+                output_zip_file = os.path.join(output_path, output_zip_file_name)
 
+                with zipfile.ZipFile(input_file_path, 'r') as archive:
+                    with zipfile.ZipFile(output_zip_file, 'w', zipfile.ZIP_DEFLATED) as zip_output:
+                        for info in archive.infolist():
+                            tei_file_in_zip = info.filename
+                            if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
+                                continue
+                            with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
+                                txt_content = convert_tei_file(tei_content_in_zip)
+                                if txt_content is None:
+                                    continue
+                                output_file = get_output_file_zip(tei_file_in_zip, input_file_path, output_path)
+                                zip_output.writestr(output_file, txt_content)
 
 def get_output_file_zip(filename_in_zip, input_zip_file, output_path):
     if output_path is None:
         output_path = Path(input_zip_file).parent
-    output_dir = os.path.join(output_path, Path(filename_in_zip).parent)
-    os.makedirs(output_dir, exist_ok=True)
+    #output_dir = os.path.join(output_path, Path(filename_in_zip).parent)
+    output_dir = Path(filename_in_zip).parent
+    #os.makedirs(output_dir, exist_ok=True)
     output_file_name = Path(filename_in_zip).name
     output_file = os.path.join(output_dir, output_file_name.replace(".tei.xml", ".txt"))
 
@@ -509,54 +528,70 @@ def get_output_file_zip(filename_in_zip, input_zip_file, output_path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Convert a TEI XML file into plain text format. Supports input as compressed Zip file.")
-    parser.add_argument("--tei-file", type=str, help="path to a TEI XML file to convert (as XML or zip file)")
-    parser.add_argument("--tei-corpus", type=str, help="path to a directory containing XML or ZIP files.")
-    parser.add_argument("--output", type=str,
-                        help="path to an output directory where to write the converted TEI XML file, "
-                             "default is the same directory as the input file")
+        description="Convert TEI XML files into plain text format. Supports input as compressed Zip file.")
+    parser.add_argument("--input-file",
+                        type=str,
+                        help="path to a TEI XML file or a Zip file containing TEI XML files to convert")
+    parser.add_argument("--input-corpus",
+                        type=str,
+                        help="path to a directory containing XML or ZIP files.")
+    parser.add_argument("--output",
+                        type=str,
+                        help="path to an output directory where to write a zip file containing the converted text file, "
+                             "default is the same directory as the input file. "
+                             "If the output directory does not exists will be created. ")
 
     args = parser.parse_args()
-    tei_file = args.tei_file
-    tei_corpus_path = args.tei_corpus
+    input_file = args.input_file
+    input_corpus_path = args.input_corpus
     output_path = args.output
 
     # check path and call methods
-    if tei_file is not None:
-        if not os.path.isfile(tei_file):
-            print("the path to the TEI XML file is not valid: ", tei_file)
+    if input_file is not None:
+        if not os.path.isfile(input_file):
+            print("the path to the TEI XML or Zip file is not valid: ", input_file)
             exit(-1)
         else:
-            if tei_file.endswith("xml"):
-                txt_content = convert_tei_file(tei_file)
-                output_file = get_output_filename(tei_file, output_path)
-                print("Output:", output_file)
-                with open(output_file, 'w') as outfile:
-                    outfile.write(txt_content)
-            elif tei_file.endswith("zip") or zipfile.is_zipfile(tei_file):
+            if output_path != None and not os.path.exists(output_path):
+                os.makedirs(output_path, exist_ok=True)
+            if input_file.endswith(".xml"):
+                txt_content = convert_tei_file(input_file)
+                if txt_content != None:
+                    output_file = get_output_filename(input_file, output_path)
+                    with open(output_file, 'w') as outfile:
+                        outfile.write(txt_content)
+            elif input_file.endswith(".zip") or zipfile.is_zipfile(input_file):
+                output_zip_file_name = Path(input_file).name
+                output_zip_file_name = output_zip_file_name.replace("tei", "txt")
+                if output_zip_file_name == input_file and output_path == None:
+                    output_zip_file_name = output_zip_file_name.replace(".zip", "_txt.zip")
+                input_file_dir = Path(input_file).parent
                 if output_path is None:
-                    print("When working with zip files, it's mandatory to supply an output directory with --output")
-                    parser.print_help()
-                    exit(-1)
-                with zipfile.ZipFile(tei_file, 'r') as archive:
-                    for info in archive.infolist():
-                        tei_file_in_zip = info.filename
-                        if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
-                            continue
-                        with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
-                            txt_content = convert_tei_file(tei_content_in_zip)
-                            output_file = get_output_file_zip(tei_file_in_zip, tei_file, output_path)
-                            print("Output:", output_file)
-                            with open(output_file, 'w') as outfile:
-                                outfile.write(txt_content)
+                    output_path = input_file_dir
+
+                output_zip_file = os.path.join(output_path, output_zip_file_name)
+                with zipfile.ZipFile(input_file, 'r') as archive:
+                    with zipfile.ZipFile(output_zip_file, 'w', zipfile.ZIP_DEFLATED) as zip_output:
+                        for info in archive.infolist():
+                            tei_file_in_zip = info.filename
+                            if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
+                                continue
+                            with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
+                                txt_content = convert_tei_file(tei_content_in_zip)
+                                if txt_content == None:
+                                    continue
+                                output_file = get_output_file_zip(tei_file_in_zip, input_file, output_path)
+                                zip_output.writestr(output_file, txt_content)
 
             exit(1)
-    elif tei_corpus_path is not None:
-        if not os.path.isdir(tei_corpus_path):
-            print("the path to the directory of TEI files is not valid: ", tei_corpus_path)
+    elif input_corpus_path is not None:
+        if not os.path.isdir(input_corpus_path):
+            print("The path to the directory of TEI files is not valid: ", input_corpus_path)
             exit(-1)
         else:
-            convert_batch_tei_files(tei_corpus_path, output_path=output_path)
+            if output_path != None and not os.path.exists(output_path):
+                os.makedirs(output_path, exist_ok=True)
+            convert_batch_tei_files(input_corpus_path, output_path=output_path)
             exit(1)
     else:
         print("The supplied arguments were not sufficient. ")
