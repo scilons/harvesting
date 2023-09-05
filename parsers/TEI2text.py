@@ -494,6 +494,8 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None):
             elif filename.endswith(".zip"):
                 output_zip_file_name = Path(input_file_path).name
                 output_zip_file_name = output_zip_file_name.replace("tei", "txt")
+                if output_zip_file_name == input_file and output_path == None:
+                    output_zip_file_name = output_zip_file_name.replace(".zip", "_txt.zip")
                 input_file_dir = Path(input_file_path).parent
                 if output_path is None:
                     output_path = input_file_dir
