@@ -1,0 +1,871 @@
+Xu Qingxiang 
+  
+Chen Yonghao 
+  
+Song Chuanning 
+  
+Representations for weighted Moore-Penrose inverses of partitioned adjointable operators
+
+
+Abstract  
+
+For two positive definite adjointable operators M and N, and an adjointable operator A acting on a Hilbert C*-module, some properties of the weighted Moore-Penrose inverse AM⁢N† are established. If A=(Ai⁢j) is 1×2 or 2×2 partitioned, then general representations for AM⁢N† in terms of the individual blocks of Ai⁢j are studied. In the case when A is 1×2 partitioned, a unified representation for AM⁢N† is presented. In the 2×2 partitioned case, an approach to the construction of the Moore-Penrose inverse from the non-weighted case to the weighted case is provided. Some results known for matrices are extended to the general setting of operators on Hilbert C*-modules.
+
+AMS classification: 15A09; 46L08
+
+Keywords: Hilbert C*-module; Weighted Moore-Penrose inverse; Partitioned operator
+
+Introduction
+
+The weighted Moore-Penrose inverse of an arbitrary (singular and rectangular) matrix has many applications in the weighted linear least-squares problems, statistics, neural network, numerical analysis and so on. For a partitioned matrix A=(Ai⁢j), it has been of interest to derive general expressions for the weighted Moore-Penrose inverse of A in terms of the individual blocks of Ai⁢j. If A=(A11,A12) is a 1×2 partitioned matrix, then some formulas for the (non-weighted) Moore-Penrose inverse A†, such as Cline [2] and Mihalyffy [8] are well-known. In the weighted case, a formula for AM⁢N† of a 1×2 partitioned matrix A was given by Miao [6]. Later, this formula was reproved by Chen [1], Wang and Zheng [10] by using different methods. Recently, another formula for AM⁢N† has been obtained by the first author [11]. In this paper, in the general context of Hilbert C*-module operators, we will provide a unified representation for AM⁢N† (see Theorem 3.4 below). As a result, the equivalence of the formulas for AM⁢N† given respectively in [6] and [11] is derived.
+
+If A=(A11A12A21A22) is a 2×2 partitioned matrix, then things may become much more complicated. Most works in literature concerning representations for A† were carried out under certain restrictions on the blocks of Ai⁢j. In 1991, a general expression for A† without any restriction imposed on the blocks of Ai⁢j, was given by Miao in [7]. Since then, more than twenty years has passed. However, due to the complexity revealed in [3, 5, 7], there has not been much progress concerning the generalization of Miao’s result [7] from the non-weighted case to the weighted case. In this paper, we make such an effort in the general setting of Hilbert C*-module operators.
+
+The paper is organized as follows. In Section 1, in the general setting of Hilbert C*-module operators, we will establish some properties on weighted Moore-Penrose inverses. Following the line initiated in [12], in Section 2 we will study the relationship between weighted Moore-Penrose inverses AM⁢N†, where A is fixed, while M and N are variable. In Section 3 we will study unified representations for weighted Moore-Penrose inverses of 1×2 partitioned adjointable operators. In Section 4, an approach, initiated in [11] for 1×2 partitioned adjointable operators, is applied to study the general expressions for weighted Moore-Penrose inverses of 2×2 partitioned adjointable operators. Our key point is the construction of a commutative diagram in page 4.2, through which the main results of [7] are generalized from the non-weighted case to the weighted case.
+
+
+Weighted Moore-Penrose inverses of adjointable operators
+
+In this section, in a general setting of adjointable operators on Hilbert C*-modules, we establish some properties on weighted Moore-Penrose inverses, most of which are known for matrices. Throughout this paper, 𝔄 is a C*-algebra, ℂ is the complex field, and ℂm×n is the set of m×n complex matrices. By a projection, we mean an idempotent and a self-adjoint element in a certain C*-algebra. For any Hilbert 𝔄-modules H and K, let ℒ⁢(H,K) be the set of adjointable operators from H to K. If H=K, then ℒ⁢(H,H), which we abbreviate to ℒ⁢(H), is a unital C*-algebra, whose unit is denoted by IH. For any A∈ℒ⁢(H,K), the range and the null space of A are denoted by ℛ⁢(A) and 𝒩⁢(A), respectively.
+
+Throughout, the notations of “⊕” and “∔” are used with different meanings. For any Hilbert 𝔄-modules H1 and H2, let
+
+H1⊕H2={(h1h2)|hi∈Hi,i=1,2},
+  
+
+which is also a Hilbert 𝔄-module whose 𝔄-valued inner product is given by
+
+<(x1y1),(x2y2)>=<x1,x2>+<y1,y2>,for any xi∈H1 and yi∈H2,i=1,2.
+  
+
+If both H1 and H2 are submodules of a Hilbert 𝔄-module H such that H1∩H2={0}, then we define
+
+H1∔H2={h1+h2|hi∈Hi,i=1,2}⊆H.
+  
+
+If furthermore H=H1∔H2, then we call PH1,H2 the oblique projector along H2 onto H1, where PH1,H2 is defined by
+
+PH1,H2⁢(h)=h1,for any⁢h=h1+h2∈H⁢with⁢hi∈Hi,i=1,2.
+  
+
+  .(cf. [4, Theorem 3.2] and [13, Remark 1.1]) Let H,K be two Hilbert 𝔄-modules and A∈ℒ⁢(H,K). Then the closeness of any one of the following sets implies the closeness of the remaining three sets:
+
+ℛ⁢(A),ℛ⁢(A*),ℛ⁢(A⁢A*),ℛ⁢(A*⁢A).
+  
+
+  Furthermore, if ℛ⁢(A) is closed, then ℛ⁢(A)=ℛ⁢(A⁢A*), ℛ⁢(A*)=ℛ⁢(A*⁢A) and with respect to the 𝔄-valued inner product, the following orthogonal decompositions hold:  
+
+H=𝒩⁢(A)∔ℛ⁢(A*),K=ℛ⁢(A)∔𝒩⁢(A*).
+  
+
+Throughout the rest of this section, H,K and L are three Hilbert 𝔄-modules.
+
+  .An element M of ℒ⁢(K) is said to be positive definite, if M is positive and invertible in ℒ⁢(K).
+
+  .  Let M∈ℒ⁢(K) be positive definite. Then with the inner-product given by  
+
+<x,y>M=<x,My>,for anyx,y∈K,
+  
+
+  K   also becomes a Hilbert 𝔄-module.  
+
+With respect to <⋅,⋅>M, K is clearly an inner-product 𝔄-module [4, P. 2]. We prove that K is complete with respect to the norm induced by
+
+∥x∥M=d⁢e⁢f∥<x,x>M∥12=∥M12x∥,for any x∈K.
+  
+
+In fact, if we let C1=‖M−12‖−1>0 and C2=‖M12‖>0, then by (1.3) we can get
+
+C1⁢‖x‖≤‖x‖M≤C2⁢‖x‖,for any⁢x∈K,
+  
+
+which means that ∥⋅∥ and ∥⋅∥M are equivalent norms on K. Since K is assumed to be complete with respect to the original norm ∥⋅∥, the completeness of K with respect to the induced norm ∥⋅∥M follows. ∎
+
+  .We use the notation KM to denote the Hilbert 𝔄-module with the inner-product given by (1.2), and call KM the weighted space (with respect to M). Following the notation, for any positive definite element N of ℒ⁢(H), T∈ℒ⁢(H,K), x∈H and y∈K, we have
+
+<Tx,y>M=<Tx,My>=<x,T*My>=<x,N−1T*My>N.
+  
+
+So if we regard T as an element of ℒ⁢(HN,KM) The reader should be aware that as sets, ℒ⁢(H,K) and ℒ⁢(HN,KM) are the same.
+
+, then
+
+T#=N−1⁢T*⁢M,
+  
+
+where T#∈ℒ⁢(KM,HN) is the adjoint operator of T∈ℒ⁢(HN,KM).
+
+  .Let A∈ℒ⁢(H,K) be arbitrary, and let M∈ℒ⁢(K) and N∈ℒ⁢(H) be two positive definite operators. The weighted Moore-Penrose inverseAM⁢N† (if it exists) is the element X of ℒ⁢(K,H), which satisfies
+
+A⁢X⁢A=A,X⁢A⁢X=X,(M⁢A⁢X)*=M⁢A⁢X⁢and⁢(N⁢X⁢A)*=N⁢X⁢A.
+  
+
+If M=IK and N=IH, then AM⁢N† is denoted simply by A†, which is called the Moore-Penrose inverse of A.
+
+  .  Let A∈ℒ⁢(H,K) be arbitrary, and let M∈ℒ⁢(K) and N∈ℒ⁢(H) be two positive definite operators. Then AM⁢N† exists if and only if A has a closed range.  
+
+If AM⁢N† exists, then A⁢AM⁢N† is an idempotent, so ℛ⁢(A)=ℛ⁢(A⁢AM⁢N†) is closed. Conversely, suppose that ℛ⁢(A) is closed in K, then ℛ⁢(A) is also closed in KM, so by [13, Theorem 2.2 and Proposition 2.4] there exists uniquely an element X∈ℒ⁢(KM,HN) satisfying
+
+A⁢X⁢A=A,X⁢A⁢X=X,(A⁢X)#=A⁢X⁢and⁢(X⁢A)#=X⁢A.
+  
+
+By (1.4) we get (A⁢X)#=M−1⁢(A⁢X)*⁢M and (X⁢A)#=N−1⁢(X⁢A)*⁢N. As M and N are self-adjoint, the last two equalities in (1.5) hold. ∎
+
+  .Let A∈ℒ⁢(H,K) have a closed range, and let M∈ℒ⁢(K), N∈ℒ⁢(H) be positive definite. As in the finite-dimensional case [9, Theorem 1.4.4], by [13, Theorem 2.2] we have
+
+ℛ⁢(AM⁢N†)=ℛ⁢(A#)=ℛ⁢(N−1⁢A*⁢M)=N−1⁢ℛ⁢(A*),
+𝒩⁢(AM⁢N†)=𝒩⁢(A#)=𝒩⁢(N−1⁢A*⁢M)=M−1⁢𝒩⁢(A*).
+  
+
+  .(cf. [1, Lemma 0.1]) Let A∈ℒ⁢(H,K) have a closed range, and let M∈ℒ⁢(K) and N∈ℒ⁢(H) be positive definite. Then AM⁢N† is the unique element X of ℒ⁢(K,H) which satisfies
+
+A*⁢M⁢A⁢X=A*⁢M,ℛ⁢(N⁢X)⊆ℛ⁢(A*).
+  
+
+By [13, Proposition 2.4] we know that AM⁢N† is the unique element X of ℒ⁢(KM,HN) which satisfies
+
+A⁢X=A⁢AM⁢N†⁢and⁢ℛ⁢(X)⊆ℛ⁢(A#).
+  
+
+In view of (1.4), we know that (1.6) can be rewritten as
+
+A#⁢A⁢X=A#,ℛ⁢(X)⊆R⁢(A#).
+  
+
+Since A#⁢A⁢AM⁢N†=A# and (AM⁢N†)#⁢A#⁢A⁢X=(A⁢AM⁢N†)#⁢A⁢X=A⁢AM⁢N†⁢A⁢X=A⁢X, the equivalence of (1.7) and (1.8) follows. ∎
+
+  .(cf. [1, Lemma 0.3]) Let A∈ℒ⁢(H,K) have a closed range, and let M∈ℒ⁢(K) be positive definite. Then for any X∈ℒ⁢(K,H), the following two statements are equivalent:
+
+  (i)   A⁢X⁢A=A,(M⁢A⁢X)*=M⁢A⁢X  ;  
+
+  
+  (ii)   A*⁢M⁢A⁢X=A*⁢M  .  
+
+  
+  
+
+If condition (i) is satisfied, then for any positive definite element N∈ℒ⁢(H), X has the form
+
+X=AM⁢N†+(IH−AM⁢N†⁢A)⁢Y,for some⁢Y∈ℒ⁢(K,H).
+  
+
+(1) Let N be any positive definite element of ℒ⁢(H). By (1.4) we know that conditions (i) and (ii) can be rephrased respectively as
+
+A⁢X⁢A=A,(A⁢X)#=A⁢X,
+A#⁢A⁢X=A#.
+  
+
+Suppose that 1.10() is satisfied. Then
+
+A#⁢A⁢X=A#⁢(A⁢X)#=(A⁢X⁢A)#=A#.
+  
+
+Conversely, if (1.11) is satisfied, then it is easy to show that (A⁢X⁢A−A)#⁢(A⁢X⁢A−A)=0, so A⁢X⁢A=A. Furthermore,
+
+(A⁢X)#=X#⁢A#=X#⁢A#⁢A⁢X=(A#⁢A⁢X)#⁢X=(A#)#⁢X=A⁢X.
+  
+
+(2) Suppose that X∈ℒ⁢(K,H) is given such that (1.11) is satisfied. Then
+
+A#⁢A⁢(X−AM⁢N†)=A#−A#=0⟹(A⁢(X−AM⁢N†))#⁢A⁢(X−AM⁢N†)=0,
+  
+
+so A⁢(X−AM⁢N†)=0; or equivalently, AM⁢N†⁢A⁢(X−AM⁢N†)=0, hence there exists Y∈ℒ⁢(K,H) such that X−AM⁢N†=(IH−AM⁢N†⁢A)⁢Y. ∎
+
+  .An element X of ℒ⁢(K,H) is said to be a (1,3)-inverse of A∈ℒ⁢(H,K), written X∈A⁢{1,3}, if A⁢X⁢A=A⁢and⁢(A⁢X)*=A⁢X.
+
+  .  Let A∈ℒ⁢(H,K) have a closed range. Then for any X∈(A⁢A*)⁢{1,3}, we have A†=A*⁢X.  
+
+Put Y=A*⁢X. By (1.6) it is sufficient to verify that
+
+A*⁢A⁢Y=A*,ℛ⁢(Y)⊆ℛ⁢(A*).
+  
+
+The second condition is obviously satisfied. Replacing A,M with A⁢A* and IK respectively, by “(i)⟹ (ii)” in Lemma 1.5 we obtain A⁢A*⁢A⁢A*⁢X=A⁢A*, therefore
+
+A*⁢A⁢Y=A*⁢A⁢A*⁢X=A†⁢(A⁢A*⁢A⁢A*⁢X)=A†⁢A⁢A*=A*.∎
+  
+
+
+Relationship between weighted Moore-Penrose inverses
+
+Throughout this section, H and K are two Hilbert 𝔄-modules, M∈ℒ⁢(K) and N1,N2∈ℒ⁢(H) are three positive definite operators. The purpose of this section is to generalize [12, Lemma 2.4] from the finite-dimensional case to the Hilbert C*-module case. For any A∈ℒ⁢(H,K), if ℛ⁢(A) is closed, then as in [12] we define
+
+RM;N1,N2=IH+(IH−AM⁢N1†⁢A)⁢N1−1⁢(N2−N1)=AM⁢N1†⁢A+(IH−AM⁢N1†⁢A)⁢N1−1⁢N2.
+  
+
+  .  Let A∈ℒ⁢(H,K) have a closed range. The operator RM;N1,N2 defined by (2.1) is invertible.  
+
+Let P=AM⁢N1†⁢A, S=(IH−P)⁢N1−1⁢N2⁢(IH−P), H1=(IH−P)⁢H and S|H1:H1→H1 be the restriction of S to H1.
+
+First, we prove that S|H1∈ℒ⁢(H1) is invertible. By the last condition in (1.5) we get
+
+N1⁢S=(IH−P)*⁢N2⁢(IH−P)=(N212⁢(IH−P))*⁢(N212⁢(IH−P)).
+  
+
+As P is idempotent, we have 𝒩⁢(S)=𝒩⁢(N1⁢S)=𝒩⁢(IH−P)=ℛ⁢(P), which means that 𝒩⁢(S|H1)=ℛ⁢(P)∩H1={0}. Furthermore, since ℛ((N212(IH−P)) is closed, we may apply Lemma 1.1 to (2.2) to conclude that
+
+ℛ⁢(S|H1)=ℛ⁢(S)=N1−1⁢ℛ⁢(N1⁢S)=N1−1⁢ℛ⁢((IH−P)*⁢N212)
+=ℛ⁢(N1−1⁢(IH−P)*)=ℛ⁢((IH−P)⁢N1−1)=ℛ⁢(IH−P)=H1.
+  
+
+This completes the proof of the invertibility of S|H1.
+
+Next, let
+
+Y=P+(S|H1)−1⁢(IH−P)−(S|H1)−1⁢(IH−P)⁢N1−1⁢N2⁢P.
+  
+
+Then since RM;N1,N2=P+(IH−P)⁢N1−1⁢N2⁢P+S, it is easy to verify that RM;N1,N2⁢Y=Y⁢RM;N1,N2=IH. ∎
+
+  .(cf. [12, Lemma 2.4]) Suppose that A∈ℒ⁢(H,K) has a closed range. Then AM⁢N2†=RM;N1,N2−1⁢AM⁢N1†, where RM;N1,N2 is defined by (2.1).
+
+Let A#=N1−1⁢A*⁢M∈ℒ⁢(KM,HN1) be the conjugate operator of A∈ℒ⁢(HN1,KM). To simplify the notation, we define
+
+X=RM;N1,N2−1⋅(IH−AM⁢N1†⁢A)⁢N1−1⁢N2.
+  
+
+Then
+
+(IH−AM⁢N1†⁢A)⁢N1−1⁢A*=(IH−AM⁢N1†⁢A)⁢A#⁢M−1=0,
+  
+
+so by (2.3) we have
+
+X⁢N2−1⁢ℛ⁢(A*)=0.
+  
+
+Since AM⁢N1†⁢A⁢(IH−AM⁢N1†⁢A)=0, by (2.1) and (2.3) we have
+
+X⁢(IH−AM⁢N1†⁢A)=(RM;N1,N2−1⋅AM⁢N1†⁢A+X)⁢(IH−AM⁢N1†⁢A)
+=RM;N1,N2−1⋅(AM⁢N1†⁢A+(IH−AM⁢N1†⁢A)⁢N1−1⁢N2)⁢(IH−AM⁢N1†⁢A)
+=RM;N1,N2−1⋅RM;N1,N2⋅(IH−AM⁢N1†⁢A)=IH−AM⁢N1†⁢A.
+  
+
+As IH−AM⁢N2†⁢A is the oblique projector of H along N2−1⁢ℛ⁢(A*) onto 𝒩⁢(A)=ℛ⁢(IH−AM⁢N1†⁢A), in view of (2.4) and (2) we conclude that IH−AM⁢N2†⁢A=X. Furthermore, by (2.3) and (2.1) we have
+
+IH−AM⁢N2†⁢A=X=RM;N1,N2−1⋅(IH−AM⁢N1†⁢A)⁢N1−1⁢N2
+=RM;N1,N2−1⋅(RM;N1,N2−AM⁢N1†⁢A)=IH−RM;N1,N2−1⋅AM⁢N1†⁢A.
+  
+
+It follows that
+
+AM⁢N2†⁢A=RM;N1,N2−1⋅AM⁢N1†⁢A.
+  
+
+Note that A⁢AM⁢N1†=A⁢AM⁢N2† is the oblique projector of K along M−1⁢𝒩⁢(A*) onto ℛ⁢(A), so if we multiply AM⁢N1† from the right on both sides of (2.7), then we may obtain
+
+AM⁢N2†=AM⁢N2†⁢A⁢AM⁢N2†=AM⁢N2†⁢A⁢AM⁢N1†=RM;N1,N2−1⋅AM⁢N1†.∎
+  
+
+  .With the notation of Lemma 2.2, by (2.6) we obtain
+
+(IH−AM⁢N2†⁢A)⁢N2−1=RM;N1,N2−1⋅(IH−AM⁢N1†⁢A)⁢N1−1.
+  
+
+
+Unified representations for weighted Moore-Penrose inverses of 1×2 partitioned operators
+
+Throughout this section, H1,H2 and H3 are three Hilbert 𝔄-modules, A∈ℒ⁢(H1,H3) and B∈ℒ⁢(H2,H3) are arbitrary, M∈ℒ⁢(H3) and
+
+N=(N1LL*N2)∈ℒ⁢(H1⊕H2)
+  
+
+are two positive definite operators, where N1∈ℒ⁢(H1),L∈ℒ⁢(H2,H1) and N2∈ℒ⁢(H2). By [11, Section 5] we know that both N1 and S⁢(N) are positive definite, where S⁢(N) is the Schur complement of N defined by
+
+S⁢(N)=N2−L*⁢N1−1⁢L.
+  
+
+When A has a closed range, we put
+
+C=(IH3−A⁢AM⁢N1†)⁢B∈ℒ⁢(H2,H3).
+  
+
+  .  Let A∈ℒ⁢(H1,H3) have a closed range. Then  
+
+  (i)   ℛ⁢(A*C*)=ℛ⁢(A*)⊕ℛ⁢(C*)  ;  
+
+  
+  (ii)   ℛ⁢(A*)=𝒩⁢((IH1−AM⁢N1†⁢A)⁢N1−1)  .  
+
+  
+  
+
+(i) For any ξ,η∈H3, let ζ=(A⁢AM⁢N1†)*⁢ξ+(IH3−A⁢AM⁢N1†)*⁢η. Then A*⁢ζ=A*⁢ξ and C*⁢ζ=C*⁢η, so (A*⁢ξC*⁢η)=(A*C*)⁢ζ∈ℛ⁢(A*C*).
+
+(ii) As A⁢AM⁢N1†⁢A=A, we have
+
+ℛ⁢(A*)=ℛ⁢((AM⁢N1†⁢A)*)=𝒩⁢(IH1−(AM⁢N1†⁢A)*)
+=𝒩⁢(N1⁢(IH1−AM⁢N1†⁢A)⁢N1−1)=𝒩⁢((IH1−AM⁢N1†⁢A)⁢N1−1).∎
+  
+
+Although the technique lemma in [1] ([1, Lemma 0.2]) is no longer true in the infinite-dimensional case, we can still provide a formula for (A,C)M⁢N† by following the line in [1] together with some modifications.
+
+  .(cf. [1, Theorem 1.1]) Let C be defined by (3.2), and suppose that ℛ⁢(A), ℛ⁢(C) and ℛ⁢(A,C) are all closed. Then
+
+(A,C)M⁢N†=(AM⁢N1†−(IH1−AM⁢N1†⁢A)⁢N1−1⁢L⁢UU),
+  
+
+  where  
+
+S=N2−L*⁢(IH1−AM⁢N1†⁢A)⁢N1−1⁢L=S⁢(N)+L*⁢AM⁢N1†⁢A⁢N1−1⁢L∈ℒ⁢(H2),
+U=CM⁢S†−(IH2−CM⁢S†⁢C)⁢S−1⁢L*⁢AM⁢N1†∈ℒ⁢(H3,H2).
+  
+
+Note that AM⁢N1†⁢A is a projection on the weighted space (H1)N1, so for any ξ∈H2, we have
+
+<L*AM⁢N1†AN1−1Lξ,ξ>=<(AM⁢N1†A)(N1−1Lξ),N1−1Lξ>N1≥0,
+  
+
+hence L*⁢AM⁢N1†⁢A⁢N1−1⁢L is positive [4, Lemma 4.1], which means that the operator S defined by (3.4) is positive definite. Note also that
+
+C*⁢M⁢A=B*⁢(IH3−A⁢AM⁢N1†)*⁢M⁢A=B*⁢M⁢(IH3−A⁢AM⁢N1†)⁢A=0. 
+  
+
+Now let N3 be any positive definite element of ℒ⁢(H2). For any X1∈ℒ⁢(H3,H1) and X2∈ℒ⁢(H3,H2), by Proposition 1.4 we know that (X1X2)=(A,C)M⁢N† if and only if
+
+(A*C*)⁢M⁢(A,C)⁢(X1X2)=(A*C*)⁢M,R⁢(N⁢(X1X2))⊆R⁢(A*C*).
+  
+
+Combining the above two conditions with (3.6), we may apply Lemma 3.1 to conclude that (X1X2)=(A,C)M⁢N† if and only if the following four equations hold:
+
+A*⁢M⁢A⁢X1=A*⁢M;
+C*⁢M⁢C⁢X2=C*⁢M;
+(IH1−AM⁢N1†⁢A)⁢N1−1⁢(N1⁢X1+L⁢X2)=0;
+(IH2−CM⁢N3†⁢C)⁢N3−1⁢(L*⁢X1+N2⁢X2)=0.
+  
+
+By (1.9) we have
+
+X1=AM⁢N1†+(IH1−AM⁢N1†⁢A)⁢Y1,
+X2=CM⁢N3†+(IH2−CM⁢N3†⁢C)⁢Y2,
+  
+
+for some Y1∈ℒ⁢(H3,H1) and Y2∈ℒ⁢(H3,H2). It follows from (3.10) and (3.12) that
+
+(IH1−AM⁢N1†⁢A)⁢Y1+(IH1−AM⁢N1†⁢A)⁢N1−1⁢L⁢X2=0.
+  
+
+Combining the above equality with (3.12) we get
+
+X1=AM⁢N1†−(IH1−AM⁢N1†⁢A)⁢N1−1⁢L⁢X2.
+  
+
+It follows from (3.11), (3.14) and (3.4) that
+
+(IH2−CM⁢N3†⁢C)⁢N3−1⁢L*⁢AM⁢N1†+(IH2−CM⁢N3†⁢C)⁢N3−1⁢S⁢X2=0.
+  
+
+By (3.13) we have
+
+(IH2−CM⁢N3†⁢C)⁢N3−1⁢S⁢X2=(IH2−CM⁢N3†⁢C)⁢N3−1⁢S⁢CM⁢N3†
++(IH2−CM⁢N3†⁢C)⁢N3−1⁢S⁢(IH2−CM⁢N3†⁢C)⁢Y2.
+  
+
+So, if we let N3=S, then by the above equality we get
+
+(IH2−CM⁢S†⁢C)⁢X2=(IH2−CM⁢S†⁢C)⁢Y2.
+  
+
+The expression for U given by (3.5) follows from (3.13), (3.17) and (3.15) by letting N3=S. The conclusion then follows from (3.14). ∎
+
+Theorem 3.3 below was proved in [1, 6, 10] for matrices by using different methods. In the context of Hilbert C*-module operators, we can give a general proof as follows:
+
+  .  Under the conditions of Theorem 3.2 we have  
+
+(A,B)M⁢N†=(AM⁢N1†−(D+(IH1−AM⁢N1†⁢A)⁢N1−1⁢L)⁢U~U~),
+  
+
+  where  
+
+D=AM⁢N1†⁢B∈ℒ⁢(H2,H1),
+S~=N2−L*⁢(IH1−AM⁢N1†⁢A)⁢N1−1⁢L+D*⁢N1⁢D−D*⁢L−L*⁢D∈ℒ⁢(H2),
+U~=CM⁢S~†+(IH2−CM⁢S~†⁢C)⁢(S~)−1⁢(D*⁢N1−L*)⁢AM⁢N1†∈ℒ⁢(H3,H2). 
+  
+
+Let T=(IH1−D0IH2)∈ℒ⁢(H1⊕H2). Then T is invertible with T−1=(IH1D0IH2). In view of (3.2) and (3.19), we have
+
+(A,B)⁢T=(A,C),
+  
+
+which means that ℛ⁢(A,B)=ℛ⁢(A,C) is closed, so (A,B)M⁢N† exists. Furthermore, by (1.6) and (3.22) we know that (A,B)M⁢N† is the unique solution X~=(X1~X2~)∈ℒ⁢(H3,H1⊕H2) to the equation
+
+(A,C)*⁢M⁢(A,C)⁢T−1⁢X~=(A,C)*⁢M,
+R⁢(T*⁢N⁢T⋅T−1⁢X~)⊆R⁢((A,C)*).
+  
+
+It follows from (1.6) that T−1⁢X~=(A,C)M⁢N~†, where
+
+N~=T*⁢N⁢T=(N1L−N1⁢DL*−D*⁢N1N2−D*⁢L−L*⁢D+D*⁢N1⁢D).
+  
+
+By the definition of D we get (IH1−AM⁢N1†⁢A)⁢D=0 and
+
+D*⁢N1⁢(IH1−AM⁢N1†⁢A)⁢N1−1=B*⁢(AM⁢N1†)*⁢N1⁢(IH1−AM⁢N1†⁢A)⁢N1−1
+=B*⁢(AM⁢N1†)*⁢(IH1−AM⁢N1†⁢A)*=0.
+  
+
+In view of (3.4), if we replace N2,L with N2−D*⁢L−L*⁢D+D*⁢N1⁢D and L−N1⁢D respectively, and define
+
+S~=(N2−D*⁢L−L*⁢D+D*⁢N1⁢D)−(L−N1⁢D)*⁢(I−AM⁢N1†⁢A)⁢N1−1⁢(L−N1⁢D)=N2−L*⁢(IH1−AM⁢N1†⁢A)⁢N1−1⁢L+D*⁢N1⁢D−D*⁢L−L*⁢D,
+  
+
+then by Theorem 3.2 we conclude that T−1⁢X~=(V1V2) with
+
+V2=CM⁢S~†−(IH2−CM⁢S~†⁢C)⁢(S~)−1⁢(L−N1⁢D)*⁢AM⁢N1†,
+V1=AM⁢N1†−(IH1−AM⁢N1†⁢A)⁢N1−1⁢(L−N1⁢D)⁢V2=AM⁢N1†−(IH1−AM⁢N1†⁢A)⁢N1−1⁢L⁢V2.
+  
+
+As (X1~X2~)=T⁢(V1V2)=(V1−D⁢V2V2), (3.21) and (3.18) then follow from (3.26) and (3.27). ∎
+
+Now we are ready to give a unified representation for (A,B)M⁢N† in terms of CM⁢N3†, where N3∈ℒ⁢(H2) can be an arbitrary positive definite operator.
+
+  .  Under the conditions of Theorem 3.2 we have  
+
+(A,B)M⁢N†=(AM⁢N1†−(D+(IH1−AM⁢N1†⁢A)⁢N1−1⁢L)⁢VV),
+  
+
+  where N3∈ℒ⁢(H2) is arbitrary positive definite, D and S~ are defined by (3.19) and (3.20) respectively, and  
+
+RM;N3,S~=IH2+(IH2−CM⁢N3†⁢C)⁢N3−1⁢(S~−N3),
+V=RM;N3,S~−1⁢(CM⁢N3†+(IH2−CM⁢N3†⁢C)⁢N3−1⁢(D*⁢N1−L*)⁢AM⁢N1†).
+  
+
+By Lemma 2.2 we have CM⁢S~†=RM;N3,S~−1⁢CM⁢N3†. Furthermore, by (2.8) we can get
+
+(IH2−CM⁢S~†⁢C)⁢S~−1=RM;N3,S~−1⋅(IH2−CM⁢N3†⁢C)⁢N3−1.
+  
+
+The conclusion then follows from (3.18) and (3.21). ∎
+
+In the special case of the preceding theorem where N3=S⁢(N), we regain the main technique result of [11] as follows:
+
+  .(cf. [11, Theorem 5.1]) Under the conditions of Theorem 3.2 we have
+
+(A,B)M⁢N†=(AM⁢N1†−(Σ+N1−1⁢L)⁢ΩΩ),
+  
+
+  where C and D are defined by (3.2) and (3.19) respectively, and  
+
+Σ=AM⁢N1†⁢(B−A⁢N1−1⁢L)=D−AM⁢N1†⁢A⁢N1−1⁢L,
+Y=(I−CM⁢S⁢(N)†⁢C)⁢S⁢(N)−1,
+Ω=(I+Y⁢Σ*⁢N1⁢Σ)−1⁢(Y⁢Σ*⁢N1⋅AM⁢N1†+CM⁢S⁢(N)†).
+  
+
+Let S~ be given by (3.20) and define
+
+Δ=S~−S⁢(N)=L*⁢AM⁢N1†⁢A⁢N1−1⁢L+D*⁢N1⁢D−D*⁢L−L*⁢D.
+  
+
+By definition we have
+
+Σ*=D*−L*⁢AM⁢N1†⁢A⁢N1−1,so⁢Σ*⁢N1=D*⁢N1−L*⁢AM⁢N1†⁢A.
+  
+
+It follows that Σ*⁢N1⁢AM⁢N1†=D*⁢N1⁢AM⁢N1†−L*⁢AM⁢N1†. Therefore,
+
+(I−CM⁢S⁢(N)†⁢C)⁢S⁢(N)−1⁢(D*⁢N1−L*)⁢AM⁢N1†=Y⁢Σ*⁢N1⁢AM⁢N1†.
+  
+
+By the definition of D, we have AM⁢N1†⁢A⁢D=D, so by (3.35) and (3.31) we have
+
+Σ*⁢N1⁢Σ=(D*⁢N1−L*⁢AM⁢N1†⁢A)⁢(D−AM⁢N1†⁢A⁢N1−1⁢L)
+=D*⁢N1⁢D−D*⁢(AM⁢N1†⁢A)*⁢L−L*⁢AM⁢N1†⁢A⁢D+L*⁢AM⁢N1†⁢A⁢N1−1⁢L
+=D*⁢N1⁢D−D*⁢L−L*⁢D+L*⁢AM⁢N1†⁢A⁢N1−1⁢L=Δ.
+  
+
+It follows that
+
+RM;S⁢(N),S~=I+Y⁢Δ=I+Y⁢Σ*⁢N1⁢Σ.
+  
+
+Finally, by the definitions of D and Σ we get
+
+D+(I−AM⁢N1†⁢A)⁢N1−1⁢L=Σ+N1−1⁢L.
+  
+
+Expression (3.33) for Ω follows from (3.29), (3.38) and (3.36). Formula (3.30) for (A,B)M⁢N† then follows from (3.28) and (3.31). ∎
+
+
+Representations for weighted Moore-Penrose inverses of 2×2 partitioned operators
+
+Non weighted case
+
+Following the line initiated in [7], in this section we study the representations for the (non-weighted) Moore-Penrose inverse A† of a general 2×2 partitioned operator matrix
+
+A=(A11A12A21A22)∈ℒ⁢(H1⊕H2,K1⊕K2),
+  
+
+where H1,H2,K1 and K2 are four Hilbert 𝔄-modules, A11∈ℒ⁢(H1,K1), A12∈ℒ⁢(H2,K1), A21∈ℒ⁢(H1,K2) and A22∈ℒ⁢(H2,K2). In the case when A11 has a closed range, let S⁢(A) be the Schur complement of A defined by
+
+S⁢(A)=A22−A21⁢A11†⁢A12∈ℒ⁢(H2,K2).
+  
+
+Special case
+
+  .  Suppose that A11 has a closed range. Then both F1⁢(A)† and F2⁢(A)† exist, where  
+
+F1⁢(A)=(−A11†⁢A12IH2)∈ℒ⁢(H2,H1⊕H2),
+F2⁢(A)=(−A21⁢A11†,IK2)∈ℒ⁢(K1⊕K2,K2).
+  
+
+  Furthermore, the following equalities hold:  
+
+  (i)   F1⁢(A)†⋅(A11†⁢A11A11†⁢A1200)=F1⁢(A)†−(0,IH2)  ;  
+
+  
+  (ii)   (A11⁢A11†0A21⁢A11†0)⋅F2⁢(A)†=F2⁢(A)†−(0IK2)  .  
+
+  
+  
+
+By definition we have F2⁢(A)⁢F2⁢(A)*=IK2+(A21⁢A11†)⁢(A21⁢A11†)*, which is invertible, hence by Proposition 1.6 we have
+
+F2⁢(A)†=F2⁢(A)*⋅(F2⁢(A)⁢F2⁢(A)*)−1.
+  
+
+It follows from (4.4) and (4.5) that
+
+(A11⁢A11†0A21⁢A11†0)⁢F2⁢(A)†=(−(A21⁢A11†)*−(A21⁢A11†)⁢(A21⁢A11†)*)⁢(F2⁢(A)⁢F2⁢(A)*)−1
+=[F2⁢(A)*−(0F2⁢(A)⁢F2⁢(A)*)]⁢(F2⁢(A)⁢F2⁢(A)*)−1=F2⁢(A)†−(0IK2).
+  
+
+The proof of (i) is similar. ∎
+
+  .(cf. [7, Theorem 2]) Suppose that both A11 and S⁢(A) have closed ranges, and
+
+(IK1−A11⁢A11†)⁢A12=0,A21⁢(IH1−A11†⁢A11)=0.
+  
+
+  Then  
+
+A†=XL⁢(A)⁢diag⁢(A11†,0)⁢XR⁢(A)+F1⁢(A)⁢S⁢(A)g⁢F2⁢(A),
+  
+
+  where F1⁢(A) and F2⁢(A) are defined by (4.3) and (4.4) respectively, and  
+
+S⁢(A)g=S⁢(A)[F2⁢(A)⁢F2⁢(A)*]−1,F1⁢(A)*⁢F1⁢(A)†∈ℒ⁢(K2,H2),
+XL⁢(A)=IH1⊕H2−F1⁢(A)⁢[IH2−S⁢(A)g⁢S⁢(A)]⁢F1⁢(A)†∈ℒ⁢(H1⊕H2),
+XR⁢(A)=IK1⊕K2−F2⁢(A)†⁢[IK2−S⁢(A)⁢S⁢(A)g]⁢F2⁢(A)∈ℒ⁢(K1⊕K2).
+  
+
+It follows from (4.1), (4.3), (4.4) and (4.8) that
+
+A⁢F1⁢(A)=(0S⁢(A))⁢and F2⁢(A)⁢A=(0,S⁢(A)),
+  
+
+which implies that
+
+A⁢XL⁢(A)=A⁢and⁢XR⁢(A)⁢A=A.
+  
+
+To simplify the notation, let
+
+λ1⁢(A)=IH2−S⁢(A)g⁢S⁢(A)⁢and⁢λ2⁢(A)=IK2−S⁢(A)⁢S⁢(A)g.
+  
+
+Then by (ii) of Lemma 4.1 we have
+
+A⁢diag⁢(A11†,0)⁢XR⁢(A)=(A11⁢A11†0A21⁢A11†0)⁢XR⁢(A)=(A11⁢A11†0A21⁢A11†0)−(A11⁢A11†0A21⁢A11†0)⁢F2⁢(A)†⁢λ2⁢(A)⁢F2⁢(A)=(A11⁢A11†0A21⁢A11†0)−F2⁢(A)†⁢λ2⁢(A)⁢F2⁢(A)+(0IK2)⁢λ2⁢(A)⁢F2⁢(A).
+  
+
+Furthermore, by the first equality in (4.13) we get
+
+A⁢F1⁢(A)⁢S⁢(A)g⁢F2⁢(A)=(0IK2)⁢S⁢(A)⁢S⁢(A)g⁢F2⁢(A)=(0IK2)⁢(IK2−λ2⁢(A))⁢F2⁢(A)=(0IK2)⁢F2⁢(A)−(0IK2)⁢λ2⁢(A)⁢F2⁢(A)=(00−A21⁢A11†IK2)−(0IK2)⁢λ2⁢(A)⁢F2⁢(A).
+  
+
+Now let Z be the right side of (4.9). Then by the first equality in (4.14), (4.16) and (4.17), we get
+
+A⁢Z=diag⁢(A11⁢A11†,IK2)−F2⁢(A)*⁢(F2⁢(A)⁢F2⁢(A)*)−1⁢λ2⁢(A)⁢F2⁢(A),
+  
+
+which means that (A⁢Z)*=A⁢Z, since by the definitions of S⁢(A)g and λ2⁢(A) we have
+
+λ2⁢(A)*=(F2⁢(A)⁢F2⁢(A)*)−1⁢λ2⁢(A)⁢(F2⁢(A)⁢F2⁢(A)*).
+  
+
+As λ2⁢(A)⁢(0,S⁢(A))=0, we may combine (4.18) with the second equality in (4.13) to get
+
+A⁢Z⁢A=diag⁢(A11⁢A11†,IK2)⁢A=A.
+  
+
+Similarly, as F1⁢(A)†=(F1⁢(A)*⁢F1⁢(A))−1⁢F1⁢(A)* and
+
+diag⁢(A11†⁢A11,IH2)⁢XL⁢(A)=XL⁢(A)−diag⁢(IH1−A11†⁢A11,0),
+  
+
+we can prove that
+
+Z⁢A=diag⁢(A11†⁢A11,IH2)−F1⁢(A)⁢λ1⁢(A)⁢(F1⁢(A)*⁢F1⁢(A))−1⁢F1⁢(A)*
+  
+
+with (Z⁢A)*=Z⁢A and Z⁢A⁢Z=Z, therefore Z=A†. ∎
+
+  .  Let A=(A11A12A12*A22)∈ℒ⁢(K1⊕K2) be positive, where Ai⁢j∈ℒ⁢(Kj,Ki)(i,j=1,2). If both ℛ⁢(A11) and ℛ⁢(S⁢(A)) are closed, then  
+
+A†=XL⁢(A)⁢diag⁢(A11†,0)⁢XR⁢(A)+F1⁢(A)⁢S⁢(A)g⁢F1⁢(A)*,
+  
+
+  where F1⁢(A) is defined by (4.3), S⁢(A)g, XL⁢(A) and XR⁢(A) are given respectively as (4.10), (4.11) and (4.12) by letting F2⁢(A) be replaced with F1⁢(A)*. In addition, a {1,3}-inverse of A can be given by  
+
+A(1,3)=diag⁢(A11†,0)⁢XR⁢(A)+F1⁢(A)⁢S⁢(A)g⁢F1⁢(A)*.
+  
+
+Since A is positive, by [13, Corollary 3.5] we have
+
+A11≥0,A12=A11⁢A11†⁢A12⁢and⁢S⁢(A)≥0.
+  
+
+As (A11†)*=A11†, conditions in (4.8) are satisfied. Note that in this case F2⁢(A)=(F1⁢(A))*, (4.19) follows from (4.9). Let A(1,3) be the operator given by (4.20). As A⁢XL⁢(A)=A we have A⁢A(1,3)=A⁢A†, so A(1,3) is a {1,3}-inverse of A. ∎
+
+
+General case
+
+Let
+
+E=A⁢A*=d⁢e⁢f(E11E12E12*E22)∈ℒ⁢(K1⊕K2).
+  
+
+If (A11,A12) has a closed range, then as E11=(A11,A12)⁢(A11,A12)*, by Lemma 1.1 and Proposition 1.6 we know that E11† exists such that (A11,A12)†=(A11,A12)*⁢E11†. Let S⁢(E)=E22−E12*⁢E11†⁢E12 be the Schur complement of E. Assuming further that both A and S⁢(E) have closed ranges, then for any {1,3}-inverse E(1,3) of E, we have A†=A*⁢E(1,3). In particular, by (4.20) we have
+
+A†=A*⋅[diag⁢(E11†,0)⁢XR⁢(E)+F1⁢(E)⁢S⁢(E)g⁢F1⁢(E)*],
+  
+
+where
+
+F1⁢(E)=(−E11†⁢E12IK2)∈ℒ⁢(K2,K1⊕K2),
+S⁢(E)g=S⁢(E)[F1⁢(E)*⁢F1⁢(E)]−1,F1⁢(E)*⁢F1⁢(E)†∈ℒ⁢(K2),
+XR⁢(E)=IK1⊕K2−(F1⁢(E)*)†⁢(IK2−S⁢(E)⁢S⁢(E)g)⁢F1⁢(E)*∈ℒ⁢(K1⊕K2).
+  
+
+
+
+The weighted case
+
+Following the line initiated in [11] for 1×2 partitioned operators, in this subsection we provide an approach to the construction of Moore-Penrose inverses of 2×2 partitioned operators from the non-weighted case to the weighted case. A detailed description of our idea can be illustrated as follows.
+
+For any Hilbert 𝔄-module X, and any projection P of ℒ⁢(X), let X1=P⁢X and X2=(IX−P)⁢X, and define λX:X→X1⊕X2 by
+
+λX⁢(x)=(P⁢xx−P⁢x),for any x∈X.
+  
+
+Then λX is a unitary operator with λX*=λX−1, where λX−1:X1⊕X2→X is given by
+
+λX−1⁢(x1x2)=x1+x2,for any⁢xi∈Xi,i=1,2.
+  
+
+Now let H1 and H2 be two Hilbert 𝔄-modules,
+
+N=(N11N12N12*N22)∈ℒ⁢(H1⊕H2)
+  
+
+be a positive definite operator, where N11∈ℒ⁢(H1), N12∈ℒ⁢(H2,H1) and N22∈ℒ⁢(H2). Let S⁢(N)=N22−N12*⁢N11−1⁢N12 be the Schur complement of N. Define
+
+a=N11−1⁢N12,P=(IH1a00)⁢and X=(H1⊕H2)N.
+  
+
+Then P2=P and N⁢P=P*⁢N, so P#=N−1⁢P*⁢N=P, which means that P∈ℒ⁢(X) is a projection of ℒ⁢(X), where X is the weighted space define by (4.29) whose inner-product is given by
+
+<(x1y1),(x2y2)>N=<(x1y1),N(x2y2)>=<x1,N11x2+N12y2>+<y1,N12*x2+N22y2>
+  
+
+for any xi∈H1 and yi∈H2,i=1,2. By (4.29) we have
+
+X1=P⁢X={(h1+a⁢h20)|hi∈Hi}={(u0)|u∈H1},
+X2=(IX−P)⁢X={(−a⁢h2h2)|h2∈H2}.
+  
+
+With the inner products inherited from X, both X1 and X2 are Hilbert 𝔄-modules. Let jH1:(H1)N11→X1 and jH2:(H2)S⁢(N)→X2 be defined by
+
+jH1⁢(h1)=(h10)⁢and⁢jH2⁢(h2)=(−a⁢h2h2),for any⁢hi∈Hi,i=1,2.
+  
+
+It is easy to verify that both jH1 and jH2 are unitary operators with
+
+jH1−1⁢(h10)=h1⁢and⁢jH2−1⁢(−a⁢h2h2)=h2,for any⁢hi∈Hi,i=1,2.
+  
+
+Let jH1⊕jH2:(H1)N11⊕(H2)S⁢(N)→X1⊕X2 be the associated unitary operator defined by
+
+(jH1⊕jH2)⁢(h1h2)=(jH1⁢(h1)jH2⁢(h2))=(h10−⁣−⁣−−a⁢h2h2),for any⁢hi∈Hi,i=1,2.
+  
+
+Then clearly, (jH1⊕jH2)#=(jH1⊕jH2)−1=jH1−1⊕jH2−1=jH1#⊕jH2#.
+
+Now suppose that K1 and K2 are two additional Hilbert 𝔄-modules, and
+
+M=(M11M12M12*M22)∈ℒ⁢(K1⊕K2)
+  
+
+is a positive definite operator, where M11∈ℒ⁢(K1), M12∈ℒ⁢(K2,K1) and M22∈ℒ⁢(K2). Let S⁢(M)=M22−M12*⁢M11−1⁢M12 be the Schur complement of M, and define
+
+b=M11−1⁢M12,Q=(IK1b00)⁢and Y=(K1⊕K2)M.
+  
+
+Similarly, define Y1=Q⁢Y,Y2=(IY−Q)⁢Y,λY:Y→Y1⊕Y2, jK1:(K1)M11→Y1 and jK2:(K2)S⁢(M)→Y2.
+
+With the notation as above and suppose further that
+
+A=(A11A12A21A22)∈ℒ⁢(H1⊕H2,K1⊕K2),
+  
+
+where A11∈ℒ⁢(H1,K1),A12∈ℒ⁢(H2,K1),A21∈ℒ⁢(H1,K2) and A22∈ℒ⁢(H2,K2). Then we have the following commutative diagram:
+
+  (H1)N11⊕(H2)S⁢(N)  B  jH1⊕jH2  X1⊕X2  λX−1  X=(H1⊕H2)N  A  (K1)M11⊕(K2)S⁢(M)  jK1⊕jK2  Y1⊕Y2  λY−1  Y=(K1⊕K2)M  
+
+where
+
+B=(B11B12B21B22)=(jK1−1⊕jK2−1)∘λY∘A∘λX−1∘(jH1⊕jH2),
+  
+
+with
+
+B11=A11+M11−1⁢M12⁢A21,
+B12=A12+M11−1⁢M12⁢A22−A11⁢N11−1⁢N12−M11−1⁢M12⁢A21⁢N11−1⁢N12,
+B21=A21,
+B22=A22−A21⁢N11−1⁢N12.
+  
+
+Since λX,λY,jH1⊕jH2 and jK1⊕jK2 are all unitary operators, by (4.36) we get
+
+AM⁢N†=λX−1∘(jH1⊕jH2)∘Bdiag⁢(M11,S⁢(M)),diag⁢(N11,S⁢(N))†∘(jK1−1⊕jK2−1)∘λY.
+  
+
+So if we let
+
+Bdiag⁢(M11,S⁢(M)),diag⁢(N11,S⁢(N))†=((B†)11(B†)12(B†)21(B†)22),
+  
+
+where
+
+(B†)11∈ℒ⁢((K1)M11,(H1)N11),(B†)12∈ℒ⁢((K2)S⁢(M),(H1)N11),
+(B†)21∈ℒ⁢((K1)M11,(H2)S⁢(N)),(B†)22∈ℒ⁢((K2)S⁢(M),(H2)S⁢(N)),
+  
+
+then by (4.41) we conclude that AM⁢N†=((AM⁢N†)11(AM⁢N†)12(AM⁢N†)21(AM⁢N†)22) with (AM⁢N†)11∈ℒ⁢(K1,H1), (AM⁢N†)12∈ℒ⁢(K2,H1), (AM⁢N†)21∈ℒ⁢(K1,H2) and (AM⁢N†)22∈ℒ⁢(K2,H2), such that
+
+(AM⁢N†)11=(B†)11−N11−1⁢N12⁢(B†)21,
+(AM⁢N†)12=(B†)11⁢M11−1⁢M12+(B†)12−N11−1⁢N12⁢(B†)21⁢M11−1⁢M12−N11−1⁢N12⁢(B†)22,
+(AM⁢N†)21=(B†)21,
+(AM⁢N†)22=(B†)21⁢M11−1⁢M12+(B†)22.
+  
+
+Note that (H1)N11,(H2)S⁢(N),(K1)M11 and (K2)S⁢(M) are all Hilbert 𝔄-modules, the Moore-Penrose inverse of B11∈ℒ⁢((H1)N11,(K1)M11) equals (B11)M11,N11†, and the adjoint operator B11# of B11∈ℒ⁢((H1)N11,(K1)M11) equals N11−1⁢B11*⁢M11∈ℒ⁢(K1,H1). Since formula (4.23) is valid for any Hilbert 𝔄-module operators, we may use this formula to get a concrete expression for Bdiag⁢(M11,S⁢(M)),diag⁢(N11,S⁢(N))†, and then obtain an expression for AM⁢N† by (4.42)–(4.45).
+
+
+
+A numerical example
+
+  .Let M=(2010010010100001), N=(2110120010100001) and A=(A11A12A21A22) with
+
+A11=(1000),A12=(1−113),A21=(0−200)⁢and⁢A22=(0200).
+  
+
+Then M11=(2001),N11=(2112), S⁢(M)=(12001) and S⁢(N)=(13001). By (4.37)–(4.40) we have
+
+B11=(1−100),B12=(0013),B21=(0−200),B22=(−23200).
+  
+
+Note that the matrix B=(Bi⁢j)1≤i,j≤2, regarded as an element of
+
+ℒ⁢((H1)N11⊕(H2)S⁢(N),(K1)M11⊕(K2)S⁢(M))
+=ℒ⁢((H1⊕H2)diag⁢(N11,S⁢(N)),(K1⊕K2)diag⁢(M11,S⁢(M))),
+  
+
+whose conjugate B# is given by
+
+B#=diag⁢(N11,S⁢(N))−1⋅B*⋅diag⁢(M11,S⁢(M))=(20130−20−23003−100310).
+  
+
+Let E=B⁢B#=(E11E12E12*E22)∈ℒ⁢((K1)M11⊕(K2)S⁢(M)), where
+
+E11=(40012),E12=(1020),E21=(4400)⁢and⁢E22=(4000).
+  
+
+By direct computation we have
+
+(E11)M11,M11†=(1400112),F1⁢(E)=(−(E11)M11,M11†⁢E12IK2)=(−140−1601001),
+F1⁢(E)#=S⁢(M)−1⋅F1⁢(E)*⋅diag⁢(M11,S⁢(M))=(−1−13100001),
+F1⁢(E)#⋅F1⁢(E)=(4736001),S⁢(E)=E22−E21⋅(E11)M11,M11†⋅E12=(73000),
+Z1=d⁢e⁢fS⁢(M)⁢F1⁢(E)#⁢F1⁢(E)=(4772001),Z2=d⁢e⁢fS⁢(M)⁢(F1⁢(E)#⁢F1⁢(E))−1=(1847001).
+  
+
+Note that ((K2)S⁢(M))F1⁢(E)#⁢F1⁢(E)=(K2)Z1 and ((K2)S⁢(M))(F1⁢(E)#⁢F1⁢(E))−1=(K2)Z2, so by (4.25) we have
+
+S⁢(E)g=S⁢(E)Z2,Z1†=(37000).
+  
+
+Let T=(−1−1300)∈ℒ⁢((K1)M11,(K2)S⁢(M)) and Z3=diag⁢(M11,S⁢(M)). As
+
+F1⁢(E)#=(T,IK2)∈ℒ⁢((K1)M11⊕(K2)S⁢(M),(K2)S⁢(M))=ℒ⁢((K1⊕K2)Z3,(K2)S⁢(M)),
+  
+
+if we replace H1,H2,H3,A,B,M,N1,L and N2 with K1,K2,K2,T,IK2,S⁢(M),M11,0 and S⁢(M) respectively, then we may apply Theorem 3.3 to get
+
+(F1⁢(E)#)S⁢(M),Z3†=(TS⁢(M),M11†−D⁢U~U~),
+  
+
+where
+
+D=TS⁢(M),M11†=(−9110−6110),S~=S⁢(M)+D*⁢M11⁢D=(4722001),
+C=IK2−T⁢TS⁢(M),M11†=(0001),CS⁢(M),S~†=C,
+
+U~=CS⁢(M),S~†+(IK2−CS⁢(M),S~†⁢C)⁢(S~)−1⁢D*⁢M11⁢TS⁢(M),M11†=(3647001).
+  
+
+Therefore,
+
+(F1⁢(E)#)S⁢(M),Z3†=(−9470−64703647001).
+  
+
+It follows from (4.26) that
+
+XR⁢(E)=IK1⊕K2−(F1⁢(E)#)S⁢(M),Z3†⁢(IK2−S⁢(E)⁢S⁢(E)g)⁢F1⁢(E)#=diag⁢(1,1,1,0),
+  
+
+hence by (4.23) we get
+
+Bdiag⁢(M11,S⁢(M)),diag⁢(N11,S⁢(N))†
+=B#⋅[diag⁢((E11)M11,M11†,0)⁢XR⁢(E)+F1⁢(E)⁢S⁢(E)g⁢F1⁢(E)#]=((B†)11(B†)12(B†)21(B†)22),
+  
+
+where
+
+(B†)11=(47142−37142),(B†)12=(−1140−1140),
+(B†)21=(9141328−314528),(B†)22=(−91403140).
+  
+
+It follows from (4.42)–(4.45) that
+
+(AM⁢N†)11=(17−27−314528),(AM⁢N†)12=(370−11280),
+(AM⁢N†)21=(9141328−314528),(AM⁢N†)22=(−92803280),
+  
+
+therefore,
+
+AM⁢N†=(17−27370−314528−112809141328−9280−3145283280).
+  
+
+Acknowledgements
+
+We sincerely thank Professor Richard A. Brualdi for his help, and the referee for his/her very useful comments and suggestions.
+
+
+Representations for weighted Moore-Penrose inverses of partitioned adjointable operators
+
+References
+
+ Y. Chen, Using the defining equation of the weighted Moore-Penrose inverse AM⁢N† to deduce the explicit expression of [A,B]M⁢N† (Chinese), J. of Nanjing Normal Univ. (Natural Science) 27 (4) (2004) 6–10. 
+R. E. Cline, Representations for the generalized inverse of a partitioned matrix, SIAM J. Appl. Math. 12 (1964) 588–600. 
+R. E. Hartwig, Singular value decomposition and the Moore-Penrose inverse of bordered matrices, SIAM J. Appl. Math. 31 (1976) 31–41. 
+E. C. Lance, Hilbert C*-modules–A toolkit for operator algebraists, Cambridge University Press, 1995. 
+C. D. Meyer, The Moore-Penrose inverse of a bordered matrix, Linear Algebra Appl. 5 (1972) 375–382. 
+J. Miao, Representations for the weighted Moore-Penrose inverse of a partitioned matrix, J. Comput. Math. 7 (1989) 321–323. 
+ J. Miao, General expressions for the Moore-Penrose inverse of a 2×2 block matrix, Linear Algebra Appl. 151 (1991) 1–15. 
+L. Mihalyffy, An alternative representation of the generalized inverse of partitioned matrices, Linear Algebra Appl. 4 (1971) 95–100. 
+ G. Wang, Y. Wei and S. Qiao, Generalized inverses: theory and computations, Science Press, Beijing/New York, 2004. 
+ G. Wang and B. Zheng, The weighted generalized inverses of a partitioned matrix, Appl. Math. Comput. 155 (2004) 221–233. 
+ Q. Xu, Moore-Penrose inverses of partitioned adjointable operators on Hilbert C*-modules, Linear Algebra Appl. 430 (2009) 2929–2942. 
+ Q. Xu, X. Hu and Y. Wei, Perturbation estimations for weighted pseudoinverses, preprint. 
+ Q. Xu and L. Sheng, Positive semi-definite matrices of adjointable operators on Hilbert C*-modules, Linear Algebra Appl. 428 (2008) 992–1000. 
+

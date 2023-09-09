@@ -1,0 +1,256 @@
+334 as Substrate
+
+Wei Qingmin 
+email: weiqingmin09@163.com
+email: L18877546716@163.com
+email: fa.l@163.com
+email: ln19860622@126.com
+
+Lin Jianjuan 
+email: weiqingmin09@163.com
+email: L18877546716@163.com
+email: fa.l@163.com
+email: ln19860622@126.com
+
+Liu Fa 
+email: weiqingmin09@163.com
+email: L18877546716@163.com
+email: fa.l@163.com
+email: ln19860622@126.com
+
+Wen Changchun 
+email: wcchun@163.com
+
+Li Na 
+email: weiqingmin09@163.com
+email: L18877546716@163.com
+email: fa.l@163.com
+email: ln19860622@126.com
+
+Huang Guobao 
+email: weiqingmin09@163.com
+email: L18877546716@163.com
+email: fa.l@163.com
+email: ln19860622@126.com
+email: lzjx0915@163.com
+email: lzhui_1980@163.com
+
+Luo Zhihui 
+email: weiqingmin09@163.com
+email: L18877546716@163.com
+email: fa.l@163.com
+email: ln19860622@126.com
+email: lzjx0915@163.com
+email: lzhui_1980@163.com
+
+Journal: Sensors (Basel, Switzerland)
+
+
+3332342343232−10 M. The proposed SERS tags are also applicable for the detection of other food risk factors.
+
+Keywords: Article
+Keywords: surface-enhanced Raman scattering2,  core-shell nanoparticles34,  nanoparticle, gibberellin
+1. Introduction
+
+Gibberellins (GAs) is a type of extensive plant growth regulator that promotes plant cell division, enhances plant growth and development, prolongs the preservation and freshness storage of fruit, and increases the output of seedless grapes [[START_REF] Olszewski | Gibberellin signaling: biosynthesis, catabolism, and response pathways[END_REF],[START_REF] Hedden | Gibberellin biosynthesis and its regulation[END_REF]]. Up to now, more than a hundred gibberellins have been isolated and determined in plants, fungi, and bacteria. Despite their structural similarity, only a small number of GAs display biological activity in plants, such as GA3, GA1, GA7, and GA4. Most of the GAs are considered to be precursors, intermediates and metabolites [[START_REF] Manzi | Rapid and reproducible determination of active gibberellins in citrus tissues by UPLC/ESI-MS/MS[END_REF],[START_REF] Lu | Determination of gibberellins using HPLC coupled with fluorescence detection[END_REF]]. As is true for most pesticides, GAs may be harmful to humans who receive excessive exposure. Although such damage may not be developed over a short period, there is residual GAs in many fruit and vegetables. Excessive ingestion of GAs may cause damage to the normal internal secretory system, chronic organ toxicity, and cancer [[START_REF] El-Mofty | Carcinogenic effect of gibberellin A3 in Swiss albino mice[END_REF],[START_REF] El-Mofty | Induction of neoplasms in the Egyptian toad Bufo regularis by gibberellin A3[END_REF],[START_REF] Waqas | Endophytic Fungi Produce Gibberellins and Indoleacetic Acid and Promotes Host-Plant Growth during Stress[END_REF]]. There are several existing methods for GAs detection, including high-performance liquid chromatography (HPLC) [[START_REF] Lu | Determination of gibberellins using HPLC coupled with fluorescence detection[END_REF]], gas chromatography-mass spectrometry [[START_REF] Nehela | Phytohormone profiling of the sweet orange (Citrus sinensis (L.) Osbeck) leaves and roots using GC–MS-based method[END_REF]], liquid chromatography–electrospray tandem mass spectrometry (LC-MS) [[START_REF] Hao | Stable isotope labeling assisted liquid chromatography–electrospray tandem mass spectrometry for quantitative analysis of endogenous gibberellins[END_REF]], and others [[START_REF] Pan | Progress and development of analytical methods for gibberellins[END_REF]]. However, liquid extraction and thin layer separation are needed for sample processing, which is complicated, time-consuming, and requires the abundant use of organic solvents.
+
+SERS is a smart spectrum technology that has been developed over the past three decades. SERS can provide non-destructive and ultra-sensitive detection at the single molecule level, which is comparable with monomolecular fluorescence spectroscopy [[START_REF] Wang | Review of recent progress of plasmonic materials and nano-structures for surface-enhanced Raman scattering[END_REF],[START_REF] Kneipp | Single molecule detection using surface-enhanced Raman scattering (SERS)[END_REF],[START_REF] Qian | In vivo tumor targeting and spectroscopic detection with surface-enhanced Raman nanoparticle tags[END_REF]]. Due to the advantages of SERS—high sensitivity, high selectivity, and non-destructiveness—it has become a common tool in chemistry, biomedicine, and physics. It has been widely applied in many fields, including drug development, food safety, disease detection, explosives detection, imaging, minerals, and archaeology [[START_REF] Dies | Rapid identification and quantification of illicit drugs on nanodendritic surface-enhanced Raman scattering substrates[END_REF],[START_REF] Alvarez-Puebla | Traps and cages for universal SERS detection[END_REF],[START_REF] Pieczonka | Single molecule analysis by surfaced-enhanced Raman scattering[END_REF],[START_REF] Huang | Ag@Au Core–Shell Porous Nanocages with Outstanding SERS Activity for Highly Sensitive SERS Immunoassay[END_REF]]. 
+
+Immunoreactions provide a reliable, simple, and cheap method to recognize and perform quantitative analyses on specific antibodies or antigens. Therefore, several works have combined these two methods to construct a surface-enhanced Raman-immune detection system that has been extensively used to study small biological molecules, pathogenic bacteria, cells, and live imaging [[START_REF] Porter | SERS as a bioassay platform: Fundamentals, design, and applications[END_REF],[START_REF] Li | Core-Shell Nanoparticle-Enhanced Raman Spectroscopy[END_REF],[START_REF] Kim | SERS-Based Immunoassays for the Detection of Botulinum Toxins A and B Using Magnetic Beads[END_REF]].
+
+Herein, a quick detect, non-separated, high sensitivity, and cheap surface Raman-immuno detection system has been developed for the determination of GA3. Scheme 1 describes the fabrication process of the AgNPs@SiO2 SERS tags for GA3. The Raman reporter MBA were coupled on the surface of the AgNPs, and then were coated with SiO2 using the Stöber method to prevent leakage. GA3 antibodies were connected via active functional groups of NHS and EDC after amination of AgNPs@SiO2, and a novel immuno-AgNPs@SiO2 SERS tags was obtained. The captured SERS substrates (immuno-Au@Fe3O4 nanoparticles) were fabricated through Fe3O4 nanoparticles and AuNPs using chemical methods. Based on antigen-antibody reaction, immuno- Au@Fe3O4 nanoparticles can be captured the GA3 and AgNPs@SiO2 SERS tags. Due to the increasing number of captured nanoprobes, the SERS signal from MBA was greatly enhanced which favored the sensitive detection of GA3. The results suggested that the method possessed excellent potential for diagnostic immunoassay.
+
+
+2. Materials and Methods 
+
+2.1. Reagents and Materials 
+
+Silver nitrate, trisodium citrate, chloroauric acid, ferric chloride, sodium acetate, polyethylene glycol, bovine serum albumin (BSA), isopropanol, and absolute ethylalcohol were obtained from Shanghai Sinopharm Chemical Regent Co. Ltd. Gibberellin A3 (GA3), forchlorfenuron, and the gibberellin antibody were purchased from Shanghai Yuanye biology Co. Ltd. 4-Mercaptobenzoic acid (MBA), Tetraethyl orthosilicate (TEOS), 3-aminopropyl-trimethylsilane (APTES), N-Hydroxysuccinimide (NHS), and N-Ethyl-N’-(3-dimethylaminopropyl)carbodiimide hydrochloride (EDC) were purchased from Aladdin Chemicals Co. Ltd (Shanghai, China). For all aqueous solution, high-purity ultrapure water (18.18 MΩ cm) from a Millipore system was used for all experiments.
+
+
+2.2. Measurements
+
+All nanoparticles were characterized using transmission electron microscopy (TEM, Hitachi, Japan), scanning electron microscope (SEM, Hitachi, Japan), and X-ray diffraction (XRD, Rigaku, Japan). UV–Vis absorption spectra were acquired on a Cary 5000 spectrophotometer (Agilent, USA) with a 1.00 cm quartz cuvette sample holder. SERS were obtained using a Raman spectrometer 2000 (Renishaw, UK) equipped with a confocal microscope (Leica, Germany). A He-Ne laser (785 nm) excitation source was used in the experiment. A 20× objective lens was used to focus a laser spot on materials with a power of approximately 1 mW. The Raman spectra were collected with a 10 s exposure time and 2 accumulations from 400–2000 cm−1.
+
+
+2.3. Synthesis of Ag Nanoparticles 
+
+AgNPs were synthesized by dissolving 0.018 g of silver nitrate in 100 mL of ultrapure water. The mixture was slowly heated to 50 °C, after which 2 mL of 1% trisodium citrate solution was quickly added, and the solution was brought to a boil for 1 h. The solution was then cooled to room temperature. The obtained AgNPs were filtered with a 0.22 μm film and kept at 4 °C. 
+
+
+2.4. Synthesis of AgNPs@SiO2 Core-Shell Nanoparticles
+
+An 8 mL AgNPs was mixed with 40 μL of 10−3 M MBA and allowed to react for 30 min at room temperature. The mixture was centrifuged for 5 min at 9000 rpm and resuspended in 2 mL of ultrapure water. Then, 10 mL of isopropanol was added to achieve an alcohol-water ratio of 5:1. The pH was adjusted to ~ 9.5 using ammonium hydroxide. Then, 30 μL of TEOS was reacted with the nanoparticles for 30 min. The mixture was centrifuged for 5 min at 8000 rpm and rinsed twice using absolute ethyl alcohol. The prepared samples were then retained for later use.
+
+
+2.5. Construction of Immuno-Ag@SiO2 Core-Shell SERS Tags
+
+A 4 mL Ag@SiO2 core-shell nanoparticles and 40 μL APTES were mixed and reacted at room temperature for 30 min. The mixture was centrifuged for 5 min at 8000 rpm and resuspended in 2 mL of phosphate buffer saline (PBS). After, 100 μL of GA3 antibody, conjugated to NHS and EDC, was added in core-shell nanoparticles and reacted for 60 min. Next, 200 μL of 1% BSA was added to block excess binding sites on the core-shell nanoparticles. The nanoparticles were centrifuged for 5 min at 8000 rpm and rinsed twice with PBS to obtain the core-shell SERS tags. The prepared core-shell SERS tags were retained for later use. 
+
+
+2.6. Characterized of the Obtained Nanoparticles by SEM and TEM
+
+For SEM and TEM characterization, 2 μL of the obtained nanoparticles (Ag@SiO2 and Au@Fe3O4) were put on a copper grid and dried at the room temperature. They were then transferred to detect on the test platform and exhausted under vacuum. The morphology of nanoparticles was observed under 200 KV.
+
+
+2.7. Synthesis of Fe3O4 Nanoparticles 
+
+Fe3O4 nanoparticles were synthesized according li group method [[START_REF] Deng | Monodisperse Magnetic Single-Crystal Ferrite Microspheres[END_REF]]. 0.68 g of ferric chloride was dissolved in ethylene glycol (20 mL), followed by the addition of sodium acetate (1.8 g) and polyethylene glycol (0.5 g) under stirring vigorously, and transferred to a 25 mL Teflon lined stainless-steel autoclave. The autoclave was heated to and maintained at 200 °C for 7 h, and allowed to cool to room temperature. The black products were washed four times with ethanol and dried at 60 °C for 5 h.
+
+A collection of 200 nm Fe3O4 nanoparticles (270 mg) were dispersed in 30 mL of methylbenzene and poured into a round-bottom flask. Then, 0.7 mL APTES was added and the mixture was stirred at 250 rpm at 80 °C for 8 h reflux. The reactants were rinsed with ultrapure water and ethyl alcohol alternatively until obtaining a neutral water solution. Impurities on the product surface were eliminated and the amino-Fe3O4 nanoparticles were stored in 4 °C ethyl alcohol for later use.
+
+
+2.8. Synthesis of Au@Fe3O4 Nanoparticles 
+
+The dried, modified, amino-Fe3O4 powder (8 mg) and 110 mL of ultrapure water were mixed. After ultrasonic dispersion, 15 mL of 1.2 mmol chloroauric acid was added to the mixture and stirred evenly. Then, 570 μL of 0.2 M sodium citrate solution was added under ultrasonic conditions. Given a fixed frequency, the mixture was processed using ultrasonic processing at room temperature until the solution changed color from light yellow to black. At the end of the reaction, a permanent magnet was used for solution separation, which was cleaned with pure water three times until reaching a neutral pH.
+
+
+2.9. Assembly of Immuno-Au@Fe3O4 Nanoparticles 
+
+A 10 mL sample of 0.5 mg/mL the Au@Fe3O4 nanoparticles was collected, and the pH was adjusted to 8.0. Then, 10 μL of 1 mg/mL GA3 antibody was added and stirred via rotation for 0.5 h at room temperature. A 1.1 mL solution of 10% BSA was added to block the excess sites on the surface of Au@Fe3O4 nanoparticles. After centrifugation and dispersal, the immuno-Au@Fe3O4 nanoparticles were obtained and keep at 4 °C. 
+
+
+2.10. Immunoassay Detection of GA3 Based on SERS Tags and Magnetic Nanoparticles
+
+Ten pieces of eppendorf tubes were added to 50 μL of 0.1 mg/mL the immuno-Au@Fe3O4 nanoparticles. A series of different concentrations of GA3, in 100 μL, was then added and reacted for 2 h at room temperature. After magnetic separation, 100 μL of PBS was added to disperse the sample. Next, 40 μL of the SERS tags and 100 μL of PBS were added and reacted for 2 h at room temperature. After performing magnetic separation twice, the sandwich complexes were formed and used for SERS detection.
+
+
+
+3. Results and Discussion
+
+3.1. UV–Vis Spectroscopy of AgNPs, MBA-AgNPs, Ag@SiO2 Core-Shell Nanoparticles
+
+To verify whether the Ag@SiO2 core-shell nanoparticles were successfully synthesized, the obtained nanoparticles were characterized via UV–Vis spectroscopy, as illustrate in Figure 1. The maximum UV–Vis absorbance peak for the AgNPs was observed at 419 nm, which agrees with previous studies [[START_REF] Zhang | Bifunctional quantum dot-decorated Ag@SiO2 nanostructures for simultaneous immunoassays of surface-enhanced Raman scattering (SERS) and surface-enhanced fluorescence (SEF)[END_REF]]. The peak width at half height is narrow and the peak shape is relatively symmetric, which indicates that the synthesized AgNPs have a relatively uniform shape and size. After an appropriate amount of MBA was added, the maximum absorbance peak of the solutions shifted to 420 nm, while the peak width at half height increased slightly. This indicates that the MBA was successfully coupled onto the AgNPs. The maximum absorbance peak of the obtained nanoparticles shifted from 419 to 460 nm when silica was forming. It is very well known effect and from a simple model of the plasmon resonance in metal nanoparticles one can expect that coating with the material with the higher refractive induces the red-shift of the plasmon bands of metal nanoparticles [[START_REF] Lu | Synthesis and Self-Assembly of Au@SiO2 Core−Shell Colloids[END_REF],[START_REF] Abdulrahman | Silica-Protected Hollow Silver and Gold Nanoparticles: New Material for Raman Analysis of Surfaces[END_REF]]. 
+
+
+3.2. TEM of AgNPs and Ag@SiO2 Core-Shell Nanoparticles 
+
+To determine whether the synthesized nanoparticles have a core-shell structure and an appropriate size, their morphology was characterized using TEM. The TEM micrographs of the AgNPs and Ag@SiO2 nanoparticles are shown in Figure 2. The synthesized AgNPs were well-dispersed and without aggregation from Figure 2A. The particle size was approximately 90 nm. After the silicon was coupled onto the AgNPs, the particle size increased. The particles have a clear core-shell structure, and the thickness of the surface silicon layer is around 20 nm from Figure 2B. Dynamic light scattering was used to confirm our result, as shown in Figure 3, zeta potential of AgNPs and Ag@SiO2 core-shell nanoparticles is −18.5 mV and −15.4 mV because of reducing citrate on the surface of AgNPs, and the hydrodynamic diameter of Ag@SiO2 was about 140 nm, while the hydrodynamic diameter of AgNPs is 95 nm.
+
+
+3.3. UV–Vis Spectroscopy of Fe3O4 and Au@Fe3O4 Nanoparticles
+
+Synthesis of the Au@Fe3O4 nanoparticles was preliminarily monitored using UV–Vis spectroscopy for Fe3O4 nanoparticles and Au@Fe3O4 nanoparticles, as shown in Figure 4. The Au@Fe3O4 nanoparticles have a maximum absorbance peak at 560 nm, while the Fe3O4 nanoparticles have no such peak. This suggests that gold enveloped the magnetic nanoparticles.
+
+
+3.4. Dynamic Light Scattering of Fe3O4 and Au@Fe3O4 Nanoparticles
+
+During the synthesis of the Au@Fe3O4 nanoparticles, the intermediate products of each step were monitored using a dynamic light scattering instrument. The Fe atoms, which are exposed on the Fe3O4 surface, easily adsorb the OH− in water to form -OH functional groups. These functional groups have negative potentials as indicated by the increase in Zeta potential from −35.1 to −8.87 mV. The potential increased, indicating that the -NH2 and -OH on the magnetic nanoparticles react to form amino functional groups. As shown in Figure 5, the hydrodynamic diameter of the amino- Fe3O4 was 237.4 nm in Figure 5A. When the Zeta potential increased to 30.6 mV, the magnetic nanoparticles were completely enveloped with gold to form Au@Fe3O4, the hydrodynamic diameter also increased to 275 nm in Figure 5B.
+
+
+3.5. X-Ray Diffraction Characterization of Au@Fe3O4 Nanoparticles
+
+X-ray diffraction measurements were performed to determine the structure and morphology of the internal atoms and molecules of the materials. The characteristic peaks of gold were observed at 111, 200, 220, 311, and 222, indicating that the magnetic coating on the samples was made of elemental gold (Figure 6).
+
+
+3.6. SEM Characterization of Fe3O4 and Au@Fe3O4 Nanoparticles
+
+To determine the optimal synthesis conditions of the Au@Fe3O4 nanoparticles, the morphologies for the Fe3O4 and Au@Fe3O4 nanoparticles were compared under SEM. Figure 7 shows micrographs for (A) the 200 nm magnetic nanoparticles and (B) the Au@Fe3O4 nanoparticles. The magnetic nanoparticles have smooth surfaces while the Au@Fe3O4 surfaces are rough, which is caused by gold aggregation. These results are consistent with the zeta potential and XRD spectra. Therefore, gold is coated around the magnetic nanoparticle surface.
+
+
+3.7. Raman Spectra of Solid MBA and AgNPs@SiO2 SERS Tags 
+
+To further determine whether the synthesized AgNPs@SiO2 tags show SERS activity, a Raman test on solid MBA and the probes was performed. The Raman spectra were obtained using the 785 nm laser, as shown in Figure 8A, the synthesized SERS probe shows a stronger Raman response compared to the Raman spectra of solid MBA. Peaks at 1076, 1173, 1394, and 1586 cm−1 correspond to the fingerprints of the MBA. The two Raman peaks at 1076 and 1586 cm−1 are attributed to the v12 and v8a vibrations of the benzene ring on MBA [[START_REF] Orendorff | Surface-Enhanced Raman Spectroscopy of Self-Assembled Monolayers: Sandwich Architecture and Nanoparticle Shape Dependence[END_REF],[START_REF] Luo | A SERS-based immunoassay for porcine circovirus type 2 using multi-branched gold nanoparticles[END_REF]]. The peak width at half height at 1586 cm−1 is relatively small and can be used to perform a quantitative analysis. For evaluating the SERS tags reproducibility, we measured SERS signals of MBA at 10 randomly chosen spots on the substrate, the relative standard deviation of the intensity at the 1586 cm−1 peak of MBA was calculated to be 15.55% (Figure 8B). The results indicated that the SERS tags had good reproducibility and stability during the preparation.
+
+
+3.8. SERS Detection of GA3
+
+The synthesized SERS tags was used to detect GA3. First, the immuno-Au@Fe3O4 nanoparticles captured GA3 through antigen-antibody reactions. Second, the immuno-SERS probe was recognized automatically using the immunomagnetic nanoparticles to establish a sandwich detection model. The analytical performance was assessed by measuring the SERS intensity at 1586 cm−1 of MBA as a function of the GA3 concentration using the 785 nm laser. There is a positive correlation between the concentration of GA3 and the Raman signal intensity of MBA. Figure 9 shows the SERS spectra for a concentration series of GA3. In the absence of GA3, a weak SERS signal was obtained (which was used as a blank), indicating that a small amount of SERS probe remained on the Fe3O4 after magnetic separating. When GA3 was added, the SERS intensity at 1586 cm−1 obviously increased. From the Figure 10, a linear regression equation, y = −13,635x + 202,211 (R2 = 0.9867) was obtained between the negative logarithm of the concentration of GA3, with a LOD of 10−10 M, where y is the intensity of SERS peak at 1586 cm−1 and x is the negative logarithm of GA3 concentration. This suggests that the proposed method is applicable for GA3 detection. Compared to other methods, such as HPLC coupled with fluorescence detection [[START_REF] Lu | Determination of gibberellins using HPLC coupled with fluorescence detection[END_REF]], UPLC-MS [[START_REF] Manzi | Rapid and reproducible determination of active gibberellins in citrus tissues by UPLC/ESI-MS/MS[END_REF],[START_REF] Yan | Simultaneous Determination of Plant Growth Regulators in Fruits Using a Modified QuEChERS Procedure and UPLC–MS/MS[END_REF]], the proposed method had not only equivalent to sensitivity, but also had advantage of fast detection, free-separated.
+
+
+
+4. Conclusions
+
+Based on the facile separation of magnetic nanoparticles, a new method to detect GA3 was developed based on SERS tags. SERS tags were constructed using AgNPs as a SERS substrate with embedded MBA by coating SiO2. Au@Fe3O4 nanoparticles played a separation role, and SERS enhanced the functional role. Quantitative analysis of GA3 was conducted using the SERS tags. The detection sensitivity was found to be 10−10 M. Compared with traditional detection methods, the developed method is fast, free-separated, and high sensitivity. It is a method that can be generalized and applied to other large and small single-biological molecules.
+
+
+Acknowledgments
+
+The authors gratefully acknowledge the support for this research by the Nature Science Foundation of China (21565028, 21765022, 21961042), Guangxi Colleges, and Universities Program of Innovative Research Team and Outstanding Talent and the Natural Science Foundation of Guangxi (No.2018GXNSFAA294064).
+
+
+Author Contributions
+
+Q.W. performed the sensor fabrication and Immunoassay; J.L., F.L. synthesized the acore-shell SERS probe; C.W. detected SERS characterization; N.L. performed the material characterization; G.H., Z.L. supervised the work. All authors contributed to the writing and discussion of results.
+
+Conflicts of Interest
+
+The authors declare no conflict of interest.
+
+References
+
+Gibberellin signaling: biosynthesis, catabolism, and response pathways. Olszewski N., Sun T.-P., Gubler F.,  doi: 10.1105/tpc.010476.  pmid: 12045270. The Plant Cell. 2002. 14, S61, S80, 
+Gibberellin biosynthesis and its regulation. Hedden P., Thomas S.G.,  doi: 10.1042/BJ20120245.  pmid: 22533671. Biochem. J. 2012. 444, 11, 25, 
+Rapid and reproducible determination of active gibberellins in citrus tissues by UPLC/ESI-MS/MS. Manzi M., Gómez-Cadenas A., Arbona V.,  doi: 10.1016/j.plaphy.2015.04.015.  pmid: 25956451. Plant Physiol. Biochem. 2015. 94, 1, 9, 
+Determination of gibberellins using HPLC coupled with fluorescence detection. Lu Y.-H., Cao Y.-M., Guo X.-F., Wang H., Zhang H.-S.,  doi: 10.1039/C5AY03133H. Anal. Methods. 2016. 8, 1520, 1526, 
+Carcinogenic effect of gibberellin A3 in Swiss albino mice. El-Mofty M., Sakr S., Rizk A., Moussa E.,  doi: 10.1080/01635589409514316.  pmid: 8058529. Nutr. Cancer. 1994. 21, 183, 190, 
+Induction of neoplasms in the Egyptian toad Bufo regularis by gibberellin A3. El-Mofty M., Sakr S.,  doi: 10.1159/000226532.  pmid: 3340394. Oncology. 1988. 45, 61, 64, 
+Endophytic Fungi Produce Gibberellins and Indoleacetic Acid and Promotes Host-Plant Growth during Stress. Waqas M., Khan A.L., Kamran M., Hamayun M., Kang S.-M., Kim Y.-H., Lee I.-J.,  doi: 10.3390/molecules170910754.  pmid: 22960869. Molecules. 2012. 17, 10754, 10773, 
+Phytohormone profiling of the sweet orange (Citrus sinensis (L.) Osbeck) leaves and roots using GC–MS-based method. Nehela Y., Hijaz F., Elzaawely A.A., El-Zahaby H.M., Killiny N.,  doi: 10.1016/j.jplph.2016.04.005.  pmid: 27224902. J. Plant Physiol. 2016. 199, 12, 17, 
+Stable isotope labeling assisted liquid chromatography–electrospray tandem mass spectrometry for quantitative analysis of endogenous gibberellins. Hao Y.-H., Zhang Z., Wang L., Liu C., Lei A.-W., Yuan B.-F., Feng Y.-Q.,  doi: 10.1016/j.talanta.2015.06.056.  pmid: 26452831. Talanta. 2015. 144, 341, 348, 
+Progress and development of analytical methods for gibberellins. Pan C., Tan S.N., Yong J.W., Ge L.,  doi: 10.1002/jssc.201600857.  pmid: 27717135. J. Sep. Sci. 2017. 40, 346, 360, 
+Review of recent progress of plasmonic materials and nano-structures for surface-enhanced Raman scattering. Wang A.X., Kong X.,  doi: 10.3390/ma8063024.  pmid: 26900428. Materials. 2015. 8, 3024, 3052, 
+Single molecule detection using surface-enhanced Raman scattering (SERS). Kneipp K., Wang Y., Kneipp H., Perelman L.T., Itzkan I., Dasari R., Feld M.S.,  doi: 10.1103/PhysRevLett.78.1667. Phys. Rev. Lett. 1997. 78, 1667, 1670, 
+In vivo tumor targeting and spectroscopic detection with surface-enhanced Raman nanoparticle tags. Qian X.M., Peng X.H., Ansari D.O., Yin-Goen Q., Chen G.Z., Shin D.M., Yang L., Young A.N., Wang M.D., Nie S.M.,  doi: 10.1038/nbt1377.  pmid: 18157119. Nat. Biotechnol. 2008. 26, 83, 90, 
+Rapid identification and quantification of illicit drugs on nanodendritic surface-enhanced Raman scattering substrates. Dies H., Raveendran J., Escobedo C., Docoslis A.,  doi: 10.1016/j.snb.2017.10.181. Sens. Actuators, B Chem. 2018. 257, 382, 388, 
+Traps and cages for universal SERS detection. Alvarez-Puebla R.A., Liz-Marzan L.M.,  doi: 10.1039/C1CS15155J.  pmid: 21818469. Chem. Soc. Rev. 2012. 41, 43, 51, 
+Single molecule analysis by surfaced-enhanced Raman scattering. Pieczonka N.P.W., Aroca R.F.,  doi: 10.1039/b709739p.  pmid: 18443680. Chem. Soc. Rev. 2008. 37, 946, 954, 
+Ag@Au Core–Shell Porous Nanocages with Outstanding SERS Activity for Highly Sensitive SERS Immunoassay. Huang Y., Lin D., Li M., Yin D., Wang S., Wang J.,  elocation-id: 1554.  doi: 10.3390/s19071554. Sensors. 2019. 19, 
+SERS as a bioassay platform: Fundamentals, design, and applications. Porter M.D., Lipert R.J., Siperko L.M., Wang G., Narayanana R.,  doi: 10.1039/b708461g.  pmid: 18443685. Chem. Soc. Rev. 2008. 37, 1001, 1011, 
+Core-Shell Nanoparticle-Enhanced Raman Spectroscopy. Li J.F., Zhang Y.J., Ding S.Y., Panneerselvam R., Tian Z.Q.,  doi: 10.1021/acs.chemrev.6b00596.  pmid: 28271881. Chem. Rev. 2017. 117, 5002, 5069, 
+SERS-Based Immunoassays for the Detection of Botulinum Toxins A and B Using Magnetic Beads. Kim K., Choi N., Jeon J.H., Rhie G.-E., Choo J.,  elocation-id: 4081.  doi: 10.3390/s19194081. Sensors. 2019. 19, 
+Monodisperse Magnetic Single-Crystal Ferrite Microspheres. Deng H., Li X., Peng Q., Wang X., Chen J., Li Y.,  doi: 10.1002/anie.200462551.  pmid: 15798982. Angew. Chem. Int. Ed. 2005. 44, 2782, 2785, 
+Bifunctional quantum dot-decorated Ag@SiO2 nanostructures for simultaneous immunoassays of surface-enhanced Raman scattering (SERS) and surface-enhanced fluorescence (SEF). Zhang X., Kong X., Lv Z., Zhou S., Du X.,  doi: 10.1039/c3tb20069h. J. Mater. Chem. B. 2013. 1, 2198, 2204, 
+Synthesis and Self-Assembly of Au@SiO2 Core−Shell Colloids. Lu Y., Yin Y., Li Z.-Y., Xia Y.,  doi: 10.1021/nl025598i. Nano Lett. 2002. 2, 785, 788, 
+Silica-Protected Hollow Silver and Gold Nanoparticles: New Material for Raman Analysis of Surfaces. Abdulrahman H.B., Krajczewski J., Aleksandrowska D., Kudelski A.,  doi: 10.1021/acs.jpcc.5b03556. J. Phys. Chem. C. 2015. 119, 20030, 20038, 
+Surface-Enhanced Raman Spectroscopy of Self-Assembled Monolayers: Sandwich Architecture and Nanoparticle Shape Dependence. Orendorff C.J., Gole A., Sau T.K., Murphy C.J.,  doi: 10.1021/ac048176x.  pmid: 15889917. Anal. Chem. 2005. 77, 3261, 3266, 
+A SERS-based immunoassay for porcine circovirus type 2 using multi-branched gold nanoparticles. Luo Z., Li W., Lu D., Chen K., He Q., Han H., Zou M.,  doi: 10.1007/s00604-013-1032-5. Microchim. Acta. 2013. 180, 1501, 1507, 
+Simultaneous Determination of Plant Growth Regulators in Fruits Using a Modified QuEChERS Procedure and UPLC–MS/MS. Yan Z., Nie J., Xu G., Li H., Li J., Li Z., Wu Y., Kuang L.,  doi: 10.1016/j.hpj.2016.07.002. Horticultural Plant J. 2016. 2, 203, 208, 
+
+Figures and Scheme
+
+Scheme 1
+
+Schematic representation of the synthesis procedure of the AgNPs@SiO2 SERS tags for the determination of GA3.
+
+Figure 1
+
+UV–Vis spectroscopy of AgNPs (A), MBA-AgNPs (B), and Ag@SiO2 core-shell nanoparticles (C).
+
+Figure 2
+
+TEM of AgNPs (A) and Ag@SiO2 core-shell nanoparticles (B).
+
+Figure 3
+
+Dynamic light scattering of AgNPs(A) and Ag@SiO2 core-shell nanoparticles (B).
+
+Figure 4
+
+UV–Vis spectroscopy of Fe3O4 and Au@Fe3O4 nanoparticles.
+
+Figure 5
+
+Dynamic light scattering of Fe3O4 (A) and Au@Fe3O4 nanoparticles(B).
+
+Figure 6
+
+X-ray diffraction characterization of Au@Fe3O4 nanoparticles.
+
+Figure 7
+
+SEM characterization of Fe3O4 (A) and Au@Fe3O4 nanoparticles (B).
+
+Figure 8
+
+The Raman spectra of solid MBA and the AgNPs@SiO2 SERS probe (A). The SERS intensity of the AgNPs@SiO2 tags at the 1586 cm−1 peak of MBA (B).
+
+Figure 9
+
+SERS spectra for decreasing concentrations of GA3.
+
+Figure 10
+
+Plot ratios of SERS intensities with the sample versus a series concentration of GA3. Insert: the linear relationship of SERS intensity versus GA3 concentration from 1 × 10−6 to 1 × 10−9 M, the error bars indicate standard deviations from three measurements.
+
+

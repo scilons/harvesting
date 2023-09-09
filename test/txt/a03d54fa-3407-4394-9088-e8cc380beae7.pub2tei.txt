@@ -1,0 +1,703 @@
+Millimeter Wave Multi-Port Interferometric Radar Sensors: Evolution of Fabrication and Characterization Technologies
+
+Tatu Serioja Ovidiu 
+email: moldovan@emt.inrs.ca
+email: tatu@emt.inrs.ca
+
+Moldovan Emilia 
+email: moldovan@emt.inrs.ca
+
+Journal: Sensors (Basel, Switzerland)
+
+
+Recent advances in millimeter wave technologies, both in component and system design, in line with important size and cost reductions, have opened up new applications in ultra-high-speed wireless communications, radar and imaging sensors. The paper presents the evolution of millimeter wave circuit and modules fabrication and characterization technologies in the past decades. Novel planar low-cost fabrication technologies have been successfully developed in this period. In combination with the standard rectangular wave-guide technology, these offer great opportunities for prototyping and testing of future millimeter wave transceivers or front-ends, which integrate antenna arrays, down-converters, modulators, amplifiers, etc., in a compact fixture. The paper uses, as a suggestive example, the evolution of the multi-port interferometric front-ends implementation from millimeter wave bulky components and systems to miniaturized and high-efficient ones. Circuit and system designs are carefully done to avoid (as much as possible) complicated calibration methods or difficult post-processing of baseband data. This requires an increased effort in design and fabrication, but it allows miniaturization, low-power consumption, while keeping very good overall performances. Useful and straightforward laboratory characterization techniques of circuits and systems are described in detail.
+
+Keywords: Review
+Keywords: antenna array, integrated circuits, interferometry, millimeter wave, multi-port technology, radar measurements, quadrature down-conversion
+1. Introduction
+
+Recent advances in fabrication techniques allow increased performance, cost reduction and miniaturization of microwave and millimeter wave transceivers for high-speed wireless communications, radar and imaging sensors. Wireless high-speed communications target data-rates of several Gb/s that can be achieved with a reduced complexity and number of symbols, due to the available bandwidths, and with the reuse of millimeter wave frequencies, due to high values of free space attenuation. In the radar sensors domain, function of targeted measurements (speed, range, high resolution displacement, gesture sensing, frequency of mechanical vibrations, imagery) the system architecture, measurement, calibration and signal processing techniques must be properly considered by the designer.
+
+Today’s conventional millimeter wave designs with discrete components use single diodes or pairs of opposite diodes to down-convert the signal, requiring a relatively high-power for the millimeter-wave local oscillator (LO) of around 10–15 dBm. A non-conventional technique is the use of multi-ports in the front-end design. This interferometric approach is based on the comparison between the input unknown signal and the reference one from the LO. A considerable reduction of the power consumption (the requested LO power is reduced with more than 30 dBm), of the size and the cost of the receiver front-ends is therefore obtained.
+
+A wide area of potential applications emerges, from more conventional to new areas, such as: automotive sensors (range and relative speed measurements, imagery for autonomous vehicles); imaging sensors for security and surveillance; radar sensors for precision industrial measurements in harsh environments, radar sensors for non-contact measurements of vital functions and imaging sensors for cancer detection in medicine, radar sensors for the rapid development of IoT, radar sensors and multi-sensor systems for human gesture recognition, human-computer interaction, smart homes and games, combined radar/communication systems allowing detection and data-rate transmission between vehicles, devices, etc.
+
+Design and characterization of multi-port circuits and radar sensor prototypes in different fabrication technologies, operating over several frequency bands (60, 77, 86 and 94 GHz), and for various applications will be presented. The paper intends to demonstrate the advantages of the millimeter wave interferometry in system designs.
+
+
+2. Multi-Port Interferometry History and Basic Operation Principle
+
+The multi-port (six-port) circuit was introduced in the 1960s, and was used exclusively in the first three decades as a low-cost alternative to expensive vector network analyzers [[START_REF] Cohn | An Automatic Microwave Phase Measurement System[END_REF],[START_REF] Engen | Application of an Arbitrary 6-Port Junction to Power-Measurement Problems[END_REF],[START_REF] Hoer | A Microwave Network Analyzer Using Two 6-Port Reflectometers[END_REF],[START_REF] Engen | The Six-Port Reflectometer. An Alternative Network Analyzer[END_REF],[START_REF] Hoer | A Network Analyzer Incorporating Two Six-Port Reflectometers[END_REF],[START_REF] Engen | An Improved Circuit for Implementing the Six-Port Technique of Microwave Measurements[END_REF],[START_REF] Cronson | A Six-Port Automatic Network Analyzer[END_REF],[START_REF] Komarek | An Application of the Six-Port Reflectometer to Precision Measurement of Microwave One-Port Parameters[END_REF],[START_REF] Engen | Calibrating the Six-Port Reflectometer[END_REF],[START_REF] Engen | An Overview of the Six-Port Measurement Technique[END_REF],[START_REF] Engen | Thru-Load-Delay: An Improved Technique for Calibrating the Dual Six-Port[END_REF],[START_REF] Speciale | Analysis of Six-Port Measurement Systems[END_REF],[START_REF] Cullen | The Six-Port and the Microprocessor in Microwave Measurements[END_REF],[START_REF] Riblet | Transmission Phase Measurements with a Single Six-Port[END_REF],[START_REF] Ebbeson | Singularities in the Calibration of Six-Port Network Analyzers[END_REF],[START_REF] Hansson | The Matched Symmetrical Five-Port Junction as the Essential Part of an Ideal Six-Port Network[END_REF],[START_REF] Griffin | Six-port reflectometer circuit comprising three directional couplers[END_REF],[START_REF] Goodman | High Speed VSWR Testing with a Novel Six-Port Technique[END_REF],[START_REF] Cronson | A 94 GHz Dual Six-Port Network Analyzer[END_REF],[START_REF] Dobrowolski | Improved six-port circuit for complex reflection coefficient measurements[END_REF],[START_REF] Ohta | A new six-port microwave network; six-port magic junction[END_REF],[START_REF] Ghannouchi | A comparative study on the precision of various six-port correlators[END_REF],[START_REF] Ghannouchi | A comparative worst-case error analysis of some proposed six-port designs[END_REF],[START_REF] Neumeyer | A new analytical method for complete six-port reflectometer calibration[END_REF],[START_REF] Ghannouchi | A six-port network analyzer load-pull system for active load tuning[END_REF],[START_REF] Bergeault | Measurement error for six port ANA[END_REF],[START_REF] Yeo | Using the symmetrical six-port waveguide junction as a six-port reflectometer[END_REF],[START_REF] Ghannouchi | A wideband millimeter wave six-port reflectometer using four diode detectors calibrated without a power ratio standard[END_REF],[START_REF] Abouchahine | Millimetric network analyser using a single six-port reflectometer[END_REF],[START_REF] Chahine | A six-port reflectometer calibration using Schottky diodes operating in AC detection mod[END_REF],[START_REF] Chahine | Measurement performance of a millimetric dual six-port network analyzer in the W frequency band (75–110 GHz)[END_REF],[START_REF] Ghannouchi | One-step connection method for the measurement of N-port microwave networks using six-port techniques[END_REF]]. Even with today’s development of electronics, it can play a similar role, especially over millimeter wave frequencies where the price of equipment is prohibitive, or for special applications requiring very low-cost measurement equipment. The idea was initially proposed by Cohn and Weinhouse [[START_REF] Cohn | An Automatic Microwave Phase Measurement System[END_REF]] to evaluate the phase of a microwave signal, and extended by Engen and Hoer [[START_REF] Engen | Application of an Arbitrary 6-Port Junction to Power-Measurement Problems[END_REF],[START_REF] Hoer | A Microwave Network Analyzer Using Two 6-Port Reflectometers[END_REF],[START_REF] Engen | The Six-Port Reflectometer. An Alternative Network Analyzer[END_REF],[START_REF] Hoer | A Network Analyzer Incorporating Two Six-Port Reflectometers[END_REF],[START_REF] Engen | An Improved Circuit for Implementing the Six-Port Technique of Microwave Measurements[END_REF]] for accurate automated measurements of the complex reflection coefficient in microwave network analysis.
+
+The six-port is a passive circuit, composed of several couplers connected with transmission lines. It has two RF inputs (reference and signal to be measured) and four baseband outputs. The evaluation of the reflection and transmission coefficients of a device under test are based on the measurement of the output signal power levels using diode-based power detectors. With the help of a graphical construction, based on the intersection of three circles, the value of the reflection coefficient is obtained with a very good accuracy after calibration. More details are given in Section 4.1.2.
+
+The idea of using a multi-port circuit in direct conversion microwave receivers for radars [[START_REF] Li | A Collision Avoidance Radar Using Six-Port Phase/Frequency Discriminator (SPFD)[END_REF]] or wireless communications [[START_REF] Li | Computer and Measurement Simulation of a New Digital Receiver Operating Directly at Millimeter-Wave Frequencies[END_REF],[START_REF] Li | Dual-Tone Calibration of Six-Port Junction and Its Application to the Six-Port Direct Digital Millimetric Receiver[END_REF]] was proposed for the first time at the Poly-Grames Research Centre of “École Polytechnique de Montreal” between 1994 to 1996. The first reported results were related to the narrow-band single-carrier demodulation of digital data. The multi-port architecture was very similar to the original approach, and a calibration process was always used to obtain useful baseband information. Since 2001, multi-port interferometer transceivers operating over microwave or millimeter wave frequencies for various applications from wireless communications to radars have been developed [[START_REF] Tatu | A New Direct Millimeter Wave Six-Port Receiver[END_REF],[START_REF] Tatu | Ka-Band Direct Digital Receiver[END_REF],[START_REF] Tatu | Ka-Band Analog Front-End for Software—Defined Direct Conversion Receiver[END_REF],[START_REF] Tatu | V-Band Multiport Heterodyne Receiver for High-Speed Communication Systems[END_REF],[START_REF] Tatu | Multi-Port Front-End and Transceivers for V-Band Multi-Gigabit/s Communication Systems[END_REF],[START_REF] Östh | Six-Port Gigabit Demodulator[END_REF],[START_REF] Lindner | Dual tone approach for unambiguous six-port based interferometric distance measurements[END_REF],[START_REF] Vinci | Six-Port microwave interferometer radar for mechanical vibration analysis[END_REF],[START_REF] Östh | M-QAM Six-Port Modulator Using Only Binary Baseband Data, Electrical or Optical[END_REF],[START_REF] Tatu | Multiport Technology: The New Rise of an Old Concept[END_REF],[START_REF] Östh | A Comparative Study of Single-Ended vs. Differential Six-Port Modulators for Wireless Communications[END_REF],[START_REF] Chioukh | Improvements of cardiopulmonary monitoring using harmonic six-port radar system[END_REF],[START_REF] Wibbing | A cost-efficient 61 GHz high-resolution radar sensor for industrial positioning and distance measurement[END_REF],[START_REF] Vinci | Progress of Six-Port technology for industrial radar applications[END_REF],[START_REF] Mann | High-Precision Interferometric Radar for Sheet Thickness Monitoring[END_REF],[START_REF] Benchikh | A Novel Millimeter Wave Radar Sensor for Medical Signal Detection[END_REF],[START_REF] Hammou | I/Q Multiport Sensing Feasibility on Ambient Wireless Energy[END_REF],[START_REF] Mnasri | Interferometer based Direction-Of-Arrival Detection System[END_REF],[START_REF] Haddadi | Status of Six-Port Technology for Wireless Sensing Applications[END_REF],[START_REF] Michler | (Micro) Metering with Microwaves: A Low-Cost, Low-Power, High-Precision Radar System[END_REF],[START_REF] Mnasri | Spatially Distributed Multi-Input Interferometric Receiver for 5G Wireless Systems and Beyond[END_REF],[START_REF] Michler | A Radar-Based Vital Sign Sensing System for In-Bed Monitoring in Clinical Applications[END_REF],[START_REF] Heining | An Ultra Broadband Multi-Tone Six-Port Radar for Distance Measurements in K-Band Waveguides[END_REF]]. All those applications use a quasi-similar multi-port architecture, as described further. Multi-port interferometers are no longer built with commercial couplers connected by coaxial cables, as in the starting years. Complicated calibration procedures are therefore avoided due to a careful circuit design and fabrication procedure, for each frequency band and specific targeted application.
+
+Figure 1 shows a typical implementation of a quadrature down-converter in a front-end block diagram [[START_REF] Tatu | Ka-Band Analog Front-End for Software—Defined Direct Conversion Receiver[END_REF]]. The received signal from the antenna (or antenna array in mm-wave communication receivers or radars), amplified (if needed) by a low-noise amplifier (LNA), a6, is compared with the reference signal generated by the LO, namely a5. The multi-port, implemented with three quadrature hybrid couplers (H 90°) and a Wilkinson power divider (W) plays the role of an interferometer. The input signals at ports 5 and 6 are linearly combined as vectors and four output normalized power waves, b1 to b4 are obtained. After power detection, signals are amplified in a differential manner to generate quadrature signals IF I and IF Q with a minimum DC offset. The input signal a6 can have a frequency slightly different from the reference signal. In communication receivers this can carry modulated information (QAM, PSK) or can be simply a Doppler shift in the case of CW radar sensors.
+
+a5 = a exp[ω0(t) + φ5(t)],
+a6 =α a exp[ω(t) + φ6(t)] = α a5 exp[∆ω(t) + ∆φ(t)],
+∆ω(t) = ω(t) − ω0(t),
+∆φ(t) = φ6(t) − φ5(t),
+
+
+vi = Kbibi*
+
+
+It was previously demonstrated [[START_REF] Tatu | Ka-Band Analog Front-End for Software—Defined Direct Conversion Receiver[END_REF]vIFI (t)= AIF[v3(t) − v1(t)] = αKa2AIF cos[∆ω(t) + φ(t)],
+vIFQ (t)= AIF[v4(t) − v2(t)] = αKa2AIF sin[∆ω(t) + φ(t)],
+ where α is the ratio between normalized input waves (a6/a5) and AIF is the gain of the differential amplifiers.
+
+According to the previous equations a quadrature down-conversion is performed. This is very important in radar sensors, where a straightforward relationship is obtained between the received signals in complex plane and the movement of the target. The vector turns clockwise or anticlockwise on a spiral, depending on the sense of movement of the target. The spiral trajectory is due to the fact that the received signal becomes stronger when the target is closer, and weaker when the target is further.
+
+Figure 2 shows a typical implementation of a multi-port short-range bistatic radar sensor in which the reference signal at port 5 is obtained using a directional coupler (DC) from the transmitted signal [[START_REF] Moldovan | A New 94 GHz Six Port Collision Avoidance Radar Sensor[END_REF]]. If needed, a LNA can be connected between the receiving antenna and the port 6 of the multi-port. The quadrature differential output signals are generated at the odd and even outputs of the power detectors.
+
+
+3. Fabrication Technologies
+
+During the last decades, the millimeter wave fabrication technologies evolved from rectangular wave-guide (RWG), to planar technologies such as substrate integrated wave-guides (SIW), miniature hybrid microwave integrated circuits (MHMIC) and monolithic microwave integrated circuits (MMIC). Circuits have been miniaturized and costs have been dramatically reduced. The next sections will show some millimeter wave front-end implementations in the previously mentioned fabrication technologies. The multi-port architecture is very similar with the one presented in Figure 1 and Figure 2.
+
+3.1. Wave-Guide Technologies
+
+In order to validate the use of interferometric techniques for millimeter wave radars in the beginning years, a 94 GHz multi-port has been fabricated in conventional RWG in a brass block [[START_REF] Moldovan | A New 94 GHz Six Port Collision Avoidance Radar Sensor[END_REF],[START_REF] Moldovan | A New 94 GHz Collision Avoidance Radar Sensor Using Six-Port Phase Frequency Discriminator[END_REF]].
+
+Figure 3 shows a photo of a section of the circuit and its layout (115 × 78.5 mm). The guide dimensions correspond to the standard WR-10: 2.54 × 1.27 mm (100 L × 50 mil). The Wilkinson power divider has been replaced by a quadrature 90° hybrid coupler with a quarter wave section connected at one of the outputs.
+
+This topology has been chosen because resistors cannot be integrated in RWG. The top of the multi-port is a simple metallic plate. The size and weight of the circuit are impressive (13 × 9 × 2.2 cm, about 2.25 Kg of brass). Standard WR-10 flanges are used to interconnect to laboratory equipment, horn antenna and matched loads (connected at the unused ports). The multi-port thickness is determined by the diameter of the standard WR-10 flange, equal to 19.05 mm.
+
+The main element of the multi-port is the 90° hybrid coupler. It was simulated using the High Frequency Structure Simulator (HFSS), a commercial finite element method solver for electromagnetic structures from Ansys. Figure 4 shows the layout and overall dimensions of the coupler.
+
+A second step in development is the use of the SIW planar technology to reduce its size [[START_REF] Deslandes | Integrated microstrip and rectangular waveguide in planar form[END_REF],[START_REF] Deslandes | Design Consideration and Performance Analysis of Substrate Integrated Waveguide Components[END_REF],[START_REF] Wu | The substrate integrated circuits—A new concept for high-frequency electronics and optoelectronics[END_REF]]. The SIW circuit has been fabricated on a 10 mils ceramic substrate (εr = 9.9). Figure 5 shows a picture of the circuit [[START_REF] Moldovan | W-band Multi-Port Substrate Integrated Waveguide Circuits[END_REF],[START_REF] Moldovan | W-band Substrate Integrated Waveguide Radar Sensor Based on Multi-port Technology[END_REF],[START_REF] Moldovan | Multi-port Technologies and Applications[END_REF]]. Its size is 35.7 × 18.6 × 0.254 mm. Unused ports (7,8) are connected to external matched loads. This architecture has also been chosen because resistances cannot be integrated in the SIW, like in the RWG technology.
+
+In order to measure the circuit with conventional equipment the circuit was embedded in a metallic fixture, with WR-10 standard flanges, as seen in Figure 6. The cover top is flipped over the bottom and fixed with screws to obtain a compact module. As it can be seen, compared to the previous circuit, the conventional RWG is split into two parts, one in the top, and one in the bottom of the fixture. The bottom and the top brass pieces measure 43 × 50 × 11 mm each.
+
+Figure 7 shows a detail of the SIW to WR-10 transition. The optimized dimensions of impedance transformers for 94 GHz are: l1 = 1.32 mm, l2 = 1.37 mm, b1 = 0.28 mm, b2 = 0.533 mm. In the same figure, h is the substrate thickness of 0.254 mm, and a and b are the standard dimensions of the WR-10 RWG, 2.54 and 1.27 mm, respectively. The alumina probe has the height of the dielectric substrate h, the width is equal to the SIW waveguide one and its length, optimized with HFSS is equal to 0.241 mm. Because of the mechanical characteristics of the milling machine, some corners of the structure have been rounded taking into account the minimum diameter of the head equal to 0.406 mm. The insertion loss of the transition is 0.1 dB at 94 GHz and less than 0.2 dB between 92 to 98 GHz. The return losses are 30 dB at 94 GHz and around 15 dB at the edges of the same band.
+
+Figure 8 shows a W-band (94 GHz) radar sensor built with the SIW multi-port of Figure 6 [[START_REF] Moldovan | Multi-port Technologies and Applications[END_REF]]. Standard commercial waveguide components and modules are used for this initial radar prototype. The directive horn antennas type QRR-W00Y75 have a gain of 27 dBi, and a 3 dB beamwidth of 7.5°. The millimeter wave signal is obtained with an Anritsu frequency multiplier (6×) from a microwave source (15.66 GHz) and amplified with a 23 dB power amplifier (PA). The waveguide directional coupler of 10 dB in series with a 10 dB attenuator and a phase shifter are used for the reference signal of the multi-port. The LNA, connected to the receiving horn antenna has a gain of 33 dB. The wave-guide power detectors connected to the multi-port outputs are zero-bias type (ZBPD). The quadrature outputs are finally obtained with an in-house-built baseband circuit using OPA 2658 differential amplifiers.
+
+
+3.2. Planar Integrated Technologies
+
+In order to further miniaturize the multi-ports for radar sensors and integrate low-noise amplifiers, power detectors, antenna arrays, etc. in a single module, planar technologies must be used. Of course, in order to facilitate laboratory measurements, some connectors are necessary: RWG flanges for connections to laboratory frequency synthesizers (LO) and SMA connectors for quadrature outputs required to display signals on the oscilloscope screen, for example.
+
+Figure 9 shows an E-band radar sensor front-end, according to the block diagram of Figure 2 [[START_REF] Arab | A 77 GHz Six-Port Sensor for Accurate Near Field Displacement and Doppler Measurements. Special Issue Recent Advances in Front-End Designs for Sensors and Wireless Networks[END_REF],[START_REF] Arab | Accurate and Robust CW-LFM Radar Sensor: Transceiver Front-End Design and Implementation[END_REF],[START_REF] Arab | Early-Stage Detection of Melanoma Skin Cancer using Contactless Millimeter-Wave Sensors[END_REF]]. It is mounted in an aluminum fixture with a WR-12 standard flange and four output SMA connectors. The multiport, power detectors and related components, including two antenna arrays are fabricated in a single MHMIC die to minimize interconnection losses. The in-house MHMIC process uses 5 mil (127 µm) ceramic dies, having a maximum size of 2.5 × 2.5 cm. The relative permittivity of ceramics is εr = 9.9. The microstrip lines and antenna elements are 1 µm thick metallized (gold on ceramics), and integrated resistors are implemented with TiO2 with a 100 Ω/square resistance. This means that whatever the square dimension would be, it has the same resistance. Resistor values are obtained by modifying the L/H ratio of the TiO2 rectangle.
+
+In the center of the image the multi-port, composed by four 90° hybrid couplers and a semi-circular meander line playing the role of a 90° phase shifter at the central operating frequency, can be easily identified. As for the previous waveguide sensors, the Wilkinson power divider has been replaced with a 90° hybrid coupler connected to a quarter waveguide transmission line at one of the outputs (meander line), to play a similar function.
+
+Power detectors are implemented with a 90° hybrid ring coupler and two Schottky diodes each, in order to offer a very good matching over a wide frequency band, as explained further. Therefore, the entire multi-port structure contains eight 90° hybrid couplers and eight Schottky diodes, with related integrated loads. In order to increase the gain, 16-element antenna arrays are integrated for both Tx and Rx. The incoming signal from the WR-12 RWG feeds the Tx antenna array. A part of this signal, obtained with the 10 dB directional coupler is the reference signal at port 5. The received signal with the Rx antenna array (bottom) is injected at port 6 of the interferometer.
+
+A novel microstrip to WR12 transition has been designed and optimized with the HFSS software [[START_REF] Arab | A 77 GHz Six-Port Sensor for Accurate Near Field Displacement and Doppler Measurements. Special Issue Recent Advances in Front-End Designs for Sensors and Wireless Networks[END_REF]]. The standard rectangular waveguide is WR-12: 3.1 × 1.55 mm (122 × 61 mils). The lay-out of this transition, simulation and measurement results are shown in Figure 10. This transition is mandatory to connect the planar circuits with the millimeter wave frequency synthesizer.
+
+Details and some dimensions of the multi-port layout are seen in Figure 11. The characteristic impedances of the microstrip lines are 50 Ω (wider line inside the 90° hybrid coupler) and 70.7 Ω for the connection lines. The unused ports P7 and P8 are connected to the integrated MHMIC 70.7 Ω loads, not shown in this layout, and, therefore, the circuit is finally a six-port.
+
+It is important to mention that, in order to work as an efficient interferometer, power detectors need to be matched almost perfectly over the band. This is directly related to the multi-port theory, as presented in Section 2 of this paper. In a poor matching case, all reflected signals, at any port, will interfere with the incoming signals, and, therefore the output signals will not be accurate anymore. Because of the inherent fabrication errors in the MMIC process, at these very high frequencies, S-parameters of the Schottky diodes are not constant in different fabrication runs. For any integrated interferometer we always choose diodes from the same die, i.e., fabricated at the same time. They will have almost identical S-parameters, however variable from a fabrication run to another. The detector itself is made using a 90° hybrid coupler and two identical diodes. The reflected signals at the Schottky diodes inputs are phase shifted and combined in the hybrid coupler, cancelling each other at the power detector input. The detector will be almost perfectly matched by this procedure, as demonstrated initially for broadband balanced amplifiers design, where pairs of quasi-identical transistors are used in conjunction with hybrid couplers to improve input matching [70]. The detector efficiency will be variable, depending on the MMIC fabrication run, because the diode itself is not matched at all. Open stub reflectors are installed immediately after diodes, cutting the by-passed millimeter wave signal through the parasitic capacitor of the diode. Figure 12 shows details of the power detector layout and of the zero-bias GaAs Schottky diode (model HSCH-9161 of Keysight Technologies [71]).
+
+Layout details of the 16-element antenna arrays are presented in Figure 13. The patch antennas are interconnected by three rounded Wilkinson power couplers and twelve T junctions with related quarter wave matching elements. The gain of each array is around 16 dBi, and the 3 dB beamwidth is around 5° [[START_REF] Arab | A 77 GHz Six-Port Sensor for Accurate Near Field Displacement and Doppler Measurements. Special Issue Recent Advances in Front-End Designs for Sensors and Wireless Networks[END_REF]].
+
+Figure 14 shows a V-band (57–64 GHz) multi-port, according to the block diagram of Figure 1, with a Wilkinson power divider and three 90° hybrid couplers. It is also embedded in an aluminum fixture with WR-12 flanges for the LO and the RF input and four SMA connectors for the differential quadrature outputs [[START_REF] C. | V-band Multi-port Direct Down-Conversion Receivers: Experimental Implementations and Performance Comparison[END_REF]]. This circuit can be used in different set-ups for communication and radar sensing over the ISM V-band. Other waveguide components or modules can be connected for system measurements as for example test of LNA, different antenna arrays and so on.
+
+A radar front-end has also been fabricated in the ISM band at 60 GHz using the multi-port circuit of Figure 14. A photo of the radar sensor is presented in the Figure 15. In order to keep the overall size of the circuit smaller than the maximum one allowed by the in-house MHMIC fabrication process, all building blocks and transmission lines have been carefully distributed on the die to avoid parasitic coupling. It is to be noted that on the same ceramic substrate at 60 GHz all circuit dimensions, that are related to the guided wavelength, are bigger with around 30% compared to those at 77 GHz. The directional coupler (bottom, after the RWG/SIW/microstrip transition) has 15 dB coupling. Power detectors use the same architecture as presented previously, in order to ensure a very good matching over the V-band ISM frequencies.
+
+The circuit is intended to be tested in combined radar and communication systems, due to the multi-port interferometer demodulating proprieties, as explained in the test bench measurements of Section 4.
+
+In order to increase the detection range of the radar sensor an integrated LNA must be connected after the receiving antenna array. The LNA die is wire-bonded to the MHMIC front-end in order to reduce the overall size of the radar sensor and inherent transition losses. This interconnection must be carefully done, as indicated by the MMIC manufacturer.
+
+A photo of a 77 GHz radar sensor front-end is shown in Figure 16a [[START_REF] E. | 77 GHz Compact Multi-port Radar Sensor for Automotive Applications[END_REF],[START_REF] B. | A 77 GHz Six-port FMCW Collision Avoidance Radar with Baseband Analytical Calibration[END_REF],[START_REF] B. | A Heterodyne Six-port FMCW Radar Sensor Architecture based on Beat Signal Phase Slope Techniques[END_REF],[START_REF] R.I. | Improved FMCW Multi-Port Technique[END_REF],[START_REF] B. | MHMICs on Ceramic Substrate for Advanced Millimeter wave Systems[END_REF],[START_REF] B. | A Low-Cost Millimeter-Wave Six-port Double-Balanced Mixer[END_REF]]. This sensor architecture does not include the transmitter antenna and combines the multi-port outputs to generate quadrature signals in a quasi-conventional architecture [[START_REF] Tatu | Multi-Port Front-End and Transceivers for V-Band Multi-Gigabit/s Communication Systems[END_REF]]. In this purpose, a 90° hybrid coupler, a delay line acting as a 90° phase shifter, and two diodes connected in opposite directions are used. Output signals are obtained at the lower left/right SMA connectors [[START_REF] B. | A Low-Cost Millimeter-Wave Six-port Double-Balanced Mixer[END_REF]]. The frequency synthesizer is connected via the WR-12 waveguide with a transition to microstrip line input of the multi-port (bottom of the sensor) [[START_REF] B. | Robust Microstrip to Waveguide Transitions for Millimeter-wave Radar Sensor Applications[END_REF]]. The upper left/right SMA connectors are used to bias the LNA. Figure 16b shows the sensor in a complete set-up with a waveguide coupler (connected to its port 2) and a 20 dBi horn antenna to generate the Tx signal.
+
+An integrated 8-element antenna array having a measured gain of 13 dBi is connected to the input of the LNA model HMC-ALH509 of Hittite (now Analog Device) Corporation [80].
+
+The HMC-ALH509 is a three stage GaAs HEMT MMIC LNA which operates between 71 and 86 GHz. It features 14 dB of small signal gain, 5 dB of noise figure and an output power of +7 dBm at 1 dB compression using +2 V VDD supply voltage. The gate voltage VGG is between −0.8 to +0.2 V DC. This LNA is compatible with the conventional die attach methods, as well as thermocompression and thermosonic wire bonding, making it ideal for hybrid microcircuit applications.
+
+Figure 17 shows a detail of the MHMIC die, including: (i) LNA with input and output wire-bonding and related DC bias network in the top, (ii) the multi-port circuit composed by three 90° hybrid couplers and the Wilkinson power divider (connected to the WR-12 transition in the bottom), (iii) two pairs of Schottky detectors in the left and right side of the multi-port. A rectangular cut into the ceramic substrate is used to insert the MMIC die. The width of the cut is a little larger to make room for the external decoupling capacitors. In this prototype, as recommended by the manufacturer, ribbons of 3 mil length × 0.5 mil width (76.2 µm × 12.7 µm) are used to connect the input to the antenna array and the output to the port 6 of the multi-port. Decoupling capacitors of 100 pF are connected by wire-bonds close to the bias pads to avoid RF oscillations. Both DC inputs are also decoupled with 100 nF capacitors. A 10 Ω series resistor is connected in series to VGG (left of the LNA).
+
+As you can see in the image, a directional coupler is added to allow LNA performance measurements using a probe station with ground-signal-ground (GSG) 150 µm probes. Not shown in this figure, a similar one is connected at its input.
+
+Figure 18 shows another (receiving only) V-band multi (six)-port front-end, using the TGA 4600 MMIC LNA of TriQuint (now Qorvo) Corporation fabricated in 0.15 µm pHEMT technology [81]. The LNA main characteristics are: typical frequency range of 57 to 65 GHz, 4 dB nominal noise figure, 13 dB nominal gain, and bias of 3.0 V, 41 mA. The MMIC chip dimensions are: 1.62 × 0.84 × 0.10 mm (0.064 × 0.033 × 0.004 in). During measurements we have discovered that it would be more practical to connect the LNA in-between two ceramics, not in a cut in the substrate. In the event of a MMIC failure during tests, it would be easier to replace this one.
+
+Figure 19 shows the same front-end in which the LNA is mounted in-between a ceramic die containing the 16-element antenna array and another one with multi-port and related power detectors connected to the frequency synthesizer via a WR-12 transition to microstrip line. The two DC feed lines of the LNA are printed on a thin PCB section inserted between MHMIC dies. The photo angle allows to better see the top metallic block of aluminum, a half-part of the standard WR-12 to microstrip transition. The bottom part of this transition is embedded in the base of the fixture.
+
+Figure 20 shows another V-band front-end with a different antenna array and the newest power detector model. The same TGA 4600 is used as LNA. The MHMIC is made on a 254 µm (10 mils) ceramic substrate for more robustness.
+
+A detail of the LNA mounting is shown in Figure 21. Two decoupling capacitors are connected directly on the metallic base of the prototype and wire-bonded to the LNA, to avoid unwanted RF oscillations. An eared-aperture coupled patch antenna (EACPA) is connected to the LNA input using a wire-bond [[START_REF] E. | Improved performance millimeter-wave antenna array by using artificial material[END_REF]]. The antenna consists of an array of aperture-coupled-patch (ACP) elements interleaved with an artificial material (i.e., a soft surface structure), which are excited by a strip-line corporate-feed network. This antenna can be alternatively described as an array of 2 × 4 overlapped EACPA. To uniformly excite the elements, an optimized T-junction power divider and some quarter-wavelength transformers are used to construct the feed-network. It has a measured gain of 17 dBi at 61 GHz and more than 15 dBi over the 57–65 GHz band.
+
+A wideband low loss strip-line-to grounded-coplanar-waveguide (SL-to-GCPW) transition is designed and integrated with the designed antenna array. It is employed to match the antenna input impedance to 50 Ω and to facilitate its characterization by connecting to an end-launch mm-wave connector. To minimize the reflection and transmission coefficient responses, the transition at the junction of strip line to GCPW is tapered. Because of the fabrication constraints, two rows of vias are used to shield the transmission lines in this design. The designed transition is well matched and its insertion loss is less than 0.6 dB over the bandwidth. In addition, it does not degrade the radiation pattern of the proposed antenna array when it is integrated with it.
+
+After more than 15 years of expertise in the embedded technologies in millimeter wave prototyping, we can conclude that, for initial lab validation using standard equipment with RWG flanges, the use of the all metallic waveguide structures is costly and the prototypes are extremely heavy. We therefore recommend the use of a mixed technology in which a minimum number of transitions are used to connect to the standard laboratory equipment, such as frequency synthesizers or millimeter wave heads of the Vector network Analyzer (VNA). In order to reduce the number of transitions, integration of antenna arrays is preferred. A very good RWG transition includes usually a SIW section, the optimal interface between a standard waveguide and a planar integrated one. MHMIC technology is used for all other passive elements on the one (no LNA) or two dies (with embedded state-of-the-art LNA MMIC connected in between MHMIC dies of the antenna array and down-converter). If a broadband response is requested, the use of a perfect symmetrical structure of the quadrature down-converter, with a broadband Wilkinson power divider is preferred. This is possible only in MHMIC technology where resistors can be integrated. Broadband matched power detectors using identical pair of diodes and a 90° hybrid coupler are the preferred power detectors, ensuring a quasi-perfect match over the frequency band.
+
+
+
+4. Circuit and System Characterization Techniques
+
+A very important step in front-end design is circuit and system characterization. In the last section different fabricated front-ends have been presented. Before fabrication, after the circuit design using the appropriate software, it is crucial to measure and characterize all MHMIC and RWG circuits, to choose the best ones for the prototype fabrication. A second step will be to characterize the prototype in an appropriate system test-bench using the available equipment of the laboratory.
+
+4.1. Circuit Characterization
+
+4.1.1. S-parameter Measurements
+
+For the S-parameter measurements with a two-port VNA, the symmetry must be fully exploited to reduce the number of fabricated two-port circuits on a single ceramic die (size 2.54 × 2.54 cm).
+
+A photo of a complete MHMIC die for circuit characterization is presented in Figure 22. This is an example of a W-band circuit characterization on a 127 µm (5 mils) ceramics. For example, full S-parameter measurements of symmetrical three-ports (such as Wilkinson power divider) require two two-port printed circuits. For four-ports (such as hybrid couplers), three different circuits are needed. Finally, for the proposed multi-port, due to its symmetry, measurements require seven different two-port printed circuits (instead of fifteen, for general combination of six ports to be measured into sets of two). All unused ports are loaded using integrated resistors of characteristic impedance value. Via-holes are avoided for grounding in order to reduce parasitic elements and to ensure the measurements’ repeatability [[START_REF] Tatu | Multi-Port Front-End and Transceivers for V-Band Multi-Gigabit/s Communication Systems[END_REF],[START_REF] E. | Six-port interferometer for W-band transceivers: Design and characterization[END_REF]]. Broadband RF short circuits implemented with quarter waveguide open stubs are used instead. As usual, transitions to coplanar lines are required to perform VNA measurements using the probe station.
+
+The thru-reflect-line (TRL) calibration kit is implemented on the same die. This is mandatory to obtain a successful and repeatable calibration. Calibration using coplanar probes is very challenging at these high frequencies on the MHMIC prototype, as detailed further. Several TRL kits are fabricated on the die, to be used in case of damages occurred when landing the probes, as seen in Figure 22. The characteristic impedance was chosen at 70.7 Ω to keep the optimal aspect ratio of a short microstrip transmission line. The calibration kit line (L) length must be shorter than half of the guided wavelength at the maximal frequency, to avoid phase ambiguities during calibration. The delay corresponding to this line is used in the VNA calibration kit description, required before starting the calibration procedure.
+
+This works demonstrated that, despite the claims of some experts, microstrip technology can be successfully used at these higher frequencies by appropriate choice of a good quality, very thin substrate, transmission line characteristic impedances, and components’ shape. Authors claimed that, when fabricated in 2014, this was the first MHMIC multi-port operating at more than 80 GHz [[START_REF] E. | Six-port interferometer for W-band transceivers: Design and characterization[END_REF]].
+
+Figure 23 shows the photo of the measurement set-up. It was built in-house using equipment and parts from different manufacturers to best comply with our technical requirements. The set-up is mainly composed of a millimeter wave VNA and a high-precision manual probe station.
+
+The VNA includes the E 8362 PNA Network Analyzer and the N 5260A Millimeter Wave Head Controller from Keysight (Agilent, Santa Clara, CA, USA) Technologies. Two-millimeter wave extenders, from OML Inc., Campbell, CA, USA, optimized for Keysight (Agilent) N 5260A, are used for WR-12 waveguide operation. Considering the huge attenuation on millimeter wave cables, this ensures very high dynamic range measurements. The measurement system uses a modified Cascade Microtech Analytical probe station, Summit 9000. Two bended WR-12 waveguides are connected to millimeter wave extenders. Cascade Microtech GSG wave guide probes having a pitch of 150 µm are used. The precision manual positioners are fabricated by Focus Microwaves Inc., Montreal, QC, Canada. The positioners allow easy and accurate movements on three axes. The highest precision is on Z axis for probe landing, where sub-0.1 µm resolution is required. The set-up includes an Olympus SZ61 stereo microscope equipped with a high-resolution Infinity 1 camera. The Infinity capture and the analyze software allow precise measurement of the circuits’ physical dimensions, with around 1 µm resolution. Images are also displayed on a 32-inch LCD monitor making probe positioning more convenient.
+
+Details of the S-parameter measurements set-up, including a MHMIC die under test, are presented in Figure 24 and Figure 25.
+
+Repeatable and precise S-parameter measurements (magnitude and phase) require that the same pressure be kept on coplanar probes and that the probes be landed at the same place at the coplanar inputs, from a two-port MHMIC to another. Multi-port characterization requires up to 15 two-port measurements. The maximum number of 15 represents a combination of 6 samples (ports) by 2 objects (VNA inputs). Depending on the symmetry of the circuit, this number can be reduced, for example to 7, for the multi-port in Figure 22. The S-parameter measurement is very challenging, with circuit dimensions at the limits of the fabrication and measurement process.
+
+Figure 26 photos show details of the coplanar GSG probe positioning, including traces of contact points (footprints) after measurements. As mentioned before, the MHMIC conductive gold layer is 1 µm thick; the probe must land on it without scratching away the gold. A minimal footprint after landing will allow a reuse of the calibration kit. Therefore, probe landing requires an extreme precision. For a successful TRL calibration all consecutive six landings (two on THRU connection, two on opens for REFLECT, and two on LINE connection) must be almost perfect.
+
+In order to keep the contact pressure at a constant and optimal value, additional Cascade Microtech DC probes and a precision digital multimeter are used to measure the contact resistance between coplanar probes and the transmission lines, as seen in Figure 24, Figure 25 and Figure 26. The procedure, developed in-house, requires the use of coplanar probes with a DC bias connection. For each probe we have therefore access to each separate ground (G) or signal (S) connection on source (S) or load (L) millimeter wave module port of the VNA. Usually a value of up to 3 Ω is targeted for each landing. At the first contact of the GSG probe, the measured resistance is in the range of hundreds of Ω. A movement on the vertical direction fractions of µm closer will ensure a good contact of the probe. As noted, the conductive gold layer is only 1 µm thick, and, if damaged, the contact resistance increases again, making measurement difficult or impossible on the same coplanar port. Of course, the DC probe is lifted during the S-parameter measurements.
+
+The time required to perform a very good calibration (60–90 GHz, IF bandwidth of 10 Hz, 601 points) is usually more than 60 min, after a warming up of the entire system of at least 30 min. Values of 50 dB and fractions of dB are targeted for return and insertion losses on the line of the calibration kit respectively, as seen in Figure 27. At the end of a measurement day, 5 h after the initial calibration, the time required to measure all circuits on a MHMIC die, we repeated the measurements on the same transmission line. Slight degradation of results, as seen in Figure 28, is due to the warming of the system and a second landing on the same transmission line. However, insertion losses are almost the same, while return losses are still acceptable.
+
+Precision probes positioning is also particularly important for measuring the transmission phase. For example, a shift of 4.25 µm along the transmission line corresponds to 1° phase error in measurements on a 5 mils ceramic substrate, 70.7 Ω characteristic impedance line, at 77 GHz. Please note that probe pitch is 150 µm, and 4.25 µm corresponds to 3% of this pitch. This is particularly challenging for a multi-port measurement where the phase is a crucial parameter. Measurements of the multi-port in Figure 22 require 14 probe landings with extreme precision.
+
+The measurement layouts of a 90° hybrid coupler, part of the MHMIC die of Figure 22, are shown in the micro-photograph of Figure 29. The circuit operates over a 10 GHz band having its center frequency at 86 GHz. Because of the coupler symmetry, only three different layouts are needed instead of six, as for a general four-port. As usual, all unused ports are terminated by matched loads connected to a RF short-circuit made with an open stub.
+
+Simulations (dotted lines) and measurements (continuous lines) of a 90° hybrid coupler part of the MHMIC die of Figure 22 are presented in Figure 30 and Figure 31. Excellent values of power split, 90° phase difference, return loss, and matching are obtained in the design process, as shown by the dotted lines. All return losses at the four ports are equal and superposed, as seen in Figure 31a.
+
+Measurements, displayed with continuous lines in the same figures, are in good agreement with the simulations. Some measurement errors can be however observed. Firstly, the glitches at 82 and 84 GHz, specific to our in-house measurement system, are eliminated by initial calibration, but they appear after a warming up of several hours, as seen in Figure 28. Secondly, some small errors appear in the phase measurements. As indicated previously, a 4.25 µm positioning error of the GSG probe along the transmission line corresponds to a 1° measurement phase error. Therefore, phase error measurements of maximum 2.5°, as shown in Figure 30b, are explained by around 10 µm positioning error of the 150 µm GSG probes in the four consecutive probe landings required for this measurement, a very good measurement performance with a manual probe station.
+
+Figure 32 shows a multi-port under measurement, in which two GSG probes and the DC probe are used, as explained previously. This is part of the total of seven two-port measurements required to build its computer model.
+
+To conclude S-parameter measurement description we notice that precise measurements are mandatory for building accurate computer models used in advanced system simulations, but as seen, they are very challenging in practice.
+
+
+4.1.2. Measurement Based Computer Models and Circuit Characterization
+
+In order to perform system simulations with realistic behavior, computer models based on S-parameter measurements must be implemented into design and analysis software, for example the advanced design system (ADS) of Keysight Technologies. All two-port VNA S-parameter measurements of the MHMIC multi-port are imported as Data Access Components (DAC) [[START_REF] E. | Six-port interferometer for W-band transceivers: Design and characterization[END_REF]].
+
+Figure 33 shows the multi-port model as generated into ADS, based on two-port S-parameter measurements on the MHMIC die, that are stored on different s2p files. The name of the files contains the circuit port number connected at the source of the VNA (1) and at the load port of the VNA (2) to avoid any confusions. An accurate model requires an extreme measurement precision, on multiple GSG probe landings, as detailed in the previous section.
+
+A second method to generate a multi-port model is to use its building blocks: Wilkinson power divider, 90° hybrid couplers, and transmission lines. This allows testing of different multi-port architectures in simulations and obtaining models with S-parameter measurements much more easily.
+
+It is to be noted that it is generally difficult to evaluate a multi-port interferometer performance using only S-parameters. Its four output signals are a vectorial combination of two inputs: the reference signal at the LO port and the input unknown signal at the other port. Therefore, it is not sufficient to evaluate matching, transmission losses, and phases separately. It is suggested to use several global performance analyses: (i) harmonic balance and the qi points for general circuit evaluation, or (ii) homodyne quadrature demodulation and EVM for radar and communication systems.
+
+A harmonic balance analysis is performed as an initial design validation of interferometric capabilities of the multi-port circuit. The block diagram of harmonic balance simulation is presented in Figure 34. The millimeter wave signal generated by a local oscillator LO is split into two equal parts: the reference signal, injected at port 5, and the phase shifted one, injected at port 6. Ideal power detectors are connected to circuit outputs in order to highlight only multi-port performances. In practice, matched Schottky detectors are used, as presented in Section 3 of this paper. Output detected voltages Vi are generated on load resistors RLi. High-impedance loads are recommended to increase output voltage values, because diodes are current generators.
+
+Ideally, if the phase φ is swept over 360°, each output detected voltage varies as a shifted sinus function, as described in the six-port theory [[START_REF] Tatu | Ka-Band Analog Front-End for Software—Defined Direct Conversion Receiver[END_REF],[START_REF] Tatu | Multi-Port Front-End and Transceivers for V-Band Multi-Gigabit/s Communication Systems[END_REF]] and resumed in Equations (6) and (7). The LO power is set at 0 dBm for convenience and the phase is swept from 0° to 360°. The displayed waveforms in Figure 35, having quasi-sinusoidal shapes are in very good agreement with the theoretical equations. Minimum values are close to zero and are shifted by around 90° multiples. Maximum values of all signals are almost the same. As observed V1 and V3, and, respectively, V2 and V4, are in opposition of phase, and voltages with odd and even indexes are shifted with 90°. Therefore, differential quadrature output signals can be obtained in multi-port down-conversion with this circuit.
+
+From a historical point of view, the first six-port circuits were used as alternative, low-cost, vector analyzers [[START_REF] Cohn | An Automatic Microwave Phase Measurement System[END_REF],[START_REF] Engen | Application of an Arbitrary 6-Port Junction to Power-Measurement Problems[END_REF],[START_REF] Hoer | A Microwave Network Analyzer Using Two 6-Port Reflectometers[END_REF],[START_REF] Engen | The Six-Port Reflectometer. An Alternative Network Analyzer[END_REF],[START_REF] Hoer | A Network Analyzer Incorporating Two Six-Port Reflectometers[END_REF],[START_REF] Engen | An Improved Circuit for Implementing the Six-Port Technique of Microwave Measurements[END_REF],[START_REF] Cronson | A Six-Port Automatic Network Analyzer[END_REF]]. In those designs, the power of one of the outputs is always proportional to the reference signal. The other three output detected powers are function of the reflection coefficient of the device under test (DUT). By definition, the qi points are the values of the measured reflection coefficient which nulls the detected power at port i. For these circuits, the qi points are ideally spaced by 120° in the complex plane. In order to obtain the DUT reflection coefficient (ΓL), three circles having their center in the qi points and radiuses related to the measured detected power are plotted. The ΓL is the intersection point of these circles [[START_REF] Engen | Application of an Arbitrary 6-Port Junction to Power-Measurement Problems[END_REF]].
+
+By analogy, the qi points for multi (six)-ports used in receiver front-ends are defined as the normalized complex value of the input RF signal at port 6 which minimizes the measured power at the i = 1 to 4 outputs. If the input RF powers at ports 5 and 6 are equal, this minimal value is theoretically equal to zero. Fast analog signal processing of millimeter wave signals, without any calibration, requires four qi points spaced by 90°, because there is no reference output power [[START_REF] Tatu | Multi-Port Front-End and Transceivers for V-Band Multi-Gigabit/s Communication Systems[END_REF]]. The output power levels function of phase shift can be obtained using the block diagram of Figure 34Pi = {mag [aS5i + aexp(−jφ) S6i]}2 = [mag (a)]2 [mag (S5i + qi S6i)]2
+qi = −S5i/S6i, i = 1,2,3,4
+
+
+The four qi point positions over the 80–90 GHz band, obtained using S-parameter measurements of the multi-port circuit in Figure 22, are presented in Figure 36.
+
+The ideal position of each point, on the unit circle, is marked by a dot. As seen, measurements of the circuit confirm that the qi points are clearly separated by quasi 90° multiples and are very close to the ideal values. A rotation movement of around 20° is observed from 80 GHz to 90 GHz. If frequency is increased, the qi points will rotate in clockwise direction. This is mainly related to the variation of electric length on transmission lines versus frequency. It is to be noted that rotations are usually compensated in multi (six)-port receivers, just like all other phase shifts, for example due to cable lengths or to propagation or Doppler effects, by using a phase shifter at LO port or by signal processing [[START_REF] Tatu | Multi-Port Front-End and Transceivers for V-Band Multi-Gigabit/s Communication Systems[END_REF]].
+
+
+4.1.3. Antenna Measurements
+
+Previous circuit analysis methods are therefore used to ensure that the multi (six)-port circuits are working properly, and that they can be used in front-ends. It is obvious that all other components must be tested before integrating them in the prototypes. It is particularly the case of antenna arrays that are tested in anechoic chambers. In order to prepare the antenna for measurement, a specific connector must be added for millimeter wave measurements in the 60–90 GHz band: waveguide (WR-10 or WR-12) or coaxial (1.85 or 1 mm), depending on the central frequency and the required bandwidth.
+
+Figure 37 shows two MHMIC antenna arrays on a 127 µm ceramic substrate prepared for measurements using WR-12 standard connectors. These metallic fixtures can be used in anechoic chambers, in VNA waveguided measurements or in test benches where a separate antenna connected in standard waveguide is required. Figure 37a shows a V-band 8-element antenna array using patches and a gap-coupled parasitic triangular element (used for beam tilting from perpendicular to the die toward horizontal [[START_REF] C. | Broadband Waveguide-fed 8-by-1 Gap-coupled Microstrip Antenna Array for 60-GHz Short-range Point-to-point Wireless Communications[END_REF],[START_REF] C. | Performance Comparison of Miniature Printed MHMICs Patch Antennas with Different Geometrical Shapes for 60-GHz Wireless Applications[END_REF]]). A gain of 12 dBi is measured at 61 GHz, and for the band 60–63 GHz this is more than 10 dBi. Simulations show only around 1.5 dB more gain over the band. Both measured and simulated return losses are better than 15 dB over the same 3 GHz band. Figure 37b shows two W-band 16-element antenna arrays. Both radiation pattern and parasitic coupling between arrays can be measured with this particular lay-out. The parasitic coupling between arrays is an important parameter in bi-static radars where different antennas are used for transmission and reception on the same die, as seen in various prototypes described in Section 3 of this paper.
+
+Figure 38a shows a detail of the V-band high gain planar lens antenna array in anechoic chamber. The feed antenna, that is part of the front-end of Figure 20, is connected using a 1.85 mm reusable end-launch connector, as seen in Figure 38b. This antenna system utilizes the spatial feeding technique and the physical optic principles to obtain efficient collimated or shaped beam [[START_REF] E. | A High-Gain Broadband Gradient Refractive Index Metasurface Lens Antenna[END_REF],[START_REF] E. | Design and Analysis of a Millimeter-Wave High Gain Antenna[END_REF]]. Due to the planar lens antenna array, the measured gain of the antenna system passes from around 17 dBi for the feeder itself [[START_REF] E. | Improved performance millimeter-wave antenna array by using artificial material[END_REF]] to around 30 dBi at 61 GHz [[START_REF] E. | Design and Analysis of a Millimeter-Wave High Gain Antenna[END_REF]], as seen in Figure 39a,b. This gain is more than 27 dBi from 58 to 64 GHz. In both E and H planes the measured 3 dB beam is around 3°, while the 10 dB beam is around 7°. Secondary lobe levels (SLL) are around 20 dB less than the main beam at 61 GHz [[START_REF] Moldovan | A New 94 GHz Collision Avoidance Radar Sensor Using Six-Port Phase Frequency Discriminator[END_REF]]. Therefore, this high gain antenna system is a viable alternative for the antenna required in point to point communications over the millimeter wave V-band.
+
+
+
+4.2. System Characterization
+
+Various test-benches have been implemented for multi-port and radar system testing. Because all described prototypes have a standard RWG input, the connection with millimeter wave sources is straightforward. In addition to S-parameter measurements, a multi-port can be tested in different system test-benches, as you can see in the next examples. If both millimeter wave inputs have standard waveguide connections, the set-up will allow the characterization of the circuit itself (a broadband waveguide antenna or direct waveguide connection can feed the input ports).
+
+4.2.1. Multi-Port as Direct Quadrature Demodulators
+
+Test-Bench #1
+
+- 
+ 
+
+Figure 40 shows a test bench using the multi-port as a direct quadrature demodulator. A V-band transmitter is used to generate the PSK/QAM signals to be demodulated at the receiver side using the multi-port circuit. The transmitter uses a Virginia Diodes Signal Generator Extension Module (SGX) -VDI Model: WR12SGX [88] fed by a microwave unmodulated signal of 10 dBm and an IF modulated signal of 0 dBm from a Keysight MXG Vector Signal Generator model N5182B. For example, to generate a 61.2 GHz modulated signal, a 10 GHz unmodulated signal (that will be multiplied by 6) and a 1.2 GHz modulated signal are the inputs of the VDI module. The transmitter power is around 10 dBm. A 20 dB waveguide antenna and a dielectric lens are also used to increase the gain. It is to be remembered that according to the Friis equation for the free space attenuation AFS [89AFS = 20log(λ/4πd)
+
+
+In the previous equation λ is the free space wavelength, and d is the distance between antennas.
+
+In order to evaluate the power at the input of the receiver, we can use the Friis equation for received power PRx (dB), where PTx is the power delivered to the terminals of an isotropic transmitting antenna (dB), GTx is the isotropic gain of the transmitting antenna in the direction of the receiving antenna (dBi), and GRx is the isotropic gain of the receiving antenna in the direction of the transmitting antenna [89PRx = PTx + GTx + GRx + AFS
+
+
+The V-band multi-port module of Figure 14 is under test in reception. At the RF input (port 6) the same cylindrical horn antenna of 20 dBi gain, as for the transmitter, and another dielectric lens is used. The combined gain of lenses is around 15 dB; they are used because this set-up does not include any amplifier (LNA or baseband). The multi-port is fed at the LO port by an OML S12MS millimeter wave source module (x6) having an output V-band signal of around 7 dBm [90]. Its input signal frequency is 61.2 GHz/6 = 10.2 GHz at 10 dBm. A 40 dB variable attenuator is used to reduce the LO signal at levels comparable with the port 6 input, where in this case it is estimated at −3 dBm for a perfect antenna and lenses alignment. The in-series phase shifter allows the rotation of the constellation on the screen, giving additional hardware flexibility to the set-up. For displaying the demodulated constellations and the quadrature differential signals, a Keysight Infiniium S-series MSOS804A mixed signal oscilloscope connected to a TV screen is used, as seen in Figure 40 and Figure 41. The 1 MΩ impedance inputs are required to offer a high impedance load at the integrated power detectors outputs, to increase the detector output voltage levels.
+
+Various PSK/QAM signals have been demodulated with the set-up. Captured on the screens of Figure 40 and Figure 41, it can be observed that all eight symbols of the 8PSK constellation are arranged quasi-equidistant on a quasi-perfect circle. In addition, the two pairs of quadrature output signals (1,3 and 2,4) from top to bottom in Figure 41) are phase opposite (differential outputs) and with comparable magnitudes. All results are in accordance with the theoretical Equations (1)–(7) of Section 2, validating the multi-port performances in a different way than by S-parameter measurements or qiTest-Bench #2
+
+- 
+
+
+Figure 42 shows a second version of the V-band test-bench, using the same multi-port circuit and different other waveguide modules (commercial LNA, home-made frequency multiplier, V-band I/Q modulator) and four high-speed baseband amplifiers.
+
+This second set-up was built to verify the capabilities of a V-band front-end with MHMIC circuits embedded in separate modules. This allows testing of such modules, in order to choose the best available MMIC for further integration of a front-end, in both transmitter or receiver sides.
+
+In the transmitter side, a MMIC I/Q direct modulator is used. As seen in Figure 43a, the Analog Devices MMIC type HMC MDB 218 GaAs sub-harmonic mixer (54–64 GHz) [91] is embedded in a home-made fixture, as described previously for the multi-port. It is fed by a 10 dBm millimeter wave signal having half of the V-band frequency signal. The baseband I and Q signals are generated by a Keysight E4438C Vector Signal Generator. The V-band modulated signal power is around 0 dBm. A cylindrical horn antenna of 20 dBi gain is connected to its output and a dielectric lens is used to increase the transmitter gain with around 10 dB.
+
+In the receiver side, as seen in Figure 43b, more modules are connected to the multi-port. A commercial V-band low noise LNA fabricated by SAGE Millimeter Inc., having 20 dB gain and noise figure of 8 dB, is connected between the receiving horn antenna and the multi-port module input [92]. The LO signal is generated with a home-made frequency multiplier circuit (4×). This multiplication coefficient is obtained in two stages: (i) the input frequency is doubled using an GaAs MMIC 2× active frequency multiplier, the HMC578 (24–33 GHz output) [93], and (ii) the frequency is doubled once again with an GaAs MMIC 2× passive frequency multiplier, the HMC 1105 (20–40 GHz input) [94]. From a V-band frequency/4 of around 3 dBm power, an equivalent in power V-band signal is obtained at the module output. In the current set-up, a CW 15 GHz signal is multiplied by 4 to obtain a 60 GHz CW one. Waveguide attenuators and phase shifter are used at LO port as usual.
+
+Home-made baseband amplifiers (BBA) built with ultra-high-speed operational amplifiers (AD8000, fT = 1.5 GHz) are connected to multi-port module outputs. The main characteristics are: 20 dB gain, impedance input of 4 KΩ (a load value compromise; a high impedance required by integrated power detectors and a low impedance required by higher data-rates), and the output impedance of 50 Ω as required at the digital oscilloscope inputs. Baseband signals and demodulated constellations are displayed on Agilent Infiniium Digital Signal Oscilloscope, model 80804B.
+
+The tested MMICs, or the improved ones in the future, can be used in a compact MHMIC/MMIC transceiver, fabricated in a mixed technology, as described in the previous section. Of course, the use of a more elaborated receiver allows a better signal to noise ratio of the receiving signals (the increased magnitudes of baseband signals) in addition to a demodulation rate of several Gb/s. For the current set-up, data rates of up to 1 Gb/s and a BER lower than 10−8 have been measured. This high data-rate is not important for a radar front-end, where baseband signals are in Hz to KHz range, but it can be critical in the future 5G/6G embedded automotive radar and ultra-high-speed communication systems.
+
+This set-up also allows testing what is happening in the event of a frequency difference between the two multi-port millimeter wave inputs. This is very important in the case of a Doppler shift and, of course, for a radar sensor. As usual in a laboratory set-up, all signal generators are synchronized with a 10 MHz reference signal. By shifting, for example, the microwave frequency generator at LO port by 100 Hz, a 400 Hz frequency shift is obtained in V-band between the multi-port input frequencies.
+
+Figure 44 shows a screenshot for a 250 KSa/s BPSK signal with an equivalent Doppler shift of 400 Hz. A modulation has been required because the transmitter does not work without any I/Q input voltages. BPSK modulation was chosen because it is easier to observe the phenomenon. Constellation points turn on a circle with the frequency of the Doppler shift. The period is 2500 µs, corresponding to 12.5 horizontal divisions. The quadrature differential signals at the multi-port detector outputs are always correctly phase opposite and phase shifted.
+
+Quadrature demodulated signals passes successively by maximums and minimums, corresponding to the constellation rotation. Signal levels are in hundreds of mV range for the comparable distance between transmitter and receiver, as compared to those in mV ranges in the previous set-up (see waveforms in Figure 41) because LNA and baseband amplifiers are used. The voltage ratio of constellation diameters, as seen on the screens, is around 50 times bigger (34 dB), which is in accordance with the use of 20 dB LNA plus 20 dB baseband amplifier minus the gain of smaller dielectric lens.
+
+It is to remember that antenna alignment is critical. Using the high gain cylindrical horn antennas and dielectric lenses, it is very easy the loss several dB for a fraction of one single degree of misalignment.
+
+Test-Bench #3
+
+- 
+
+
+The V-band front-end with MMIC LNA of Figure 20 has also been tested using high-gain planar lens in a similar set-up as in the anechoic chamber, as seen in Figure 45. It is known from antenna measurements (see Figure 39b) that the antenna gain at the receiver is around 30 dBi at 61 GHz. A lower power transmitter (Tx) built with a passive V-band up-converter (−3 dBm output) is used in this set-up. The receiver (Rx) antenna system compensates the loss of the transmitted power versus the previous systems. Measurements show that constellations up to 32 symbols can be demodulated with a good S/N ratio. However, taking into account the huge band of the system (all ISM V-band), and the high-speed baseband amplifiers that are used, we notice that 2 Gb/s can be obtained even with a simple QPSK modulated signal. There is no need for more symbols for this value of data-rate.
+
+
+4.2.2. Multi-Port as Frequency Discriminator (IF and Low-IF Down-Converter)
+
+Test-Bench #4
+
+- 
+ 
+
+The radar front-ends can also be tested in a simpler set-up, using for example as a source one of the millimeter wave extenders of the VNA. In our case, the VNA millimeter wave system includes the E 8362 PNA Network Analyzer and the N 5260A Millimeter Wave Head Controller from Keysight (Agilent) Technologies. Millimeter wave extenders, from OML Inc., optimized for Keysight (Agilent) N 5260A, are used for WR-12 waveguide S-parameter measurements.
+
+Figure 46 shows the radar measurement set-up, where the E-band radar front-end of Figure 16 is under test. The transmitting capability of the radar front-end was stopped using a matched load at the wave-guide coupler output. The multi-port is fed at the LO port by the same OML S12MS millimeter wave source module (6×), as in many of our previous set-ups. In order to generate a 77 GHz signal, the input microwave signal frequency is set at 13.833 GHz with 10 dBm power, required to drive the active multiplier.
+
+The transmitter, as mentioned, uses a cylindrical horn antenna, the same as in the previous test-benches, connected to the millimeter wave extender. If different frequencies are set at the transmitter (VNA port) and at the receiver (LO), an IF signal is down-converted, according to the previous measurements and the multi-port theory.
+
+The quadrature signals and the corresponding Lissajous graph are plotted in Figure 47Test-Bench #5
+
+- 
+
+
+Figure 48 shows the range measurement set-up using the radar sensor of Figure 9. This is a short-range sensor, because there are no LNA in reception or millimeter wave power amplifier in transmission. The microwave source frequency is set to 12.8333 GHz at 10 dBm power to feed the OML multiplier. This generates a 77 GHz signal with a power of around 7 dBm. At the input of the multi-port (on die, after WR-12 attenuator in series with the phase shifter and WR-12 to microstrip line transition part of the metallic fixture) we set the power at 0 dBm. A Tektronix DPO 7054 Digital Phosphor Oscilloscope is used to capture the detected output voltages of the radar sensor, that are subject to target movements.
+
+It is known that for a radar system the received signal, after reflection on the target, is much smaller than in an equivalent communication system operating over the same range. The simplified radar equation is given by [95,[START_REF] H.I. | Radar Equation[END_REF]PRx = PTx + GTx + GRx + 10log10{[σλ2]/[(4π)3R4]}
+
+
+In the previous radar equation for the received power PRx (dB), PTx is the power delivered to the terminals of an isotropic transmitting antenna (dB), GTx is the isotropic gain of the transmitting antenna (dBi), GRx is the isotropic gain of the receiving antenna, σ is the radar cross section of the target, and λ is the free space length and R is the range (distance to the target).
+
+In our laboratory set-up of Figure 48, PTx = 0 dBm, GTx = GRx = 16 dBi, σ = 0.02 m2, and λ = 3.9 mm in free space at 77 GHz. The attenuation given by the last term of the Equation (12) is around −98 dB at R = 1 m, and −66 dB at R = 15 cm. According to the radar equation, the estimated received power at port 5 of the multi-port is therefore PRx = −66 dBm if the target is at R = 1 m and PRx = −34 dBm if the target is at R = 15 cm.
+
+The estimated white noise level for the given bandwidth can be computed using the following equations [[START_REF] H. | Thermal Agitation of Electric Charge in Conductors[END_REF],98N = k T0 B
+N (dBm) = −174 + 10log10 (B)
+
+
+In the previous equations, k is the Boltzmann constant, k = 1.380649 × 10−23 J⋅K−1, T0 is the ambient temperature in °K, and B is the circuit bandwidth in Hz. For a 5 GHz bandwidth (76–81 GHz) and T0 = 290 °K (17 °C), the noise level is −77 dBm.
+
+The target can therefore be set up to R = 1 m to have a received signal around 11 dB above the noise level with the current set-up, at the receiver input. At R = 15 cm the signal to noise ratio is more than 40 dB. These signal to noise values are also obtained at the radar receiver output, in the case of a perfect, non-internal noise receiver.
+
+However, in real conditions, the noise figure F of the receiver, and the antenna temperature TA must be taken into account. According to the theory of communication receivers, all receiver noise is transferred at its input, and the signal and the noise will be amplified with the same amount from its input to its output, for a constant signal to noise ratio [99].
+
+SminRx = k B [TA + (F − 1) T0](So/No)
+
+
+In the special case TA = T0SminRx = k T0 B F (So/No)
+SminRx (dBm) = −174 + 10log10 (B) + F (dB) + So/No (dB)
+
+
+Without any LNA, the noise figure of the front-end F is equal to its attenuation (passive circuit).
+
+Using the measured S-parameters of the circuits, and inherent losses, we estimate that F = 10 dB. Considering also TA = T0 = 290 K at the ambient temperature of 17 °C, according to (17), the noise floor level is raised by 10 dB, from −77 dBm, in the case of a perfect receiver, to around −67 dBm with a F = 10 dB of the receiver. Therefore, at R = 1 m the signal and noise level are comparable, no detection possible, for the actual transmitted power of only PTx = 0 dBm.
+
+A minimum power signal level SminRx = −57 dBm is obtained from (17) for the radar sensor if the signal to noise ratio So/No = 10 dB is considered.
+
+From (12) the relationship between the minimum required power level at the sensor input SminRx (port 6 of the multi-port) and maximum detectable range RmaxSminRx = PTx + GTx + GRx + 10log10{[σλ2]/ [(4π)3Rmax4]}
+
+
+The SminRx (dBm) = −57 dBm, corresponds to a range of Rmax = 59.1 cm, for actual PTx = 0 dBm. An increased transmitted power level with 10 dB to reach PTx = 10 dBm, using a millimeter wave power amplifier, will ensure PRx = −56 dBm, and therefore R = 1 m is in the range of the radar sensor.
+
+Range (R) measurement demonstration is performed in two steps on the test-bench [[START_REF] Arab | Accurate and Robust CW-LFM Radar Sensor: Transceiver Front-End Design and Implementation[END_REF]]. First, the target is set at a known distance. Second, by using the information from the sensor, the distance is calculated and compared to the known distance. Furthermore, using only the information from the sensor, other distances can be measured.
+
+The target (an aluminum plate with a radar cross section σ = 0.02 m2) is first placed R = 15 cm from the fabricated sensor, and the phase shifts are measured for various frequencies in steps of ∆ f = 30 MHz from 76.5 GHz to 77.5 GHz, as seen in Figure 49. In fact, instead of physically changing the range R, the electrical length and the number of wavelengths were changed accordingly by changing the LO frequency. It would be difficult to make a calibrated moving mechanical target as accurate. Both approaches to experimentally validate the model are equivalent. Expected phase shift for each step is given by the following equation [[START_REF] Moldovan | A New 94 GHz Six Port Collision Avoidance Radar Sensor[END_REF],[START_REF] Arab | Accurate and Robust CW-LFM Radar Sensor: Transceiver Front-End Design and Implementation[END_REF]∆ ϕ2 − ∆ ϕ1 = 4πR (f2 − f1)/c
+
+
+As expected, all points move around a circle with a specific phase shift of 10.8°, which agrees with the target position and expected target range obtained from Equation (17).
+
+R = (∆ ϕ2 − ∆ ϕ1) c / 4π (f2 − f1) = 2πc/4π (f2 − f1) = 15 cm
+
+
+The center of the circle represents the DC-offset of the circuit, which depends on the characteristics of the multi (six)-port circuit, on the differences between the four power detectors at the output ports, and on the settings of the oscilloscope if DC coupling is used. The radar front-end can operate over a 5 GHz band, from 76 to 81 GHz, allowed for radar sensors, f2 − f1Test-Bench #6
+
+- 
+
+
+Tuning fork experiment is performed with the same radar sensor front-end. A tuning fork is placed in front of the sensor. This specific moving target mechanical vibrations modulate the carrier RF signal in a non-linear way [[START_REF] Östh | Six-Port Gigabit Demodulator[END_REF]]. As observed in the previous experiment, small movements of the target modulate the phase of the reflected signal. If the mechanical vibration is less than λ/2 phase variations are less than 360°. In this project, tuning forks are used as targets, which can produce exponentially-damped sinusoidal movements. Therefore, to simplify the analysis, and without any loss of generality, we consider the sinusoidal movement to be in the steady-state response of the fork movement.
+
+As discussed in [[START_REF] Arab | A 77 GHz Six-Port Sensor for Accurate Near Field Displacement and Doppler Measurements. Special Issue Recent Advances in Front-End Designs for Sensors and Wireless Networks[END_REF],[START_REF] C. | Experiment and Spectral Analysis of a Low-Power Ka-Band Heartbeat Detector Measuring from Four Sides of a Human Body[END_REF],[START_REF] Y. | 76.5 GHz radar sensor for contact-free distance measurement with micrometer accuracy[END_REF]
+
+
+Equation (21) shows that harmonics will be created in baseband output signal due to the non-linear property of the cosine transfer function. The tuning fork fundamental frequency is obtained from the fundamental frequency of B (t). The harmonics generated by the non-linear phase modulation can be used to recover the desired information about movement of the target [[START_REF] Arab | A 77 GHz Six-Port Sensor for Accurate Near Field Displacement and Doppler Measurements. Special Issue Recent Advances in Front-End Designs for Sensors and Wireless Networks[END_REF],[START_REF] C. | Non-Contact Measurement of Periodic Movements by a 22–40 GHz Radar Sensor Using Non-linear Phase Modulation[END_REF]].
+
+Figure 50 shows a photo of the test bench. It is similar with the one described in Figure 48, with the exception of the target, which is now a tuning fork. For larger forks, having a lower oscillation frequency, important harmonic contributions are observed in the beginning due to the higher amplitude of mechanical oscillations, as seen on the oscilloscope screen.
+
+Tuning forks from 100 Hz to 4096 Hz have been tested. Waveforms of some quadrature signals are shown in Figure 51 [[START_REF] Arab | A 77 GHz Six-Port Sensor for Accurate Near Field Displacement and Doppler Measurements. Special Issue Recent Advances in Front-End Designs for Sensors and Wireless Networks[END_REF]].
+
+For lower audio frequencies the total oscillation time (from the beginning when the fork is exited with the rubber hammer until the listening of a pure tone which slowly disappeared) is longer, due to the higher amplitude vibration of the fork. At the end of the mechanical oscillations, when harmonics are close to zero compared to the fundamental, the audio frequency of the calibrated tuning fork, with a +/−1-Hz precision, can be measured on the screen using the measurement tools of the digital oscilloscope. The amplitude of the signals corresponding to lower audio frequency is of course bigger, for the same reasons, as also seen in the previous figure.
+
+Test-Bench #7
+
+- 
+
+
+A metronome experiment is also performed using the same radar sensor front-end. These measurements intend to validate that the sensor can read with accuracy even lower frequencies than in the previous case of the tuning fork experiment. A NIKKO standard mechanical metronome, having 40 to 208 oscillations/minute (0.666–3.466 Hz) has been used as moving target.
+
+Figure 52a shows the test-bench and the details on the moving target (metronome pendulum) can be seen in the metronome picture of Figure 52b. The amplitude of oscillation of the baseband quadrature signals does not exceed several mV because of the very small radar cross section and high free space attenuation losses. However, the sensor clearly identifies the passes of the target in front of the antennas.
+
+The sensor can be therefore used to measure vital signs (heartbeat or respiration rate) wirelessly. Gain enhancement, both at millimeter wave and baseband frequencies, will dramatically improve the measurement range, from several cm (without any amplifiers) to dozens of cm or even several meters.
+
+
+
+
+5. Discussion
+
+Fabrication and characterization techniques of millimeter wave circuits and front-end modules described in the paper are very useful today, in the novel context of widespread usage of these frequency bands, especially in prototyping or small-scale production.
+
+The millimeter wave interferometry, a simple and efficient quadrature down-conversion technique, is used in this paper as a suggestive example in the design of front-ends for radar applications. Basically, for radar or communication systems, the interferometric front-end design is very similar. It allows the use of the same module in combined communication/radar transceivers for example for the 5 G and beyond automotive applications (autonomous vehicles, vehicle-to-everything communications, etc.).
+
+Measurement results show the accuracy of the frequency and phase measurements for a RF modulated signal or a mechanical oscillation. In fact, precision is limited basically by the measurement equipment connected to the radar sensor quadrature differential baseband outputs. Frequency measurements are performed from fractions of Hz until hundreds of MHz range. Phase accuracy is in the range of several degrees, basically limited by the inherent noise. The measurement system does not require any calibration for frequency measurements, it only requires DC offset compensation for phase measurements within an error of several degrees. For more accurate phase measurements, a simple calibration procedure is recommended, to transform the elliptical Lissajous shape of the XY display into a circular one.
+
+The size of millimeter wave front-ends is basically limited by the antenna array surface, which is directly related to the free space wavelength and the required gain. Therefore, circuit miniaturization reaches a physical limit.
+
+The use of the proposed hybrid fabrication techniques, with integrated MMIC chips embedded on the MHMIC planar surface, allows a wide opening in system architecture prototyping and testing, before medium and large-scale production.
+
+Future research will be done in (i) design of improved front-ends with state-of-the art MMIC, (ii) design of in-house MMICs targeting better performances than commercial ones for a specific application and (iii) efficient millimeter wave (analog) and baseband (digital) signal processing. These activities will be related for each specific targeted application: automotive, industrial, medicine (such as vital sign detection), gesture sensing for human to machine communication, etc.
+
+
+Figure 1
+
+The multi-port interferometer down-converter in a front-end block diagram.
+
+Figure 2
+
+The multi-port interferometer bistatic radar sensor block diagram.
+
+Figure 3
+
+Layout of rectangular wave-guide (RWG) brass multi-port: (a) photo of a section; (b) lay-out.
+
+Figure 4
+
+The layout of the 90° hybrid coupler fabricated in a brass block.
+
+Figure 5
+
+The layout of a substrate integrated wave-guide (SIW) multi-port fabricated in 10 mils ceramic.
+
+Figure 6
+
+SIW multi-port in a brass fixture with standard WR-10 flanges.
+
+Figure 7
+
+Details of the SIW standard WR-10 transition.
+
+Figure 8
+
+Photo of the 94 GHz radar sensors with WR-10 waveguide components and modules.
+
+Figure 9
+
+E-band multi-port radar sensor in aluminum fixture with standard WR-12 flange and SMA connectors.
+
+Figure 10
+
+Microstrip to WR-12 transition: S-parameters and dimensions.
+
+Figure 11
+
+Microstrip multi-port layout.
+
+Figure 12
+
+Miniature hybrid microwave integrated circuits (MHMIC) power detector using two HSCH GaAs Schottky diodes.
+
+Figure 13
+
+Microstrip antenna array: (a) layout; (b) simulated 3D radiation pattern.
+
+Figure 14
+
+V-band multi-port in aluminum fixture with standard WR-12 flange and SMA connectors.
+
+Figure 15
+
+V-band multi-port radar sensor in aluminum fixture with standard WR-12 flange and SMA connectors.
+
+Figure 16
+
+(a) E-band multi-port radar sensor receiver in a brass fixture with standard WR-12 flange and SMA connectors; (b) complete radar sensor including the waveguide transmitter.
+
+Figure 17
+
+E-band multi-port radar sensor (micro-photograph of bottom part of the MHMIC).
+
+Figure 18
+
+V-band front-end with monolithic microwave integrated circuits (MMIC) low-noise amplifier (LNA) mounted in a rectangular cut in the MHMIC die.
+
+Figure 19
+
+(a) V-band front-end with MMIC LNA in-between two separate MHMICs; (b) detail of LNA mounting.
+
+Figure 20
+
+V-band front-end with MMIC LNA in-between two separate MHMICs: overall view.
+
+Figure 21
+
+V-band front-end with MMIC LNA in-between two separate MHMICs: detail of mounting.
+
+Figure 22
+
+Photo of MHMIC circuits on the ceramic die prepared for full-port S-parameter measurements.
+
+Figure 23
+
+Measurement set-up: millimeter wave probe station and vector network analyzer (VNA).
+
+Figure 24
+
+Measurement set-up: MHMIC circuit under test, DC continuity test box, probes.
+
+Figure 25
+
+Details of measurement set-up: MHMIC circuit under test, GSG and DC probes.
+
+Figure 26
+
+Coplanar and DC probe landings on calibration kit line: (a) down; (b) up after measurement.
+
+Figure 27
+
+Initial calibration results on line (L): (a) matching; (b) insertion loss.
+
+Figure 28
+
+Calibration kit line (L) measurements, second landing after 5 h of measurements: (a) matching; (b) insertion loss.
+
+Figure 29
+
+MHMIC 90° hybrid coupler prepared for measurements.
+
+Figure 30
+
+MHMIC 90° hybrid coupler: (a) transmission; (b) phase difference.
+
+Figure 31
+
+MHMIC 90° hybrid coupler: (a) matching; (b) isolation.
+
+Figure 32
+
+Multi-port under measurements (S36).
+
+Figure 33
+
+Advanced design system (ADS) multi (six)-port circuit model based on S-parameter measurements.
+
+Figure 34
+
+Harmonic balance simulation simplified block diagram.
+
+Figure 35
+
+Magnitude of the power detected output voltages (85 GHz).
+
+Figure 36
+
+The qi points position of the multi-port over 10 GHz band (80–90 GHz).
+
+Figure 37
+
+Antenna arrays with WR-12 connections for testing: (a) 8-element V-band; (b) 16-element W-band.
+
+Figure 38
+
+V-band antenna array measurement: (a) mounting in anechoic chamber; (b) feed antenna.
+
+Figure 39
+
+V-band antenna array measurement: (a) gain of the feed antenna; (b) gain of antenna array.
+
+Figure 40
+
+V-band multi-port characterization test-bench using modulated signals.
+
+Figure 41
+
+V-band multi-port characterization using modulated signals: detail of the down-conversion.
+
+Figure 42
+
+V-band multi-port test bench (version II).
+
+Figure 43
+
+V-band multi-port test-bench: (a) transmitter side; (b) multi-port receiver side.
+
+Figure 44
+
+BPSK demodulated signals for a 400 Hz frequency shift between multi-port inputs.
+
+Figure 45
+
+V-band multi-port receiver with integrated LNA and planar antenna array under test.
+
+Figure 46
+
+E-band multi-port receiver front-end under test with VNA source.
+
+Figure 47
+
+Quadrature baseband signals and the corresponding Lissajous graph.
+
+Figure 48
+
+E-band radar in test with a metallic target.
+
+Figure 49
+
+I/Q points over 1 GHz frequency shift.
+
+Figure 50
+
+E-band radar sensor test-bench for tuning fork experiment.
+
+Figure 51
+
+Measurement results of quadrature signals for different tuning forks.
+
+Figure 52
+
+E-band radar sensor test-bench for metronome experiment: (a) overall set-up; (b) metronome.
+
+
+Acknowledgments
+
+The authors would like to acknowledge the Poly-Grames Research Center of École Polytechnique de Montréal, QC, Canada, for the MHMICs and metallic fixtures fabrication.
+
+
+Author Contributions
+
+S.O.T. contributed in funding acquisition, methodology, design and analysis of MHMICs and front-ends, measurement set-ups installation, measurements on probe station and different system set-ups, circuits computer models based on measurements, analysis of results, writing-original draft preparation, review and editing the manuscript; E.M. contributed in design and analysis of millimeter wave RWG and MHMIC circuits and front-ends (including all transitions), measurement set-ups operation, circuits computer models based on simulations and measurements, analysis of results, writing—original draft preparation and the manuscript review. All authors have read and agreed to the published version of the manuscript.
+
+Funding
+
+This research was funded by National Science and Engineering Research Council of Canada (NSERC) over consecutive 3 Discovery and 3 Strategic Grants obtained by S.O. Tatu in the last 15 years (2005–2020).
+
+Conflicts of Interest
+
+The authors declare no conflict of interest.
+
+References
+
+An Automatic Microwave Phase Measurement System. Cohn S.B., Weinhouse N.P., Microw. J. 1964. 7, 49, 56, 
+Application of an Arbitrary 6-Port Junction to Power-Measurement Problems. Engen G.F., Hoer C.A., IEEE Trans. Instrum. Meas. 1972. 21, 470, 474, 
+Hoer C.A., A Microwave Network Analyzer Using Two 6-Port Reflectometers. Proceedings of the 1977 IEEE MTT-S International Microwave Symposium Digest.  doi: 10.1109/MWSYM.1977.1124521. 
+The Six-Port Reflectometer. An Alternative Network Analyzer. Engen G.F., IEEE Trans. Microw. Theory Tech. 1977. 25, 1075, 1077, 
+A Network Analyzer Incorporating Two Six-Port Reflectometers. Hoer C.A.,  doi: 10.1109/TMTT.1977.1129276. IEEE Trans. Microw. Theory Tech. 1977. 25, 1070, 1074, 
+An Improved Circuit for Implementing the Six-Port Technique of Microwave Measurements. Engen G.F., IEEE Trans. Microw. Theory Tech. 1977. 25, 1080, 1083, 
+A Six-Port Automatic Network Analyzer. Cronson H.M., Susman L.,  doi: 10.1109/TMTT.1977.1129280. IEEE Trans. Microw. Theory Tech. 1977. 25, 1086, 1091, 
+Komarek E.L., An Application of the Six-Port Reflectometer to Precision Measurement of Microwave One-Port Parameters. Proceedings of the 1977 IEEE MTT-S International Microwave Symposium Digest. 56, 57,  doi: 10.1109/MWSYM.1977.1124356. 
+Engen G.F., Calibrating the Six-Port Reflectometer. Proceedings of the 1978 IEEE-MTT-S International Microwave Symposium Digest. 182, 183,  doi: 10.1109/MWSYM.1978.1123830. 
+Engen G.F., An Overview of the Six-Port Measurement Technique. Proceedings of the 1978 IEEE-MTT-S International Microwave Symposium Digest. 174, 175,  doi: 10.1109/MWSYM.1978.1123827. 
+Engen G.F., Hoer C.A., Thru-Load-Delay: An Improved Technique for Calibrating the Dual Six-Port. Proceedings of the 1979 IEEE MTT-S International Microwave Symposium Digest. 53,  doi: 10.1109/MWSYM.1979.1123968. 
+Speciale R.A., Analysis of Six-Port Measurement Systems. Proceedings of the 1979 IEEE MTT-S International Microwave Symposium Digest. 63, 68,  doi: 10.1109/MWSYM.1979.1123972. 
+Cullen A.L., The Six-Port and the Microprocessor in Microwave Measurements. Proceedings of the 1979 9th European Microwave Conference. 74, 82,  doi: 10.1109/EUMA.1979.332679. 
+Riblet G.P., Transmission Phase Measurements with a Single Six-Port. Proceedings of the 1980 IEEE MTT-S International Microwave Symposium Digest. 431, 433,  doi: 10.1109/MWSYM.1980.1124311. 
+Ebbeson H.F., Engen G.F., Singularities in the Calibration of Six-Port Network Analyzers. Proceedings of the 1981 IEEE MTT-S International Microwave Symposium Digest. 149, 150,  doi: 10.1109/MWSYM.1981.1129851. 
+Hansson E.R.B., Riblet G.P., The Matched Symmetrical Five-Port Junction as the Essential Part of an Ideal Six-Port Network. Proceedings of the 1981 11th European Microwave Conference. 501, 506,  doi: 10.1109/EUMA.1981.332996. 
+Six-port reflectometer circuit comprising three directional couplers. Griffin E.J.,  doi: 10.1049/el:19820334. Electron. Lett. 1982. 18, 491, 493, 
+Goodman P.C., High Speed VSWR Testing with a Novel Six-Port Technique. Proceedings of the 20th ARFTG Conference Digest. 89, 93,  doi: 10.1109/ARFTG.1982.323527. 
+Cronson H.M., Fong-Tom R.A., A 94 GHz Dual Six-Port Network Analyzer. Proceedings of the 20th ARFTG Conference Digest. 60, 66,  doi: 10.1109/ARFTG.1982.323524. 
+Improved six-port circuit for complex reflection coefficient measurements. Dobrowolski J.A.,  doi: 10.1049/el:19820507. Electron. Lett. 1982. 18, 748, 750, 
+A new six-port microwave network; six-port magic junction. Ohta I.,  doi: 10.1109/22.3605. IEEE Trans. Microw. Theory Tech. 1988. 36, 859, 864, 
+Ghannouchi F.M., Bosisio R.G., A comparative study on the precision of various six-port correlators. Proceedings of the 1988. IMTC-88. 5th IEEE Instrumentation and Measurement Technology Conference. 256, 259,  doi: 10.1109/IMTC.1988.10861. 
+A comparative worst-case error analysis of some proposed six-port designs. Ghannouchi F.M., Bosisio R.G.,  doi: 10.1109/19.9811. IEEE Trans. Instrum. Meas. 1988. 37, 552, 556, 
+A new analytical method for complete six-port reflectometer calibration. Neumeyer B.,  doi: 10.1109/19.52518. IEEE Trans. Instrum. Meas. 1990. 39, 376, 379, 
+A six-port network analyzer load-pull system for active load tuning. Ghannouchi F.M., Larose R., Bosisio R.G., Demers Y.,  doi: 10.1109/19.57245. IEEE Trans. Instrum. Meas. 1990. 39, 628, 631, 
+Measurement error for six port ANA. Bergeault E., Huyart B., Geneves G., Jallet L.,  doi: 10.1049/ip-h-2.1990.0075. IEE Proc. H-Microw. Antennas Propag. 1990. 137, 415, 416, 
+Yeo S.P., Wong W.L., Using the symmetrical six-port waveguide junction as a six-port reflectometer. Proceedings of the IEEE Instrumentation and Measurement Technology Conference. 236, 240,  doi: 10.1109/IMTC.1991.161583. 
+A wideband millimeter wave six-port reflectometer using four diode detectors calibrated without a power ratio standard. Ghannouchi F.M., Bosisio R.G.,  doi: 10.1109/19.119791. IEEE Trans. Instrum. Meas. 1991. 40, 1043, 1046, 
+Millimetric network analyser using a single six-port reflectometer. Abouchahine S., Huyart B., Bergrault E., Jallet L.,  doi: 10.1049/el:19930176. Electron. Lett. 1993. 29, 256, 258, 
+A six-port reflectometer calibration using Schottky diodes operating in AC detection mod. Chahine S.A., Huyart B., Bergeault E., Jallet L.,  doi: 10.1109/19.278612. IEEE Trans. Instrum. Meas. 1993. 42, 505, 510, 
+Chahine S.A., Huyart B., Bergeault E., Jallet L., Measurement performance of a millimetric dual six-port network analyzer in the W frequency band (75–110 GHz). Proceedings of the Conference on Precision Electromagnetic Measurements. 9, 10,  doi: 10.1109/CPEM.1994.333313. 
+One-step connection method for the measurement of N-port microwave networks using six-port techniques. Ghannouchi F.M., Xu Y., Bosisio R.G.,  doi: 10.1049/ip-map:19941158. IEE Proc.-Microw. Antennas Propag. 1994. 141, 285, 289, 
+Li J., Wu K., Bosisio R.G., A Collision Avoidance Radar Using Six-Port Phase/Frequency Discriminator (SPFD). Proceedings of the IEEE Microwave Theory and Techniques Symposium. 1553, 1556, 
+Computer and Measurement Simulation of a New Digital Receiver Operating Directly at Millimeter-Wave Frequencies. Li J., Wu K., Bosisio R.G.,  doi: 10.1109/22.475633. IEEE Trans. Microw. Theory Tech. 1995. 43, 2766, 2772, 
+Dual-Tone Calibration of Six-Port Junction and Its Application to the Six-Port Direct Digital Millimetric Receiver. Li J., Wu K., Bosisio R.G.,  doi: 10.1109/22.481390. IEEE Trans. Microw. Theory Tech. 1996. 44, 93, 99, 
+A New Direct Millimeter Wave Six-Port Receiver. Tatu S.O., Moldovan E., Wu K., Bosisio R.G.,  doi: 10.1109/22.971644. IEEE Trans. Microw. Theory Tech. 2001. 49, 2517, 2522, 
+Ka-Band Direct Digital Receiver. Tatu S.O., Moldovan E., Brehm G., Wu K., Bosisio R.G.,  doi: 10.1109/TMTT.2002.804646. IEEE Trans. Microw. Theory Tech. 2002. 50, 2436, 2442, 
+Ka-Band Analog Front-End for Software—Defined Direct Conversion Receiver. Tatu S.O., Moldovan E., Wu K., Bosisio R.G., Denidni T.,  doi: 10.1109/TMTT.2005.854181. IEEE Trans. Microw. Theory Tech. 2005. 53, 2678, 2776, 
+V-Band Multiport Heterodyne Receiver for High-Speed Communication Systems. Tatu S.O., Moldovan E.,  doi: 10.1155/2007/34358. Eurasip J. Wirel. Commun. Netw. 2007. 
+Multi-Port Front-End and Transceivers for V-Band Multi-Gigabit/s Communication Systems. Tatu S.O., Moldovan E., Affes S.,  doi: 10.1017/CBO9780511744839.025. Digital Front-End in Wireless Communications and Broadcasting Circuits and Signal Processing. 2011. 707, 732, 
+Six-Port Gigabit Demodulator. Östh J., Serban A., Karlsson M., Gong S., Haartsen J., Karlsson P.,  doi: 10.1109/TMTT.2010.2091198. IEEE Trans. Microw. Theory Tech. 2011. 59, 125, 131, 
+Lindner S., Barbon F., Mann S., Vinci G., Weigel R., Koelpin A., Dual tone approach for unambiguous six-port based interferometric distance measurements. Proceedings of the 2013 IEEE MTT-S International Microwave Symposium Digest (MTT). 
+Vinci G., Lindner S., Mann S., Barbon F., Linz S., Weigel R., Koelpin A., Six-Port microwave interferometer radar for mechanical vibration analysis. Proceedings of the 2013 European Microwave Conference. 287, 290, 
+M-QAM Six-Port Modulator Using Only Binary Baseband Data, Electrical or Optical. Östh J., Karlsson M., Serban A., Gong S.,  doi: 10.1109/TMTT.2013.2259255. IEEE Trans. Microw. Theory Tech. 2013. 61, 2506, 2513, 
+Multiport Technology: The New Rise of an Old Concept. Tatu S.O., Serban A., Helaoui M., Koelpin A.,  doi: 10.1109/MMM.2014.2356149. IEEE Microw. Mag. 2014. 15, S34, S44, 
+A Comparative Study of Single-Ended vs. Differential Six-Port Modulators for Wireless Communications. Östh J., Karlsson M., Serban A., Gong S.,  doi: 10.1109/TCSI.2014.2362310. IEEE Trans. Circuits Syst. I Regul. Pap. 2015. 62, 564, 570, 
+Chioukh L., Djerafi T., Deslandes D., Wu K., Improvements of cardiopulmonary monitoring using harmonic six-port radar system. Proceedings of the Global Symposium on Millimeter-Waves (GSMM). 1, 3,  doi: 10.1109/GSMM.2015.7175465. 
+Wibbing S., Mann S., Lurz F., Erhardt S., Lindner S., Weigel R., Koelpin A., A cost-efficient 61 GHz high-resolution radar sensor for industrial positioning and distance measurement. Proceedings of the 21st International Conference on Microwave, Radar and Wireless Communications (MIKON). 
+Vinci G., Koelpin A., Progress of Six-Port technology for industrial radar applications. Proceedings of the 2016 IEEE Topical Conference on Wireless Sensors and Sensor Networks (WiSNet). 48, 51,  doi: 10.1109/WISNET.2016.7444319. 
+High-Precision Interferometric Radar for Sheet Thickness Monitoring. Mann S., Will C., Reissland T., Lurz F., Lindner S., Linz S., Weigel R., Koelpin A.,  doi: 10.1109/TMTT.2018.2825328. IEEE Trans. Microw. Theory Tech. 2018. 66, 3153, 3166, 
+Benchikh S., Arab H., Tatu S.O., A Novel Millimeter Wave Radar Sensor for Medical Signal Detection. Proceedings of the 2018 IEEE International Microwave Biomedical Conference (IMBioC). 142, 144,  doi: 10.1109/IMBIOC.2018.8428869. 
+Hammou D., Zouggari B., Denidni T., Tatu S.O., I/Q Multiport Sensing Feasibility on Ambient Wireless Energy. Proceedings of the 2018 IEEE Wireless Power Transfer Conference (WPTC). 1, 3,  doi: 10.1109/WPT.2018.8639298. 
+Mnasri B., Burasa P., Tatu S.O., Wu K., Interferometer based Direction-Of-Arrival Detection System. Proceedings of the 18th International Symposium on Antenna Technology and Applied Electromagnetics (ANTEM). 1, 3,  doi: 10.1109/ANTEM.2018.8573013. 
+Haddadi K., Loyez C., Lallemand S., Gong S., Koelpin A., Status of Six-Port Technology for Wireless Sensing Applications. Proceedings of the 2018 International Conference on Electromagnetics in Advanced Applications (ICEAA).  doi: 10.1109/ICEAA.2018.8520535. 
+(Micro) Metering with Microwaves: A Low-Cost, Low-Power, High-Precision Radar System. Michler F., Scheiner B., Lurz F., Weigel R., Koelpin A.,  doi: 10.1109/MMM.2018.2875612. IEEE Microw. Mag. 2018. 20, 91, 97, 
+Spatially Distributed Multi-Input Interferometric Receiver for 5G Wireless Systems and Beyond. Mnasri B., Djerafi T., Tatu S.O., Wu K.,  doi: 10.1109/TMTT.2018.2876260. IEEE Trans. Microw. Theory Tech. 2019. 67, 2904, 2915, 
+Michler F., Shi K., Schellenberger S., Lenhard T., Dassel F., Scheiner B., Lurz F., Weigel R., Koelpin A., A Radar-Based Vital Sign Sensing System for In-Bed Monitoring in Clinical Applications. Proceedings of the 2020 German Microwave Conference (GeMiC). 188, 191, 
+Heining S., Michler F., Scheiner B., Hassan E., Koelpin A., Weigel R., Lurz F., An Ultra Broadband Multi-Tone Six-Port Radar for Distance Measurements in K-Band Waveguides. Proceedings of the 2020 IEEE Radio and Wireless Symposium (RWS). 279, 282,  doi: 10.1109/RWS45077.2020.9050025. 
+A New 94 GHz Six Port Collision Avoidance Radar Sensor. Moldovan E., Tatu S.O., Gaman T., Wu K., Bosisio R.G.,  doi: 10.1109/TMTT.2004.823533. IEEE Trans. Microw. Theory Tech. 2004. 52, 751, 759, 
+Moldovan E., Tatu S.O., Gaman T., Wu K., Bosisio R.G., A New 94 GHz Collision Avoidance Radar Sensor Using Six-Port Phase Frequency Discriminator. Proceedings of the 2003 IEEE MTT-S International Microwave Symposium Digest. Volume 1, 595, 598, 
+Integrated microstrip and rectangular waveguide in planar form. Deslandes D., Wu K.,  doi: 10.1109/7260.914305. IEEE Microw. Wirel. Compon. Lett. 2001. 11, 68, 70, 
+Deslandes D., Wu K., Design Consideration and Performance Analysis of Substrate Integrated Waveguide Components. Proceedings of the 2002 32nd European Microwave Conference. 1, 4,  doi: 10.1109/EUMA.2002.339426. 
+Wu K., Deslandes D., Cassivi Y., The substrate integrated circuits—A new concept for high-frequency electronics and optoelectronics. Proceedings of the 6th International Conference on Telecommunications in Modern Satellite, Cable and Broadcasting Service, 2003. TELSIKS 2003.  doi: 10.1109/TELSKS.2003.1246173. 
+W-band Multi-Port Substrate Integrated Waveguide Circuits. Moldovan E., Bosisio R.G., Wu K.,  doi: 10.1109/TMTT.2005.862670. IEEE Trans. Microw. Theory Tech. 2006. 54, 625, 632, 
+Moldovan E., Tatu S.O., Affes S., Wu K., Bosisio R.G., W-band Substrate Integrated Waveguide Radar Sensor Based on Multi-port Technology. Proceedings of the 2007 4th European Radar Conference (EuRAD). 174, 177, 
+Multi-port Technologies and Applications. Moldovan E., Bosisio R.G., Wu K., Tatu S.O., Microwave and Millimeter Wave Technologies, Modern UWB Antennas and Equipment. 2010. 363, 388, 
+A 77 GHz Six-Port Sensor for Accurate Near Field Displacement and Doppler Measurements. Special Issue Recent Advances in Front-End Designs for Sensors and Wireless Networks. Arab H., Dufour S., Moldovan E., Akyel C., Tatu S.O.,  elocation-id: 2565.  doi: 10.3390/s18082565.  pmid: 30082587. Sensors. 2018. 18, 
+Accurate and Robust CW-LFM Radar Sensor: Transceiver Front-End Design and Implementation. Arab H., Dufour S., Moldovan E., Akyel C., Tatu S.O.,  doi: 10.1109/JSEN.2018.2885048. IEEE Sens. J. 2019. 19, 1943, 1950, 
+Early-Stage Detection of Melanoma Skin Cancer using Contactless Millimeter-Wave Sensors. Arab H., Chioukh L., Mansoor D., Dufour S., Tatu S.O.,  doi: 10.1109/JSEN.2020.2969414. IEEE Sens. J. 2020. 20, 7310, 7317, 
+Gonzales G., Microwave Transistor Amplifiers: Analysis and Design. 1997. 327, 333, 
+Available online: https://www.keysight.com/us/en/assets/7018-01511/data-sheets/5989-6228.pdf
+Hannachi C., Moldovan E., Boumaiza S., Tatu S.O., V-band Multi-port Direct Down-Conversion Receivers: Experimental Implementations and Performance Comparison. Proceedings of the 2019 IEEE Topical Conference on Wireless Sensors and Sensor Networks (WiSNet). 1, 3, 
+Moldovan E., Boukari B., Bosisio R.G., Wu K., Tatu S.O., 77 GHz Compact Multi-port Radar Sensor for Automotive Applications. Proceedings of the 2011 8th European Radar Conference (EuRAD). 105, 108, 
+A 77 GHz Six-port FMCW Collision Avoidance Radar with Baseband Analytical Calibration. Boukari B., Moldovan E., Cojocaru R.I., Affes S., Wu K., Bosisio R.G., Tatu S.O.,  doi: 10.1002/mop.24144. Microw. Opt. Technol. Lett. 2009. 51, 720, 725, 
+A Heterodyne Six-port FMCW Radar Sensor Architecture based on Beat Signal Phase Slope Techniques. Boukari B., Moldovan E., Affes S., Wu K., Bosisio R.G., Tatu S.O.,  doi: 10.2528/PIER09052610. Prog. Electromagn. Res. 2009. 93, 307, 332, 
+Cojocaru R.I., Boukari B., Moldovan E., Tatu S.O., Improved FMCW Multi-Port Technique. Proceedings of the European Radar Conference (EuRAD). 290, 293, 
+Boukari B., Hammou D., Moldovan E., Bosisio R.G., Wu K., Tatu S.O., MHMICs on Ceramic Substrate for Advanced Millimeter wave Systems. Proceedings of the 2009 IEEE Microwave Theory and Techniques Symposium. 1025, 1028, 
+Boukari B., Moldovan E., Affes S., Wu K., Bosisio R.G., Tatu S.O., A Low-Cost Millimeter-Wave Six-port Double-Balanced Mixer. Proceedings of the International Symposium on Signals, Systems, and Electronics. 513, 516, 
+Robust Microstrip to Waveguide Transitions for Millimeter-wave Radar Sensor Applications. Boukari B., Moldovan E., Wu K., Bosisio R.G., Tatu S.O.,  doi: 10.1109/LAWP.2009.2016681. IEEE Antenna Wirel. Propag. Lett. 2009. 8, 759, 762, 
+Available online: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc-alh509.pdf
+Available online: https://www.qorvo.com/products/p/TGA4600
+Improved performance millimeter-wave antenna array by using artificial material. Erfani E., Tatu S.O.,  doi: 10.1049/iet-map.2018.5532. IET Microw. Antennas Propag. 2019. 13, 1839, 1845, 
+Six-port interferometer for W-band transceivers: Design and characterization. Moldovan E., Khaddaj-Mallat N., Tatu S.O.,  doi: 10.11591/ijece.v9i4. Int. J. Electr. Comput. Eng. 2019. 9, 2703, 2714, 
+Broadband Waveguide-fed 8-by-1 Gap-coupled Microstrip Antenna Array for 60-GHz Short-range Point-to-point Wireless Communications. Hannachi C., Djerafi T., Tatu S.O., PIER Lett. 2019. 83, 7, 14, 
+Performance Comparison of Miniature Printed MHMICs Patch Antennas with Different Geometrical Shapes for 60-GHz Wireless Applications. Hannachi C., Tatu S.O.,  doi: 10.1049/iet-map.2015.0720. IET Microw. Antennas Propag. 2017. 11, 106, 112, 
+A High-Gain Broadband Gradient Refractive Index Metasurface Lens Antenna. Erfani E., Niroo-Jazi M., Tatu S.O., IEEE Trans. Antennas Propag. 2016. 64, 1968, 1973, 
+Design and Analysis of a Millimeter-Wave High Gain Antenna. Erfani E., Safavi-Naeini S., Tatu S.O.,  doi: 10.1049/iet-map.2018.5768. IET Microw. Antennas Propag. 2019. 13, 1586, 1592, 
+Available online: https://www.vadiodes.com/index.php/en/products/signal-generator?id=837
+Pozar D., Microwave and RF Design of Wireless Systems. 2001. 120, 
+Available online: https://www.omlinc.com/images/pdf/SxxMS/OML-SxxMS_Brochure.pdf
+Available online: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc-mdb218.pdf
+Available online: http://www.highfrequencyelectronics.com/index.php?option=com_content&view=article&id=159:lna-sage-millimeter&catid=52&Itemid=112
+Available online: https://www.digchip.com/datasheets/parts/datasheet/193/HMC578-pdf.php
+Available online: http://static6.arrow.com/aropdfconversion/dd13cf5e6ff00f69bd76b2948b7e1b73ffd240b6/381213968075574hmc1105.pdf
+Skolnik M.I., Radar Handbook. 2008. 929, 
+Radar Equation. Li H.I., Kiang Y.W., The Electrical Engineering Handbook. 2005. 671, 690, 
+Thermal Agitation of Electric Charge in Conductors. Nyquist H., Phys. Rev. 1928. 32, 110, 113, 
+Urick V.J., Williams K.J., McKinney J.D., Fundamentals of Microwave Photonics. 2015. 63, 
+Pozar D., Microwave and RF Design of Wireless Systems. 2001. 341, 342, 
+Experiment and Spectral Analysis of a Low-Power Ka-Band Heartbeat Detector Measuring from Four Sides of a Human Body. Li C., Xiao Y., Lin J., IEEE Trans. Microw. Theory Tech. 2006. 54, 4464, 4471, 
+Venot Y., Wiesbeck W., 76.5 GHz radar sensor for contact-free distance measurement with micrometer accuracy. Proceedings of the 2003 IEEE Sensors. 216, 221, 
+Li C., Lin J., Non-Contact Measurement of Periodic Movements by a 22–40 GHz Radar Sensor Using Non-linear Phase Modulation. Proceedings of the 2007 IEEE/MTT International Microwave Symposium. 579, 582, 
+

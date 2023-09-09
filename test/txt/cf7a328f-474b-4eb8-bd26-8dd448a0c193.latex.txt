@@ -1,0 +1,267 @@
+Pal Hiranmoy 
+  
+More Circulant Graphs exhibiting Pretty Good State Transfer
+
+Abstract
+
+The transition matrix of a graph G corresponding to the adjacency matrix A is defined by H⁢(t):=exp⁡(−i⁢t⁢A), where t∈ℝ. The graph is said to exhibit pretty good state transfer between a pair of vertices u and v if there exists a sequence {tk} of real numbers such that limk→∞H⁢(tk)⁢𝐞u=γ⁢𝐞v, where γ is a complex number of unit modulus. We classify some circulant graphs exhibiting or not exhibiting pretty good state transfer. This generalize several pre-existing results on circulant graphs admitting pretty good state transfer.Keywords: Graph, Circulant graph, Pretty good state transfer.Mathematics Subject Classifications: 05C12, 05C50
+
+Introduction
+
+In [7], Godsil first introduced the problem of pretty good state transfer (PGST) in the conext of continuous-time quantum walks. State transfer has significant applications in quantum information processing and cryptography (see [4, 5]). We consider state transfer with respect to the adjacency matrix of a graph. It can be considered with respect the Laplacian matrix as well. However, for regular graphs both considerations provide similar results. All graphs, we consider, are simple, undirected and finite. Now we define PGST on a graph G with adjacency matrix A. The transition matrix of G is defined by
+
+H⁢(t):=exp⁡(−i⁢t⁢A),where⁢t∈ℝ.
+  
+
+Let 𝐞u denote the characteristic vector corresponding to the vertex u of G. The graph G is said to exhibit PGST between a pair of vertices u and v if there is a sequence {tk} of real numbers such that
+
+limk→∞H⁢(tk)⁢𝐞u=γ⁢𝐞v,where⁢γ∈ℂ⁢and⁢|γ|=1.
+  
+
+In the past decade the study of state transfer has received considerable attention. Now we know a handful of graphs exhibiting PGST. The main goal here is to find new graphs that admits PGST. However it is more desirable to find PGST in graphs with large diameters. In [8], Godsil et al. established that the path on n vertices, denoted by Pn, exhibits PGST if and only if n+1 equals to either 2m or p or 2⁢p, where p is an odd prime. A complete characterization of cycles exhibiting PGST appears in [13]. There we see that a cycle on n vertices exhibits PGST if and only if n is a power of 2. In [6], Fan et al. showed that a double star Sk,k admits PGST if and only if 4⁢k+1 is not a perfect square. A NEPS is a graph product which generalizes several well known graph products, namely, Cartesian product, Kronecker product etc. In [14], we see some NEPS of the path on three vertices having PGST. Also, in [1, 2], PGST has been studied on corona products. Some other relevant results regarding state transfer can be found in [7, 10, 11, 12, 15]. In the present article, we find some circulant graphs exhibiting or not exhibiting PGST. The results established in this article generalize several pre-existing results appearing in [13] on circulant graphs admitting PGST.
+
+Let (Γ,+) be a finite abelian group and consider S∖{0}⊆Γ with {−s:s∈S}=S. A Cayley graph over Γ with the symmetric set S is denoted by C⁢a⁢y⁢(Γ,S). The graph has the vertex set Γ where two vertices a,b∈Γ are adjacent if and only if a−b∈S. The set S is called the connection set of C⁢a⁢y⁢(Γ,S). Let ℤn be the cyclic group of order n. A circulant graph is a Cayley graph over ℤn. The cycle Cn, in particular, is the circulant graph over ℤn with the connection set {1,n−1}. The eigenvalues and its corresponding eigenvectors of a cycle are very well known. The eigenvalues of Cn are
+
+λl=2⁢cos⁡(2⁢l⁢πn), 0≤l≤n−1,
+  
+
+and the corresponding eigenvectors are 𝐯l=[1,ωnl,…,ωnl⁢(n−1)]T, where ωn=exp⁡(2⁢π⁢in) is the primitive n-th root of unity.
+
+In general, the eigenvalues and eigenvectors of a Cayley graph over an abelian group are also known in terms of characters of the abelian group. In [9], it appears that the eigenvectors of a Cayley graph over an abelian group are independent of the connection set. Therefore the set of eigenvectors of two Cayley defined over an abelian group can be chosen to be equal. Hence we have the following result.
+
+  .  If S1 and S2 are symmetric subsets of an abelian group Γ then adjacency matrices of the Cayley garphs C⁢a⁢y⁢(Γ,S1) and C⁢a⁢y⁢(Γ,S2) commute.  
+
+Let G and H be two simple graphs on the same vertex set V, and the respective edge sets E⁢(G) and E⁢(H). The edge union of G and H, denoted G∪H, is defined on the vertex set V whose edge set is E⁢(G)∪E⁢(H). Using Proposition 1.1 and the exponential nature the transition matrix, we obtain the following result which allows us to find the transition matrix of an edge union of two edge disjoint Cayley graphs.
+
+  .  [  11  ]   Let Γ be a finite abelian group and consider two disjoint and symmetric subsets S,T⊂Γ. Suppose the transition matrices of C⁢a⁢y⁢(Γ,S) and C⁢a⁢y⁢(Γ,T) are HS⁢(t) and HT⁢(t), respectively. Then C⁢a⁢y⁢(Γ,S∪T) has the transition matrix HS⁢(t)⁢HT⁢(t).  
+
+Let n∈ℕ and d be a proper divisor of n. We denote
+
+Sn⁢(d)={x∈ℤn:g⁢c⁢d⁢(x,n)=d},
+  
+
+and for any set D of proper divisors of n, we define
+
+Sn⁢(D)=⋃d∈DSn⁢(d).
+  
+
+The set Sn⁢(D) is called a gcd-set of ℤn. A graph is called integral if all its eigenvalues are integers. The following theorem determines which circulant graphs are integral.
+
+  .  [  16  ]   A circulant graph C⁢a⁢y⁢(ℤn,S) is integral if and only if S is a gcd-set.  
+
+It is therefore clear that if a circulant graph C⁢a⁢y⁢(ℤn,S) is non-integral then there exists a proper divisor d of n such that S∩Sn⁢(d) is a non-empty proper subset of Sn⁢(d).
+
+
+Pretty Good State Transfer on Circulant Graphs
+
+Let us recall some important observations on circulant graphs exhibiting PGST (see [13]). We include the following discussion for convenience. Suppose G is a graph with adjacency matrix A. It is well known that the matrix P of an automorphism of G commutes with A. By the spectral decomposition of the transition matrix H⁢(t) of G, we conclude that H⁢(t) is a polynomial in A. Therefore P commutes with H⁢(t) as well. Suppose G admits PGST between two vertices u and v. Then there exists a sequence {tk} of real numbers and γ∈ℂ with |γ|=1 such that
+
+limk→∞H⁢(tk)⁢𝐞u=γ⁢𝐞v.
+  
+
+Further this implies that
+
+limk→∞H⁢(tk)⁢(P⁢𝐞u)=γ⁢(P⁢𝐞v).
+  
+
+The sequence {H⁢(tk)⁢𝐞u} cannot have two different limits, and therefore if P fixes 𝐞u then P must also fix 𝐞v. For the circulant graph C⁢a⁢y⁢(ℤn,S), we know that the map sending j to −j is an automorphism. As a consequence, we have the following result.
+
+  .  [  13  ]   If pretty good state transfer occurs in a circulant graph C⁢a⁢y⁢(ℤn,S) then n is even and it occurs only between the pair of vertices u and u+n2, where u,u+n2∈ℤn.  
+
+A graph G is called vertex transitive if for any pair of vertices u, v in G there exists an automorphism sending u to v. All circulant graphs are well known to be vertex transitive. Thus, by Lemma 2.1, it is enough to find PGST in a circulant graph between the pair of vertices 0 and n2. First we calculate the (0,n2)-th entry of the transition matrix of the cycle Cn. Suppose A=∑l=0n−1λl⁢El is the spectral decomposition of the adjacency matrix of Cn. Here notice that El=1n⁢𝐯l⁢𝐯l*, where 𝐯l=[1,ωnl,…,ωnl⁢(n−1)]T as given in 1(). Now we obtain the transition matrix of Cn as
+
+H⁢(t)=exp⁡(−i⁢t⁢A)=∑l=0n−1exp⁡(−i⁢λl⁢t)⁢El.
+  
+
+Since (0,n2)-th entry of El is 1n⁢ωn−n⁢l2, we find the (0,n2)-th entry of H⁢(t) as
+
+H⁢(t)0,n2=1n⁢∑l=0n−1exp⁡(−i⁢λl⁢t)⋅ωn−n⁢l2=1n⁢∑l=0n−1exp⁡[−i⁢(λl⁢t+l⁢π)].
+  
+
+The next result finds some cycles admitting PGST with respect to a sequence in 2⁢π⁢ℤ. Later we extend this result to more general circulant graphs.
+
+  .  [  13  ]   A cycle Cn exhibits pretty good state transfer if n=2k,k≥2, with respect to a sequence in 2⁢π⁢ℤ.  
+
+A graph G is said to be almost periodic if there is a sequence {tk} of real numbers and a complex number γ of unit modulus such that limk→∞H⁢(tk)=γ⁢I, where I is the identity matrix of appropriate order. Since the circulant graphs are vertex transitive, we observe that a circulant graph is almost periodic if and only if limk→∞H⁢(tk)⁢𝐞0=γ⁢𝐞0. This implies that if a cycle admits PGST then it is necessarily almost periodic. Hence, by Lemma 2.2, all cycles of size n=2k,k≥2, are almost periodic. However, in the next result, we find a connection between the time sequences of two cycles one of which exhibits PGST and the other one is almost periodic.
+
+  .  Let k,k′∈ℕ and 2≤k′<k. If the cycle C2k admits pretty good state transfer with respect to a sequence {tm} then C2k′ is almost periodic with respect to a sub-sequence of {tm}.  
+
+We begin with the observation that if k′<k then
+
+cos⁡(2⁢l⁢π2k′)=cos⁡(2⁢(l⋅2k−k′)⁢π2k).
+  
+
+Consequently, if θl’s and λl’s are the eigenvalues of C2k′ and C2k, respectively, then we necessarily have θl=λl⋅2k−k′, where 0≤l≤2k′−1.
+
+Suppose C2k admits PGST with respect to a time sequence {tm}. Therefore, by Equation 2(), there exists a complex number γ with |γ|=1 such that
+
+limm→∞∑l=02k−1exp⁡[−i⁢(λl⁢tm+l⁢π)]=2k⁢γ.
+  
+
+Since the unit circle is compact, we have a subsequence {tm′} of {tm} such that
+
+limm→∞exp⁡[−i⁢(λl⁢tm′+l⁢π)]=γ, for ⁢0≤l≤2k−1.
+  
+
+This further gives
+
+limm→∞exp⁡[−i⁢(θl⁢tm′)]=γ, for ⁢0≤l≤2k′−1.
+  
+
+Hence we have
+
+limm→∞∑l=02k′−1exp⁡[−i⁢(θl⁢tm′)]=2k′⁢γ.
+  
+
+Notice that the 00-th entry of the transition matrix of C2k′ is 12k′⁢∑l=02k′−1exp⁡[−i⁢(θl⁢t)],t∈ℝ. Therefore, by Equation 3(), we conclude that C2k′ is almost periodic with respect to {tm′}. Hence we have the desired result. ∎
+
+Now we extend Lemma 2.2 to obtain more circulant graphs (apart from the cycles) on 2k vertices exhibiting PGST. Also we find some circulant graphs which are almost periodic. It can well be observed that Theorem 7 appearing in [13] becomes a special case to the following theorem.
+
+  .  Let k∈ℕ and n=2k. Also let C⁢a⁢y⁢(ℤn,S) be a non-integral circulant graph. Let d be the least among all the divisors of n so that S∩Sn⁢(d) is a non-empty proper subset of Sn⁢(d). If |S∩Sn⁢(d)|≡2⁢(m⁢o⁢d⁢4) then C⁢a⁢y⁢(ℤn,S) admits pretty good state transfer with respect to a sequence in 2⁢π⁢ℤ. Moreover, if |S∩Sn⁢(d)|≡0⁢(m⁢o⁢d⁢4) then C⁢a⁢y⁢(ℤn,S) is almost periodic with respect to a sequence in 2⁢π⁢ℤ.  
+
+For each x∈S∩Sn⁢(d), observe that C⁢a⁢y⁢(ℤn,{x,n−x}) is isomorphic to the disjoint union of d copies of the cycle C⁢a⁢y⁢(ℤnd,{1,nd−1}). By Lemma 2.2, there exists a sequence {tm} in 2⁢π⁢ℤ such that C⁢a⁢y⁢(ℤnd,{1,nd−1}) admits PGST between the pair of vertices 0 and n2⁢d with respect to {tm}. In particular, the cycle (0,x,…,n⁢x2⁢d,…,(nd−1)⁢x) admits PGST between the pair of vertices 0 and n⁢x2⁢d. Note that n⁢x2⁢d≡n2⁢(m⁢o⁢d⁢n). This in turn implies that C⁢a⁢y⁢(ℤn,{x,n−x}) exhibits PGST between the pair of vertices 0 and n2 with respect to {tm}. If HS∩Sn⁢(d)⁢(t) is the transition matrix of C⁢a⁢y⁢(ℤn,S∩Sn⁢(d)) then by Proposition 1.2, we can express HS∩Sn⁢(d)⁢(t) as
+
+HS∩Sn⁢(d)⁢(t)=∏x∈S∩Sn⁢(d),x<n2Hx⁢(t),
+  
+
+where Hx⁢(t) denotes the transition matrix of C⁢a⁢y⁢(ℤn,{x,n−x}) for all x∈S∩Sn⁢(d). In Equation 4(), notice that if |S∩Sn⁢(d)|≡2⁢(m⁢o⁢d⁢4) then there are odd number of matrices in the product. Also we have just concluded that for all x∈S∩Sn⁢(d)
+
+limm→∞Hx⁢(tm)⁢𝐞0=γ⁢𝐞n2,|γ|=1.
+  
+
+Since transition matrices are symmetric, we conclude that
+
+limm→∞Hx⁢(tm)⁢𝐞n2=γ⁢𝐞0,∀x∈S∩Sn⁢(d).
+  
+
+After successive application of 5() and 6(), we obtain the following from Equation 4().
+
+limm→∞HS∩Sn⁢(d)⁢(tm)⁢𝐞0=limm→∞[∏x∈S∩Sn⁢(d),x<n2Hx⁢(tm)]⁢𝐞0=γ|S∩Sn⁢(d)|2⁢𝐞n2.
+  
+
+Let S′={x∈S|g⁢c⁢d⁢(x,n)=d′⁢and⁢Sd′⊂S}. Notice that if S′ is non-empty then it is in fact a gcd-set. Therefore, Theorem 1.3 implies that the sub-graph C⁢a⁢y⁢(ℤn,S′) of C⁢a⁢y⁢(ℤn,S) is integral. Suppose HS′⁢(t) is the transition matrix of C⁢a⁢y⁢(ℤn,S′). Using spectral decomposition of HS′⁢(t), we deduce that
+
+HS′⁢(t)=I,t∈2⁢π⁢ℤ.
+  
+
+Now consider S′′=S∖(S′∪(S∩Sn⁢(d))). By the assumption on the divisor d of n and the choice of S′′, we must have g⁢c⁢d⁢(s,n)>d for all s∈S′′. This in turn implies that the size of each disjoint cycles appearing in C⁢a⁢y⁢(ℤn,{s,n−s}) is strictly less than the size of the cycle C⁢a⁢y⁢(ℤnd,{1,nd−1}). Recall that C⁢a⁢y⁢(ℤnd,{1,nd−1}) admits PGST with respect to the sequence {tm}. Therefore, by Theorem 2.3, we have a subsequence of {tm} with respect to which each component of C⁢a⁢y⁢(ℤn,{s,n−s}) is almost periodic. Hence C⁢a⁢y⁢(ℤn,{s,n−s}) is also almost periodic. Since S′′ is finite, we can appropriately choose a subsequence {tmr} of {tm} such that for all s∈S′′, the graph C⁢a⁢y⁢(ℤn,{s,n−s}) is almost periodic with respect to {tmr}. Hence, by Proposition 1.2, the graph C⁢a⁢y⁢(ℤn,S′′) is almost periodic with respect to {tmr}. Therefore, if HS′′⁢(t) is the transition matrix of C⁢a⁢y⁢(ℤn,S′′) then we have
+
+limr→∞HS′′⁢(tmr)⁢𝐞0=ζ⁢𝐞0,|ζ|=1.
+  
+
+Since {tmr} is a subsequence of {tm}, notice that C⁢a⁢y⁢(ℤn,S∩Sn⁢(d)) also admits PGST with respect to {tmr}. Therefore, from 7(), we get
+
+limr→∞HS∩Sn⁢(d)⁢(tmr)⁢𝐞0=γ|S∩Sn⁢(d)|2⁢𝐞n2.
+  
+
+Note that S∩Sn⁢(d),S′ and S′′ are disjoint subsets of S, and S=(S∩Sn⁢(d))∪S′∪S′′. Therefore, if H⁢(t) is the transition matrix of C⁢a⁢y⁢(ℤn,S) then by Proposition 1.2, using 89(),() and 10(), we obtain
+
+limr→∞H⁢(tmr)⁢𝐞0=limr→∞[HS∩Sn⁢(d)⁢(tmr)⋅HS′′⁢(tmr)⋅HS′⁢(tmr)]⁢𝐞0=limr→∞HS∩Sn⁢(d)⁢(tmr)⋅limr→∞HS′′⁢(tmr)⁢𝐞0,as⁢tmr∈2⁢π⁢ℤ=limr→∞HS∩Sn⁢(d)⁢(tmr)⋅ζ⁢𝐞0=ζ⁢γ|S∩Sn⁢(d)|2⁢𝐞n2.
+  
+
+This proves our claim that C⁢a⁢y⁢(ℤn,S) admits PGST with respect to a sequence in 2⁢π⁢ℤ.For the second part of the proof, observe that, if we consider |S∩Sn⁢(d)|≡0⁢(m⁢o⁢d⁢4) then we get the following equation instead of 7().
+
+limm→∞HS∩Sn⁢(d)⁢(tm)⁢𝐞0=limm→∞[∏x∈S∩Sn⁢(d),x<n2Hx⁢(tm)]⁢𝐞0=γ|S∩Sn⁢(d)|2⁢𝐞0.
+  
+
+Then imitating the rest of the proof of the first part, we obtain the desired result. ∎
+
+Now we find even more circulant graphs that is either almost periodic or admits PGST.
+
+  .  Let all the conditions of Theorem 2.4 are satisfied. Let q∈2⁢ℕ+1, N=n⁢q and D be any set of proper divisors of N such that q⁢S∩SN⁢(D)=∅. If |S∩Sn⁢(d)|≡2⁢(m⁢o⁢d⁢4) then C⁢a⁢y⁢(ℤN,q⁢S∪SN⁢(D)) admits PGST with respect to a sequence in 2⁢π⁢ℤ. Moreover, if |S∩Sn⁢(d)|≡0⁢(m⁢o⁢d⁢4) then C⁢a⁢y⁢(ℤN,q⁢S∪SN⁢(D)) is almost periodic with respect to a sequence in 2⁢π⁢ℤ.  
+
+Note that SN⁢(D) is a gcd-set of ℤN. Therefore, by Theorem 1.3, the graph C⁢a⁢y⁢(ℤN,SN⁢(D)) is integral. If HSN⁢(D)⁢(t) be the transition matrix of C⁢a⁢y⁢(ℤN,SN⁢(D)) then using spectral decomposition of HSN⁢(D)⁢(t), we deduce that
+
+HSN⁢(D)⁢(t)=I,t∈2⁢π⁢ℤ.
+  
+
+Let Hq⁢S⁢(t) be the transition matrix of C⁢a⁢y⁢(ℤN,q⁢S). Since q⁢S∩SN⁢(D)=∅, by Proposition 1.2, we find the transition matrix of C⁢a⁢y⁢(ℤN,q⁢S∪Sq⁢(D)) as
+
+H⁢(t)=Hq⁢S⁢(t)⋅HSN⁢(D)⁢(t),t∈ℝ
+  
+
+If t∈2⁢π⁢ℤ then using 11(), we get
+
+H⁢(t)=Hq⁢S⁢(t)
+  
+
+It can be observed that C⁢a⁢y⁢(ℤN,q⁢S) is isomorphic to q disjoint copies of C⁢a⁢y⁢(ℤn,S). By Theorem 2.4, if |S∩Sn⁢(d)|≡2⁢(m⁢o⁢d⁢4) then C⁢a⁢y⁢(ℤn,S) admits PGST with respect to a sequence in 2⁢π⁢ℤ. Hence C⁢a⁢y⁢(ℤN,q⁢S) admits PGST with respect to a sequence in 2⁢π⁢ℤ as well. Similarly, if |S∩Sn⁢(d)|≡0⁢(m⁢o⁢d⁢4) then C⁢a⁢y⁢(ℤN,q⁢S) is almost periodic with respect to a sequence in 2⁢π⁢ℤ. Finally, by 12(), we have the desired result. ∎
+
+Next we show that there are circulant graphs that fails to exhibit PGST. In Lemma 11 and Corollary 12 of [13], we observe that if m∈ℕ and n=m⁢p, where p is an odd prime, then the cycle C⁢a⁢y⁢(ℤn,{1,n−1}) and its compliment does not exhibit PGST. Now we show that C⁢a⁢y⁢(ℤn,S) does not admit PGST if p∤s for all s∈S. Hence, Lemma 11 and Corollary 12 of [13], becomes a special case of the following Theorem. We use some methods used in [8] to establish the result.
+
+  .  Let m∈ℕ and n=m⁢p, where p is an odd prime. Then the circulant graph C⁢a⁢y⁢(ℤn,S) does not exhibit pretty good state transfer if p∤s for all s∈S.  
+
+If m is an odd number then it is clear from Lemma 2.1 that the result follows. Thus, it is enough to prove the result for m even. For an odd prime p, let ωp be the primitive p-th root of unity. Then for s∈S, since p∤s, we have
+
+1+ωps+ωp2⁢s+…+ωp(p−1)⁢s=0.
+  
+
+This further yields
+
+1+2⁢∑r=1p−12cos⁡(2⁢r⁢s⁢πp)=0.
+  
+
+Multiplying both sides of 13() by 2⁢cos⁡(2⁢s⁢πn) we obtain the following relation of eigenvalues of Cn (as given in 1()).
+
+λs+∑r=1p−12λs⁢(m⁢r+1)+∑r=1p−12λs⁢(m⁢r−1)=0,s∈S.
+  
+
+Similarly multiplying 13() by 2⁢cos⁡(4⁢s⁢πn) gives
+
+λ2⁢s+∑r=1p−12λs⁢(m⁢r+2)+∑r=1p−12λs⁢(m⁢r−2)=0,s∈S.
+  
+
+Note that if λl′ is an eigenvalue of C⁢a⁢y⁢(ℤn,S) then λl′=12⁢∑s∈Sλs⁢l. Hence, by Equation 14() and 15(), we obtain
+
+(λ2′−λ1′)+∑r=1p−12(λm⁢r+2′−λm⁢r+1′)+∑r=1p−12(λm⁢r−2′−λm⁢r−1′)=0.
+  
+
+If C⁢a⁢y⁢(ℤn,S) admits PGST then, by Equation 2(), we have a sequence of real numbers {tk} and a complex number γ with |γ|=1 such that
+
+limk→∞∑l=0n−1exp⁡[−i⁢(λl′⁢tk+l⁢π)]=n⁢γ.
+  
+
+Since the unit circle is compact, we have a subsequence {tk′} of {tk} such that
+
+limk→∞exp[−i(λl′tk′+lπ)=γ, for 0≤l≤n−1.
+  
+
+Moreover, this gives
+
+limk→∞exp⁡[−i⁢(λl+1′−λl′)⁢tk′]=−1.
+  
+
+Denoting the term in left hand side of Equation 16() as L, it is evident that
+
+limk→∞exp⁡(−i⁢L⁢tk′)=−1,
+  
+
+but this is absurd as L=0. Hence the circulant graph C⁢a⁢y⁢(ℤn,S) does not exhibit PGST if p∤s for all s∈S. ∎
+
+
+Conclusions
+
+We have considered PGST on circulant graphs. In [13], the authors have classified all cycles and their compliments admitting PGST. There it is established that a cycle Cn exibits PGST if and only if n is a power of 2. In this article, we have found several more circulant graphs on n vertices exhibiting PGST whenever n is a power of 2. Observe that, if n has an odd prime factor then there is no cycles on n vertices exhibiting PGST. However, in that case, we have found that there are other circulant graphs admitting PGST. Also we have found a large number of circulant graphs that do not admit PGST. The results extablished in this article generalize some of those results appearing in [13]. However, more work is required to classify all circulant graphs exhibiting PGST.
+
+
+More Circulant Graphs exhibiting Pretty Good State Transfer
+
+References
+
+ E. Ackelsberg, Z. Brehm, A. Chan, J. Mundinger and C. Tamon. Laplacian State Transfer in Coronas. Linear Algebra and its Applications, 506:154-167, 2016. 
+ E. Ackelsberg, Z. Brehm, A. Chan, J. Mundinger and C. Tamon. Quantum State Transfer in Coronas. arXiv:1605.05260. 
+ M. Bašić. Characterization of circulant networks having perfect state transfer. Quantum Information Processing, 12(1):345-364, 2013. 
+ C. H. Bennett and G. Brassard. Quantum Cryptography: Public Key Distribution and Coin Tossing. Proc. IEEE Int. Conf. Computers Systems and Signal Processing, Bangalore, India. 175-179, 1984. 
+ A. K. Ekert. Quantum cryptography based on Bell’s theorem. Physical Review Letters, 67(6):661, 1991. 
+ X. Fan and C. Godsil. Pretty good state transfer on double stars. Linear Algebra and Its Applications, 438(5):2346-2358, 2013. 
+ C. Godsil. State transfer on graphs. Discrete Mathematics, 312(1):129-147, 2012. 
+ C. Godsil, S. Kirkland, S. Severini and J. Smith. Number-theoretic nature of communication in quantum spin systems. Physical review letters 109(5):050502, 2012. 
+ W. Klotz and T. Sander. Integral Cayley graphs over abelian groups. The Electronic Journal of Combinatorics, 17:#R81, 2010. 
+ H. Pal and B. Bhattacharjya. A class of gcd-graphs having Perfect State Transfer. Electronic Notes in Discrete Mathematics, 53:319-329, 2016. 
+ H. Pal and B. Bhattacharjya. Perfect State Transfer on gcd-graphs. Linear and Multilinear Algebra, doi:10.1080/03081087.2016.1267105. 
+ H. Pal and B. Bhattacharjya. Perfect state transfer on NEPS of the path on three vertices. Discrete Mathematics 339(2):831-838, 2016. 
+ H. Pal and B. Bhattacharjya. Pretty Good State Transfer on Circulant Graphs. The Electronic Journal of Combinatorics, 24(2):#P2.23, 2017. 
+ H. Pal and B. Bhattacharjya. Pretty Good State Transfer on Some NEPS. Discrete Mathematics, 340(4):746-752, 2017. 
+ N. Saxena, S. Severini, and I. E. Shparlinski. Parameters of integral circulant graphs and periodic quantum dynamics. International Journal of Quantum Information 05:417, 2007. 
+ W. So. Integral circulant graphs. Discrete Mathematics, 306(1):153-158, 2006. 
+

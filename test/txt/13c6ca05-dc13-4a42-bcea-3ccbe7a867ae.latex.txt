@@ -1,0 +1,121 @@
+M. Klasen, J.P. Lansberg  
+  
+Perspectives for inclusive quarkonium production in photon-photon collisions at the LHC
+
+
+We report on the current status of knowledge on inclusive quarkonium production in high-energy photon-photon collisions. As a perspective for the LHC, we compute various production cross sections via direct photon-photon fusion in ultra-peripheral pp, pA and AA collisions at the LHC using the tree-level quarkonium amplitude generator MadOnia.
+
+Perspectives for inclusive quarkonium production in photon-photon collisions at the LHC     M. Klasen and J.P. Lansberg
+
+LPSC 08-068
+
+Introduction
+
+In a few months the LHC will start operating and provide physicists with a tremendous amount of new experimental information on the fundamental particles and their interactions. In this context, much is expected from the LHC to elucidate the still ill-understood quarkonium production mechanism (see [1, 2, 3] for recent reviews). This is of particular importance in view of the possible suppression of quarkonium production after quark-gluon plasma formation in heavy-ion collisions. One of the questions which remains to be answered is in particular the relevance of color-octet transitions in different production regimes or equivalently of the 𝒪⁢(v) corrections in Non-Relativistic Quantum Chromodynamics (NRQCD) [4, 5].
+
+The large amount of quarkonia that will be produced in the pp, pA and AA modes at the LHC will allow for even more precise analyses than those performed recently at Run II of the Tevatron [6, 7]. We expect cross section and polarization measurements of inclusive, prompt and (hopefully) direct yields of the J/ψ, ψ′, Υ, Υ′ and Υ′′ mesons. In addition, analyses of their associated production with a heavy-quark pair [8, 9] or of other channels would certainly be as interesting and in some cases better suited to disentangle the color-singlet and color-octet transitions and to assess the importance of s-channel cuts [10, 11] and of the rescattering with comovers [12, 13].  Recently, several quarkonium production cross sections have been evaluated at next-to-leading order (NLO) of perturbative QCD [14, 15, 16], complementing the pioneering work for color-singlet production in direct γ⁢p collisions [17]. The common feature of these calculations is the significant size of the NLO corrections, in particular for large transverse momenta of the quarkonia. The color-singlet prediction can thus be brought considerably closer to the data. As of today, only the color-octet contributions to direct γ⁢γ collisions have been evaluated at NLO [14, 15Note, however, the recent preprint [18].
+
+
+
+Very little is known yet about NLO effects on the polarization of the produced quarkonia. However, the leading order (LO) NRQCD prediction including sizable color-octet contributions is known to be in conflict with the measurements e.g. in hadroproduction [19, 20]. A recent NLO evaluation for J/ψ mesons produced directly as color-singlet states in gluon-gluon fusion changes the LO prediction from almost purely transverse to rather longitudinal polarization at NLO [21]. However, the corresponding unpolarized differential cross section still falls short of the data, preventing any conclusive interpretation of this result [16]. A forthcoming study of both the differential cross section and the polarization at NLO complemented by dominant NNLO corrections might help to elucidate the situation further, at least for hadroproduction [22].
+
+In the absence of an International Linear Collider (ILC), the LHC will, at least in the short term, present an almost unique environment for high-energy photon-photon collisions [23]. These tend to produce much cleaner events than those produced in inelastic hadron collisions. They may also help to validate the only experimental analysis of quarkonium production in photon-photon collisions to date [24], which clearly required important color-octet contributions [25]. We therefore focus here on quarkonium production in photon-photon collisions at the LHC. First, we recall the theoretical status along with more specific results related to the LEP II analysis. We then present original results for ultra-peripheral p⁢p, p⁢A and A⁢A collisions obtained with the tree-level quarkonium amplitude generator MadOnia [27], before we present our conclusions and an outlook.
+
+
+Inclusive quarkonium production in photon-photon collisions
+
+Photons can interact either directly with the quarks participating in the hard-scattering process (direct photoproduction) or via their quark and gluon content (resolved photoproduction). Thus, inclusive quarkonium production in photon-photon collisions receives contributions from the direct, single-resolved, and double-resolved channels. All three contributions are formally of the same order in the perturbative expansion and must be included. The J/ψ mesons can be produced directly, or via radiative or hadronic decays of heavier charmonia, such as χc⁢J and ψ′ mesons, or via weak decays of B hadrons, where the latter can often be safely neglected. The cross sections of the four residual indirect production channels may be approximated by multiplying the direct-production cross sections of the respective intermediate charmonia with their decay branching fractions to J/ψ mesons.
+
+Invoking the Equivalent Photon Approximation and the factorization theorems of the QCD parton model and NRQCD, the differential cross section can be written as
+
+d⁢σ⁢(A⁢B→A⁢B+H+X)=∫𝑑xA⁢fγ/A⁢(xA)×∫𝑑xB⁢fγ/B⁢(xB)⁢∑a,b,d∫𝑑xa⁢fa/γ⁢(xa,M)×∫𝑑xb⁢fb/γ⁢(xb,M)⁢∑n⟨𝒪H⁢[n]⟩×d⁢σ⁢(a⁢b→c⁢c¯⁢[n]+d),
+
+
+where fγ/A,B⁢(xA,B) is the equivalent number of transverse photons radiated by the initial-state particles A and B, fa,b/γ⁢(xa,b,M) are the parton densities of the photon, ⟨𝒪H⁢[n]⟩ are the operator matrix elements of the H meson, d⁢σ⁢(a⁢b→c⁢c¯⁢[n]+d) are the differential partonic cross sections, the integrals are over the longitudinal-momentum fractions of the emitted particles w.r.t. the emitting ones, and it is summed over a,b=γ,g,q,q¯ and d=g,q,q¯, with q=u,d,s. To leading order in v, we need to include the c⁢c¯ Fock states n=S1(1)3,S0(8)1,S1(8)3,PJ(8)3 if H=J/ψ,ψ′ and n=PJ(1)3,S1(8)3 if H=χc⁢J, where J=0,1,2. With the definition fγ/γ⁢(xγ,M)=δ⁢(1−xγ), Eq. (1) accommodates the direct, single-resolved, and double-resolved channels. The presence of parton d is to ensure that PT can take finite values.
+
+In Fig. 1, the PT2 distribution of
+
+ The cross section d⁢σ/d⁢PT2 of e+⁢e−→e+⁢e−+J/ψ+X measured by DELPHI [24] as a function of PT2 is compared with the theoretical predictions of NRQCD and the CSM. The solid and dashed lines represent the central predictions obtained with the ME sets referring to the MRST98LO (default) and CTEQ5L PDFs, respectively, while the shaded bands indicate the theoretical uncertainties on the default predictions.
+
+e+⁢e−→e+⁢e−+J/ψ+X measured by DELPHI [24] is compared with LO NRQCD and color-singlet predictions [25]. The solid lines and shaded bands represent the central results with MRST98LO parton densities and their uncertainties, respectively, while the dashed lines represent the results obtained with CTEQ5L parton densities. It is clear that at LO the DELPHI data favor the NRQCD prediction, while they significantly overshoot the CSM one. Note, however, that the associated production of J/ψ mesons with additional c⁢c¯ pairs can be numerically important [26].
+
+At NLO, the inclusive production of J/ψ mesons with finite values of PT has so far only been studied in the color-singlet channel in direct photon-proton [17] and proton-proton [8, 16] collisions and in the color-octet channel only in direct photon-photon collisions [14, 15]. The technical difficulties that need to be tackled in these calculations include the treatment of UV, collinear, soft, and Coulomb singularities, the NRQCD operator renormalization, the mass factorization, and the analytic evaluation of five-point one-loop integrals with UV, soft, and Coulomb singularities. As for the real corrections, the phase-space slicing method can be employed to demarcate the regions of phase space containing soft and collinear singularities from the hard regions, where the phase-space integrations can be carried out numerically. One must, of course, verify that the combined result is, to very good approximation, independent of the choices of the cut-off parameters over an extended range of values. One usually works in dimensional regularization in connection with the MS¯ renormalization and factorization schemes, so that the NLO result depends on the QCD and NRQCD renormalization scales μ and λ, respectively, and on the factorization scale M connected with the collinear splitting of the incoming photons into massless q⁢q¯ pairs. While the μ and λ dependences are formally canceled up to terms beyond NLO within direct photoproduction, the M dependence is only compensated by the LO cross section of single-resolved photoproduction. By the same token, the strong M dependence of the latter is considerably reduced. This is of crucial phenomenological importance, as may be appreciated by observing that, at LO, the overwhelming bulk of the cross section of prompt J/ψ production in two-photon collisions is due to single-resolved photoproduction. The naive K factor of direct photoproduction, defined as the NLO to LO ratio, turns out to be very substantial at large values of PT because fragmentation-prone channels start to open up at NLO. In fact, at PT≫2⁢m, the PT distribution of direct photoproduction at NLO is rather similar to the LO result of single-resolved photoproduction both in shape and normalization.
+
+
+Inclusive quarkonium production in ultra-peripheral collisions at the LHC
+
+We now turn to the calculation of quarkonium production through photon-photon collisions in ultra-peripheral collisions of protons and heavy ions at the LHC. We focus on the production of quarkonia with direct photons, as only these processes have so far been implemented in the tree-level quarkonium amplitude generator MadOnia[27]. This Monte Carlo generator uses a simple method to automatically evaluate arbitrary tree-level amplitudes involving the production or decay of a heavy quark pair Q⁢Q¯ in a generic LJ[1,8]2⁢S+1 state, i.e. the short distance coefficients appearing in the NRQCD factorization formalism. The approach is based on extracting the relevant contributions from the open heavy quark-antiquark amplitudes through an expansion with respect to the quark-antiquark relative momentum and the application of suitable color and spin projectors. Several checks are performed to validate the calculation, including those of gauge invariance and numerical cancellation of contributions bound to vanish due to symmetry conditions. As a typical set for our numerical input, we use a J/ψ-meson mass of mJ/ψ=2⁢mc=3 GeV, electromagnetic and strong coupling constants of α=1/137 and αs⁢(μr) with μr=mψ2+PT2, and color-singlet and color-octet operator expectation values of ⟨O⁢(S1[1]3)⟩=1.16 GeV3 and ⟨O⁢(S1[8]3)⟩=1.06⋅10−2 GeV3.
+
+Photon flux
+
+A reasonable analytic approximation for the photon flux in ultra-peripheral collisions of protons and/or heavy ions A and B is obtained by integrating the differential flux in impact parameter space over radii larger than RA+RB, where the proton radius is Rp=0.6 fm and the radii of heavier nuclei are RA,B≃R0⁢(A,B)1/3 with R0=1.2 fm and A,B the nucleon numbers. The integrated flux is then given by
+
+fγ/A⁢(x)=2⁢Z2⁢απ⁢x⁢[ω⁢K0⁢(ω)⁢K1⁢(ω) −ω22⁢(K12⁢(ω)−K02⁢(ω))].
+
+
+Here Z is the proton or nuclear charge, x=k/E is the fraction of the beam energy E of the protons or heavy ions with mass m carried by the almost real photon with energy k and virtuality −q2<1/RA,B2, K(0,1) are the 0th- and 1st-order modified Bessel functions of the third kind, and ω=x⁢m⁢(RA+RB). The beam energies and corresponding expected luminosities for the LHC can be found in Tab. 1 of [23]. Note, however, that for protons we do not use the spectrum above but rather the one in Eq. (D.7) of [28], both for pp and pPb collisions. In the latter case, this gives us a first reasonable approximation of the photon flux, but the difference in the minimum value of the impact parameter (2⁢Rp vs. Rp+RPb) should be taken into account in the future.
+
+
+Numerical results
+
+We present here our numerical results for J/ψ-production in direct photon-photon collisions for three different hadron-beam combinations: proton-proton (pp) collisions at a center-of-mass energy of s=14 TeV, proton-lead (pPb) collisions at a nucleon-nucleon center-of-mass energy of s=8.8 TeV, and lead-lead (PbPb) collisions at a nucleon-nucleon center-of-mass energy of s=5.5 TeV. The expected luminosities listed in Tab. 1 of [23] are 107 mb−1 s−1, 420 mb−1 s−1 and 0.42 mb−1 s−1.
+
+In order for the transverse momentum of the produced J/ψ mesons to be balanced, it must be produced in association with at least one other particle. The direct production of a color-singlet with one or two gluons is forbidden by color conservation and charge conjugation. The same holds for light q⁢q¯ pairs, which originate from gluon splitting. The dominant channels are thus the associated production of a color singlet with a photon or an additional c⁢c¯ pair or the associated production of a color octet with a gluon. Note that in principle these final states are experimentally distinguishable.
+
+The transverse-momentum spectra for J/ψ mesons produced in pp, pPb, and PbPb collisions are shown in Fig. 2 (top, center, and bottom) for central rapidity
+
+Transverse-momentum spectra of J/ψ-mesons produced in association with photons (dotted), c⁢c¯ pairs (full) and gluons (dashed) in pp (top), pPb (center) and PbPb (bottom) collisions. While the first two processes produce directly a color-singlet, the latter produces necessarily an intermediate color-octet state due to color conservation. 
+
+y=0. All cross sections have been multiplied by the branching ratio of 5.88 % for J/ψ→μ+⁢μ−. As one can see, the cross sections for PbPb collisions are more than three orders of magnitude larger than the ones for pPb, and six orders of magnitude larger than those for pp. Indeed, the two-photon spectra for heavy ions are enhanced by factors of Z2 for pPb and Z4 for PbPb up to corrections due to different minimum impact parameters for an ultra-peripheral collisions. Note also that for instance the cross section for J/ψ⁢c⁢c¯ decreases faster as a function of PT for PbPb than for pp. This can be traced back to the harder spectrum of γ from p than for Pb.
+
+As we have seen above, the expected luminosities for heavy-ion runs are also much smaller and scale, in fact, like Z2. Taking into account the run duration (107 sec for pp and 106 sec for pPb and PbPb), the number of events will be comparable to, if not a bit larger than in the pp runs. Note that ultraperipheral collisions of lead ions can be triggered on by requiring the detection of a forward neutron emitted by a lead ion, that was excited during the collision [23].
+
+In each plot, we show three curves corresponding to the associated production of J/ψ mesons with photons (dotted) and c⁢c¯ pairs (full) directly through an S-wave color-singlet state and with gluons (dashed) through an intermediate color-octet S-wave state. The associated production with photons and gluons receives contributions from exactly the same Feynman diagrams, so that the two curves show nearly the same shape. They differ only in normalization due to different couplings (electromagnetic vs. strong) and operator matrix elements (singlet vs. octet), the former difference being slightly PT dependent due to the running of αs that we took into account. The associated production of J/ψ mesons with an additional c⁢c¯ pair allows, however, for different recombinations of the intermediate charm quarks, leading to a very different and visibly much flatter PT-distribution than in the other two cases. In particular, this channel becomes dominant already for PT>2 GeV.
+
+
+
+Conclusion
+
+As we have seen, the mechanism of inclusive production of heavy quark-antiquark bound states (quarkonia) is still far from being understood. Leading-order calculations seem to indicate a large contribution from intermediate color-octet states in agreement with the effective field theory of NRQCD, but this leads to contradictions with the observed quarkonium polarization. Next-to-leading order corrections are known to be very important, but are so far only available for a restricted number of partonic processes.
+
+Proton-proton and heavy-ion collisions at the LHC will soon allow for studies of very high-energy photon collisions. We have demonstrated that the production of quarkonia in these collisions will have observable rates at least in pp, but possibly also in pPb and PbPb scattering. The associated production of J/ψ mesons with photons, gluons and c⁢c¯ pairs will lead to experimentally distinguishable final states, which are sensitive to different intermediate color states. Together with their discriminating transverse-momentum spectra, this will hopefully provide crucial new experimental information on this longstanding issue.
+
+
+Acknowledgments
+
+We thank P. Artoisenet and F. Maltoni for sharing their results for pp-collisions at 14 TeV with us and D. d’Enterria and T. Pierzchala for useful discussions.
+
+
+Perspectives for inclusive quarkonium production in photon-photon collisions at the LHC
+
+References
+
+ J. P. Lansberg, Int. J. Mod. Phys. A 21 (2006) 3857. 
+ N. Brambilla et al. [Quarkonium Working Group], CERN Report No. 2005-005, arXiv:hep-ph/0412158. 
+ M. Krämer, Prog. Part. Nucl. Phys. 47 (2001) 141. 
+ G. T. Bodwin, E. Braaten and G. P. Lepage, Phys. Rev. D 51 (1995) 1125 [Erratum-ibid. D 55 (1997) 5853]. 
+ G. C. Nayak, J. W. Qiu and G. Sterman, Phys. Rev. D 74 (2006) 074007; ibid. 72 (2005) 114012; Phys. Lett. B 613 (2005) 45. 
+ D. E. Acosta et al. [CDF Collaboration], Phys. Rev. D 71 (2005) 032001. 
+ V. M. Abazov et al. [D0 Collaboration], Phys. Rev. Lett. 94 (2005) 232001. 
+ P. Artoisenet, J. P. Lansberg and F. Maltoni, Phys. Lett. B 653 (2007) 60. 
+ P. Artoisenet, arXiv:0804.2975 [hep-ph]. 
+ H. Haberzettl and J. P. Lansberg, Phys. Rev. Lett. 100 (2008) 032006. 
+ J. P. Lansberg, J. R. Cudell and Yu. L. Kalinovsky, Phys. Lett. B 633 (2006) 301. 
+ P. Hoyer and S. Peigne, Phys. Rev. D 59 (1999) 034011. 
+ N. Marchal, S. Peigne and P. Hoyer, Phys. Rev. D 62 (2000) 114001. 
+ M. Klasen, B. A. Kniehl, L. N. Mihaila and M. Steinhauser, Phys. Rev. D 71 (2005) 014016. 
+ M. Klasen, B. A. Kniehl, L. N. Mihaila and M. Steinhauser, Nucl. Phys. B 713 (2005) 487. 
+ J. Campbell, F. Maltoni and F. Tramontano, Phys. Rev. Lett. 98 (2007) 252002. 
+ M. Krämer, Nucl. Phys. B 459 (1996) 3. 
+ B. Gong, X. Q. Li and J. X. Wang, arXiv:0805.4751 [hep-ph]. 
+ A. Abulencia et al. [CDF Collaboration], Phys. Rev. Lett. 99 (2007) 132001. 
+ D. E. Acosta et al. [CDF Collaboration], Phys. Rev. Lett. 88 (2002) 161802. 
+ B. Gong and J. X. Wang, arXiv:0802.3727 [hep-ph]. 
+ P. Artoisenet, J. Campbell, J. P. Lansberg, F. Maltoni and F. Tramontano, arXiv:0806.3282 [hep-ph]. 
+ K. Hencken et al., Phys. Rept. 458 (2008) 1. 
+ J. Abdallah et al. [DELPHI Collaboration], Phys. Lett. B 565 (2003) 76. 
+ M. Klasen, B. A. Kniehl, L. N. Mihaila and M. Steinhauser, Phys. Rev. Lett. 89 (2002) 032001. 
+ C. F. Qiao and J. X. Wang, Phys. Rev. D 69 (2004) 014015. 
+ P. Artoisenet, F. Maltoni and T. Stelzer, JHEP 0802 (2008) 102 [arXiv:0712.2770 [hep-ph]]. 
+ V. M. Budnev, I. F. Ginzburg, G. V. Meledin and V. G. Serbo, Phys. Rept. 15 (1974) 181. 
+

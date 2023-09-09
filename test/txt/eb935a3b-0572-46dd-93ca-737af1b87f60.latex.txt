@@ -1,0 +1,992 @@
+  A mixed discontinuous Galerkin method with symmetric stress for  
+
+  Brinkman problem based on the velocity-pseudostress formulation  
+
+School of Mathematics and Statistics, Xi’an Jiaotong University, Xi’an, Shaanxi 710049, P. R. China. Email: yxqian0520@163.com
+
+School of Mathematical Sciences, Peking University, Beijing 100871, P. R. China. The work of this author is partially supported by the startup grant from Peking University. Email: snwu@math.pku.edu.cn
+
+School of Mathematics and Statistics & State Key Laboratory of Multiphase Flow in Power Engineering, Xi’an Jiaotong University, Xi’an, Shaanxi 710049, P. R. China. The work of this author was partially supported by the National Natural Science Foundation of China (Grant No. 11771350). Email: feiwang.xjtu@xjtu.edu.cn (Corresponding author) 
+
+
+
+Abstract. The Brinkman equations can be regarded as a combination of the Stokes and Darcy equations which model transitions between the fast flow in channels (governed by Stokes equations) and the slow flow in porous media (governed by Darcy’s law). The numerical challenge for this model is the designing of a numerical scheme which is stable for both the Stokes-dominated (high permeability) and the Darcy-dominated (low permeability) equations. In this paper, we solve the Brinkman model in n dimensions (n=2,3) by using the mixed discontinuous Galerkin (MDG) method, which meets this challenge. This MDG method is based on the pseudostress-velocity formulation and uses a discontinuous piecewise polynomial pair 𝓟¯k+1𝕊-𝓟k(k≥0), where the stress field is symmetric. The main unknowns are the pseudostress and the velocity, whereas the pressure is easily recovered through a simple postprocessing. A key step in the analysis is to establish the parameter-robust inf-sup stability through specific parameter-dependent norms at both continuous and discrete levels. Therefore, the stability results presented here are uniform with respect to the permeability. Thanks to the parameter-robust stability analysis, we obtain optimal error estimates for the stress in broken 𝑯¯⁢(𝐝𝐢𝐯)-norm and velocity in 𝑳2-norm. Furthermore, the optimal 𝑳¯2 error estimate for pseudostress is derived under certain conditions. Finally, numerical experiments are provided to support the theoretical results and to show the robustness, accuracy, and flexibility of the MDG method. Keywords. Brinkman model, mixed discontinuous Galerkin method, pseudostress, parameter-robust stability 
+
+Introduction
+
+The Brinkman equations (cf. Brinkman (1949)),
+
+ν⁢𝜿¯−1⁢𝒖−2⁢ν⁢𝐝𝐢𝐯⁢(𝜺¯⁢(𝒖))+∇p=𝒇in ⁢Ω,
+div⁢𝒖=0in ⁢Ω,
+  
+
+  
+
+which model the flow of a fluid through a complex porous medium occupying domain Ω with a high-contrast permeability tensor 𝜿¯, can be seen as a mixture of Darcy and Stokes equations. Here, ν>0 is the fluid viscosity, 𝒖 denotes the velocity field, 𝜺¯⁢(𝒖)=(∇¯⁢𝒖+(∇¯⁢𝒖)t)/2 is the strain rate, p is the pressure field, and 𝒇 is the volume force. This model arises from applications in many fields, such as groundwater hydrology, biomedical engineering, petroleum industry, and environmental science (cf. Wehrspohn (2005); Ligaarden et al. (2010); Vafai (2010)). From (1), we can see that the Brinkman problem becomes Stokes-dominated when the permeability tensor 𝜿¯ is getting large, and it becomes Darcy-dominated when 𝜿¯ is quite small.
+
+It is well known that the usual Darcy stable element pairs may diverge for Stokes flow and vice versa. Therefore, the numerical challenge for solving the Brinkman model is to construct a stable discretization method for both the Stokes and the Darcy equations. As shown in Mardal et al. (2002), the Darcy stable finite element pairs, for example, the Raviart-Thomas element (cf. Raviart and Thomas (1977)) leads to non-convergent results as the Brinkman model becomes Stokes-dominated; on the other hand, the usual Stokes stable finite element pairs, such as Mini-element (cf. Arnold et al. (1984a)), 𝓟𝟐-𝒫0 element, nonconforming Crouzeix-Raviart (CR) finite element (cf. Crouzeix and Raviart (1973)), will diverge when the Brinkman equations turn into Darcy-dominated. Therefore, many researchers pay attention to developing stable and accurate numerical methods for solving Brinkman equations. One way to circumvent this difficulty is to modify the existing Stokes or Darcy elements to make them work well for the Brinkman model. In Burman and Hansbo (2005), inspired by discontinuous Galerkin (DG) method, a stabilized CR finite element method is constructed by adding a penalty term. In addition, a generalization of classical Mini-element is studied in Juntunen and Stenberg (2010); stabilized equal-order finite elements are proposed and analyzed in Braack and Schieweck (2011); (hybridized) interior penalty DG scheme with 𝑯⁢(div)-conforming finite elements is investigated in Könnö and Stenberg (2011). Another approach is to develop new numerical schemes for solving Brinkman equations, for examples, pseudostress-based mixed finite element methods (cf. Barrios et al. (2012); Gatica et al. (2014)), weak Galerkin methods (cf. Mu et al. (2014); Zhai et al. (2016)), virtual element method (cf. Cáceres et al. (2017)), hybrid high-order method (cf. Botti et al. (2018)) and hybridizable discontinuous Galerkin method (cf. Gatica and Sequeira (2018)).
+
+To study hydrodynamics, different formulations, like velocity-pressure, stress-velocity-pressure, pseudostress-velocity formulations, have been introduced and analyzed. The velocity-pressure formulation has been extensively studied in the computation of incompressible Newtonian flows (cf. Brezzi and Fortin (1991); Boffi et al. (2013)). However, the study of numerical methods for the stress-based and pseudostress-based formulations (cf. Farhloul and Fortin (1993); Behr et al. (1993); Cai et al. (2010); Gatica et al. (2010)) has become a very active research area because of the arising interest in non-Newtonian flows. The main advantage of the stress-based and pseudostress-based formulation is that it provides a unified framework for both the Newtonian and the non-Newtonian flows. In addition, physical quantity like the stress can be computed directly instead of by taking derivatives of the velocity, which avoids degrading of accuracy in the process of numerical differentiation. Precise computation of the stress is of paramount importance for the hydraulic fracturing problem as the crack propagation is determined by the stress field. While a formulation comprising the stress as a fundamental unknown is unavoidable for non-Newtonian flows in which the constitutive law is nonlinear, the drawback of the stress-velocity-pressure formulation is the increase in the number of unknowns. To avoid this disadvantage, we focus on the pseudostress-velocity formulation. Last but not least, we need to mention that the pressure field can be easily obtained by a simple postprocessing without affecting the accuracy of the approximation.
+
+Due to the flexibility in constructing the local shape function spaces and the ability to capture non-smooth or oscillatory solutions effectively, DG methods have been applied to solve many problems in scientific computing and engineering, such as conservation laws (cf. Bey et al. (1995); Chen and Shu (2017)), Darcy flow (cf. Brezzi et al. (2005); Aizinger et al. (2018)), Navier-Stokes (or Stokes) equations (cf. Bassi and Rebay (1997); Kaya and Rivière (2005)), variational inequalities (cf. Wang et al. (2010); Brenner et al. (2012); Wang et al. (2014)) and much more. Besides, DG methods also enjoy the following advantages: (i) locally (and globally) conservative; (ii) easy to implement h⁢p adaptivity; (iii) suitable for parallel computing. We refer to Cockburn et al. (2000); Brezzi et al. (2000); Arnold et al. (2002); Hong et al. (2019) for more discussion about DG methods.
+
+In this paper, we construct a mixed discontinuous Galerkin (MDG) method with 𝓟¯k+1𝕊-𝓟k element pair for solving the Brinkman equations based on the pseudostress-velocity formulation. The main results of this article include that: (i) The MDG scheme with symmetric stress field is uniformly stable and efficient for both Darcy-dominated and Stokes-dominated flows; (ii) Under specific parameter-dependent norms, the parameter-robust stability results of both continuous and discrete schemes are obtained; (iii) For k≥0, we get the optimal convergence order for the stress in broken 𝑯¯⁢(𝐝𝐢𝐯)-norm and velocity in 𝑳2-norm; (iv) When k≥n and the Stokes pair 𝓟k+2-𝒫k+1 is stable, we obtain the optimal 𝑳¯2 error estimate for the pseudostress.
+
+The rest of the paper is organized as follows. In Section 2, we introduce the pseudostress-velocity formulation for the Brinkman model and present some preliminary results. In Section 3, the MDG scheme is introduced and the well-posedness is obtained. We show the stability of the discrete scheme and prove optimal error estimates for both velocity and pressure in Section 4. In Section 5, numerical examples are provided to confirm the theoretical findings and to illustrate the performance of the mixed DG scheme. Finally, we give a short summary in Section 6.
+
+
+Brinkman model in pseudostress-velocity formulation
+
+In this section, we introduce the Brinkman model in the pseudostress-velocity formulation and provide the parameter-robust stability analysis of the continuous problem. First, we give the notation.
+
+Notation
+
+Given n (n=2 or 3), we denote the space of real matrices of order n×n by 𝕄, and define 𝕊⊂𝕄 as the space of real symmetric matrices. For matrices 𝝉¯=(τi⁢j)∈𝕄 and 𝜻¯=(ζi⁢j)∈𝕄, we write as usual
+
+𝝉¯t=(τj⁢i),tr⁢(𝝉¯)=∑i=1nτi⁢i,𝝉¯d=𝝉¯−1n⁢tr⁢(𝝉¯)⁢𝑰¯,𝝉¯:𝜻¯=∑i,j=1nτi⁢j⁢ζi⁢j,
+  
+
+where 𝑰¯ is the identity matrix.
+
+For a subdomain D⊂ℝn and integer m≥0, we denote the scalar-valued Sobolev spaces by Hm⁢(D)=Wm,2⁢(D) with the norm ∥⋅∥m,D and seminorm |⋅|m,D. When m=0, H0⁢(D) coincides with the Lebesgue spaces L2⁢(D), which is equipped with the usual L2-inner product (⋅,⋅)D and L2-norm ||⋅||0,D. The L2-inner product (or duality pairing) on ∂D is denoted by ⟨⋅,⋅⟩∂D. We denote the vector-valued spaces, tensor-valued function spaces and symmetric-tensor-valued spaces whose entries are in Hm⁢(D) by 𝑯m⁢(D), 𝑯¯m⁢(D) and 𝑯¯m⁢(D;𝕊), respectively. In particular, 𝑯0⁢(D)=𝑳2⁢(D), 𝑯¯0⁢(D)=𝑳¯2⁢(D) and 𝑯¯0⁢(D;𝕊)=𝑳¯2⁢(D;𝕊). Then, we introduce the following space
+
+𝑯¯⁢(𝐝𝐢𝐯,D;𝕄)={𝝉¯∈𝑳¯2⁢(D;𝕄):𝐝𝐢𝐯⁢𝝉¯∈𝑳2⁢(D)},
+  
+
+equipped with the norm ‖𝝉¯‖𝐝𝐢𝐯,D=(‖𝝉¯‖0,D2+‖𝐝𝐢𝐯⁢𝝉¯‖0,D2)1/2 for all 𝝉¯∈𝑯¯⁢(𝐝𝐢𝐯;𝕄). Here, differential operators are applied row by row, i.e., the i-th row of 𝐝𝐢𝐯⁢𝝈¯ is the divergence of the i-th row vector of the matrix 𝝈¯. Similarly, the i-th row of the matrix ∇¯⁢𝒖 in the definition of 𝜺¯⁢(𝒖) is the gradient (written as a row) of the i-th component of the vector 𝒖. We also define 𝑯¯⁢(𝐝𝐢𝐯,D;𝕊)={𝝉¯∈𝑳¯2⁢(D;𝕊):𝐝𝐢𝐯⁢𝝉¯∈𝑳2⁢(D)}.
+
+In the present context, Green’s formula takes the form
+
+(𝜺¯⁢(𝒗),𝝉¯)D=−(𝐝𝐢𝐯⁢𝝉¯,𝒗)D+⟨𝝉¯⁢𝒏D,𝒗⟩∂D,
+  
+
+where 𝒏D is the exterior unit normal to ∂D. If D is chosen as Ω, we abbreviate it by using (⋅,⋅) and ⟨⋅,⋅⟩, and similar rule follows for the spaces and norms mentioned above.
+
+
+Brinkman model
+
+Let Ω⊂ℝn be a bounded and simply connected polygonal domain with Lipschitz boundary Γ. In this paper, we consider the permeability of the form 𝜿¯=κ⁢𝑰¯, with the purpose of facilitating parameter-robust stability analysis. We could also take ν=1 by a non-dimensionalization procedure (see Remark 2.1 below). With these simplifications, we find that for the unique solution (𝒖, p) of the Brinkman model (1), (𝝈¯, 𝒖, p) solves the equations
+
+𝝈¯=2⁢𝜺¯⁢(𝒖)−p⁢𝑰¯ in ⁢Ω,
+κ−1⁢𝒖−𝐝𝐢𝐯⁢𝝈¯=𝒇in ⁢Ω,
+div⁢𝒖=0in ⁢Ω,
+𝒖=𝒈on ⁢Γ,
+∫Ωp⁢𝑑𝒙=0.
+  
+
+  
+
+Additionally, due to the incompressibility condition, we assume that 𝒈 satisfies the compatibility condition ∫Γ𝒈⋅𝒏⁢𝑑s=0, where 𝒏 stands for the unit outward normal on Γ.
+
+  .  If ν≠1, by taking 𝛔¯~=𝛔¯/ν, 𝐟~=𝐮/ν and p~=p/ν, we could eliminate the parameter ν, i.e.  
+
+𝝈¯~=2⁢𝜺¯⁢(𝒖)−p~⁢𝑰¯ in ⁢Ω,
+κ−1⁢𝒖−𝐝𝐢𝐯⁢𝝈¯~=𝒇~⁢in ⁢Ω,
+div⁢𝒖=0⁢in ⁢Ω,
+𝒖=𝒈⁢on ⁢Γ,
+∫Ωp~⁢𝑑𝒙=0.
+  
+
+  As a result, we can get the same conclusions with the problem (2.2).  
+
+As described in Section 1, in order to keep the strengths and improve the weaknesses of the stress-velocity-pressure formulation, by the incompressible condition, the problem (2.2) can be rewritten equivalently as the pseudostress-velocity formulation (cf. Gatica and Sequeira (2018)):
+
+𝝈¯d=2⁢𝜺¯⁢(𝒖)in ⁢Ω,
+κ−1⁢𝒖−𝐝𝐢𝐯⁢𝝈¯=𝒇in ⁢Ω,
+𝒖=𝒈on ⁢Γ,
+∫Ωtr⁢(𝝈¯)⁢𝑑𝒙=0,
+  
+
+  
+
+where the pressure p can be obtained by the postprocessing formula
+
+p=−1n⁢tr⁢(𝝈¯) in ⁢Ω.
+  
+
+There are two reasons for eliminating the pressure. An obvious one is to reduce one variable and, hence, many degrees of freedom in the discrete system. A more important reason is that we can use economic and accurate stable elements and develop fast solvers for the resulting discrete system so that computational cost will be greatly reduced.
+
+Set 𝚺¯={𝝉¯∈𝑯¯⁢(𝐝𝐢𝐯;𝕊):∫Ωtr⁢(𝝉¯)⁢𝑑𝒙=0} and 𝑽=𝑳2⁢(Ω). Then, the variational formulation of (2.2) reads as follows: given 𝒇∈𝑳2⁢(Ω) and 𝒈∈𝑯1/2⁢(Γ), find (𝝈¯,𝒖)∈𝚺¯×𝑽 such that
+
+a⁢(𝝈¯,𝝉¯)+b⁢(𝝉¯,𝒖)=⟨𝝉¯⁢𝒏,𝒈⟩Γ∀𝝉¯∈𝚺¯,
+b⁢(𝝈¯,𝒗)−s⁢(𝒖,𝒗)=−(𝒇,𝒗)∀𝒗∈𝑽.
+  
+
+  
+
+Here, the bilinear forms are defined by
+
+a⁢(𝝈¯,𝝉¯)=12⁢(𝝈¯d,𝝉¯d),b⁢(𝝉¯,𝒗)=(𝐝𝐢𝐯⁢𝝉¯,𝒗) and s⁢(𝒖,𝒗)=(κ−1⁢𝒖,𝒗).
+  
+
+Notice that, by Green’s formula, the equation (2.6a) contains both the equation 2⁢𝜺¯⁢(𝒖)=𝝈¯d in Ω and the boundary condition 𝒖=𝒈, with in particular the incompressibility condition div⁢𝒖=12⁢tr⁢(𝝈¯d)=0.
+
+Furthermore, by the definition of 𝝉¯d, it is easy to check that
+
+‖𝝉¯‖02=‖𝝉¯d‖02+1n⁢‖tr⁢(𝝉¯)‖02,
+‖tr⁢(𝝉¯)‖0≤n⁢‖𝝉‖0.
+  
+
+Throughout the paper, we use the abbreviation x≲y (x≳y) for the inequality x≤C⁢y (x≥C⁢y), where the letter C denotes a positive constant independent of the parameters κ, ν, and the mesh size h, and may stand for different values at its different occurrences.
+
+
+Well-posedness of the continuous problem
+
+Due to the large variation of the permeability tensor, in order to show that our analysis is independent of the parameters κ, 𝚺¯ and 𝑽 are endowed with the norm
+
+‖𝝉¯‖𝚺¯2=(𝝉¯d,𝝉¯d)+κ~⁢(𝐝𝐢𝐯⁢𝝉¯,𝐝𝐢𝐯⁢𝝉¯)∀𝝉¯∈𝚺¯,
+‖𝒗‖𝑽2=κ~−1⁢(𝒗,𝒗)∀𝒗∈𝑽,
+  
+
+  
+
+where κ~=min⁡{κ,1}. We note that ∥⋅∥𝚺¯ is indeed a norm due to the fact that ‖𝝉¯‖02≲‖𝝉¯d‖02+‖𝐝𝐢𝐯⁢𝝉¯‖02 for all 𝝉¯∈𝚺¯ (cf. Brezzi and Fortin (1991); Boffi et al. (2013)).
+
+We introduce a new bilinear form A⁢((𝝈¯,𝒖),(𝝉¯,𝒗)) on (𝚺¯×𝑽,𝚺¯×𝑽), i.e.
+
+A⁢((𝝈¯,𝒖),(𝝉¯,𝒗))=a⁢(𝝈¯,𝝉¯)+b⁢(𝝉¯,𝒖)−b⁢(𝝈¯,𝒗)+s⁢(𝒖,𝒗).
+  
+
+Then, the problem (2.2) can be transformed into the following problem: Find (𝝈¯,𝒖)∈𝚺¯×𝑽, such that
+
+A⁢((𝝈¯,𝒖),(𝝉¯,𝒗))=F⁢((𝝉¯,𝒗)),
+  
+
+where F⁢((𝝉¯,𝒗))=(𝒇,𝒗)+⟨𝝉¯⁢𝒏,𝒈⟩Γ. By Cauchy-Schwarz inequality, we have the boundedness of A⁢(⋅,⋅).
+
+  .  The bilinear form A⁢(⋅,⋅) satisfies  
+
+A⁢((𝝈¯,𝒖),(𝝉¯,𝒗))≲(‖𝝈¯‖𝚺¯+‖𝒖‖𝑽)⁢(‖𝝉¯‖𝚺¯+‖𝒗‖𝑽) ∀(𝝈¯,𝒖),(𝝉¯,𝒗)∈𝚺¯×𝑽.
+  
+
+Next, we show the inf-sup condition of A⁢(⋅,⋅) at continuous level.
+
+  .  For any (𝛔¯,𝐮),(𝛕¯,𝐯)∈𝚺¯×𝐕, we have  
+
+inf(𝝈¯,𝒖)∈𝚺¯×𝑽sup(𝝉¯,𝒗)∈𝚺¯×𝑽A⁢((𝝈¯,𝒖),(𝝉¯,𝒗))(‖𝝈¯‖𝚺¯+‖𝒖‖𝑽)⁢(‖𝝉¯‖𝚺¯+‖𝒗‖𝑽)≳1.
+  
+
+For any 𝒖∈𝑽, there exists 𝝈¯*∈𝑯¯⁢(𝐝𝐢𝐯;𝕊) and a positive constant C0>0 such that (cf. Arnold et al. (1984b); Brezzi and Fortin (1991))
+
+𝐝𝐢𝐯⁢𝝈¯*=𝒖⁢in⁢Ω,and ‖𝝈¯*‖𝐝𝐢𝐯≤C0⁢‖𝒖‖0.
+  
+
+Set γ=1|Ω|⁢∫Ωtr⁢(𝝈¯*)⁢𝑑𝒙 and 𝝈¯~=𝝈¯*−γn⁢𝑰¯. Then, it is straightforward to show that
+
+𝝈¯~∈𝚺¯,𝐝𝐢𝐯⁢𝝈¯~=𝒖⁢in⁢Ω,and ‖𝝈¯~‖𝐝𝐢𝐯≤C0⁢‖𝒖‖0.
+  
+
+We take 𝝉¯=𝝈¯+α⁢𝝈¯~ and 𝒗=δ1⁢𝒖−δ2⁢𝐝𝐢𝐯⁢𝝈¯, where the non-negative coefficients α, δ1 and δ2 will be specified later. Then, according to Cauchy-Schwarz inequality and (2.14), one gets
+
+A⁢((𝝈¯,𝒖),(𝝉¯,𝒗))=12⁢(𝝈¯d,𝝈¯d+α⁢𝝈¯~d)+(𝐝𝐢𝐯⁢(𝝈¯+α⁢𝝈¯~),𝒖)−(𝐝𝐢𝐯⁢𝝈¯,δ1⁢𝒖−δ2⁢𝐝𝐢𝐯⁢𝝈¯)+(κ−1⁢𝒖,δ1⁢𝒖−δ2⁢𝐝𝐢𝐯⁢𝝈¯)
+=12⁢‖𝝈¯d‖2+α2⁢(𝝈¯d,𝝈¯~)+(1−δ1−κ−1⁢δ2)⁢(𝐝𝐢𝐯⁢𝝈¯,𝒖)+(α+κ−1⁢δ1)⁢‖𝒖‖02+δ2⁢‖𝐝𝐢𝐯⁢𝝈¯‖02
+≥(12−α⁢ε4)⁢‖𝝈¯d‖2+(1−δ1−κ−1⁢δ2)⁢(𝐝𝐢𝐯⁢𝝈¯,𝒖)+(α+κ−1⁢δ1−α⁢C024⁢ε)⁢‖𝒖‖02+δ2⁢‖𝐝𝐢𝐯⁢𝝈¯‖02.
+  
+
+From above inequality, let δ1=1−κ~2⁢κ, δ2=κ~2, ε=C022 and α=2C02. Then, it holds that
+
+12−α⁢ε4=14,1−δ1−κ−1⁢δ2=0,
+δ2=κ~2≳κ~,α+κ−1⁢δ1−α⁢C024⁢ε=1C02+κ−1⁢(1−κ~2⁢κ)≳κ~−1.
+  
+
+Here, we use the fact that 12≤δ1=1−κ~2⁢κ<1 due to the definition of κ~. Then, we obtain
+
+A⁢((𝝈¯,𝒖),(𝝉¯,𝒗))≳(‖𝝈¯‖𝚺¯+‖𝒖‖𝑽)2.
+  
+
+Next, taking α, δ1 and δ2 in 𝝉¯ and 𝒗, by (2.14) and the fact that κ~≤1≤κ~−1, one finds
+
+‖𝝉¯‖𝚺¯2=‖𝝈¯d+α⁢𝝈¯~d‖02+κ~⁢(𝐝𝐢𝐯⁢𝝈¯+α⁢𝐝𝐢𝐯⁢𝝈¯~,𝐝𝐢𝐯⁢𝝈¯+α⁢𝐝𝐢𝐯⁢𝝈¯~)
+≲‖𝝈¯‖𝚺¯2+‖𝝈¯~d‖02+κ~⁢(𝒖,𝒖)
+≲(‖𝝈¯‖𝚺¯+‖𝒖‖𝑽)2,
+‖𝒗‖𝑽2=κ~−1⁢‖δ1⁢𝒖−δ2⁢𝐝𝐢𝐯⁢𝝈¯‖02
+≲κ~−1⁢(𝒖,𝒖)+κ~−1⁢(κ~⁢𝐝𝐢𝐯⁢𝝈¯,κ~⁢𝐝𝐢𝐯⁢𝝈¯)
+≲(‖𝒖‖𝑽+‖𝝈¯‖𝚺¯)2.
+  
+
+Then, we finish this proof. ∎
+
+From Lemma 2.2 and Lemma 2.3, we get the well-posedness of the problem (2.11).
+
+  .  Given 𝐟∈𝐋2⁢(Ω) and 𝐠∈𝐇1/2⁢(Γ), the problem (2.11) has a unique solution (𝛔¯,𝐮)∈𝚺¯×𝐕.  
+
+
+
+MDG method
+
+In this section, we formulate the MDG method for the Brinkman problem in the pseudostress-velocity formulation and show that it has a unique solution.
+
+Derivation of the MDG scheme
+
+Let {𝒯h}h be a family of quasi-regular decomposition of the domain Ω¯ into triangles (tetrahedrons), hK be the diameter of the element K∈𝒯h and h=max⁡{hK:K∈𝒯h}. We denote the union of the boundaries of all the K∈𝒯h by ℰh, ℰhi is the set of all the interior edges and ℰh∂=ℰh/ℰhi is the set of boundary edges. Let ∇¯h and 𝐝𝐢𝐯h be the broken gradient and divergence operators whose restrictions on each element K∈𝒯h are equal to ∇¯ and 𝐝𝐢𝐯, respectively. In addition, given an integer k≥0, we denote by 𝒫k⁢(D) the space of polynomials defined in D of total degree at most k. Recall the notation for vector-valued, tensor-valued and symmetric-tensor-valued function spaces, we have 𝓟k⁢(D)=[𝒫k⁢(D)]n, 𝓟¯k𝕄⁢(D)=[𝒫k⁢(D)]n×n, and 𝓟¯k𝕊⁢(D)={𝝉¯∈[𝒫k⁢(D)]n×n:𝝉¯t=𝝉¯}. Construct the discontinuous finite element spaces 𝚺¯h and 𝑽h by
+
+𝚺¯h={𝝉¯h∈𝑳¯2⁢(Ω;𝕊):𝝉¯h∈𝓟¯k+1𝕊⁢(K) ∀K∈𝒯h,∫Ωtr⁢(𝝉¯h)⁢𝑑𝒙=0},
+𝑽h={𝒗h∈𝑳2⁢(Ω):𝒗h∈𝓟k⁢(K) ∀K∈𝒯h}.
+  
+
+  
+
+The norm of 𝚺¯h is defined by
+
+‖𝝉¯h‖𝚺¯h2=‖𝝉¯hd‖02+κ~⁢‖𝐝𝐢𝐯h⁢𝝉¯h‖02+|𝝉¯h|*2,
+  
+
+where |𝝉¯h|*2=∑e∈ℰhihe−1⁢‖[𝝉¯h]‖e2, he is the length of edge e, and ∥⋅∥e denotes the L2-norm on edge e.
+
+For an interior edge e∈ℰhi shared by elements K+ and K−, we define the unit normal vectors 𝒏+ and 𝒏− on e pointing exterior to K+ and K−, respectively. Similarly, we define vector-valued functions 𝒗±=𝒗|∂K± and tensor-valued functions 𝝉¯±=𝝉¯|∂K±. Then define the averages {⋅} and the jumps ⟦⋅⟧, [⋅] on e∈ℰhi by
+
+{𝒗}=12(𝒗++𝒗−),⟦𝒗⟧=12(𝒗+⊗𝒏++𝒗−⊗𝒏−+𝒏+⊗𝒗++𝒏−⊗𝒗−),
+{𝝉¯}=12⁢(𝝉¯++𝝉¯−),[𝝉¯]=12⁢(𝝉¯+⁢𝒏++𝝉¯−⁢𝒏−),
+  
+
+where 𝒗⊗𝒘 is a matrix with vi⁢wj as its (i,j)-th element. On boundary edge e∈ℰh∂, we set
+
+{𝒗}=𝒗,⟦𝒗⟧=12(𝒗⊗𝒏+𝒏⊗𝒗),
+{𝝉¯}=𝝉¯,[𝝉¯]=𝝉¯⁢𝒏.
+  
+
+For any tensor-valued function 𝝉¯ and vector-valued function 𝒗, a straightforward computation shows that
+
+∑T∈𝒯h∫∂K𝝉¯𝒏K⋅𝒗ds=∑e∈ℰhi∫e[𝝉¯]⋅{𝒗}ds+∑e∈ℰh∫e{𝝉¯}:⟦𝒗⟧ds.
+  
+
+Let us derive the MDG scheme for problem (2.2). Multiplying (2.4a) by a test function 𝝉¯h and (2.4b) by a test function 𝒗h, respectively, integrating on any element K∈𝒯h and applying the Green’s formula, we obtain
+
+12⁢(𝝈¯d,𝝉¯hd)K+(𝐝𝐢𝐯⁢𝝉¯h,𝒖)K−⟨𝝉¯h⁢𝒏K,𝒖⟩∂K=0∀𝝉¯h∈𝚺¯h,
+(𝜿−1⁢𝒖,𝒗h)K+(𝝈¯,𝜺¯h⁢(𝒗h))K−⟨𝝈¯⁢𝒏K,𝒗h⟩∂K=(𝒇,𝒗h)K∀𝒗h∈𝑽h.
+  
+
+  
+
+Here, 𝜺¯h⁢(𝒗h)=(∇¯h⁢𝒗h+(∇¯h⁢𝒗h)t)/2.
+
+Then, we approximate 𝝈¯ and 𝒖 by 𝝈¯h∈𝚺¯h and 𝒖h∈𝑽h, respectively, and the trace of 𝝈¯ and 𝒖 on element edge by the numerical fluxes 𝝈¯^h and 𝒖^h. Summing on all K∈𝒯h, we get
+
+12⁢(𝝈¯hd,𝝉¯hd)+(𝐝𝐢𝐯h⁢𝝉¯h,𝒖h)−⟨𝝉¯h⁢𝒏K,𝒖^h⟩∂𝒯h=0∀𝝉¯h∈𝚺¯h,
+(𝜿−1⁢𝒖h,𝒗h)+(𝝈¯h,𝜺¯h⁢(𝒗h))−⟨𝝈¯^h⁢𝒏K,𝒗h⟩∂𝒯h=(𝒇,𝒗h)∀𝒗h∈𝑽h.
+  
+
+  
+
+By Green’s formula and (3.3), we have
+
+12(𝝈¯hd,𝝉¯hd)+(𝐝𝐢𝐯h𝝉¯h,𝒖h)−∫ℰhi[𝝉¯h]⋅{𝒖^h}ds−∫ℰh{𝝉¯h}:⟦𝒖^h⟧ds=0∀𝝉¯h∈𝚺¯h,
+(𝜿−1𝒖h,𝒗h)−(𝐝𝐢𝐯h𝝈¯h,𝒗h)+∫ℰhi[𝝈¯h−𝝈¯^h]⋅{𝒗h}ds+∫ℰh{𝝈¯h−𝝈¯^h}:⟦𝒗h⟧ds=(𝒇,𝒗h)∀𝒗h∈𝑽h.
+  
+
+  
+
+We define the numerical fluxes 𝝈¯^h and 𝒖^h by
+
+𝝈¯^h={𝝈¯h} and 𝒖^h={𝒖h}−ηehe⁢[𝝈¯h]on⁢e∈ℰhi,
+𝝈¯^h=𝝈¯h and 𝒖^h=𝒈on⁢e∈ℰh∂,
+  
+
+where the penalty parameter ηe=𝒪⁢(1). For simplicity, we choose ηe=1 in the analysis.
+
+With such choices and symmetry properties of 𝝉¯h, the MDG method of the problem (2.2) is to find (𝝈¯h,𝒖h)∈𝚺¯h×𝑽h such that
+
+ah⁢(𝝈¯h,𝝉¯h)+bh⁢(𝝉¯h,𝒖h)=⟨𝝉¯h⁢𝒏,𝒈⟩ℰh∂∀𝝉¯h∈𝚺¯h,
+bh⁢(𝝈¯h,𝒗h)−s⁢(𝒖h,𝒗h)=−(𝒇,𝒗h)∀𝒗h∈𝑽h,
+  
+
+  
+
+where
+
+ah⁢(𝝈¯h,𝝉¯h)=12⁢(𝝈¯hd,𝝉¯hd)+∫ℰhi1he⁢[𝝈¯h]⋅[𝝉¯h]⁢𝑑s⁢∀𝝈¯h,𝝉¯h∈𝚺¯h,
+bh⁢(𝝉¯h,𝒗h)=(𝐝𝐢𝐯h⁢𝝉¯h,𝒗h)−∫ℰhi[𝝉¯h]⋅{𝒗h}⁢𝑑s⁢∀𝝉¯h∈𝚺¯h,∀𝒗h∈𝑽h.
+  
+
+
+Well-posedness of the MDG method
+
+In this subsection, we show the well-posedness of the MDG scheme (3.1). First, we give some inequalities by lemmas.
+
+The first lemma is a discrete analogy of (Boffi et al., 2013, Proposition 9.1.1), which indicates the well-posedness of the discrete norm (3.2).
+
+(Lemma 3.3 in Gatica and Sequeira (2015)).  For every 𝛕¯h∈𝚺¯h, it holds  
+
+‖𝝉¯h‖02≲‖𝝉¯hd‖02+‖𝐝𝐢𝐯h⁢𝝉¯h‖02+|[𝝉¯h]|*2.
+  
+
+(cf. Arnold et al. (2002)).  There exists positive constants C1 and C2 such that  
+
+‖φ‖e2≤C1⁢(hK−1⁢‖φ‖K2+hK⁢|φ|1,K2) ∀φ∈H1⁢(K),
+|φ|1,K2≤C2⁢hK−2⁢‖φ‖K2 ∀φ∈𝒫k+1⁢(K).
+  
+
+Then, we define
+
+Ah⁢((𝝈¯h,𝒖h),(𝝉¯h,𝒗h))=ah⁢(𝝈¯h,𝝉¯h)+bh⁢(𝝉¯h,𝒖h)−bh⁢(𝝈¯h,𝒗h)+s⁢(𝒖h,𝒗h),
+  
+
+and
+
+Fh⁢((𝝉¯h,𝒗h))=(𝒇,𝒗h)+⟨𝝉¯h⁢𝒏,𝒈⟩ℰh∂.
+  
+
+Equivalently, the problem (3.1) can be rewritten as the following problem: Find (𝝈¯h,𝒖h)∈𝚺¯h×𝑽h, such that
+
+Ah⁢((𝝈¯h,𝒖h),(𝝉¯h,𝒗h))=Fh⁢((𝝉¯h,𝒗h)).
+  
+
+In what follows, we prove the well-posedness of problem (3.13).
+
+  .  The bilinear form Ah⁢(⋅,⋅) satisfies  
+
+Ah⁢((𝝈¯h,𝒖h),(𝝉¯h,𝒗h))≲(‖𝝈¯h‖𝚺¯h+‖𝒖h‖𝑽)⁢(‖𝝉¯h‖𝚺¯h+‖𝒗h‖𝑽) ∀(𝝈¯h,𝒖h),(𝝉¯h,𝒗h)∈𝚺¯h×𝑽h.
+  
+
+By the definition of norm (3.2) and Cauchy-Schwarz inequality, we have
+
+Ah⁢((𝝈¯h,𝒖h),(𝝉¯h,𝒗h))≤12⁢‖𝝈¯hd‖0⁢‖𝝉¯hd‖0+|𝝈¯h|*⁢|𝝉¯h|*+‖κ~12⁢𝐝𝐢𝐯h⁢𝝉¯h‖0⁢‖κ~−12⁢𝒖h‖0+∑e∈ℰhi‖he12⁢κ~−12⁢{𝒖h}‖e⁢‖he−12⁢[𝝉¯h]‖e
++‖κ~12⁢𝐝𝐢𝐯h⁢𝝈¯h‖0⁢‖κ~−12⁢𝒗h‖0+∑e∈ℰhi‖he12⁢κ~−12⁢{𝒗h}‖e⁢‖he−12⁢[𝝈¯h]‖e+‖𝒖h‖𝑽⁢‖𝒗h‖𝑽
+≲(‖𝝈¯h‖𝚺¯h+‖𝒖h‖𝑽)⁢(‖𝝉¯h‖𝚺¯h+‖𝒗h‖𝑽),
+  
+
+where we use the trace and inverse inequalities and the fact that κ~≤1. ∎
+
+In order to prove the discrete inf-sup condition, we introduce the space (cf. Wu et al. (2017))
+
+𝚺¯hNC={𝝉¯h∈𝑳¯2(Ω;𝕊):𝝉¯h∈𝓟¯k+1𝕊(K) ∀K∈𝒯h,andthemomentsof
+𝝉¯h𝒏uptodegreekarecontinuousacrosstheinterioredges},
+𝚺¯̊hNC={𝝉¯h:𝝉¯h∈𝚺¯hNC,∫Ωtr⁢(𝝉¯h)⁢𝑑𝒙=0}.
+  
+
+For any 𝒖h∈𝑽h, there exists a constant C3>0 and 𝝈¯h*∈𝚺¯hNC (cf. Wu et al. (2017)) such that
+
+𝐝𝐢𝐯h⁢𝝈¯h*=𝒖h and ‖𝝈¯h*‖02+‖𝐝𝐢𝐯h⁢𝝈¯h*‖02+|𝝈¯h*|*2≤C3⁢‖𝒖h‖02.
+  
+
+We are now in the position to show the inf-sup condition of Ah⁢(⋅,⋅).
+
+  .  For any (𝛔¯h,𝐮h),(𝛕¯h,𝐯h)∈𝚺¯h×𝐕h, it holds  
+
+inf(𝝈¯h,𝒖h)∈𝚺¯h×𝑽hsup(𝝉¯h,𝒗h)∈𝚺¯h×𝑽hAh⁢((𝝈¯h,𝒖h),(𝝉¯h,𝒗h))(‖𝝈¯h‖𝚺¯h+‖𝒖h‖𝑽)⁢(‖𝝉¯h‖𝚺¯h+‖𝒗h‖𝑽)≳1.
+  
+
+Set γ=1|Ω|⁢∫Ωtr⁢(𝝈¯h*)⁢𝑑𝒙 and 𝝈¯~h=𝝈¯h*−γn⁢𝑰¯. Then, it is straightforward to show that
+
+𝝈¯~h∈𝚺¯̊hNC,𝐝𝐢𝐯h⁢𝝈¯~h=𝒖h in⁢Ω,and ‖𝝈¯~h‖02+‖𝐝𝐢𝐯h⁢𝝈¯~h‖02+|𝝈¯~h|*2≤C3⁢‖𝒖h‖02.
+  
+
+We take 𝝉¯h=𝝈¯h+α⁢𝝈¯~h and 𝒗h=δ1⁢𝒖h−δ2⁢𝐝𝐢𝐯h⁢𝝈¯h, where the non-negative undetermined coefficients α, δ1 and δ2 will be specified in the following analysis. Thanks to (3.17) and ∫ℰhi[𝝈¯~h]⋅{𝒖h}⁢𝑑s=0 obtained from the property of 𝚺¯hNC, one gets
+
+Ah⁢((𝝈¯h,𝒖h),(𝝉¯h,𝒗h))=12⁢(𝝈¯hd,𝝈¯hd+α⁢𝝈¯~hd)+∫ℰhi1he⁢[𝝈¯h]⋅[𝝈¯h+α⁢𝝈¯~h]⁢𝑑s+(𝐝𝐢𝐯h⁢(𝝈¯h+α⁢𝝈¯~h),𝒖h)
+−∫ℰhi[𝝈¯h+α⁢𝝈¯~h]⋅{𝒖h}⁢𝑑s−(𝐝𝐢𝐯h⁢𝝈¯h,δ1⁢𝒖h−δ2⁢𝐝𝐢𝐯h⁢𝝈¯h)
++∫ℰhi[𝝈¯h]⋅{δ1⁢𝒖h−δ2⁢𝐝𝐢𝐯h⁢𝝈¯h}⁢𝑑s+(κ−1⁢𝒖h,δ1⁢𝒖h−δ2⁢𝐝𝐢𝐯h⁢𝝈¯h)
+≥12⁢‖𝝈¯hd‖2+α2⁢(𝝈¯hd,𝝈¯~h)+|𝝈¯h|*2+α⁢∫ℰhi1he⁢[𝝈¯h]⋅[𝝈¯~h]⁢𝑑s+(1−δ1−δ2⁢κ−1)⁢(𝐝𝐢𝐯⁢𝝈¯h,𝒖h)
++δ2⁢‖𝐝𝐢𝐯h⁢𝝈¯h‖02+(δ1−1)⁢∫ℰhi[𝝈¯h]⋅{𝒖h}⁢𝑑s−δ2⁢∫ℰhi[𝝈¯h]⋅{𝐝𝐢𝐯h⁢𝝈¯h}⁢𝑑s+(α+κ−1⁢δ1)⁢‖𝒖h‖02.
+  
+
+According to Cauchy-Schwarz inequality, (3.17), the trace and inverse inequalities, we obtain
+
+α2⁢(𝝈¯hd,𝝈¯~h)≤ε4⁢‖𝝈¯hd‖02+α2⁢C34⁢ε⁢‖𝒖h‖02,
+α⁢∫ℰhi1he⁢[𝝈¯h]⋅[𝝈¯~h]⁢𝑑s≤13⁢|𝝈¯h|*2+3⁢α2⁢C34⁢‖𝒖h‖02,
+−δ2⁢∫ℰhi[𝝈¯h]⋅{𝐝𝐢𝐯h⁢𝝈¯h}⁢𝑑s≤δ22⁢‖𝐝𝐢𝐯h⁢𝝈¯h‖02+δ2⁢C1⁢(1+C2)⁢κ~−12⁢|𝝈¯h|*2,
+(δ1−1)⁢∫ℰhi[𝝈¯h]⋅{𝒖h}⁢𝑑s≤13⁢|𝝈¯h|*2+3⁢(δ1−1)2⁢C1⁢(1+C2)⁢κ~−14⁢‖𝒖h‖02.
+  
+
+Combining with above inequalities, we have
+
+Ah⁢((𝝈¯h,𝒖h),(𝝉¯h,𝒗h))≥(12−ε4)⁢‖𝝈¯hd‖2+(13−δ2⁢C1⁢(1+C2)⁢κ~−12)⁢|𝝈¯h|*2+(1−δ1−δ2⁢κ−1)⁢(𝐝𝐢𝐯⁢𝝈¯h,𝒖h)
++δ22⁢‖𝐝𝐢𝐯h⁢𝝈¯h‖02+(α+κ−1⁢δ1−α2⁢C34⁢ε−3⁢α2⁢C34−3⁢(δ1−1)2⁢C1⁢(1+C2)⁢κ~−14)⁢‖𝒖h‖02.
+  
+
+Now, we need to choose appropriate parameters δ1, δ2, ε and α, such that
+
+12−ε4≳1,1−δ1−κ−1⁢δ2=0,δ2≳κ~,
+13−δ2⁢C1⁢(1+C2)⁢κ~−12≳1,
+α+κ−1⁢δ1−α2⁢C34⁢ε−3⁢α2⁢C34−3⁢(δ1−1)2⁢C1⁢(1+C2)⁢κ~−14≳κ~−1.
+  
+
+We could take δ2=κ~max⁡{2,3⁢C1⁢(1+C2),2⁢C3}, δ1=1−δ2κ, ε=1 and α=12⁢C3, by which the first three requirements above meet easily. Furthermore, we have
+
+13−δ2⁢C1⁢(1+C2)⁢κ~−12=13−C1⁢(1+C2)2⁢max⁡{2,3⁢C1⁢(1+C2),2⁢C3}≥16≳1.
+  
+
+Using 12≤δ1<1 and κ~−1=max⁡{1,κ−1}, we show the last inequality into two cases:
+
+If κ>1: α−α2⁢C34⁢ε−3⁢α2⁢C34−3⁢(δ1−1)2⁢C1⁢(1+C2)⁢κ~−14=14⁢C3−3⁢C1⁢(1+C2)4κ2max{2,3C1(1+C2),2C3}2≳1;
+If κ≤1: κ−1δ1−3⁢(δ1−1)2⁢C1⁢(1+C2)⁢κ~−14=κ−1(δ1−3⁢C1⁢(1+C2)4max{2,3C1(1+C2),2C3}2)≥38κ−1≳κ−1.
+  
+
+From the above, we obtain
+
+Ah⁢((𝝈¯h,𝒖h),(𝝉¯h,𝒗h))≳(‖𝝈¯h‖𝚺¯h+‖𝒖h‖𝑽)2.
+  
+
+Next, taking α, δ1 and δ2 in 𝝉¯h and 𝒗h, due to (3.17), the fact that δ1<1 and κ~≤1≤κ~−1 , it holds that
+
+‖𝝉¯h‖𝚺¯h2=‖𝝈¯hd+α⁢𝝈¯~hd‖02+κ~⁢‖𝐝𝐢𝐯h⁢(𝝈¯h+α⁢𝝈¯~h)‖02+|𝝈¯h+α⁢𝝈¯~h|*2
+≲‖𝝈¯h‖𝚺¯h2+‖𝝈¯~h‖02+κ~⁢‖𝐝𝐢𝐯h⁢𝝈¯~h‖02+|𝝈¯~h|*2
+≲‖𝝈¯h‖𝚺¯h2+‖𝒖h‖𝑽2,
+‖𝒗h‖𝑽2=κ~−1⁢‖δ1⁢𝒖h−δ2⁢𝐝𝐢𝐯h⁢𝝈¯h‖02≲‖𝒖h‖𝑽2+κ~−1⁢‖κ~⁢𝐝𝐢𝐯h⁢𝝈¯h‖02
+≲‖𝝈¯h‖𝚺¯h2+‖𝒖h‖𝑽2.
+  
+
+Then, we finish this proof. ∎
+
+From Lemma 3.3 and Lemma 3.4, the well-posedness of the problem (3.13) can be obtained.
+
+  .  The mixed DG scheme (3.13) has a unique solution (𝛔¯h,𝐮h)∈𝚺¯h×𝐕h.  
+
+  .  For the bilinear form Ah⁢(𝐮h,𝐯h) of (3.13), when the penalty term ∫ℰhi1he⁢[𝛔¯h]⋅[𝛕¯h]⁢𝑑s is replaced by ∑e∈ℰhi∫Ωre⁢([𝛔¯h])⋅re⁢([𝛕¯h])⁢𝑑𝐱, we can obtain another mixed DG scheme, which is the dual form of the method of Brezzi et al. Bassi and Rebay (1997). Here, re:(L2⁢(ℰh))d→𝐕h is the lifting operator (cf. Bassi and Rebay (1997); Arnold et al. (2002); Wang et al. (2019)). The well-posedness of the corresponding scheme can be proved similarly.  
+
+
+
+Error estimates
+
+In this section, we aim to derive the error estimates for the MDG scheme (3.1). First, we show the consistency of the MDG scheme, which naturally leads to an error estimate by the inf-sup condition.
+
+Error estimate in energy norm for the pseudostress and velocity
+
+  .  Let the solution (𝛔¯,𝐮)∈𝚺¯×𝐇1⁢(Ω), then  
+
+Ah⁢((𝝈¯−𝝈¯h,𝒖−𝒖h),(𝝉¯h,𝒗h))=0 ∀(𝝉¯h,𝒗h)∈𝚺¯h×𝑽h.
+  
+
+Since (𝝈¯,𝒖)∈𝚺¯×𝑯1⁢(Ω), we have [𝝈¯]=0 and ⟦𝒖⟧=0 on each edge e∈ℰhi, then
+
+ah⁢(𝝈¯,𝝉¯h)+bh⁢(𝝉¯h,𝒖)−⟨𝝉¯h⁢𝒏,𝒈⟩ℰh∂
+=12⁢(𝝈¯d,𝝉¯hd)+(𝐝𝐢𝐯h⁢𝝉¯h,𝒖)−∫ℰhi[𝝉¯h]⋅{𝒖}⁢𝑑s−⟨𝝉¯h⁢𝒏,𝒈⟩ℰh∂
+=12(𝝈¯d,𝝉¯hd)−(𝜺¯(𝒖),𝝉¯h)+∫ℰhi[𝝉¯h]⋅{𝒖}ds+∫ℰh{𝝉¯h}:⟦𝒖⟧ds−∫ℰhi[𝝉¯h]⋅{𝒖}ds−⟨𝝉¯h𝒏,𝒈⟩ℰh∂
+=(12⁢𝝈¯d−𝜺¯⁢(𝒖),𝝉¯h)=0,
+  
+
+and
+
+bh⁢(𝝈¯,𝒗h)−s⁢(𝒖,𝒗h)=(𝐝𝐢𝐯⁢𝝈¯,𝒗h)−(κ−1⁢𝒖,𝒗h)=−(𝒇,𝒗h).
+  
+
+Then, from (3.1), we have
+
+ah⁢(𝝈¯−𝝈¯h,𝝉¯h)+bh⁢(𝝉¯h,𝒖−𝒖h)=0∀𝝉¯h∈𝚺¯h,
+bh⁢(𝝈¯−𝝈¯h,𝒗h)−s⁢(𝒖−𝒖h,𝒗h)=0∀𝒗h∈𝑽h.
+  
+
+  
+
+By (3.12), we complete the proof. ∎
+
+  .  Let (𝛔¯,𝐮)∈𝚺¯×𝐇1⁢(Ω) be the solution of (2.11), and (𝛔¯h,𝐮h)∈𝚺¯h×𝐕h be the solution of (3.1). Then, we have  
+
+‖𝝈¯−𝝈¯h‖𝚺¯h+‖𝒖−𝒖h‖𝑽≲inf𝝉¯h∈𝚺¯h‖𝝈¯−𝝉¯h‖𝚺¯h+inf𝒗h∈𝑽h(‖𝒖−𝒗h‖𝑽+κ~−12⁢∑K∈𝒯hh⁢|𝒗h−𝒖|1,K).
+  
+
+From Lemma 2.3, Lemma 3.4 and Lemma 4.1, we obtain that for any 𝝉¯h∈𝚺¯h and 𝒗h∈𝑽h,
+
+‖𝝉¯h−𝝈¯h‖𝚺¯h+‖𝒗h−𝒖h‖𝑽≲sup(𝜽¯h,𝒘h)∈𝚺¯h×𝑽hAh⁢((𝝉¯h−𝝈¯h,𝒗h−𝒖h),(𝜽¯h,𝒘h))‖𝜽¯h‖𝚺¯h+‖𝒘h‖𝑽
+=sup(𝜽¯h,𝒘h)∈𝚺¯h×𝑽hAh⁢((𝝉¯h−𝝈¯,𝒗h−𝒖),(𝜽¯h,𝒘h))‖𝜽¯h‖𝚺¯h+‖𝒘h‖𝑽
+=sup(𝜽¯h,𝒘h)∈𝚺¯h×𝑽hah⁢(𝝉¯h−𝝈¯,𝜽¯h)+bh⁢(𝜽¯h,𝒗h−𝒖)−bh⁢(𝝉¯h−𝝈¯,𝒘h)+s⁢(𝒗h−𝒖,𝒘h)‖𝜽¯h‖𝚺¯h+‖𝒘h‖𝑽
+(by κ−1≲κ~−1) ≲∥𝝉¯h−𝝈¯∥𝚺¯h+∥𝒗h−𝒖∥𝑽+sup𝜽¯h∈𝚺¯hbh⁢(𝜽¯h,𝒗h−𝒖)‖𝜽¯h‖𝚺¯h
+≲‖𝝉¯h−𝝈¯‖𝚺¯h+‖𝒗h−𝒖‖𝑽+κ~−12⁢∑K∈𝒯hh⁢|𝒗h−𝒖|1,K.
+  
+
+Then, the triangle inequality indicates the estimate (4.4). ∎
+
+Recall that κ~−1≥1 and the definition of ∥⋅∥𝑽 in (2.9b), the above theorem shows the parameter-robust error estimate of 𝒖h in 𝑳2 norm by the standard interpolation theory (cf. Scott and Zhang (1990)).
+
+  .  Assume that the solution of (2.11) satisfies (𝛔¯,𝐮)∈𝐇¯k+2⁢(Ω)×𝐇k+1⁢(Ω). Then, the solution of the mixed DG problem (3.1) satisfies for any κ>0,  
+
+‖𝒖−𝒖h‖0≲hk+1⁢(|𝝈¯|k+2+|𝒖|k+1).
+  
+
+  Further, if κ≳1 (high permeability case), we have  
+
+‖𝝈¯d−𝝈¯hd‖0+‖𝐝𝐢𝐯h⁢(𝝈¯−𝝈¯h)‖0+|𝝈¯h|*≲hk+1⁢(|𝝈¯|k+2+|𝒖|k+1).
+  
+
+  Here, the hidden constants in (4.6) and (4.7) are both independent of κ.  
+
+  .  By Lemma 3.1, we have that if κ≳1, then ‖𝛔¯−𝛔¯h‖0≲hk+1⁢(|𝛔¯|k+2+|𝐮|k+1).  
+
+
+Parameter-robust error estimate of pseudostress
+
+In this subsection, we show a parameter-robust error estimate of pseudostress for arbitrary permeability, which fills the gap of (4.7) in Theorem 4.3. The result hinges on the parameter-robust estimate of velocity given in (4.6).
+
+Let 𝑷h:𝑽→𝑽h denote the 𝑳2-orthogonal projection defined by
+
+∫K(𝑷h⁢𝒗−𝒗)⋅𝒘h⁢𝑑𝒙=0 ∀𝒘h∈𝑽h,K∈𝒯h.
+  
+
+For 𝝈¯∈𝑯¯k+2⁢(Ω), let 𝝈¯ISZ∈𝑯¯1⁢(Ω) be the Scott-Zhang interpolation (cf. Scott and Zhang (1990)) that satisfies
+
+‖𝝈¯−𝝈¯ISZ‖0+h⁢|𝝈¯−𝝈¯ISZ|1≲hk+2⁢|𝝈¯|k+2.
+  
+
+Next, we modify the Scott-Zhang interpolation by 𝝈¯I=𝝈¯ISZ−1n⁢|Ω|⁢∫Ωtr⁢(𝝈¯ISZ)⁢𝑰¯⁢𝑑𝒙∈𝑯¯1⁢(Ω)∩𝚺¯h. Using the property of Scott-Zhang interpolation in (4.9) and the fact that ∫Ωtr⁢(𝝈¯)⁢𝑑𝒙=0, we have
+
+|1n⁢|Ω|⁢∫Ωtr⁢(𝝈¯ISZ)⁢𝑰¯⁢𝑑𝒙|=|1n⁢|Ω|⁢∫Ωtr⁢(𝝈¯ISZ−𝝈¯)⁢𝑰¯⁢𝑑𝒙|≲‖tr⁢(𝝈¯ISZ−𝝈¯)‖0≲hk+2⁢|𝝈¯|k+2.
+  
+
+Hence, the modified Scott-Zhang interpolation has the same approximation as the standard one, i.e.,
+
+‖𝝈¯−𝝈¯I‖0+h⁢|𝝈¯−𝝈¯I|1≲hk+2⁢|𝝈¯|k+2.
+  
+
+We also denote 𝒆¯𝝈¯=𝝈¯I−𝝈¯h, 𝒆𝒖=𝑷h⁢𝒖−𝒖h.
+
+  .  Assume that the solution of (2.11) satisfies (𝛔¯,𝐮)∈𝐇¯k+2⁢(Ω)×𝐇k+1⁢(Ω). Then, the solution of the mixed DG problem (3.1) satisfies for any κ>0,  
+
+‖𝝈¯d−𝝈¯hd‖02+|𝝈¯h|*2≲hk+1⁢(|𝝈¯|k+2+|𝒖|k+1),
+  
+
+  where the hidden constant is independent of κ.  
+
+Taking 𝝉¯h=𝒆¯𝝈¯ and 𝒗h=𝒆𝒖 in the error equation (4.1), we have
+
+12⁢(𝝈¯d−𝝈¯hd,𝝈¯Id−𝝈¯hd)+∫ℰhi1he⁢[𝝈¯h]⋅[𝝈¯h]⁢𝑑s+bh⁢(𝒆¯𝝈¯,𝒆𝒖)+bh⁢(𝒆¯𝝈¯,𝒖−𝑷h⁢𝒖)=0,
+bh⁢(𝒆¯𝝈¯,𝒆𝒖)+bh⁢(𝝈¯−𝝈¯I,𝒆𝒖)−κ−1⁢‖𝒆𝒖‖02=0.
+  
+
+Subtracting the above equations, we get
+
+12⁢‖𝒆¯𝝈¯d‖02+|𝝈¯h|*2+κ−1⁢‖𝒆𝒖‖02=−12⁢(𝝈¯d−𝝈¯Id,𝒆¯𝝈¯d)−bh⁢(𝒆¯𝝈¯,𝒖−𝑷h⁢𝒖)+bh⁢(𝝈¯−𝝈¯I,𝒆𝒖).
+  
+
+Using the property of Scott-Zhang interpolation (4.10), the estimate (4.6), Cauchy-Schwarz inequality, and trace inequality, we have
+
+−12⁢(𝝈¯d−𝝈¯Id,𝒆¯𝝈¯d)≤14⁢‖𝒆¯𝝈¯d‖02+C⁢h2⁢k+4⁢|𝝈¯|k+22,
+−bh⁢(𝒆¯𝝈¯,𝒖−𝑷h⁢𝒖)=−(𝐝𝐢𝐯h⁢𝒆¯𝝈¯,𝒖−𝑷h⁢𝒖)−∫ℰhi[𝝈¯h]⋅{𝒖−𝑷h⁢𝒖}⁢𝑑s
+=−∫ℰhihe−1/2⁢[𝝈¯h]⋅he1/2⁢{𝒖−𝑷h⁢𝒖}⁢𝑑s≤12⁢|𝝈¯h|*2+C⁢h2⁢k+2⁢|u|k+12,
+bh⁢(𝝈¯−𝝈¯I,𝒆𝒖)≤‖𝒆𝒖‖02+C⁢h2⁢k+2⁢|𝝈¯|k+22≤C⁢h2⁢k+2⁢(|𝝈¯|k+2+|𝒖|k+1)2.
+  
+
+Taking above inequalities into the right hand side of (4.12), we have
+
+14⁢‖𝒆¯𝝈¯d‖02+12⁢|𝝈¯h|*2+κ−1⁢‖𝒆𝒖‖02≤C⁢h2⁢k+2⁢(|𝝈¯|k+2+|𝒖|k+1)2,
+  
+
+which leads to the desired estimate (4.11) by triangle inequality. ∎
+
+  .  As a byproduct in the proof of above theorem, it can be seen that, under the condition of Theorem 4.5,  
+
+κ−1/2⁢‖𝒆𝒖‖0≲hk+1⁢(|𝝈¯|k+2+|𝒖|k+1),
+  
+
+  which implies that 𝐮h→𝐏h⁢𝐮 as κ→0.  
+
+We then have the error estimate of pressure in the following theorem.
+
+  .  Assume that the solution of (2.11) satisfies (𝛔¯,𝐮)∈𝐇¯k+2⁢(Ω)×𝐇k+1⁢(Ω). Then, the solution of the mixed DG problem (3.1) satisfies  
+
+‖tr⁢(𝝈¯−𝝈¯h)‖02≲κ~−1/2⁢hk+1⁢(|𝝈¯|k+2+|𝒖|k+1),
+  
+
+Taking 𝒗h=𝐝𝐢𝐯h⁢𝒆¯𝝈¯ in (4.3b), we obtain
+
+‖𝐝𝐢𝐯h⁢𝒆¯𝝈¯‖02=−(𝐝𝐢𝐯h⁢(𝝈¯−𝝈¯I),𝐝𝐢𝐯h⁢𝒆¯𝝈¯)−∫ℰhi[𝝈¯h]⋅{𝐝𝐢𝐯h⁢𝒆¯𝝈¯}⁢𝑑s+κ−1⁢(𝒆𝒖,𝐝𝐢𝐯h⁢𝒆¯𝝈¯)
+≤12⁢‖𝐝𝐢𝐯h⁢𝒆¯𝝈¯‖02+C⁢h2⁢k+2⁢|𝝈¯|k+22+C⁢|𝝈¯h|*2+C⁢κ−2⁢‖𝒆𝒖‖02.
+  
+
+Using Theorem 4.5 and (4.13), one gets
+
+‖𝐝𝐢𝐯h⁢𝒆¯𝝈¯‖0≲κ~−1/2⁢hk+1⁢(|𝝈¯|k+2+|𝒖|k+1).
+  
+
+In light of (4.10), we apply Lemma 3.1 to have
+
+‖tr⁢(𝒆¯𝝈¯)‖0≲‖𝒆¯𝝈¯d‖0+‖𝐝𝐢𝐯h⁢𝒆¯𝝈¯‖0+|𝒆¯𝝈¯|*
+≤‖𝝈¯d−𝝈¯hd‖0+‖𝝈¯d−𝝈¯Id‖0+‖𝐝𝐢𝐯h⁢𝒆¯𝝈¯‖0+|𝝈¯h|*
+≲κ~−1/2⁢hk+1⁢(|𝝈¯|k+2+|𝒖|k+1),
+  
+
+which leads to the desired estimate. ∎
+
+
+Improved error estimates in L2 norm for the pseudostress and pressure
+
+In this subsestion, following a similar argument in Wang et al. (2019), we show that the L2 error estimates for pesudostress and pressure are both optimal when the Stokes finite element pair 𝓟k+2c-𝒫k+1 (k≥n) is stable. Here, 𝒫c represents the conforming polynomial.
+
+Now, we recall the classical BDM projection πhc (cf. Brezzi et al. (1985) for two-dimension case and Brezzi et al. (1987) for three-dimensional case). The projection πhc:𝑯⁢(div)→𝑾h={𝒗∈𝑯⁢(div):𝒗|K∈𝓟k+1⁢(K)⁢∀K∈𝒯h} is defined by
+
+∫e(πhc⁢𝒗−𝒗)⋅𝒏⁢qh=0⁢∀qh∈𝒫k+1⁢(e),
+∫K(πhc⁢𝒗−𝒗)⋅∇qh=0⁢∀qh∈𝒫k⁢(K),
+∫K(πhc⁢𝒗−𝒗)⋅𝒘h=0⁢∀𝒘h∈𝑾h,*⁢(K).
+  
+
+  
+
+Here, 𝑾h,*⁢(K)={𝒛∈𝓟k+1⁢(K):𝒛⋅𝒏=0⁢on⁢e∈∂K⁢and⁢(𝒛,∇qh)K=0⁢∀qh∈𝒫k⁢(K)}.
+
+Then, based on the projection (4.3), on each element K∈𝒯h, we define a function 𝝈¯~h as the only element of 𝓟¯k+1𝕄⁢(K) by 𝝈¯^h and 𝝈¯h in (3.1).
+
+∫e(𝝈¯~h−𝝈¯^h)⁢𝒏⋅𝒗h⁢𝑑s=0 ∀𝒗h∈𝓟k+1⁢(e),
+∫K(𝝈¯~h−𝝈¯h):∇¯⁢𝒗h⁢d⁢𝒙=0 ∀𝒗h∈𝓟k⁢(K),
+∫K(𝝈¯~h−𝝈¯h):𝝉¯h⁢d⁢𝒙=0 ∀𝝉¯h∈𝚺¯h,*c⁢(K),
+  
+
+  
+
+where 𝚺¯h,*c⁢(K)={𝜽¯∈𝓟¯k+1𝕄⁢(K):𝜽¯⁢𝒏=𝟎⁢on⁢e∈∂K⁢and⁢(𝜽¯,∇¯⁢𝒗h)K=0⁢∀𝒗h∈𝓟k⁢(K)}.
+
+The system (4.3) can be regarded as the row-wise BDM projection. According to the definition of πhc and the fact that the normal component of the numerical trace for the flux is single-valued, we have the following lemma.
+
+  .  The function 𝛔¯~h in (4.3) is well-defined,  
+
+𝝈¯~h∈𝚺¯hc={𝝉¯∈𝑯¯⁢(𝐝𝐢𝐯;𝕄):𝝉¯|K∈𝓟¯k+1𝕄⁢(K)⁢∀K∈𝒯h,∫Ωtr⁢(𝝉¯)⁢𝑑𝒙=0},
+‖𝝈¯h−𝝈¯~h‖0,K≲hK1/2⁢‖(𝝈¯h−𝝈¯^h)⁢𝒏‖0,∂K.
+  
+
+According to definition of BDM projection, the fact that the normal component of the numerical trace for the flux is single-valued and ∫Ωtr⁢(𝝈¯h)⁢𝑑𝒙=0, the well-posedness and (4.17) are directly available. Setting 𝝈¯=𝝈¯~h−𝝈¯h, from (4.3), we know
+
+∫e𝝈¯⁢𝒏⋅𝒗h⁢𝑑s=∫e(𝝈¯^h−𝝈¯h)⁢𝒏⋅𝒗h⁢𝑑s ∀𝒗h∈𝓟k+1⁢(e),
+∫K𝝈¯:∇¯⁢𝒗h⁢d⁢𝒙=0 ∀𝒗h∈𝓟k⁢(K),
+∫K𝝈¯:𝝉¯h⁢d⁢𝒙=0 ∀𝝉¯h∈𝚺¯h,*c⁢(K).
+  
+
+By the standard scaling argument, we have (4.18). ∎
+
+Then, by the similar argument in Gong et al. (2019); Wang et al. (2019), we symmetrize 𝝈¯~h to establish the 𝑳¯2 error estimate for pseudostress variable. With the help of the stable Stokes pair 𝓟k+2c-𝒫k+1 (k≥n), one finds the following result. We refer the reader to Wang et al. (2019) for detailed discussion.
+
+(cf. Wang et al. (2019)).  Assume that the Stokes pair 𝓟k+2c-𝒫k+1 (k≥n) is stable on the decomposition 𝒯h. For 𝛔¯~h given in (4.3), there exists 𝛕¯~h∈𝚺¯hc such that 𝛔¯h,*=𝛔¯~h+𝛕¯~h∈𝐇¯⁢(𝐝𝐢𝐯;𝕊),  
+
+𝐝𝐢𝐯⁢𝝉¯~h=0⁢and⁢‖𝝉¯~h‖0≲‖𝝈¯h−𝝈¯~h‖0.
+  
+
+Next, we begin to show the optimal 𝑳¯2 error estimate. In Hu and Zhang (2015), the conforming mixed element 𝓟¯k+1c-𝓟k (k≥n) is constructed on simplicial grids. Moreover, when k≥n, there exists a projection Πhc satisfying (Hu (2015))
+
+(𝐝𝐢𝐯⁢(𝝉¯−Πhc⁢𝝉¯),𝒗h)=0∀𝝉¯∈𝑯¯1⁢(Ω;𝕊),∀𝒗h∈𝑽h,
+‖𝝉¯−Πhc⁢𝝉¯‖0≲hk+2⁢|𝝉¯|k+2∀𝝉¯∈𝑯¯k+2⁢(Ω;𝕊).
+  
+
+  
+
+  .  Let the solutions (𝛔¯,𝐮)∈𝚺¯×𝐇1⁢(Ω) and (𝛔¯h,𝐮h) be the solutions of MDG problems (3.1). Under the condition of Lemma 4.9, we have  
+
+‖𝝈¯d−𝝈¯hd‖0≲hk+2⁢(|𝝈¯|k+2+|𝒖|k+1).
+  
+
+  Further, the following superconvergence holds  
+
+κ−1/2⁢‖𝑷h⁢𝒖−𝒖h‖0≲hk+2⁢(|𝝈¯|k+2+|𝒖|k+1).
+  
+
+According to (3.5b), (4.3) and Lemma 4.8, for any 𝒗h∈𝑽h, we have
+
+(𝒇,𝒗h)=(𝝈¯h,𝜺¯h⁢(𝒗h))−⟨𝝈¯^h⁢𝒏,𝒗h⟩∂𝒯h+(κ−1⁢𝒖h,𝒗h)=(𝝈¯h,∇¯⁢𝒖h)−⟨𝝈¯^h⁢𝒏,𝒗h⟩∂𝒯h+(κ−1⁢𝒖h,𝒗h)
+=(𝝈¯~h,∇¯⁢𝒗h)−⟨𝝈¯~h⁢𝒏,𝒗h⟩∂𝒯h+(κ−1⁢𝒖h,𝒗h)=−(𝐝𝐢𝐯⁢𝝈¯~h,𝒗h)+(κ−1⁢𝒖h,𝒗h).
+  
+
+Applying Lemma 4.9, there exist 𝝉¯~h∈𝚺¯hc such that the symmetrized variable 𝝈¯h,*=𝝈¯~h+𝝉¯~h is piecewise 𝓟¯k+1𝕄⁢(K) and 𝝈¯h,*∈𝑯¯⁢(𝐝𝐢𝐯;𝕊). Then,
+
+(𝐝𝐢𝐯⁢𝝈¯h,*,𝒗h)−(κ−1⁢𝒖h,𝒗h)=−(𝒇,𝒗h).
+  
+
+By (4.2), (4.8), (4.20a) and (4.23), it holds that
+
+(𝐝𝐢𝐯⁢(Πhc⁢𝝈¯−𝝈¯h,*),𝒗h)−κ−1⁢(𝒆𝒖,𝒗h)=0 ∀𝒗h∈𝑽h.
+  
+
+Taking 𝒗h=𝒆𝒖 in (4.24) and 𝝉¯h=Πhc⁢𝝈¯−𝝈¯h,* in (4.3a), due to the H¯⁢(𝐝𝐢𝐯) conformity of Πhc⁢𝝈¯−𝝈¯h,*, we obtain
+
+12⁢(𝝈¯d−𝝈¯hd,Πhc⁢𝝈¯d−𝝈¯h,*d)+κ−1⁢‖𝒆𝒖‖02=0,
+  
+
+which implies that
+
+‖𝝈¯d−𝝈¯hd‖02+2⁢κ−1⁢‖𝒆𝒖‖02≤(𝝈¯d−𝝈¯hd,𝝈¯d−Πhc⁢𝝈¯d)+(𝝈¯d−𝝈¯hd,𝝈¯h,*d−𝝈¯hd).
+  
+
+Then, it holds
+
+‖𝝈¯d−𝝈¯hd‖0+κ−1/2⁢‖𝒆𝒖‖0≲‖𝝈¯−Πhc⁢𝝈¯‖0+‖𝝈¯h−𝝈¯h,*‖0.
+  
+
+Combining the above inequality with Lemma 4.8, Lemma 4.9 and (4.11), we get
+
+‖𝝈¯d−𝝈¯hd‖0+κ−1/2⁢‖𝒆𝒖‖0≲‖𝝈¯−Πhc⁢𝝈¯‖0+‖𝝈¯h−𝝈¯h,*‖0
+≲‖𝝈¯−Πhc⁢𝝈¯‖0+‖𝝉¯~h‖0+‖𝝈¯~h−𝝈¯h‖0
+≲‖𝝈¯−Πhc⁢𝝈¯‖0+∑e∈ℰhih1/2⁢‖(𝝈¯^h−𝝈¯h)⁢𝒏‖e
+≲‖𝝈¯−Πhc⁢𝝈¯‖0+h⁢|𝝈¯h|*≲hk+2⁢(|𝝈¯|k+2+|𝒖|k+1),
+  
+
+which finishes the proof. ∎
+
+  .  For two dimensional case, when k≥2, the conforming mixed element pair 𝓟¯k+1c-𝓟k is constructed in Hu and Zhang (2014) and the Scott-Vogelius elements 𝓟k+2c-𝒫k+1 are stable (cf. Scott and Vogelius (1985); Guzmán and Scott (2019)). Therefore, the optimal 𝐋¯2 estimate for pseudostress holds when k≥2 in two dimensional case.  
+
+  .  Assume that the solution of (2.11) satisfies (𝛔¯,𝐮)∈𝐇¯k+2⁢(Ω)×𝐇k+1⁢(Ω). Under the condition of Theorem 4.10, the solution of the mixed DG problem (3.1) satisfies  
+
+‖tr⁢(𝝈¯−𝝈¯h)‖0≲κ~−1/2⁢hk+2⁢(|𝝈¯|k+2+|𝒖|k+1).
+  
+
+  Further, we have the optimal error estimate for pressure p in L2-norm  
+
+‖p−ph‖0≲κ~−1/2⁢hk+2⁢(|𝝈¯|k+2+|𝒖|k+1).
+  
+
+Taking 𝒗h=𝐝𝐢𝐯h⁢(Πhc⁢𝝈¯−𝝈¯h,*) in (4.24), by the superconvergence result in (4.22), we obtain
+
+‖𝐝𝐢𝐯h⁢(Πhc⁢𝝈¯−𝝈¯h,*)‖0≲κ−1⁢‖𝒆𝒖‖0≲κ~−1/2⁢hk+2⁢(|𝝈¯|k+2+|𝒖|k+1).
+  
+
+Here, we use the fact that κ−1≤κ~−1. Again, by Lemma 4.9, Lemma 4.8 and Theorem 4.5, we have
+
+‖𝝈h−𝝈¯h,*‖0≲∑e∈ℰhihe1/2⁢‖(𝝈¯^h−𝝈¯h)⁢𝒏‖e≤h⁢|𝝈¯h|*≲hk+2⁢(|𝝈¯|k+2+|𝒖|k+1),
+  
+
+whence, by (4.20b), (4.21) and (4.28),
+
+‖Πhc⁢𝝈¯d−𝝈¯h,*d‖0≤‖Πhc⁢𝝈¯d−𝝈¯d‖0+‖𝝈¯d−𝝈¯hd‖0+‖𝝈¯hd−𝝈¯h,*d‖0
+≤‖Πhc⁢𝝈¯−𝝈¯‖0+‖𝝈¯d−𝝈¯hd‖0+‖𝝈¯h−𝝈¯h,*‖0≲hk+2⁢(|𝝈¯|k+2+|𝒖|k+1).
+  
+
+Note here that Πhc⁢𝝈¯−𝝈¯h,*∈𝚺¯h∩𝑯¯⁢(𝐝𝐢𝐯,Ω;𝕊), using Lemma 3.1, (4.28), one gets
+
+‖Πhc⁢𝝈¯−𝝈¯h,*‖0≲‖Πhc⁢𝝈¯d−𝝈¯h,*d‖0+‖𝐝𝐢𝐯h⁢(Πhc⁢𝝈¯−𝝈¯h,*)‖0≲κ~−1/2⁢hk+2⁢(|𝝈¯|k+2+|𝒖|k+1),
+  
+
+which yields
+
+‖𝝈¯−𝝈¯h‖0≤‖𝝈¯−Πhc⁢𝝈¯‖0+‖Πhc⁢𝝈¯−𝝈¯h,*‖0+‖𝝈¯h,*−𝝈h‖0≲κ~−1/2⁢hk+2⁢(|𝝈¯|k+2+|𝒖|k+1).
+  
+
+Note that (2.5), we can define the numerical solution of pressure by the postprocessed approximation ph=−1n⁢tr⁢(𝝈¯h). The optimal L2 estimate for pressure (4.27) then follows from the fact that ‖p−ph‖0≲‖tr⁢(𝝈¯−𝝈¯h)‖0. ∎
+
+
+
+Numerical examples
+
+In this section, we present some numerical results to illustrate the reliability, accuracy, and flexibility of the MDG method (3.13). The numerical results presented below are obtained by using Fenics software (cf. Langtangen and Logg (2016)). For simplicity, we consider the triangular meshes in the two-dimensional case and the discontinuous Galerkin pair 𝓟¯k+1𝕊-𝓟k for all the numerical examples.
+
+Example 1 is employed to illustrate the performance of the MDG scheme (3.13) for different permeability with the polynomial degrees k=0,1,2. For the variable permeability, Example 2 is used to test the accuracy of the MDG scheme (3.13) with different viscosity. Example 3 and Example 4 are utilized to show the behavior of MDG scheme (3.13) for the Brinkman problem in a region with different contrast permeability.
+
+  .  Consider the steady Brinkman problem (2.2) in a square domain (0,1)×(0,1) with a homogeneous boundary condition that 𝐮=𝟎 on Γ. The right hand side function 𝐟 and the exact stress function 𝛔¯ are selected such that the exact solution is given by  
+
+{u1⁢(x,y,t)=x2⁢(x−1)2⁢y⁢(y−1)⁢(2⁢y−1),u2⁢(x,y,t)=−x⁢(x−1)⁢(2⁢x−1)⁢y2⁢(y−1)2,p⁢(x,y,t)=(2⁢x−1)⁢(2⁢y−1).
+  
+
+This example aims at testing the accuracy and reliability of the MDG method for fixed viscosity and different permeability. Set 1/h=4, 8, 16, 32 and ν=1. We compute the numerical solutions (𝝈¯h,𝒖h) on uniform meshes with κ−1=10−3,100, and 103. The numerical results of ‖𝒖−𝒖h‖0, ‖𝝈¯−𝝈¯h‖𝚺¯h, ‖𝝈¯−𝝈¯h‖0 and ‖p−ph‖0 for finite element pairs 𝓟¯k+1𝕊-𝓟k(k=0,1⁢and⁢ 2) are given in Table 1–Table 3, respectively. The numerical results confirm the optimal convergence orders, which are consistent with the theoretical results developed in Section 4. We can see that the MDG scheme is very stable with respected to different permeability.
+
+ Numerical errors and orders in Example 1 for 𝓟¯1𝕊-𝓟0
+Table:  element
+
+  κ−1	    1/h	    ‖𝒖−𝒖h‖0	  	Order  ‖𝝈¯−𝝈¯h‖𝚺¯h	  	Order  ‖𝝈¯−𝝈¯h‖0	  	Order  ‖p−ph‖0	  	Order
+  10−3	  	4	3.20004e-03	—	4.86047e-01	—	1.08555e-01	—	4.02386e-02	—
+	8	1.66698e-03	0.94	2.49013e-01	0.96	4.91672e-02	1.14	1.76784e-02	1.19
+	16	8.40052e-04	0.99	1.25359e-01	0.99	2.36517e-02	1.06	8.40333e-03	1.07
+	32	4.20839e-04	1.00	6.27953e-02	1.00	1.16891e-02	1.02	4.13811e-03	1.02
+  100	  	4	3.18199e-03	—	4.83635e-01	—	1.08124e-01	—	4.01034e-02	—
+	8	1.65770e-03	0.94	2.47759e-01	0.96	4.88790e-02	1.15	1.75800e-02	1.19
+	16	8.35424e-04	0.99	1.24732e-01	0.99	2.34947e-02	1.06	8.34834e-03	1.07
+	32	4.18528e-04	1.00	6.24823e-02	1.00	1.16088e-02	1.02	4.10978e-03	1.02
+  103	  	4	1.54374e-03	—	7.99766e-02	—	7.95933e-02	—	3.23179e-02	—
+	8	8.38782e-04	0.88	2.27374e-02	1.81	2.24375e-02	1.83	9.01438e-03	1.84
+	16	4.27995e-04	0.97	6.78529e-03	1.74	6.51937e-03	1.78	2.53637e-03	1.83
+	32	2.15076e-04	0.99	2.51625e-03	1.43	2.32453e-03	1.49	8.61808e-04	1.56
+  
+
+
+ Numerical errors and orders in Example 1 for 𝓟¯2𝕊-𝓟1
+Table:  element
+
+  κ−1	    1/h	    ‖𝒖−𝒖h‖0	  	Order  ‖𝝈¯−𝝈¯h‖𝚺¯h	  	Order  ‖𝝈¯−𝝈¯h‖0	  	Order  ‖p−ph‖0	  	Order
+  10−3	  	4	4.36672e-04	—	3.90029e-02	—	3.16881e-03	—	1.13778e-03	—
+	8	1.15747e-04	1.92	1.12384e-02	1.80	5.28805e-04	2.58	1.79899e-04	2.66
+	16	2.93956e-05	1.98	2.99769e-03	1.91	9.40039e-05	2.49	3.16202e-05	2.51
+	32	7.37888e-06	1.99	7.68566e-04	1.96	2.02008e-05	2.22	6.96908e-06	2.18
+  100	  	4	4.36637e-04	—	3.89813e-02	—	3.16559e-03	—	1.13689e-03	—
+	8	1.15745e-04	1.92	1.12359e-02	1.79	5.28345e-04	2.58	1.79751e-04	2.66
+	16	2.93954e-05	1.98	2.99735e-03	1.91	9.38787e-05	2.49	3.15755e-05	2.51
+	32	7.37884e-06	1.99	7.68503e-04	1.96	2.01643e-05	2.22	6.95601e-06	2.18
+  103	  	4	4.34313e-04	—	2.87962e-03	—	2.40618e-03	—	9.05464e-04	—
+	8	1.15593e-04	1.91	6.22572e-04	2.21	3.97226e-04	2.60	1.36738e-04	2.73
+	16	2.93699e-05	1.98	1.45246e-04	2.10	6.23008e-05	2.67	2.03260e-05	2.75
+	32	7.37266e-06	1.99	3.55679e-05	2.03	1.05275e-05	2.57	3.47418e-06	2.55
+  
+
+
+ Numerical errors and orders in Example 1 for 𝓟¯3𝕊-𝓟2
+Table:  element
+
+  κ−1	    1/h	    ‖𝒖−𝒖h‖0	  	Order  ‖𝝈¯−𝝈¯h‖𝚺¯h	  	Order  ‖𝝈¯−𝝈¯h‖0	  	Order  ‖p−ph‖0	  	Order
+  10−3	  	4	7.56819e-05	—	8.64697e-03	—	3.81029e-04	—	1.31551e-04	—
+	8	1.00692e-05	2.91	1.15393e-03	2.91	3.11168e-05	3.61	1.07342e-05	3.62
+	16	1.28159e-06	2.97	1.44753e-04	2.99	2.23659e-06	3.80	7.69790e-07	3.80
+	32	1.60948e-07	2.99	1.79936e-05	3.01	1.49415e-07	3.90	5.13626e-08	3.91
+  100	  	4	7.56816e-05	—	8.64553e-03	—	3.80925e-04	—	1.31524e-04	—
+	8	1.00692e-05	2.91	1.15385e-03	2.91	3.11128e-05	3.61	1.07330e-05	3.62
+	16	1.28159e-06	2.97	1.44749e-04	2.99	2.23650e-06	3.80	7.69761e-07	3.80
+	32	1.60948e-07	2.99	1.79934e-05	3.01	1.49413e-07	3.90	5.13620e-08	3.91
+  103	  	4	7.56400e-05	—	4.76787e-04	—	3.31906e-04	—	1.18158e-04	—
+	8	1.00688e-05	2.91	5.54499e-05	3.10	2.81247e-05	3.56	9.81496e-06	3.59
+	16	1.28159e-06	2.97	6.58331e-06	3.07	2.15065e-06	3.71	7.42738e-07	3.72
+	32	1.60948e-07	2.99	8.02772e-07	3.04	1.47697e-07	3.86	5.08168e-08	3.87
+  
+
+
+  .  In this example, choose Ω=(0,1)×(0,1) for the steady Brinkman problem (2.2). The right hand side function 𝐟, the exact stress function 𝛔¯ and boundary condition 𝐠 are selected such that the exact solution is given by  
+
+{u1(x,y,t)=2sin(πx)2sin(πy)cos(πy),u2(x,y,t)=−2sin(πy)2sin(πx)cos(πx),p⁢(x,y,t)=cos⁡(π⁢x)⁢cos⁡(π⁢y).
+  
+
+This example aims at testing the accuracy and reliability of the MDG method for different viscosity and variable permeability. The MDG finite element pair 𝓟¯2𝕊-𝓟1 is employed in the numerical discretization on uniform meshes. The parameter κ−1=1000⁢(sin⁡(π⁢x)+1.1) and set 1/h=4, 8, 16, 32. Then, for ν=10−2, 10−1 and 100, we present the numerical results of ‖𝒖−𝒖h‖0, ‖𝝈¯−𝝈¯h‖𝚺¯h, ‖𝝈¯−𝝈¯h‖0 and ‖p−ph‖0 in Table 4.
+
+ Numerical errors and orders in Example 2 for 𝓟¯2𝕊-𝓟1
+Table:  element
+
+  ν	    1/h	    ‖𝒖−𝒖h‖0	  	Order  ‖𝝈¯−𝝈¯h‖𝚺¯h	  	Order  ‖𝝈¯−𝝈¯h‖0	  	Order  ‖p−ph‖0	  	Order
+  10−2	  	4	6.31075e-02	—	2.64131e-01	—	2.82987e-02	—	1.09014e-02	—
+	8	1.65010e-02	1.94	8.51447e-02	1.63	5.24654e-03	2.43	1.91774e-03	2.51
+	16	4.15519e-03	1.99	2.20791e-02	1.95	7.67132e-04	2.77	2.65942e-04	2.85
+	32	1.04098e-03	2.00	5.57152e-03	1.99	1.02641e-04	2.90	3.45945e-05	2.94
+  10−1	  	4	6.22748e-02	—	6.62081e-01	—	7.67147e-02	—	3.00923e-02	—
+	8	1.63746e-02	1.93	1.57909e-01	2.07	1.01413e-02	2.92	3.77929e-03	2.99
+	16	4.14629e-03	1.98	3.98776e-02	1.99	1.25819e-03	3.01	4.36425e-04	3.11
+	32	1.03994e-03	2.00	1.01836e-02	1.97	1.58246e-04	2.99	5.24614e-05	3.06
+  100	  	4	6.22280e-02	—	5.31556e+00	—	5.76297e-01	—	2.29330e-01	—
+	8	1.63708e-02	1.93	1.27720e+00	2.06	6.42025e-02	3.17	2.40393e-02	3.25
+	16	4.14614e-03	1.98	3.22914e-01	1.98	7.49026e-03	3.10	2.53180e-03	3.25
+	32	1.03993e-03	2.00	8.12870e-02	1.99	9.69215e-04	2.95	3.08775e-04	3.04
+  
+
+
+(a)The profile of κ−1 in Example 3; (b) The profile of κ−1 in Example 4.
+
+Examples 3 and 4 do not have analytical solutions, so we do not list the convergence order as shown in the first two examples. We mention that the similar test of the profile of κ−1 can be found in other literature Iliev et al. (2011); Mu et al. (2014). In the following two examples, a mesh 100×100 is used and the data setting is designed as follows: Ω=(0,1)×(0,1), 𝒇=𝟎, ν=10−2 and 𝒈=(1,0)t. The Brinkman problems (3.13) are solved in a region with different contrast permeability.
+
+  .  For this test case, the profile of κ−1 is plotted in Figure 1 with κ−1=10,103,105 in yellow region and κ−1=1 in the purple region. (Mu et al. (2014)).  
+
+For κ−1=10,103,105 in the yellow region and κ−1=1 in purple region of 1, the first and the second components of the velocity obtained by MDG method with 𝓟¯2𝕊-𝓟1 element are presented in Figure 2 and Figure 3, respectively. The stress intensity and pressure profiles are showed in Figure 4 and Figure 5.
+
+Distributions of u1 with κ−1=1 in purple region in Example 3.
+
+κ−1=10 in the yellow region
+
+κ−1=103 in the yellow region
+
+κ−1=105 in the yellow region
+
+Distributions of u2 with κ−1=1 in purple region in Example 3.
+
+κ−1=10 in the yellow region
+
+κ−1=103 in the yellow region
+
+κ−1=105 in the yellow region
+
+Distributions of 𝝈¯ with κ−1=1 in purple region in Example 3.
+
+κ−1=10 in the yellow region
+
+κ−1=103 in the yellow region
+
+κ−1=105 in the yellow region
+
+Distributions of p with κ−1=1 in purple region in Example 3.
+
+κ−1=10 in the yellow region
+
+κ−1=103 in the yellow region
+
+κ−1=105 in the yellow region
+
+  .  In this example, the profile of κ−1 is plotted in Figure 1 with κ−1=10,103,105 in the purple region and κ−1=1 in yellow region. (Iliev et al. (2011); Mu et al. (2014)).  
+
+For κ−1=10,103,105 in the purple region and κ−1=1 in yellow region of 1, the first and the second components of the velocity obtained by MDG method with 𝓟¯2𝕊-𝓟1 element are presented in Figure 6 and Figure 7, respectively. The stress intensity and pressure profiles are showed in Figure 8 and Figure 9.
+
+From Figure 2 and Figure 3, we can see that the velocity of fluid in the purple region is faster and in the yellow region become slower as the contrast permeability increases. While, from Figure 6 and Figure 7, we can see that the velocity of fluid in the yellow region become faster and in the purple region become slower with the contrast permeability increasing. Figure 8 and Figure 9 show that the high contrast permeability gives rise to the large velocity difference, and the intensity and pressure increase rapidly.
+
+Both Example 3 and Example 4 indicate that the contrast permeability is higher, the change of the velocity, pressure, and stress is greater. And they show the robustness, accuracy, and flexibility of the MDG method for the Brinkman problem.
+
+Distributions of u1 with κ−1=1 in yellow region in Example 4.
+
+κ−1=10 in the purple region
+
+κ−1=103 in the purple region
+
+κ−1=105 in the purple region
+
+Distributions of u2 with κ−1=1 in yellow region in Example 4.
+
+κ−1=10 in the purple region
+
+κ−1=103 in the purple region
+
+κ−1=105 in the purple region
+
+Distributions of 𝝈¯ with κ−1=1 in yellow region in Example 4.
+
+κ−1=10 in the purple region
+
+κ−1=103 in the purple region
+
+κ−1=105 in the purple region
+
+Distributions of p with κ−1=1 in yellow region in Example 4.
+
+κ−1=10 in the purple region
+
+κ−1=103 in the purple region
+
+κ−1=105 in the purple region
+
+
+Summary
+
+In this paper, the mixed discontinuous Galerkin method with 𝓟¯k+1𝕊-𝓟k element pair is constructed and studied for solving the Brinkman equations based on the pseudostress-velocity formulation. The well-posedness of the MDG scheme is proved by the generalized Brezzi theory, and a priori error analysis is established. For any k≥0, we prove the optimal convergence order for the stress in broken 𝑯¯⁢(𝐝𝐢𝐯) norm and velocity in 𝑳2 norm. Furthermore, the 𝑳¯2 error estimate for the pseudostress is also investigated under certain conditions. Numerical examples confirm the theoretical results. In summary, the proposed MDG method for Brinkman equation has following main advantages: (i) it is uniformly stable and efficient from the Darcy limit to the Stokes limit; (ii) it provides accurate approximation to both the symmetric stress and the velocity; (iii) it is locally conservative for the physical quantities.
+
+Acknowledgments. We thank Professor Suchuan Dong (Purdue University) for the helpful discussions.
+
+
+1 Introduction
+
+References
+
+Aizinger et al..  Aizinger, V., Rupp, A., Schütz, J., Knabner, P., 2018. Analysis of a mixed discontinuous Galerkin method for instationary Darcy flow. Comput. Geosci. 22 (1), 179–194. 
+Arnold et al..  Arnold, D. N., Brezzi, F., Cockburn, B., Marini, L. D., 2002. Unified analysis of discontinuous Galerkin methods for elliptic problems. SIAM J. Numer. Anal. 39 (5), 1749–1779. 
+Arnold et al..  Arnold, D. N., Brezzi, F., Fortin, M., 1984a. A stable finite element for the Stokes equations. Calcolo 21 (4), 337–344 (1985). 
+Arnold et al..  Arnold, D. N., Douglas, Jr., J., Gupta, C. P., 1984b. A family of higher order mixed finite element methods for plane elasticity. Numer. Math. 45 (1), 1–22. 
+Barrios et al..  Barrios, T. P., Bustinza, R., García, G. C., Hernández, E., 2012. On stabilized mixed methods for generalized Stokes problem based on the velocity-pseudostress formulation: a priori error estimates. Comput. Methods Appl. Mech. Engrg. 237/240, 78–87. 
+Bassi and Rebay.  Bassi, F., Rebay, S., 1997. A high-order accurate discontinuous finite element method for the numerical solution of the compressible Navier-Stokes equations. J. Comput. Phys. 131 (2), 267–279. 
+Behr et al..  Behr, M. A., Franca, L. P., Tezduyar, T. E., 1993. Stabilized finite element methods for the velocity-pressure-stress formulation of incompressible flows. Comput. Methods Appl. Mech. Engrg. 104 (1), 31–48. 
+Bey et al..  Bey, K. S., Patra, A., Oden, J. T., 1995. h⁢p-version discontinuous Galerkin methods for hyperbolic conservation laws: a parallel adaptive strategy. Internat. J. Numer. Methods Engrg. 38 (22), 3889–3908. 
+Boffi et al..  Boffi, D., Brezzi, F., Fortin, M., 2013. Mixed finite element methods and applications. Vol. 44 of Springer Series in Computational Mathematics. Springer, Heidelberg. 
+Botti et al..  Botti, L., Di Pietro, D. A., Droniou, J., 2018. A Hybrid High-Order discretisation of the Brinkman problem robust in the Darcy and Stokes limits. Comput. Methods Appl. Mech. Engrg. 341, 278–310. 
+Braack and Schieweck.  Braack, M., Schieweck, F., 2011. Equal-order finite elements with local projection stabilization for the Darcy-Brinkman equations. Comput. Methods Appl. Mech. Engrg. 200 (9-12), 1126–1136. 
+Brenner et al..  Brenner, S. C., Sung, L.-Y., Zhang, H., Zhang, Y., 2012. A quadratic C0 interior penalty method for the displacement obstacle problem of clamped Kirchhoff plates. SIAM J. Numer. Anal. 50 (6), 3329–3350. 
+Brezzi et al..  Brezzi, F., Douglas, Jr., J., Durán, R., Fortin, M., 1987. Mixed finite elements for second order elliptic problems in three variables. Numer. Math. 51 (2), 237–250. 
+Brezzi et al..  Brezzi, F., Douglas, Jr., J., Marini, L. D., 1985. Two families of mixed finite elements for second order elliptic problems. Numer. Math. 47 (2), 217–235. 
+Brezzi and Fortin.  Brezzi, F., Fortin, M., 1991. Mixed and hybrid finite element methods. Vol. 15 of Springer Series in Computational Mathematics. Springer-Verlag, New York. 
+Brezzi et al..  Brezzi, F., Hughes, T. J. R., Marini, L. D., Masud, A., 2005. Mixed discontinuous Galerkin methods for Darcy flow. J. Sci. Comput. 22/23, 119–145. 
+Brezzi et al..  Brezzi, F., Manzini, G., Marini, D., Pietra, P., Russo, A., 2000. Discontinuous Galerkin approximations for elliptic problems. Numer. Methods Partial Differential Equations 16 (4), 365–378. 
+Brinkman.  Brinkman, H., 1949. A calculation of the viscous force exerted by a flowing fluid on a dense swarm of particles. Flow Turbul. Combust. 1 (1), 27–34. 
+Burman and Hansbo.  Burman, E., Hansbo, P., 2005. Stabilized Crouzeix-Raviart element for the Darcy-Stokes problem. Numer. Methods Partial Differential Equations 21 (5), 986–997. 
+Cáceres et al..  Cáceres, E., Gatica, G. N., Sequeira, F. A., 2017. A mixed virtual element method for the Brinkman problem. Math. Models Methods Appl. Sci. 27 (4), 707–743. 
+Cai et al..  Cai, Z., Tong, C., Vassilevski, P. S., Wang, C., 2010. Mixed finite element methods for incompressible flow: stationary Stokes equations. Numer. Methods Partial Differential Equations 26 (4), 957–978. 
+Chen and Shu.  Chen, T., Shu, C.-W., 2017. Entropy stable high order discontinuous Galerkin methods with suitable quadrature rules for hyperbolic conservation laws. J. Comput. Phys. 345, 427–461. 
+Cockburn et al..  Cockburn, B., Karniadakis, G. E., Shu, C.-W., 2000. Discontinuous Galerkin methods. Vol. 11 of Lecture Notes in Computational Science and Engineering. Springer-Verlag, Berlin. 
+Crouzeix and Raviart.  Crouzeix, M., Raviart, P.-A., 1973. Conforming and nonconforming finite element methods for solving the stationary Stokes equations. I. Rev. Française Automat. Informat. Recherche Opérationnelle Sér. Rouge 7 (R-3), 33–75. 
+Farhloul and Fortin.  Farhloul, M., Fortin, M., 1993. A new mixed finite element for the Stokes and elasticity problems. SIAM J. Numer. Anal. 30 (4), 971–990. 
+Gatica et al..  Gatica, G. N., Gatica, L. F., Márquez, A., 2014. Analysis of a pseudostress-based mixed finite element method for the Brinkman model of porous media flow. Numer. Math. 126 (4), 635–677. 
+Gatica et al..  Gatica, G. N., Márquez, A., Sánchez, M. A., 2010. Analysis of a velocity-pressure-pseudostress formulation for the stationary Stokes equations. Comput. Methods Appl. Mech. Engrg. 199 (17-20), 1064–1079. 
+Gatica and Sequeira.  Gatica, G. N., Sequeira, F. A., 2015. Analysis of an augmented HDG method for a class of quasi-Newtonian Stokes flows. J. Sci. Comput. 65 (3), 1270–1308. 
+Gatica and Sequeira.  Gatica, L. F., Sequeira, F. A., 2018. A priori and a posteriori error analyses of an HDG method for the Brinkman problem. Comput. Math. Appl. 75 (4), 1191–1212. 
+Gong et al..  Gong, S., Wu, S., Xu, J., 2019. New hybridized mixed methods for linear elasticity and optimal multilevel solvers. Numer. Math. 141 (2), 569–604. 
+Guzmán and Scott.  Guzmán, J., Scott, L. R., 2019. The Scott-Vogelius finite elements revisited. Math. Comp. 88 (316), 515–529. 
+Hong et al..  Hong, Q., Wang, F., Wu, S., Xu, J., 2019. A unified study of continuous and discontinuous Galerkin methods. Sci. China Math. 62 (1), 1–32. 
+Hu.  Hu, J., 2015. Finite element approximations of symmetric tensors on simplicial grids in ℝn: the higher order case. J. Comput. Math. 33 (3), 283–296. 
+Hu and Zhang.  Hu, J., Zhang, S., 2014. A family of conforming mixed finite elements for linear elasticity on triangular grids. arXiv:1406.7457. 
+Hu and Zhang.  Hu, J., Zhang, S., 2015. A family of symmetric mixed finite elements for linear elasticity on tetrahedral grids. Sci. China Math. 58 (2), 297–307. 
+Iliev et al..  Iliev, O., Lazarov, R., Willems, J., 2011. Variational multiscale finite element method for flows in highly porous media. Multiscale Model. Simul. 9 (4), 1350–1372. 
+Juntunen and Stenberg.  Juntunen, M., Stenberg, R., 2010. Analysis of finite element methods for the Brinkman problem. Calcolo 47 (3), 129–147. 
+Kaya and Rivière.  Kaya, S., Rivière, B., 2005. A discontinuous subgrid eddy viscosity method for the time-dependent Navier-Stokes equations. SIAM J. Numer. Anal. 43 (4), 1572–1595. 
+Könnö and Stenberg.  Könnö, J., Stenberg, R., 2011. H⁢(div)-conforming finite elements for the Brinkman problem. Math. Models Methods Appl. Sci. 21 (11), 2227–2248. 
+Langtangen and Logg.  Langtangen, H. P., Logg, A., 2016. Solving PDEs in Python. Vol. 3 of Simula SpringerBriefs on Computing. Springer, Cham. 
+Ligaarden et al..  Ligaarden, I., Krotkiewski, M., Lie, K.-A., Pal, M., Schmid, D., 2010. On the Stokes-Brinkman equations for modeling flow in carbonate reservoirs. In: ECMOR XII-12th European Conference on the Mathematics of Oil Recovery. Vol. September, 6–9 of Lect. Notes Comput. Sci. Eng. Oxford, UK. 
+Mardal et al..  Mardal, K. A., Tai, X.-C., Winther, R., 2002. A robust finite element method for Darcy-Stokes flow. SIAM J. Numer. Anal. 40 (5), 1605–1631. 
+Mu et al..  Mu, L., Wang, J., Ye, X., 2014. A stable numerical algorithm for the Brinkman equations by weak Galerkin finite element methods. J. Comput. Phys. 273, 327–342. 
+Raviart and Thomas.  Raviart, P.-A., Thomas, J. M., 1977. A mixed finite element method for 2nd order elliptic problems, 292–315. Lecture Notes in Math., Vol. 606. 
+Scott and Vogelius.  Scott, L. R., Vogelius, M., 1985. Norm estimates for a maximal right inverse of the divergence operator in spaces of piecewise polynomials. RAIRO Modél. Math. Anal. Numér. 19 (1), 111–143. 
+Scott and Zhang.  Scott, L. R., Zhang, S., 1990. Finite element interpolation of nonsmooth functions satisfying boundary conditions. Math. Comp. 54 (190), 483–493. 
+Vafai.  Vafai, K., 2010. Porous media: applications in biological systems and biotechnology. Springer Series in Computational Mathematics. CRC Press, USA. 
+Wang et al..  Wang, F., Han, W., Cheng, X., 2014. Discontinuous Galerkin methods for solving a quasistatic contact problem. Numer. Math. 126 (4), 771–800. 
+Wang et al..  Wang, F., Han, W., Cheng, X.-L., 2010. Discontinuous Galerkin methods for solving elliptic variational inequalities. SIAM J. Numer. Anal. 48 (2), 708–733. 
+Wang et al..  Wang, F., Wu, S., Xu, J., 2019. A mixed discontinuous Galerkin method for linear elasticity with strongly imposed symmetry. arXiv:1902.08717. 
+Wehrspohn.  Wehrspohn, R. B., 2005. Ordered porous nanostructures and applications. Springer Series in Computational Mathematics. Springer, New York. 
+Wu et al..  Wu, S., Gong, S., Xu, J., 2017. Interior penalty mixed finite element methods of any order in any dimension for linear elasticity with strongly symmetric stress tensor. Math. Models Methods Appl. Sci. 27 (14), 2711–2743. 
+Zhai et al..  Zhai, Q., Zhang, R., Mu, L., 2016. A new weak Galerkin finite element scheme for the Brinkman model. Commun. Comput. Phys. 19 (5), 1409–1434. 
+

@@ -1,0 +1,232 @@
+subsecref     subsecname =         thmref     thmname = theorem       lemref     lemname = lemma     
+
+Supplementary Material for “Theory of Ferroelectric ZrO2 Monolayers on Si”
+
+Mehmet Dogan1,2,3,4 and Sohrab Ismail-Beigi1,2,5,6
+
+1Center for Research on Interface Structures and Phenomena, Yale University, New Haven, Connecticut 06520, USA
+
+2Department of Physics, Yale University, New Haven, Connecticut 06520, USA
+
+3Department of Physics, University of California, Berkeley, 94720 USA
+
+4Materials Science Division, Lawrance Berkeley National Laboratory, Berkeley, California 94720, USA
+
+5Department of Applied Physics, Yale University, New Haven, Connecticut 06520, USA
+
+6Department of Mechanical Engineering and Materials Science, Yale University, New Haven, Connecticut 06520, USA
+
+Monte Carlo algorithms for statistical physics
+
+A thermodynamic system is described by its partition function
+
+Z=∑{s}e−EskB⁢T,
+
+
+where the sum runs over all possible states of the system, Es is the energy of state s, kB is Boltzmann’s constant and T is the temperature. The expectation value of an observable X is
+
+⟨X⟩=1Z⁢∑{s}Xs⁢e−EskB⁢T,
+
+
+where Xs is the value of the observable X when the system is in state s.
+
+The summations are over all possible states of the system which is a space that is enormous for most physically relevant systems. However, most of the states occur with vanishingly small probabilities, computed by the formula 1Z⁢exp⁡(−EskB⁢T). Hence in order to avoid summing over all possible states, which is an intractable problem and a wasteful attempt, one usually uses importance sampling, in which the sampling is done over states that are chosen according to the probability distribution 1Z⁢exp⁡(−EskB⁢T)[1].
+
+Given two states of the system and their energies, it is trivial to compute their relative probabilities according to their Boltzmann factors exp⁡(−EskB⁢T). However, computing the absolute probability of a state requires computing Z, which we wish to avoid. The most commonly used way of computing expectation values without evaluating the partition function is by creating a Markov chain of states in which each state only depends on the state that immediately precedes it [2]. Starting from a configuration Si with a Boltzmann factor pi, a new trial configuration Sj with a Boltzmann factor pj is generated and accepted with probability πi⁢j. The probability of occupying the state Sj should be equal to the sum of the probabilities of arriving at state Sj from any given state Si, i.e.
+
+∑ipi⁢πi⁢j=pj.
+
+
+At equilibrium, this Markov process should obey detailed balance, i.e.
+
+pi⁢πi⁢j=pj⁢πj⁢i.
+
+
+In general, the transition probabilities πi⁢j are the product of two factors: a probability gi⁢j of proposing to move to state Sj from state Si, and an acceptance ratio Ai⁢j of accepting the proposed transition from Si to Sj. Thus we can write
+
+pi⁢gi⁢j⁢Ai⁢j=pj⁢gj⁢i⁢Aj⁢i,
+
+
+or
+
+gi⁢j⁢Ai⁢jgj⁢i⁢Aj⁢i=exp⁡(−Ej−EikB⁢T).
+
+
+For a given problem, gi⁢j,Ai⁢j are specified by the algorithm such that LABEL:Eq:ratios is satisfied and the sampling efficiency is maximized.
+
+Finally, a valid Monte Carlo algorithm must be ergodic, i.e., any state must be reachable from any other state via a succession of moves.
+
+
+Metropolis algorithms for discrete lattice models
+
+The most common Monte Carlo algorithm for discrete lattice models such as the Ising model is the so-called Metropolis algorithm. Let us describe this algorithm in the context of our lattice model which we describe in more detail in the main text.
+
+The Hamiltonian of our two dimensional discrete lattice model is
+
+H=∑i,jE⁢(σ⁢(i,j))+∑i,jJx⁢(σ⁢(i,j),σ⁢(i+1,j))+∑i,jJy⁢(σ⁢(i,j),σ⁢(i,j+1)),
+
+
+where (i,j) are the positions on the discrete lattice along the (x,y)-directions, σ⁢(i,j) is the state on lattice site (i,j), E⁢(σ⁢(i,j)) is the site energy of the state σ⁢(i,j), Jx⁢(σ⁢(i,j),σ⁢(i+1,j)) is the nearest-neighbor interaction energy along the x-direction, and Jy⁢(σ⁢(i,j),σ⁢(i,j+1)) is the nearest-neighbor interaction energy along the y-direction. Jx⁢(σ1,σ2)=Jy⁢(σ1,σ2)=0 if σ1=σ2. In this model, there are N types of states, i.e. σ is a function that maps a lattice site onto one of s1,s2,…,sN. Note that the lower-case s are different from the upper-case S used above, which denoted the state of the whole system, which would be the collection of states s on all lattice points for this model.
+
+The two dimensional Ising model is a special case of our model, where N=2. The external magnetic field can be included by having E⁢(s1)≠E⁢(s2), and anisotropy can be included by having Jx⁢(s1,s2)≠Jy⁢(s1,s2).
+
+The Metropolis algorithm would operate on our N-state model as follows:
+
+1. Pick a lattice site at random. Let us call the state on the site si. Let us call the state of the initial system Sμ.
+
+
+2. Propose to flip the state si to another state sf, chosen among all non-si states with equal probability 1N−1. Let us call the state of the system if the proposed flip occurs Sν. Thus gμ⁢ν=1N−1 (see LABEL:Eq:ratios). The probability of proposing the inverse move, i.e. going to Sμ from Sν is clearly the same, hence gν⁢μ=gμ⁢ν=1N−1.
+
+
+3. Compute the energy difference Eν−Eμ between Sν and Sμ. This is simple, since the only difference is the state change of state si to sj, and the energy difference is localized to the site energy and the couplings with the nearest neighbors of that site.
+
+
+4. The acceptance ratios are obtained by LABEL:Eq:ratios:
+
+Aμ⁢νAν⁢μ=exp⁡(−Eν−EμkB⁢T).
+
+
+A common way of achieving this equation is by setting:
+
+Aμ⁢ν={exp⁡(−Eν−EμkB⁢T)if⁢Eν>Eμ1if⁢Eν≤Eμ
+
+
+
+
+
+To find the expectation value of an observable X, X is computed at each step of the simulation that comprises of a finite number of steps, and then simply averaged. This is the merit of importance sampling, which takes care of the relative probabilities of states through LABEL:Eq:ratios, therefore the observables can simply be averaged.
+
+
+Wolff cluster algorithms
+
+The success of a Monte Carlo algorithm is usually measured by how easy it can generate “independent” samples, i.e. how many attempts it takes to go from a state Sμ to another state Sν such that Sμ and Sν are “uncorrelated” (namely, decorrelation time). The “single-flip” Metropolis algorithm is conceptually simple and easy to implement. However, at each simulation step, the state only slightly changes, so the decorrelation time can be large. For models with a second order phase transition, such as the two dimensional Ising model, this algorithm suffers from “critical slowing down” where, close to the critical temperature of the model, the decorrelation time diverges [3].
+
+This issue can be solved by algorithms that propose states that are sufficiently modified from the preceding state. A family of such algorithms is called cluster algorithms, where rather than switching the state on a single site, the state on a groups of sites (“a cluster”) is switched simultaneously [4]. Here we modify the Wolff cluster algorithm [5], originally developed for the Ising model, to simulate our N-state model:
+
+A sample instant of a Wolff cluster simulation of an N-state lattice model, prior to (Sμ) and after (Sν) the switching of a cluster. The boundary of the cluster is shown by solid lines, and the bonds at the boundary of the cluster are shown by dotted lines. Each color-shape combination denotes a type of state in our 10-state lattice model, described in detail in the main text.
+
+1. Pick a lattice site i at random. Let us call the state on the site si. Let us call the state of the initial system Sμ.
+
+
+2. Add each of the nearest neighbors j of the site i to the cluster, with the probability padd, provided that the states on sites i and j are the same, and the “bond” between i and j has not yet been considered.
+
+
+3. Once all the neighbors of site i have been considered, move to the next site in the cluster. Repeat step 2 for this site. If all the sites in the cluster have gone through step 2, the cluster has been built. Move to step 4.
+
+
+4. Propose to flip the state si to another state sf, chosen among all non-si states with equal probability 1N−1, for all the sites in the cluster. Let us call the state of the system if the proposed flip occurs Sν.
+
+
+5. Compute the number of bonds at the boundary of the cluster. The two neighboring states of the same kind are said to have a bond that is intact. When the cluster is “flipped” the bonds at the boundary will be broken. In LABEL:Fig:Wolff, we illustrate the formation of a cluster for a given state Sμ of the lattice, shown on the left. The number of bonds at the boundary (shown as dotted lines in the figure) is nμ=9. The proposed state Sν is shown on the right. The number of bonds at the boundary in the proposed state is nν=1.
+
+
+6. Compute the energy difference Eν−Eμ between Sν and Sμ. This requires accounting for all the nearest-neighbor interactions at the boundary of the cluster in both the initial and the final states.
+
+
+
+
+Finding the correct acceptance ratio for this algorithm is somewhat involved. Let us assume that the cluster in Sμ in LABEL:Fig:Wolff is built in the following order:
+
+1. The site at the upper left corner of the cluster is randomly picked.
+
+
+2. The site to the right is added with probability padd, the other neighboring sites of the same kind (above and below) are rejected with probability (1−padd)2.
+
+
+3. The site to the right is added with probability padd, the other neighboring sites of the same kind (above and below) are rejected with probability (1−padd)2.
+
+
+4. The site below is added with probability padd, the site above is rejected with probability (1−padd).
+
+
+5. The site to the left is added with probability padd, the other neighboring sites of the same kind (to the right and below) are rejected with probability (1−padd)2.
+
+
+6. The site below is added with probability padd, the site to the left is rejected with probability (1−padd).
+
+
+7. Both neighboring sites (to the left and to the right) are rejected with probability (1−padd)2.
+
+
+
+
+The total probability of this process in this order is padd5⁢(1−padd)10. The same process can be repeated for the cluster in Sν in LABEL:Fig:Wolff built in the exact same order, which yields a probability of padd5⁢(1−padd)2.
+
+The ratio of proposal probabilities of the forward and backward moves is then
+
+padd5⁢(1−padd)10padd5⁢(1−padd)2=(1−padd)8,
+
+
+where 8 is the difference in the number of bonds at the boundary for Sμ and Sν, i.e. nμ−nν=8. It is evident that for any given order for building the same cluster, the ratio of proposal probabilities of the forward and backward moves will be (1−padd)nμ−nν. Because gμ⁢ν is the sum of the probabilities of all moves that propose Sν from Sμ and gν⁢μ is the sum of the probabilities of all moves that propose Sμ from Sν, we can write
+
+gμ⁢νgν⁢μ=(1−padd)nμ−nν.
+
+
+Therefore LABEL:Eq:ratios yields
+
+Aμ⁢νAν⁢μ=(1−padd)nν−nμ⁢exp⁡(−Eν−EμkB⁢T)
+=exp⁡(−Eν−Eμ−kB⁢T⁢(nν−nμ)⁢log⁡(1−padd)kB⁢T).
+
+
+If we define
+
+Δμ⁢ν≡Eν−Eμ−kB⁢T⁢(nν−nμ)⁢log⁡(1−padd),
+
+
+we can set the acceptance ratios (in analogy with LABEL:Eq:Accept1) to be
+
+Aμ⁢ν={exp⁡(−Δμ⁢νkB⁢T)if⁢Δμ⁢ν>01if⁢Δμ⁢ν≤0.
+
+
+In the original Wolff cluster method for the Ising model, padd is defined as a function of temperature such that the acceptance ratios are always 1. This makes for a rejection-less algorithm which is able to switch clusters of different sizes at any temperature. However, in our model there is no simple relationship between Eν−Eμ and nν−nμ as in there is in the Ising model. Therefore padd cannot be defined a priori to make Δμ⁢ν vanish in LABEL:Eq:Delta, which in turn would guarantee Aμ⁢ν=1 in 14. After empirical tests on our simulations, we have set padd=12 for the results presented in the main text. Improving the acceptance ratios through the choice of padd is the subject of future research.
+
+
+List of all domain wall energies
+
+We tabulate all domain wall energies in 1, which includes the couplings between S⁢1, S⁢2, S⁢3 and their barred counterparts, also reported above in LABEL:tab:SiZrO2_latt_J.
+
+
+Table: Domain boundary energies computed from first principles. These energies serve as the couplings of nearest neighbors in our lattice model.
+
+	Domain boundaryJx	 (eV)Jy	 (eV)
+S⁢1,S⁢1¯		0.26	1.35
+S⁢1,S⁢2		0.76	1.13
+S⁢1,S⁢2¯		0.96	0.99
+S⁢1,S⁢3		0.61	4.81
+S⁢1,S⁢3¯		0.44	1.75
+S⁢1,S⁢4		0.55	2.79
+S⁢1,S⁢4¯		-0.20	2.37
+S⁢1,S⁢5		0.35	1.35
+S⁢1,S⁢5¯		0.40	0.56
+S⁢2,S⁢2¯		0.38	1.64
+S⁢2,S⁢3		0.17	0.98
+S⁢2,S⁢3¯		0.01	0.91
+S⁢2,S⁢4		-0.17	2.23
+S⁢2,S⁢4¯		0.86	2.28
+S⁢2,S⁢5		0.34	0.59
+S⁢2,S⁢5¯		-0.12	1.31
+S⁢3,S⁢3¯		0.73	0.002
+S⁢3,S⁢4		0.10	1.89
+S⁢3,S⁢4¯		0.23	1.84
+S⁢3,S⁢5		-0.24	0.75
+S⁢3,S⁢5¯		0.69	1.21
+S⁢4,S⁢4¯		0.55	-0.33
+S⁢4,S⁢5		0.71	0.65
+S⁢4,S⁢5¯		-0.26	1.86
+S⁢5,S⁢5¯		0.56	0.30
+
+A few of the couplings that involve the higher-energy S⁢4 and S⁢5 structures are negative, which can be understood in some cases when the domain boundary region resembles a lower energy structure. In 2, we illustrate the domain boundaries that correspond to Jx⁢(S⁢3,S⁢5)=−0.24⁢eV. The structure immediately to the left of the right domain boundary (S⁢3⁢r) closely resembles the S⁢2 structure (see Figure 5 in the main text). However, the fact that the higher energy S⁢4 and S⁢5 structures have negative domain wall energies with the lower energy structures in some cases is not enough to generate antiferroelectric patterns in our Monte Carlo simulations. This may be due to the separation of scale in the energies of the lowest three structures and S⁢4 and S⁢5 (see Table II in the main text). Hence the energy reduction achieved by making these domain boundaries (0.26 eV or less) is not enough to compensate for the high energy cost of creating these two structures in the first place.
+
+The domain boundaries along the y-direction between S⁢3 and S⁢5, computed by stacking 3 unit cells of each structure along the x-direction. The domain energy, computed to be Jx⁢(S⁢5,S⁢5)=−0.24⁢eV per unit length, is negative partly due to the fact that the vicinity of one of the boundary walls (labelled S⁢3⁢r) resembles a lower energy configuration S⁢2 (see Figure 5 in the main text).
+
+
+Supplementary Material for “Theory of Ferroelectric ZrO₂ Monolayers on Si”
+
+References
+
+Luijten.  E. Luijten, in Computer Simulations in Condensed Matter Systems: From Materials to Chemical Biology Volume 1, edited by M. F. Professor, G. C. Professor, and K. B. Professor (Springer Berlin Heidelberg, 2006), no. 703 in Lecture Notes in Physics, pp. 13–38, ISBN 978-3-540-35270-9 978-3-540-35273-0, dOI: 10.1007/3-540-35273-2_1, URL http://link.springer.com/chapter/10.1007/3-540-35273-2_1. 
+Metropolis et al..  N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, and A. H. Teller, The Journal of Chemical Physics 21, 1087 (1953), ISSN 0021-9606, URL http://aip.scitation.org/doi/abs/10.1063/1.1699114. 
+Barkema and Newman.  G. T. Barkema and M. E. J. Newman, arXiv:cond-mat/9703179 (1997), arXiv: cond-mat/9703179, URL http://arxiv.org/abs/cond-mat/9703179. 
+Swendsen and Wang.  R. H. Swendsen and J.-S. Wang, Physical Review Letters 58, 86 (1987), URL http://link.aps.org/doi/10.1103/PhysRevLett.58.86. 
+Wolff.  U. Wolff, Physical Review Letters 62, 361 (1989), URL http://link.aps.org/doi/10.1103/PhysRevLett.62.361. 
+

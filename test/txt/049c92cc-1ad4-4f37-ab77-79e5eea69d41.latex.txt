@@ -1,0 +1,905 @@
+Hohmann Manuel 
+email: manuel.hohmann@ut.ee
+  
+Parameterized post-Newtonian formalism for multimetric gravity
+
+
+We discuss the post-Newtonian limit of multimetric gravity theories with N≥2 metric tensors and a corresponding number of standard model copies, and construct an extension of the parameterized post-Newtonian (PPN) formalism. This extended formalism allows a characterization of multimetric gravity theories by a set of constant parameters. The multimetric PPN parameters we derive are a superset of the standard PPN parameters, which have been measured using high-precision experiments in the solar system. We apply our formalism to a class of theories which we previously discussed in the context of cosmology and gravitational waves, and which feature an accelerating expansion of the universe. A comparison between our results and the measured PPN parameters shows that multimetric gravity is fully compatible with solar system observations.
+
+Introduction
+
+In this article we continue our discussion of multimetric gravity theories with N≥2 metric tensors ga⁢bI and a corresponding number of standard model copies φI Hohmann:2009bi ; Hohmann:2010ni ; Hohmann:2010vt ; Hohmann:2011gb . These theories have been constructed such that each standard model copy couples to only one of the metric tensors, and the interaction between the different standard model copies is mediated only by a coupling of the different metrics. It then follows that each matter type φI appears dark to observers constituted by a different matter type φJ, i.e., it cannot be observed by other means than its gravitational interaction. In particular we are interested in theories with a Newtonian limit in which gravity is attractive within each of the matter sectors, but repulsive of equal strength between different standard model copies. While this is not possible in the bimetric case N=2 Hohmann:2009bi , it leads to an accelerating expansion of the universe that naturally becomes small at late times for N≥3 metrics Hohmann:2010vt . Our aim is to further test the predictions of our repulsive gravity models using high-precision experiments in the solar system. For this purpose we here construct an extension of the parameterized post-Newtonian (PPN) formalism Nordtvedt:1968qs ; Thorne:1970wv ; Will:1993ns ; Will:2005va ; Will:2014kxa  to multimetric gravity theories. In earlier work we have already constructed a simple extension of the PPN formalism to linearized multimetric gravity Hohmann:2010ni . We now extend this formalism to the full, non-linear, post-Newtonian level.
+
+The post-Newtonian limit of several gravity theories with more than one metric tensor has been previously discussed. This includes bimetric theories in which only one metric is dynamical, while the second metric is a fixed background Rosen:1973 ; Rosen:1974ua , and which possibly include further dynamical gravitational fields, such as vectors Rastall:1976uh ; Rastall:1977xy  or a rank two tensor which algebraically determines the metric Lightman:1973 . Theories of this type have been analyzed using the standard PPN formalism Will:1993ns ; Lee:1975kc . A different type of bimetric theories, in which both metrics are dynamical, has become known as bigravity Isham:1971gm ; Damour:2002ws . These theories are closely connected to covariant theories of massive gravity, where a second metric is required in order to construct a covariant mass term, and have received recent attention since a class of them has been shown to be ghost free; see Boulware:1973my  for the ghost problem of massive gravity and deRham:2010ik ; deRham:2010kj ; Hassan:2011vm ; Hassan:2011hr ; deRham:2011rn ; Hassan:2011tf ; Hassan:2011zd ; deRham:2013tfa  for ghost free theories. The post-Newtonian limit of such theories has been studied in an extended version of the standard PPN formalism Clifton:2010hz . However, these bigravity theories are in general different from the multimetric gravity theories we consider here: they contain only one copy of standard model matter, which couples to one of the metric tensors, or to both metrics as in Akrami:2013ffa ; Tamanini:2013xia . In contrast, we here consider theories where each metric governs the dynamics of a different standard model copy. Theories of this type have been studied, e.g., in the bimetric case Berezhiani:2007zf ; Berezhiani:2008nr , using a third metric Berezhiani:2009kv  or using additional tensor fields that mediate the gravitational interaction between different standard model copies Hossenfelder:2008bg . We do not consider additional fields besides the metrics and matter fields in this article.
+
+A generic property of theories in which the dynamics of different matter types is governed by different metrics is a breaking of the weak equivalence principle, which states that all freely falling test masses follow the same trajectories, independent of their mass and composition. Indeed the universality of free fall is clearly violated if test masses constituted by different matter types follow the geodesics of different metrics. One might therefore argue that theories of these type would be non-viable, since the weak equivalence principle has been shown to hold in high-precision experiments, see e.g. Will:2005va ; Will:2014kxa ; Eotvos:1922pb ; Roll:1964rd ; Nordtvedt:1968qr ; Su:1994gu ; Peters:1999 ; Williams:2005rv  and the recent focus issue Vol. 29, Number 18 of Classical and Quantum Gravity Speake:2012 . However, these experiments test the weak equivalence principle only for the visible copy of standard model matter, which is observable through its non-gravitational interaction. This opens the possibility that test masses constituted by additional, dark standard model copies follow different trajectories. In this article we therefore consider only theories which obey the experimentally verified universality of free fall for visible matter, and allow different free fall trajectories only for dark test masses, which are not accessible to laboratory experiments.
+
+The PPN formalism, which in its standard form characterizes gravity theories with a single metric by a set of ten parameters, has evolved to an important testbed for gravitational theories. Solar system experiments have placed tight bounds on the PPN parameters, see e.g. Will:2005va ; Will:2014kxa ; Fomalont:2009zg ; Bertotti:2003rm ; Hofmann:2010 ; Lambert:2011 ; Fienga:2011qh ; Pitjeva:2013xxa . Gravity theories whose parameters exceed these bounds are therefore experimentally excluded. This standard version of the PPN formalism can in principle also be applied to multimetric gravity theories of the type we discuss here, in which one metric and one standard model copy govern the dynamics of the solar system. However, it turns out that the metrics in the post-Newtonian limit of multimetric gravity theories may be of a more general form than the standard PPN metric, so that new PPN potentials must be introduced. It is the primary aim of this article to augment the standard PPN formalism with these additional PPN potentials, and correspondingly with additional PPN parameters, whose values are accessible to solar system experiments. Another aim of this article is to further augment the standard PPN formalism to also describe the gravitational interaction between different standard model copies in the post-Newtonian limit. An extension of this type allows, for example, to study the deflection of visible light by dark galaxies. In this article we present an extension of the standard PPN formalism which accomplishes both of these aims. In order to demonstrate the usefulness of this extended formalism we apply it to a generic class of multimetric theories. A comparison of the calculated and measured values of the PPN parameters then enables us to use their bounds as a strong viability test for multimetric gravity.
+
+The outline of this article is as follows. In section II we give a concise definition of the multimetric gravity theories we discuss here. We then derive their post-Newtonian limit in section III, and thereby construct an extension of the parameterized post-Newtonian formalism to multimetric gravity. We elaborate on the relation between between our newly developed formalism and the standard PPN formalism in section IV. In particular we relate the multimetric PPN parameters to the standard PPN parameters, which are accessible to experiments in the solar system. We explicitly calculate these PPN parameters for a general multimetric gravity theory in section V. In section VI we apply this general formalism to two concrete gravity theories, before we end with a conclusion in section VII.
+
+
+Multimetric gravity
+
+The starting point of our construction is a concise definition of the multimetric gravity theories to which our extended version of the PPN formalism will apply. Our primary aim is to apply it to the theories we have discussed in earlier works Hohmann:2009bi ; Hohmann:2010ni ; Hohmann:2010vt ; Hohmann:2011gb . Their properties can be summarized using the following set of assumptions:
+
+  (i) The field content is given by N≥2 copies φ1,…,φN of standard model matter and a corresponding number of metric tensors ga⁢b1,…,ga⁢bN.
+
+  
+  (ii) The dynamics are governed by a diffeomorphism invariant action of the type
+
+S=SG⁢[g1,…,gN]+∑I=1NSM⁢[gI,φI],
+  
+
+where SM denotes the standard model action.
+
+  
+  (iii) The field equations are obtained by variation with respect to the metrics ga⁢b1,…,ga⁢bN, and so are a set of symmetric two-tensor equations of the form Ka⁢bI=8⁢π⁢GN⁢Ta⁢bI.
+
+  
+  (iv) The geometry tensor Ka⁢bI contains at most second derivatives of the metric, which can be achieved by a suitable choice of the gravitational action (1).
+
+  
+  (v) The vacuum solution is given by a set of flat metrics ga⁢bI=ηa⁢b.
+
+  
+  
+
+Assumption (ii) implies that each standard model copy φI couples only to its corresponding metric tensor ga⁢bI. This ensures that the dynamics and causality of each standard model copy are governed by a single metric. It further ensures that the interaction between the different standard model copies is mediated only through gravity, so that they appear mutually dark. Variation of the gravitational action SG with respect to the metrics ga⁢bI then yields the geometry tensors Ka⁢bI, while variation of the matter action SM yields the usual energy-momentum tensors Ta⁢bI, as stated in assumption (iii). Assumption (iv) is a technical requirement, which we use here in order to restrict the possible terms that may appear in the post-Newtonian limit. We further exclude cosmological constants by assumption (v).
+
+We will make use of these assumptions throughout the following sections. In particular we will discuss which restrictions we obtain on the post-Newtonian limit of multimetric gravity theories. We will derive this limit in the following section.
+
+
+Multimetric PPN formalism
+
+We are now able to derive the post-Newtonian limit of a multimetric gravity theory satisfying assumptions (i)–(v) displayed in the preceding section, and construct an extension to the parameterized post-Newtonian (PPN) formalism detailed in Will:1993ns . The starting point of our construction will be a post-Newtonian expansion of the metrics ga⁢bI, and thus the geometry side of the gravitational field equations, as shown in section III.1. A corresponding expansion of the matter side of the field equations will be performed in section III.2. We then elaborate on various properties of the PPN metrics. In particular, we will discuss issues related to gauge invariance in section III.3 and calculate its behavior under Lorentz transformations in section III.4.
+
+Post-Newtonian metric
+
+A basic ingredient of the PPN formalism is a perturbative expansion of the metrics ga⁢bI in orders of the velocity v→ of the source matter in a given frame of reference. Using assumption (v) this is a weak field approximation around the flat vacuum metric ηa⁢b in Cartesian coordinates (xa)=(t,x→),
+
+ga⁢bI=ηa⁢b+ha⁢bI=ηa⁢b+ha⁢bI⁢(1)+ha⁢bI⁢(2)+ha⁢bI⁢(3)+ha⁢bI⁢(4),
+  
+
+where each term ha⁢bI⁢(n) is of order |v→|n≡𝒪⁢(n). In order to describe the motion of test bodies in the lowest post-Newtonian approximation an expansion up to the fourth velocity order 𝒪⁢(4) is sufficient. A detailed analysis shows that not all components of the metric perturbations need to be expanded to the fourth velocity order, while others vanish due to Newtonian energy conservation or time reversal symmetry. In the following we list only the relevant, non-vanishing components of the metric perturbations. These are written in terms of the so-called PPN potentials χI,WI±,ΦpI,ΦΠI,Ω1I,Ω2I,Ψ1I⁢J,…,Ψ7I⁢J and constant PPN parameters αI⁢J,γI⁢J,θI⁢J,σ±I⁢J,ϕpI⁢J,ϕΠI⁢J,ω1I⁢J,ω2I⁢J,ψ1I⁢J⁢K,…,ψ7I⁢J⁢K as
+
+h00I⁢(2)=−∑J=1NαI⁢J⁢△⁢χJ,
+hα⁢βI⁢(2)=∑J=1N(2⁢θI⁢J⁢χ,αβJ−(γI⁢J+θI⁢J)⁢△⁢χJ⁢δα⁢β),
+h0⁢αI⁢(3)=∑J=1N(σ+I⁢J⁢WαJ++σ−I⁢J⁢WαJ−),
+h00I⁢(4)=∑J=1N(ϕpI⁢J⁢ΦpJ+ϕΠI⁢J⁢ΦΠJ+∑A=12ωAI⁢J⁢ΩAJ)+∑J,K=1N∑A=17ψAI⁢J⁢K⁢ΨAJ⁢K.
+  
+
+  
+
+The spacetime dependent post-Newtonian potentials appearing in the metric above are Poisson-like integrals over the source matter distribution, which is assumed to be a perfect fluid with rest energy density ρI, velocity vαI, internal energy density ρI⁢ΠI and pressure pI for each matter type I=1,…,N. The velocity orders assigned to these quantities are ρI∼𝒪⁢(2) and ρI⁢ΠI,pI∼𝒪⁢(4), based on their values in the solar system. The potentials are then given by the “superpotential”
+
+χI⁢(t,x→)=−∫ρI⁢(t,x→′)⁢|x→−x→′|⁢d3⁢x′,
+  
+
+the vector potentials
+
+Wα±I⁢(t,x→)=∫ρI⁢(t,x→′)⁢(vαI⁢(t,x→′)|x→−x→′|±(xα−xα′)⁢[v→I⁢(t,x→′)⋅(x→−x→′)]|x→−x→′|3)⁢d3⁢x′,
+  
+
+the pressure and internal energy
+
+ΦpI⁢(t,x→)=∫pI⁢(t,x→′)|x→−x→′|⁢d3⁢x′,ΦΠI⁢(t,x→)=∫ρI⁢(t,x→′)⁢ΠI⁢(t,x→′)|x→−x→′|⁢d3⁢x′,
+  
+
+the kinetic energy
+
+Ω1I⁢(t,x→)=∫ρI⁢(t,x→′)⁢vI2⁢(t,x→′)|x→−x→′|⁢d3⁢x′,Ω2I⁢(t,x→)=∫ρI⁢(t,x→′)⁢[v→I⁢(t,x→′)⋅(x→−x→′)]2|x→−x→′|3⁢d3⁢x′,
+  
+
+and the non-linear potentials, which can most conveniently be defined by their double Laplacians
+
+△⁢△⁢Ψ1I⁢J=△⁢χI⁢△⁢△⁢△⁢χJ,△⁢△⁢Ψ2I⁢J=χ,αβI⁢△⁢△⁢χ,αβJ,△⁢△⁢Ψ3I⁢J=△⁢χ,αI⁢△⁢△⁢χ,αJ,
+△⁢△⁢Ψ4I⁢J=χ,αβγI⁢△⁢χ,αβγJ,△⁢△⁢Ψ5I⁢J=△⁢△⁢χI⁢△⁢△⁢χJ,
+△⁢△⁢Ψ6I⁢J=△⁢χ,αβI⁢△⁢χ,αβJ,△⁢△⁢Ψ7I⁢J=χ,αβγδI⁢χ,αβγδJ.
+  
+
+with △=∂α∂α. Here we have chosen units in which the Newtonian gravitational constant takes the value GN=1. We further assume that the gravitational field is quasi-static, so that changes are only induced by the motion of the source matter. Time derivatives ∂0 of all quantities are therefore weighted with an additional velocity order 𝒪⁢(1).
+
+The PPN parameters αI⁢J,γI⁢J,θI⁢J,σ±I⁢J,ϕpI⁢J,ϕΠI⁢J,ω1I⁢J,ω2I⁢J,ψ1I⁢J⁢K,…,ψ7I⁢J⁢K are characteristic for the concrete multimetric gravity theory under consideration. They can be determined from a perturbative solution of the gravitational field equations. We will provide this solution in section V.
+
+
+Matter content
+
+As already mentioned in the preceding section we assume the source matter to be a perfect fluid with rest energy density ρI, velocity vαI, internal energy density ρI⁢ΠI and pressure pI for each matter type I=1,…,N. Under this assumption the components of the energy-momentum tensors Ta⁢bI, which enter the field equations as stated in assumption (iii), take the form
+
+T00I=ρI⁢(1+ΠI+vI2+∑J=1NαI⁢J⁢△⁢χJ)+𝒪⁢(6),
+T0⁢αI=−ρI⁢vαI+𝒪⁢(5),
+Tα⁢βI=ρI⁢vαI⁢vβI+pI⁢δα⁢β+𝒪⁢(6).
+  
+
+  
+
+We further note that energy and momentum are covariantly conserved, ∇aITI⁢a⁢b=0, where ∇I denotes the Levi-Civita connection of ga⁢bI. This is the case for any type of matter φI whose dynamics is governed by a diffeomorphism invariant action SM⁢[gI,φI], as required by our assumption (ii). We can decompose the conservation equation into time and space components and insert the perfect fluid energy momentum tensor (III.2). From this we obtain
+
+0=∇aITI⁢a⁢0=ρ,0I+(ρI⁢vαI),α+𝒪⁢(5),
+0=∇aITI⁢a⁢α=ρI⁢d⁢vαId⁢t+p,αI+12⁢ρI⁢∑J=1NαI⁢J⁢△⁢χ,αJ+𝒪⁢(6).
+  
+
+  
+
+The first equation is simply the continuity equation, while the second equation corresponds to the Eulerian equation of motion for a perfect fluid, adapted to multimetric gravity. They are helpful for deriving relations between the different PPN potentials. From the continuity equation we obtain
+
+χ,0αI=Wα−I,χ,00I=Ω2I+Ω3I−Ω1I,
+  
+
+where we have introduced
+
+Ω3I⁢(t,x→)=∫ρI⁢(t,x→′)⁢(x→−x→′)|x→−x→′|⋅d⁢v→I⁢(t,x→′)d⁢t⁢d3⁢x′.
+  
+
+Note that Ω3I is not a separate PPN potential. Using the Eulerian equation of motion we find
+
+Ω3I=12⁢∑J=1NαI⁢J⁢(Ψ3J⁢I+Ψ5I⁢J)−2⁢ΦpI,
+  
+
+which shows that Ω3I can be expressed in terms of other PPN potentials. We will make use of these relations in the following sections.
+
+
+Gauge transformations
+
+Assumption (iii) on the class of multimetric gravity theories we consider in this article states that the field equations are obtained by variation from an action, which is invariant under diffeomorphisms according to assumption (ii). It thus follows that also the field equations and its solutions are diffeomorphism invariant. Every diffeomorphism is generated by a vector field ξ and changes tensor fields by their Lie derivatives. For the metric tensors we thus find
+
+δξ⁢ga⁢bI=(ℒξ⁢gI)a⁢b=2⁢∇(aIξb).
+  
+
+Since we consider only a particular class of post-Newtonian solutions in this article, which are given by the perturbation ansatz (2) and the metric perturbations (III.1), we will consider only diffeomorphisms which leave the structure of the perturbation ansatz and the expansion in terms of PPN potentials invariant. This is the case only if the vector field ξ itself can be written in terms of the PPN potentials. It turns out that the only possible and relevant choice for ξ is given by
+
+ξ0=∑I=1Nλ1I⁢χ,0I,ξα=∑I=1Nλ2I⁢χ,αI
+  
+
+with 2⁢N constants λ1I,λ2I. Inserting this into equation (14) we find the change of the metric components
+
+δξ⁢g00I=2⁢∑J=1Nλ1J⁢(Ω2J+Ω3J−Ω1J)−∑J,K=1Nλ2J⁢αI⁢K⁢(2⁢Ψ2J⁢K+Ψ3J⁢K+Ψ3K⁢J+4⁢Ψ4J⁢K+4⁢Ψ6J⁢K),
+δξ⁢g0⁢αI=∑J=1N(λ1J+λ2J)⁢Wα−J,
+δξ⁢gα⁢βI=2⁢∑J=1Nλ2J⁢χ,αβJ.
+  
+
+  
+
+We can choose a gauge so that certain PPN potentials are eliminated from the metric perturbations (III.1). Using equation (16c) we eliminate the anisotropic term χ,αβI from the metric perturbation hα⁢βI⁢(2), thus effectively setting the diagonal elements θI⁢I to 0. This fixes the constants λ2I. We further use equation (16a) together with the Eulerian equation of motion in the form (13) to eliminate the difference of the potentials Ψ1I⁢I and Ψ5I⁢I from h00I⁢(4), which corresponds to setting the diagonal elements ψ5I⁢I⁢I equal to ψ1I⁢I⁢I. This finally fixes the constants λ1I, so that the gauge is completely determined. The choice of this particular gauge fixing will become apparent when we discuss the standard PPN formalism in section IV.
+
+
+Lorentz transformations
+
+In the previous sections we have used a fixed Cartesian coordinate system (xa)=(t,x→) in which we expressed the metrics ga⁢bI and the post-Newtonian potentials. We will now transform the PPN metric to a coordinate system (x~a)=(t~,x~→) which is moving with a velocity w→ relative to the previously used coordinate system. Since we wish to retain the order |v→|∼𝒪⁢(1) of the velocity of the source matter in the new coordinate system, we assume that the relative velocity is of the same order |w→|∼𝒪⁢(1). We can then expand the coordinate transform in powers of w→. Up to the required velocity order it takes the post-Galilean form Chandrasekhar:1967 
+
+xα=x~α+(1+12⁢w2)⁢wα⁢t~+12⁢wα⁢wβ⁢x~β+𝒪⁢(4)⋅x~α,
+t=(1+12⁢w2+38⁢w4)⁢t~+(1+12⁢w2)⁢wα⁢x~α+𝒪⁢(5)⋅t~.
+  
+
+  
+
+We can then calculate the metric tensors g~a⁢bI in the moving coordinate system using the standard formula
+
+g~a⁢bI=d⁢xid⁢x~a⁢d⁢xjd⁢x~b⁢gi⁢jI.
+  
+
+In the metric g~a⁢bI obtained from this calculation we need to express the post-Newtonian potentials χI,Wα±I,… in terms of the equivalent expressions χ~I,W~α±I,… in moving coordinates, which are obtained from the definitions in section III.1 by replacing coordinates xa with coordinates x~a and the source matter velocity v→I with the velocity
+
+v~αI=vαI−wα+𝒪⁢(3)
+  
+
+in the moving coordinate system. By explicit calculation we obtain the PPN potentials up to the required velocity orders
+
+△⁢χI=△⁢χ~I+2⁢wα⁢W~α−I−wα⁢wβ⁢χ~,αβI+𝒪⁢(6),
+χ,αβI=χ~,αβI+𝒪⁢(4),
+Wα+I=W~α+I+wβ⁢χ~,αβI−wα⁢△⁢χ~I+𝒪⁢(5),
+Wα−I=W~α−I−wβ⁢χ~,αβI+𝒪⁢(5),
+Ω1I=Ω~1I+wα⁢(W~α+I+W~α−I)−12⁢w2⁢△⁢χ~I+𝒪⁢(6),
+Ω2I=Ω~2I+wα⁢(W~α+I−W~α−I)+wα⁢wβ⁢χ~,αβI−12⁢w2⁢△⁢χ~I+𝒪⁢(6),
+ΦpI=Φ~pI+𝒪⁢(6),ΦΠI=Φ~ΠI+𝒪⁢(6),ΨAI⁢J=Ψ~AI⁢J+𝒪⁢(6).
+  
+
+  
+
+Inserting these into the transformation formula (18) for the metric tensors and decomposing the components of g~a⁢bI into velocity orders we finally find
+
+h~00I⁢(2)=−∑J=1NαI⁢J⁢△⁢χ~J,
+h~α⁢βI⁢(2)=∑J=1N(2⁢θI⁢J⁢χ~,αβJ−(γI⁢J+θI⁢J)⁢△⁢χ~J⁢δα⁢β),
+h~0⁢αI⁢(3)=∑J=1N(σ+I⁢J⁢W~αJ++σ−I⁢J⁢W~αJ−−(αI⁢J+γI⁢J+θI⁢J+σ+I⁢J)⁢wα⁢△⁢χ~J+(2⁢θI⁢J+σ+I⁢J−σ−I⁢J)⁢wβ⁢χ~,αβJ),
+h~00I⁢(4)=∑J=1N(ϕpI⁢JΦ~pJ+ϕΠI⁢JΦ~ΠJ+∑A=12ωAI⁢JΩ~AJ+(2σ−I⁢J+ω1I⁢J−ω2I⁢J−2αI⁢J)wαW~α−J
++(2⁢σ+I⁢J+ω1I⁢J+ω2I⁢J)⁢wα⁢W~α+J−(αI⁢J+γI⁢J+θI⁢J+2⁢σ+I⁢J+12⁢ω1I⁢J+12⁢ω2I⁢J)⁢w2⁢△⁢χ~J
++(αI⁢J+2θI⁢J+2σ+I⁢J−2σ−I⁢J+ω2I⁢J)wαwβχ~,αβJ)+∑J,K=1N∑A=17ψAI⁢J⁢KΨ~AJ⁢K.
+  
+
+  
+
+In addition to the PPN potentials defined in section III.1 the metric now contains terms that explicitly depend on the velocity w→. This more general metric is form invariant under a larger class of diffeomorphisms than we discussed already in section III.3. In addition to the the gauge transform generated by the vector field (15) we may now consider the vector field ξ′ defined by
+
+ξ0′=∑I=1Nλ3I⁢wα⁢χ,αI,ξα′=0.
+  
+
+Under this gauge transform the metrics change by
+
+δξ′⁢g~00I=2⁢∑J=1Nλ3J⁢wα⁢Wα−J,δξ′⁢g~0⁢αI=∑J=1Nλ3J⁢wβ⁢χ,αβJ,δξ′⁢g~α⁢βI=0.
+  
+
+We use this additional gauge freedom to eliminate the term wβ⁢χ~,αβI from the metric component h~0⁢αI⁢(3), i.e., we apply the aforementioned gauge transform with
+
+λ3I=−(2⁢θI⁢I+σ+I⁢I−σ−I⁢I).
+  
+
+The remaining terms involving the velocity w→ cannot be eliminated by post-Newtonian gauge transformations. Their presence in the PPN metric (III.4) indicates the presence of preferred-frame effects in a gravity theory, i.e., effects which depend on the velocity of the complete experimental setup relative to a preferred frame fixed by, for example, symmetry breaking gravitational background fields in the theory’s vacuum solution. Conversely, a theory is free of preferred-frame effects if there are no terms in the gauge fixed PPN metric that depend on w→. This is the case if and only if the PPN parameters satisfy
+
+αI⁢J+γI⁢J+θI⁢J+σ+I⁢J=0,
+2⁢σ+I⁢J+ω1I⁢J+ω2I⁢J=0,
+αI⁢J+2⁢θI⁢J−2⁢σ−I⁢J−ω1I⁢J=0,
+2⁢θI⁢J+σ+I⁢J−σ−I⁢J−2⁢θI⁢I−σ+I⁢I+σ−I⁢I=0
+  
+
+  
+
+for all I,J=1,…,N. Since there is no experimental evidence for preferred-frame effects, we are particularly interested in gravity theories which satisfy these constraints. Note that this absence of preferred-frame effects is similarly represented in the standard PPN formalism as the condition α1=α2=α3=0 on three PPN parameters, which is derived in full analogy to the calculation shown in this section Thorne:1970wv ; Will:1993ns .
+
+This concludes our construction of a parameterized post-Newtonian formalism for multimetric gravity theories. In the following section we will discuss its relation to the standard PPN formalism for gravity theories with a single metric tensor, before we present a general method for calculating the multimetric PPN parameters in section V.
+
+
+
+Relation to the standard PPN formalism
+
+The construction presented in the previous section provides an extension to the well-known parameterized post-Newtonian formalism, which has become a useful tool for testing the viability of alternative gravity theories, see Will:1993ns  for a review. We will now sketch the basic ingredients of this standard PPN formalism. Since we are mainly interested in experimental tests of gravity theories, we focus on the PPN parameters, which have been measured with high precision in the solar system. In order to make use of these experiments for testing multimetric gravity theories, we derive the relation between these standard PPN parameters and their multimetric counterparts discussed in the preceding section. This connection provides us with a simple viability test for multimetric gravity.
+
+In its most widely used form the PPN formalism is applicable to gravity theories in which a single metric ga⁢b governs the geodesic motion of test particles. This metric is expanded in analogy to the multimetric perturbation ansatz (2), where the non-vanishing terms in the perturbative expansion are given by
+
+h00(2)=2⁢α⁢U,
+hα⁢β(2)=2⁢γ⁢U⁢δα⁢β,
+h0⁢α(3)=−12⁢(3+4⁢γ+α1−α2+ζ1−2⁢ξ)⁢Vα−12⁢(1+α2−ζ1+2⁢ξ)⁢Wα,
+h00(4)=−2⁢β⁢U2−2⁢ξ⁢ΦW+(2+2⁢γ+α3+ζ1−2⁢ξ)⁢Φ1+2⁢(1+3⁢γ−2⁢β+ζ2+ξ)⁢Φ2
++2⁢(1+ζ3)⁢Φ3+2⁢(3⁢γ+3⁢ζ4−2⁢ξ)⁢Φ4−(ζ1−2⁢ξ)⁢𝒜
+  
+
+  
+
+in the standard PPN gauge. The PPN potentials U,Vα,Wα,ΦW,Φ1,…,Φ4,𝒜 are determined by the matter source of gravity, which is assumed to be a single perfect fluid with density ρ, pressure p, specific internal energy Π and velocity v→. In terms of these quantities the second order potential U is given by the Newtonian potential
+
+U⁢(t,x→)=∫d3⁢x′⁢ρ⁢(t,x→′)|x→−x→′|,
+  
+
+while the third order potentials V and W are given by
+
+Vα⁢(t,x→)=∫d3⁢x′⁢ρ⁢(t,x→′)⁢vα⁢(t,x→′)|x→−x→′|,
+Wα⁢(t,x→)=∫d3⁢x′⁢ρ⁢(t,x→′)⁢vβ⁢(t,x→′)⁢(xα−xα′)⁢(xβ−xβ′)|x→−x→′|3.
+  
+
+  
+
+Similar expressions define the fourth order potentials ΦW,Φ1,…,Φ4,𝒜, as displayed in Will:1993ns . The constant α corresponds to the effective gravitational constant and is conventionally set to 1 by an appropriate choice of units. The remaining constants β,γ,α1,…,α3,ζ1,…,ζ4,ξ are the PPN parameters, which can be determined both theoretically and experimentally, thus providing a test of the theory under consideration. Measurements in the solar system indicate that they take the values β=γ=1, while all other parameters vanish.
+
+In order to use these measurements as a test for multimetric gravity theories we need to compare the multimetric PPN parameters appearing in the metric perturbations (III.1) with the measured PPN parameters listed above. For this purpose we need to derive an effective theory for a single perfect fluid matter source and a single metric governing the geodesic motion of test masses. In the solar system both gravitational matter sources and test masses are constituted by visible matter, which we choose to identify with the first of the standard model copies φ1 introduced in assumption (i). For the gravitational matter source we thus identify the matter variables ρ=ρ1, p=p1, Π=Π1 and v→=v→1. We assume that this is the only matter source within the solar system, so that Ta⁢b2=…=Ta⁢bN=0. From the structure of the action displayed in assumption (ii) it follows that the motion of test masses constituted by the same standard model copy φ1 is governed exclusively by the metric ga⁢b1. In our effective theory we therefore identify the single metric ga⁢b=ga⁢b1.
+
+Using the identifications of the matter variables listed above we can express the PPN potentials in the metric perturbations (IV) in terms of the multimetric PPN potentials displayed in section III.1 in the form
+
+U=−12⁢△⁢χ1,Vα=Wα+1+Wα−12,Wα=Wα+1−Wα−12,𝒜=Ω21,Φ1=Ω11,
+Φ2=14⁢Ψ111+12⁢Ψ311+14⁢Ψ511,Φ3=ΦΠ1,Φ4=Φp1,
+ΦW=−14⁢Ψ111−Ψ211−52⁢Ψ311−2⁢Ψ411−14⁢Ψ511−3⁢Ψ611,U2=12⁢Ψ111+2⁢Ψ311+12⁢Ψ511+Ψ611.
+  
+
+The converse, however, is not possible, since the non-linear potentials ΨA11 cannot be expressed in terms on the standard PPN potentials. The metric perturbations ha⁢b1 in the multimetric PPN formalism are thus more general than the standard PPN metric perturbations ha⁢b displayed in equation (IV). In order to compare the two formalisms we thus restrict ourselves to the simpler case in which only the potentials (29) appear in the metric. Setting ha⁢b1=ha⁢b we can then read off the multimetric PPN parameters
+
+α11=α,γ11=γ,σ+11=−1−γ−14⁢α1,σ−11=−12−γ−14⁢α1+12⁢α2−12⁢ζ1+ξ,
+ϕΠ11=2+2⁢ζ3,ϕp11=6⁢γ+6⁢ζ4+4⁢ξ,ω111=2+2⁢γ+α3+ζ1−2⁢ξ,ω211=2⁢ξ−ζ1,
+ψ1111=ψ5111=12+32⁢γ−2⁢β+12⁢ζ2+ξ,ψ2111=2⁢ξ,ψ3111=1+3⁢γ−6⁢β+ζ2+6⁢ξ,
+ψ4111=4⁢ξ,ψ6111=6⁢ξ−2⁢β,θ11=ψ7111=0.
+  
+
+Note that this result is compatible with the gauge fixing θI⁢I=0 and ψ1I⁢I⁢I=ψ5I⁢I⁢I we have chosen in section III.3. This compatibility is the reason for our gauge choice. Inserting the measured values of the standard PPN parameters then directly yields us the expected values of the multimetric PPN parameters
+
+α11=γ11=1,σ+11=ψ3111=ψ6111=−2,σ−11=−32,ϕΠ11=2,ϕp11=6,
+ω111=4,θ11=ω211=ψ1111=ψ2111=ψ4111=ψ5111=ψ7111=0,
+  
+
+where the values of θ11 and ψ5111 are fixed through gauge conditions, and α11 can always be rescaled to 1 through a suitable choice of units. This leaves us with thirteen physical PPN parameters in the visible sector. Any concrete multimetric gravity theory with these values of the PPN parameters is compatible with observations of post-Newtonian physics in the solar system. However, it is also possible that theories which yield other values are compatible with experiments. This is due to the fact that only the ten standard PPN parameters have been measured. The newly introduced multimetric PPN parameters may therefore correspond to effects which are not visible to current experiments. A detailed analysis of current and possible future experiments is necessary in order to determine the remaining bounds on the multimetric PPN parameters.
+
+We will make use of the experimental consistency conditions (31) when we discuss the viability of two example theories in section VI.
+
+
+Calculation of PPN parameters
+
+We will now calculate the PPN parameters in the metric perturbations (III.1) for a general multimetric gravity theory. For this purpose we will perturbatively solve the gravitational field equations Ka⁢bI=8⁢π⁢Ta⁢bI, which govern the dynamics of multimetric gravity according to assumption (iii) stated in section II. In addition to the gravitational field equations we will make use of the gauge fixing detailed in section III.3, which is necessary due to the diffeomorphism invariance we stated in assumption (ii). It is a virtue of the PPN formalism that at each velocity order 𝒪⁢(n) the field equations are linear in the unknown metric perturbations ha⁢bI⁢(n), so that they can be solved separately for each of these perturbations. However, each of these solutions will depend on the lower order perturbations of all other metrics due to their mutual interaction. Our calculation proceeds in three steps. In section V.1 we solve the field equations up to the second velocity order 𝒪⁢(2) and determine the metric perturbations h00I⁢(2) and hα⁢βI⁢(2). Using these results we then determine the third order solution h0⁢αI⁢(3) in section V.2 and finally the fourth order solution h00I⁢(4) in section V.3. The general result we obtain here will then be applied to concrete gravity theories in the following section VI.
+
+Second velocity order 𝒪⁢(2)
+
+In the first step of our calculation we determine the metric perturbation up to the second velocity order 𝒪⁢(2). The non-vanishing components of the metric perturbation that we need to consider in this step are h00I⁢(2) and hα⁢βI⁢(2), which involve the PPN parameters αI⁢J,γI⁢J,θI⁢J, as can be read off from equation (III.1). The equations we need to solve are the second order field equations
+
+K00I⁢(2)=8⁢π⁢T00I⁢(2),
+Kα⁢βI⁢(2)=8⁢π⁢Tα⁢βI⁢(2).
+  
+
+  
+
+In order to solve these equations we need to express the components K00I⁢(2) and Kα⁢βI⁢(2) of the curvature tensor in terms of the metric perturbation. It can be shown that their most general form for a multimetric gravity theory compatible with our assumptions (i)–(v) is given by
+
+K00I⁢(2)=∑J=1N(S1I⁢J⁢h00,α⁢αJ⁢(2)+S2I⁢J⁢hα⁢α,β⁢βJ⁢(2)+S3I⁢J⁢hα⁢β,α⁢βJ⁢(2)),
+Kα⁢βI⁢(2)=∑J=1N(C1I⁢J⁢h00,γ⁢γJ⁢(2)+C2I⁢J⁢hγ⁢γ,δ⁢δJ⁢(2)+C3I⁢J⁢hγ⁢δ,γ⁢δJ⁢(2))⁢δα⁢β
++∑J=1N(T1I⁢J⁢h00,α⁢βJ⁢(2)+T2I⁢J⁢hγ⁢γ,α⁢βJ⁢(2)+T3I⁢J⁢hα⁢β,γ⁢γJ⁢(2)+T4I⁢J⁢hγ⁢(α,β)⁢γJ⁢(2)),
+  
+
+  
+
+where the constants S1I⁢J,…,S3I⁢J,C1I⁢J,…,C3I⁢J,T1I⁢J,…,T4I⁢J are uniquely determined by the concrete theory under consideration and can be calculated from the linearized field equations. Inserting the PPN metric (III.1) we further derive
+
+K00I⁢(2)=∑J=1NX1I⁢J⁢△⁢△⁢χJ,
+Kα⁢βI⁢(2)=∑J=1N(X2I⁢J⁢△⁢△⁢χJ⁢δα⁢β+X3I⁢J⁢△⁢χ,αβJ),
+  
+
+  
+
+where the constants X1I⁢J,…,X3I⁢J are given by
+
+X1I⁢J=∑K=1N(−S1I⁢K⁢αK⁢J−S2I⁢K⁢(3⁢γK⁢J+θK⁢J)−S3I⁢K⁢(γK⁢J−θK⁢J)),
+X2I⁢J=∑K=1N(−C1I⁢K⁢αK⁢J−C2I⁢K⁢(3⁢γK⁢J+θK⁢J)−C3I⁢K⁢(γK⁢J−θK⁢J)−T3I⁢K⁢(γK⁢J+θK⁢J)),
+X3I⁢J=∑K=1N(−T1I⁢K⁢αK⁢J−T2I⁢K⁢(3⁢γK⁢J+θK⁢J)+2⁢T3I⁢K⁢θK⁢J−T4I⁢K⁢(γK⁢J−θK⁢J)).
+  
+
+  
+
+We now have an expression for the geometry side of the field equations (V.1) in terms of the PPN potentials and PPN parameters displayed in section III.1. In the next step we consider the matter side of the field equations. Up to the second velocity order the energy-momentum tensor (III.2) takes the form
+
+T00I⁢(2)=ρI,
+Tα⁢βI⁢(2)=0.
+  
+
+  
+
+The relation between the matter density ρI and the PPN potential χI appearing in the field equations at second velocity order is given by the definition (4), which can be written in differential form as
+
+△⁢△⁢χI=8⁢π⁢ρI.
+  
+
+With this relation the field equations at the second velocity order are now completely expressed in terms of PPN potentials and take the form
+
+∑J=1NX1I⁢J⁢△⁢△⁢χJ=△⁢△⁢χI,
+∑J=1N(X2I⁢J⁢△⁢△⁢χJ⁢δα⁢β+X3I⁢J⁢△⁢χ,αβJ)=0.
+  
+
+  
+
+From the requirement that they are satisfied for arbitrary matter distributions, and thus arbitrary superpotentials χI, we can immediately read off from the first equation that the coefficient X1I⁢J must satisfy
+
+X1I⁢J=δI⁢J.
+  
+
+From the second equation we see that △⁢△⁢χJ⁢δα⁢β is a pure trace term, while △⁢χ,αβJ contains both a trace and a trace-free part. In order for this equation to be satisfied thus both coefficients must vanish independently,
+
+X2I⁢J=X3I⁢J=0.
+  
+
+Equations (39) and (40) are a set of 3⁢N2 linear equations for the 3⁢N2 PPN parameters αI⁢J,γI⁢J,θI⁢J. However, it turns out that these linear equations are not independent. This is a consequence of assumption (ii), which states that the field equations are determined by a diffeomorphism invariant action, and further restricts the constants appearing in the expansion (V.1) of the curvature tensors. These restrictions are the origin of the gauge freedom we discussed in section III.3. Using the gauge condition θI⁢I=0 discussed in the same section we finally obtain a full set of linear equations from which we can determine the PPN parameters αI⁢J,γI⁢J,θI⁢J.
+
+
+Third velocity order 𝒪⁢(3)
+
+We will now use the result from the preceding section and determine the metric perturbation up to the third velocity order 𝒪⁢(3). The only unknown, non-vanishing component of the metric perturbation that we need to consider here is h0⁢αI⁢(3), which involves the PPN parameters σ±I⁢J. In order to determine these parameters we need to solve the third order field equations
+
+K0⁢αI⁢(3)=8⁢π⁢T0⁢αI⁢(3).
+  
+
+We can proceed in full analogy to our solution of the second order field equations shown in the preceding section. First we consider the most general form of the third order curvature tensor K0⁢αI⁢(3), which is given by
+
+K0⁢αI⁢(3)=∑J=1N(V1I⁢J⁢h0⁢α,β⁢βJ⁢(3)+V2I⁢J⁢h0⁢β,α⁢βJ⁢(3)+V3I⁢J⁢h00,0⁢αJ⁢(2)+V4I⁢J⁢hβ⁢β,0⁢αJ⁢(2)+V5I⁢J⁢hα⁢β,0⁢βJ⁢(2)).
+  
+
+Note that each metric perturbation h0⁢αI⁢(3) at the third velocity order depends on all metric perturbations h00J⁢(2) and hα⁢βJ⁢(2) at the second velocity order. The constants V1I⁢J,…,V5I⁢J are determined by the linearized field equations of the concrete multimetric gravity theory under consideration. Inserting the PPN metric (III.1) into this equation we can write the curvature tensor in terms of the PPN potentials Wα±I in the form
+
+K0⁢αI⁢(3)=∑J=1N(X4I⁢J⁢△⁢Wα+J+X5I⁢J⁢△⁢Wα−J),
+  
+
+where the constants X4I⁢J,X5I⁢J are given by
+
+X4I⁢J=∑K=1NV1I⁢K⁢σ+K⁢J,
+X5I⁢J=∑K=1N(V1I⁢K⁢σ−K⁢J+V2I⁢K⁢σ−K⁢J−V3I⁢K⁢αK⁢J−V4I⁢K⁢(3⁢γK⁢J+θK⁢J)−V5I⁢K⁢(γK⁢J−θK⁢J)).
+  
+
+  
+
+We also expand the matter side of the field equations (41). From the energy-momentum tensor (III.2) we can read off the third velocity order component
+
+T0⁢αI⁢(3)=−ρI⁢vαI.
+  
+
+This expression is related to the PPN potentials Wα±I via their definition (5), from which one finds
+
+△⁢Wα+I+△⁢Wα−I=−8⁢π⁢ρI⁢vαI.
+  
+
+In terms of the PPN potentials the field equations at the third velocity order finally take the form
+
+∑J=1N(X4I⁢J⁢△⁢Wα+J+X5I⁢J⁢△⁢Wα−J)=△⁢Wα+I+△⁢Wα−I.
+  
+
+As already for the second order field equations we require that these are satisfied for arbitrary matter distributions, which determine the PPN potentials Wα±I. Note that Wα+I is a divergence-free vector, Wα,α+I=0, while Wα−I is a pure divergence, Wα−I=χ,0αI. The equations of motion thus split into a pure divergence and a divergence-free part. It then follows that the coefficients in these equations must independently satisfy
+
+X4I⁢J=X5I⁢J=δI⁢J.
+  
+
+The first part yields N2 linear equations which we can solve for the N2 parameters σ+I⁢J. Similarly, the second part yields N2 linear equations for the N2 parameters σ−I⁢J, but it turns out that these are not independent. This is again a consequence of the diffeomorphism invariance that we demand in assumption (ii), and which requires us to choose a gauge fixing as derived in section III.3. Since our gauge choice involves fourth order potentials, we will defer this issue to the following section, in which we solve the field equations at the fourth velocity order.
+
+
+Fourth velocity order 𝒪⁢(4)
+
+We now come to the final and most involved part of our calculation, which is solving the field equations at the fourth velocity order. The component of the metric perturbation we will determine here is h00I⁢(4), which will yield us the remaining PPN parameters ϕpI⁢J,ϕΠI⁢J,ω1I⁢J,ω2I⁢J,ψ1I⁢J⁢K,…,ψ7I⁢J⁢K. It will further allow us to determine the previously missing PPN parameter σ−I⁢J through the choice of a suitable gauge fixing. The relevant components of the field equations we need to consider are given by
+
+K00I⁢(4)=8⁢π⁢T00I⁢(4),
+Kα⁢βI⁢(4)=8⁢π⁢Tα⁢βI⁢(4).
+  
+
+  
+
+As in the previous sections we start our calculation by expanding the components K00I⁢(4),Kα⁢βI⁢(4) of the curvature tensors to their most general form compatible with our assumptions (i)–(v). We find that these can be written as
+
+K00I⁢(4)=∑J=1N(S1I⁢J⁢h00,α⁢αJ⁢(4)+S2I⁢J⁢hα⁢α,β⁢βJ⁢(4)+S3I⁢J⁢hα⁢β,α⁢βJ⁢(4)+S4I⁢J⁢h0⁢α,0⁢αJ⁢(3)+S5I⁢J⁢h00,00J⁢(2)+S6I⁢J⁢hα⁢α,00J⁢(2))+Q00I,
+Kα⁢βI⁢(4)=∑J=1N(T1I⁢J⁢h00,α⁢βJ⁢(4)+T2I⁢J⁢hγ⁢γ,α⁢βJ⁢(4)+T3I⁢J⁢hα⁢β,γ⁢γJ⁢(4)+T4I⁢J⁢hγ⁢(α,β)⁢γJ⁢(4)+T5I⁢J⁢h0⁢(α,β)⁢0J⁢(3)+T6I⁢J⁢hα⁢β,00J⁢(2))
++∑J=1N(C1I⁢J⁢h00,γ⁢γJ⁢(4)+C2I⁢J⁢hγ⁢γ,δ⁢δJ⁢(4)+C3I⁢J⁢hγ⁢δ,γ⁢δJ⁢(4)+C4I⁢J⁢h0⁢γ,0⁢γJ⁢(3)+C5I⁢J⁢h00,00J⁢(2)+C6I⁢J⁢hγ⁢γ,00J⁢(2))⁢δα⁢β+Qα⁢βI.
+  
+
+  
+
+The constants S1I⁢J,…,S6I⁢J,C1I⁢J,…,C6I⁢J,T1I⁢J,…,T6I⁢J, some of which we already encountered in the expansion (V.1) of the curvature tensors at the second velocity order, are uniquely determined by the concrete multimetric gravity theory under consideration, and can again be calculated from the linearized gravitational field equations. Again we see that each metric perturbation at the fourth velocity order depends on the lower order perturbations of all metrics. This also applies to the terms Q00I and Qα⁢βI, which involve quadratic combinations of the second velocity order perturbations h00J⁢(2) and hα⁢βJ⁢(2) of all metrics ga⁢bJ. They can be calculated from the full, non-linear field equations of a concrete multimetric gravity theory. A detailed analysis shows that Q00I can be expanded into 18 different combinations of the second order metric perturbations, while Qα⁢βI similarly expands into 53 different terms. We omit these expansions here for brevity. Using the expression (III.1) for the metric perturbation we can write Q00I in the form
+
+Q00I=∑J,K=1N(Z1I⁢J⁢K⁢△⁢χJ⁢△⁢△⁢χK+Z2I⁢J⁢K⁢χ,αβJ⁢△⁢χ,αβK+Z3I⁢J⁢K⁢△⁢χ,αJ⁢△⁢χ,αK+Z4I⁢J⁢K⁢χ,αβγJ⁢χ,αβγK),
+  
+
+where the constants Z1I⁢J⁢K,…,Z4I⁢J⁢K can be calculated from the full field equations of a concrete multimetric gravity theory and involve the previously calculated PPN parameters αI⁢J,γI⁢J,θI⁢J. We further insert our solutions for the metric perturbation at the second and third velocity order and obtain
+
+∑J=1N(S4I⁢J⁢h0⁢α,0⁢αJ⁢(3)+S5I⁢J⁢h00,00J⁢(2)+S6I⁢J⁢hα⁢α,00J⁢(2))=∑J=1NH1I⁢J⁢△⁢(Ω2J+Ω3J−Ω1J),
+  
+
+where we used the properties of the PPN potentials and introduced another constant
+
+H1I⁢J=∑K=1N(S4I⁢K⁢σ−K⁢J−S5I⁢K⁢αK⁢J−S6I⁢K⁢(3⁢γK⁢J+θK⁢J)).
+  
+
+Inserting the results (51) and (52) into the expansion (50a) for K00I⁢(4) we are left with the term h00,α⁢αI⁢(4), which is the one we would like to solve for, as well as the pure trace term hα⁢α,β⁢βI⁢(4) and the double divergence hα⁢β,α⁢βI⁢(4), which are also unknown, but not relevant for our post-Newtonian approximation (III.1). In order to eliminate the latter two terms we consider the trace Kα⁢αI⁢(4) and double divergence Kα⁢β,α⁢βI⁢(4) of the fourth order curvature components (50b), which take the form
+
+Kα⁢αI⁢(4)=∑J=1N(C¯1I⁢J⁢△⁢h00J⁢(4)+C¯2I⁢J⁢△⁢hα⁢αJ⁢(4)+C¯3I⁢J⁢hα⁢β,α⁢βJ⁢(4)+H2I⁢J⁢△⁢(Ω2J+Ω3J−Ω1J))+Qα⁢αI,
+Kα⁢β,α⁢βI⁢(4)=△⁢∑J=1N(T¯1I⁢J⁢△⁢h00J⁢(4)+T¯2I⁢J⁢△⁢hα⁢αJ⁢(4)+T¯3I⁢J⁢hα⁢β,α⁢βJ⁢(4)+H3I⁢J⁢△⁢(Ω2J+Ω3J−Ω1J))+Qα⁢β,α⁢βI.
+  
+
+  
+
+The coefficients of the unknown fourth order metric components are given by the linear combinations
+
+C¯1I⁢J=3⁢C1I⁢J+T1I⁢J,C¯2I⁢J=3⁢C2I⁢J+T2I⁢J+T3I⁢J,C¯3I⁢J=3⁢C3I⁢J+T4I⁢J,
+T¯1I⁢J=C1I⁢J+T1I⁢J,T¯2I⁢J=C2I⁢J+T2I⁢J,T¯3I⁢J=C3I⁢J+T3I⁢J+T4I⁢J.
+  
+
+  
+
+The terms involving the PPN potentials Ω1I,…,Ω3I originate from inserting the solutions for the second and third order metric perturbations in analogy to equation (52). Their coefficients are given by the constants
+
+H2I⁢J=∑K=1N((3⁢C4I⁢K+T5I⁢K)⁢σ−K⁢J−3⁢C5I⁢K⁢αK⁢J−(3⁢C6I⁢K+T6I⁢K)⁢(3⁢γK⁢J+θK⁢J)),
+H3I⁢J=∑K=1N((C4I⁢K+T5I⁢K)⁢σ−K⁢J−C5I⁢K⁢αK⁢J−C6I⁢K⁢(3⁢γK⁢J+θK⁢J)−T6I⁢K⁢(γK⁢J−θK⁢J)).
+  
+
+  
+
+The quadratic terms Qα⁢αI and Qα⁢β,α⁢βI can now be expanded in analogy to equation (51). Their expansions take the form
+
+Qα⁢αI=∑J,K=1N(D1I⁢J⁢K⁢△⁢χJ⁢△⁢△⁢χK+D2I⁢J⁢K⁢χ,αβJ⁢△⁢χ,αβK+D3I⁢J⁢K⁢△⁢χ,αJ⁢△⁢χ,αK+D4I⁢J⁢K⁢χ,αβγJ⁢χ,αβγK),
+Qα⁢β,α⁢βI=∑J,K=1N(E1I⁢J⁢K△χJ△△△χK+E2I⁢J⁢Kχ,αβJ△△χ,αβK+E3I⁢J⁢K△χ,αJ△△χ,αK
++E4I⁢J⁢Kχ,αβγJ△χ,αβγK+E5I⁢J⁢K△△χJ△△χK+E6I⁢J⁢K△χ,αβJ△χ,αβK+E7I⁢J⁢Kχ,αβγδJχ,αβγδK),
+  
+
+  
+
+with constants D1I⁢J⁢K,…,D4I⁢J⁢K,E1I⁢J⁢K,…,E7I⁢J⁢K that can be calculated from the full field equations of a concrete multimetric gravity theory and involve the PPN parameters αI⁢J,γI⁢J,θI⁢J in analogy to the constants Z1I⁢J⁢K,…,Z4I⁢J⁢K in equation (51). The quadratic terms that appear in these expansions can be expressed in terms of the non-linear PPN potentials ΨAI⁢J⁢K. For the terms in equations (51) and (57a) we find
+
+△⁢χI⁢△⁢△⁢χJ=△⁢(Ψ1I⁢J+2⁢Ψ3I⁢J+Ψ5I⁢J),χ,αβI⁢△⁢χ,αβJ=△⁢(Ψ2I⁢J+2⁢Ψ4I⁢J+Ψ6I⁢J),
+△⁢χ,αI⁢△⁢χ,αJ=△⁢(Ψ3I⁢J+Ψ3J⁢I+2⁢Ψ6I⁢J),χ,αβγI⁢χ,αβγJ=△⁢(Ψ4I⁢J+Ψ4J⁢I+2⁢Ψ7I⁢J),
+  
+
+while the terms in equation (57b) can directly be read off from the definition (8) of the non-linear PPN potentials. We need to perform a similar expansion of the matter side of the field equations (V.3) in terms of the PPN potentials. The relevant components of the energy-momentum tensors (III.2) are given by
+
+T00I⁢(4)=ρI⁢(ΠI+vI2+∑J=1NαI⁢J⁢△⁢χJ),
+Tα⁢αI⁢(4)=ρI⁢vI2+3⁢pI,
+Tα⁢β,α⁢βI⁢(4)=(ρI⁢vαI⁢vβI),αβ+△⁢pI.
+  
+
+  
+
+A comparison with the definitions of the PPN potentials in section III.1 yields the relations
+
+△⁢ΦΠI=−4⁢π⁢ρI⁢ΠI,△⁢ΦpI=−4⁢π⁢pI,△⁢Ω1I=−4⁢π⁢ρI⁢vI2,△⁢△⁢Ω2I=−8⁢π⁢(ρI⁢vαI⁢vβI),αβ.
+  
+
+We can now eliminate the unknown and irrelevant terms hα⁢αI⁢(4) and hα⁢β,α⁢βI⁢(4) by choosing a suitable linear combination of the curvature terms K00I⁢(4),Kα⁢αI⁢(4),Kα⁢β,α⁢βI⁢(4) to obtain
+
+∑J=1N(M1I⁢J⁢△⁢K00J⁢(4)+M2I⁢J⁢△⁢Kα⁢αJ⁢(4)+M3I⁢J⁢Kα⁢β,α⁢βJ⁢(4))=8⁢π⁢∑J=1N(M1I⁢J⁢△⁢T00J⁢(4)+M2I⁢J⁢△⁢Tα⁢αJ⁢(4)+M3I⁢J⁢Tα⁢β,α⁢βJ⁢(4)),
+  
+
+where the constants M1I⁢J,…,M3I⁢J are chosen so that the coefficient of the term h00I⁢(4) becomes δI⁢J and the spatial components hα⁢βI⁢(4) of the fourth order perturbations cancel. Comparison of the coefficients of the PPN potentials in the metric (III.1) and equation (61) we can then read off the PPN parameters
+
+ϕpI⁢J=−6⁢M2I⁢J−2⁢M3I⁢J+2⁢∑L=1N[M1I⁢L⁢H1L⁢J+M2I⁢L⁢H2L⁢J+M3I⁢L⁢H3L⁢J],
+ϕΠI⁢J=−2⁢M1I⁢J,
+ω1I⁢J=−2⁢M1I⁢J−2⁢M2I⁢J+∑L=1N[M1I⁢L⁢H1L⁢J+M2I⁢L⁢H2L⁢J+M3I⁢L⁢H3L⁢J],
+ω2I⁢J=−M3I⁢J−∑L=1N[M1I⁢L⁢H1L⁢J+M2I⁢L⁢H2L⁢J+M3I⁢L⁢H3L⁢J],
+ψ1I⁢J⁢K=M1I⁢K⁢αK⁢J−∑L=1N[M1I⁢L⁢Z1L⁢J⁢K+M2I⁢L⁢D1L⁢J⁢K+M3I⁢L⁢E1L⁢J⁢K],
+ψ2I⁢J⁢K=−∑L=1N[M1I⁢L⁢Z2L⁢J⁢K+M2I⁢L⁢D2L⁢J⁢K+M3I⁢L⁢E2L⁢J⁢K],
+ψ3I⁢J⁢K=2⁢M1I⁢K⁢αK⁢J−12⁢∑L=1N[M1I⁢L⁢H1L⁢K+M2I⁢L⁢H2L⁢K+M3I⁢L⁢H3L⁢K]⁢αK⁢J
+−∑L=1N[M1I⁢L⁢(2⁢Z1L⁢J⁢K+Z3L⁢J⁢K+Z3L⁢K⁢J)+M2I⁢L⁢(2⁢D1L⁢J⁢K+D3L⁢J⁢K+D3L⁢K⁢J)+M3I⁢L⁢E3L⁢J⁢K],
+ψ4I⁢J⁢K=−∑L=1N[M1I⁢L⁢(2⁢Z2L⁢J⁢K+Z4L⁢J⁢K+Z4L⁢K⁢J)+M2I⁢L⁢(2⁢D2L⁢J⁢K+D4L⁢J⁢K+D4L⁢K⁢J)+M3I⁢L⁢E4L⁢J⁢K],
+ψ5I⁢J⁢K=M1I⁢K⁢αK⁢J−12⁢∑L=1N[M1I⁢L⁢H1L⁢J+M2I⁢L⁢H2L⁢J+M3I⁢L⁢H3L⁢J]⁢αJ⁢K
+−∑L=1N[M1I⁢L⁢Z1L⁢J⁢K+M2I⁢L⁢D1L⁢J⁢K+M3I⁢L⁢E5L⁢J⁢K],
+ψ6I⁢J⁢K=−∑L=1N[M1I⁢L⁢(Z2L⁢J⁢K+2⁢Z3L⁢J⁢K)+M2I⁢L⁢(D2L⁢J⁢K+2⁢D3L⁢J⁢K)+M3I⁢L⁢E6L⁢J⁢K],
+ψ7I⁢J⁢K=−∑L=1N[2⁢M1I⁢L⁢Z4L⁢J⁢K+2⁢M2I⁢L⁢D4L⁢J⁢K+M3I⁢L⁢E7L⁢J⁢K].
+  
+
+  
+
+Note that they still depend on the so far undetermined PPN parameter σ−I⁢J, which enters these equations through the constants H1I⁢J,…,H3I⁢J. Using the gauge condition ψ1I⁢I⁢I=ψ5I⁢I⁢I introduced in section III.3 we can finally solve for all PPN parameters.
+
+This completes our calculation of the PPN parameters for a general multimetric gravity theory. The result we obtained depends on a number of constant coefficients that appear in the gravitational field equations and characterize the theory under consideration. We will explicitly calculate these coefficients for two example theories and derive their PPN parameters in the following section.
+
+
+
+Applications
+
+In the preceding section we have presented a procedure for solving the post-Newtonian field equations of an arbitrary multimetric gravity theory satisfying assumptions (i)–(v) listed in the introduction. We now apply this procedure to two gravity theories and calculate their post-Newtonian limits. The first theory displayed in section VI.1 is general relativity, which is in fact a theory of only one metric, but will serve as an illustrative example. We show that our procedure reproduces its well-known PPN parameters. We then discuss a wide class of multimetric gravity theories with an arbitrary number N of metric tensors in section VI.2. From a comparison of the calculated PPN parameters with their experimentally measured values we obtain conditions on this class of theories. We study which theories satisfy these conditions and are thus compatible with post-Newtonian experiments in gravitational physics. Finally, we discuss the implications of our results for cosmology.
+
+General relativity
+
+The first and rather illustrative example we discuss in this section is general relativity, which is defined by the Einstein-Hilbert action
+
+SG=116⁢π⁢∫d4⁢x⁢g⁢R.
+  
+
+Since there is only a single metric ga⁢b we will drop all indices I,J,… in this section. The field equations are the familiar Einstein equations
+
+Ka⁢b=Ra⁢b−12⁢R⁢ga⁢b=8⁢π⁢Ta⁢b,
+  
+
+where the curvature tensor Ka⁢b is simply given by the Einstein tensor. In order to solve the field equations up to the post-Newtonian level and calculate the metric perturbation (III.1) we follow the steps detailed in section V. First we calculate the components K00(2) and Kα⁢β(2) of the curvature tensor at the second velocity order 𝒪⁢(2). By comparison with the most general second order curvature tensor (V.1) we can read off the coefficients
+
+S1=0,−S2=S3=−C1=C2=−C3=T1=−T2=−T3=12,T4=1.
+  
+
+Inserting these into equation (V.1) we find the constants
+
+X1=γ+θ,X2=−X3=α−γ−θ2.
+  
+
+In order to determine the PPN parameters α,γ,θ we need to solve the linear equations
+
+X1=1,X2=X3=0.
+  
+
+As explained in section V.1 they are linearly dependent as a consequence of the diffeomorphism invariance of the gravitational action (64). We therefore need to fix a gauge as shown in section III.3 using the condition θ=0. With this gauge fixing we find the PPN parameters α=1 and γ=1.
+
+In the next step we solve the gravitational field equations up to the third velocity order. For this purpose we need to calculate the component K0⁢α(3) of the curvature tensor. Comparison with its most general form (42) yields the coefficients
+
+−V1=V2=−V4=V5=12,V3=0.
+  
+
+We insert these values into equation (V.2) and obtain the constants
+
+X4=−σ+2,X5=γ+θ.
+  
+
+Again we find that the resulting equations
+
+X4=X5=1
+  
+
+are linearly dependent on the previously solved equations at second velocity order as another consequence of the diffeomorphism invariance of the underlying gravity theory. In this case we find that the equation for X5 is identically solved by the second order solution for γ and θ, while the equation for X4 contains only the parameter σ+. We therefore only obtain its value σ+=−2 and need to defer the calculation of σ− to the remaining fourth order calculation.
+
+For the final part of our procedure we need to calculate the curvature tensor up to the fourth velocity order 𝒪⁢(4). Writing the components K00(4) and Kα⁢β(4) in the form (V.3) we can read off the coefficients
+
+S4=S5=S6=C5=0,C4=−T5=1,−C6=T6=12,
+  
+
+in addition to the coefficients (65) that we already determined from the second velocity order calculation. Inserting these into equations (53) and (V.3) we find the constants
+
+H1=0,H2=3⁢γ+θ+2⁢σ−,H3=γ+θ.
+  
+
+We further need to determine the quadratic terms Q00 and Qα⁢β from an expansion of the curvature tensor Ka⁢b up to the quadratic order in the metric perturbation ha⁢b. After inserting the post-Newtonian metric (III.1) we can compare the result with equations (51) and (V.3), from which we obtain the coefficients
+
+Z1=(α+2⁢γ+θ)⁢(γ+θ),Z2=−θ⁢(γ+θ),Z3=3⁢γ2+2⁢γ⁢θ−3⁢θ24,Z4=θ22,
+D3=3⁢(θ2−γ2)−2⁢γ⁢θ−2⁢α⁢(α+γ+3⁢θ)4,E5=α⁢(2⁢θ−2⁢γ−α)+(γ+θ)⁢(γ−3⁢θ)4,
+E3=α⁢(θ−2⁢γ)+(γ+θ)⁢(γ−2⁢θ)2,E4=3⁢θ⁢(γ+θ−α)2,E6=(α−γ−θ)⁢(α−γ−5⁢θ)4,
+D1=α⁢(θ−α)−(γ+θ)2,D2=θ⁢(2⁢γ+2⁢θ−3⁢α),D4=−θ22,E1=E2=E7=0.
+  
+
+Inserting the previously found solution for the PPN parameters α,γ,θ yields
+
+H2=3+2⁢σ−,H3=1,Z1=3,Z3=34,D1=−2,D3=−74,E3=E5=−12,
+H1=Z2=Z4=D2=D4=E1=E2=E4=E6=E7=0.
+  
+
+In order to solve the fourth order equations of motion for h00(4) we determine a suitable linear combination in the form (61). Using the coefficients
+
+M1=M2=−1,M3=0,
+  
+
+we can read off the equations for the remaining PPN parameters
+
+ω1=1−2⁢σ−,ω2=3+2⁢σ−,ϕp=−4⁢σ−,ϕΠ=2,ψ3=−12+σ−,
+ψ5=32+σ−,ψ6=−2,ψ1=ψ2=ψ4=ψ7=0.
+  
+
+In order to determine the PPN parameter σ− and solve these equations we use the gauge condition ψ1=ψ5 introduced in section III.3. This finally yields us the complete set of PPN parameters
+
+α=γ=1,σ+=ψ3=ψ6=−2,σ−=−32,ϕΠ=2,ϕp=6,
+ω1=4,θ=ω2=ψ1=ψ2=ψ4=ψ5=ψ7=0.
+  
+
+By comparison with the measured values (31) of the PPN parameters for visible matter we see that they agree with the values we calculated in this section. Our formalism thus reproduces the well-known result that general relativity is consistent with solar system experiments at the post-Newtonian level.
+
+
+Multimetric repulsive gravity
+
+The second example we study here is a class of multimetric gravity theories with N≥2 metric tensors and a corresponding number of standard model copies. It is defined by the action
+
+SG=116⁢π∫d4xg0[∑I=1N(c1RI+gI⁢i⁢j(c3S~IS~Ii+jc5S~IS~I⁢kk+i⁢jc7S~I⁢kS~I⁢li⁢l)j⁢k
++gI⁢i⁢jgI⁢k⁢lgI(c9S~I⁢mS~I⁢ni⁢k+j⁢lc11S~I⁢mS~I⁢ni⁢j)k⁢lm⁢n)
++∑I,J=1N(c2gI⁢i⁢jRJ+i⁢jgI⁢i⁢j(c4SI⁢JSI⁢Ji+jc6SI⁢JSI⁢J⁢kk+i⁢jc8SI⁢J⁢kSI⁢J⁢li⁢l)j⁢k
++gI⁢i⁢jgI⁢k⁢lgI(c10SI⁢J⁢mSI⁢J⁢ni⁢k+j⁢lc12SI⁢J⁢mSI⁢J⁢ni⁢j)k⁢lm⁢n)],
+  
+
+where c1,…,c12 are constant parameters and we used the connection difference tensors
+
+SI⁢J⁢i=j⁢kΓI⁢i−j⁢kΓJ⁢i,j⁢kSI⁢J=jSI⁢J⁢k,j⁢kS~J⁢i=j⁢k1N∑I=1NSI⁢J⁢i,j⁢kS~J=jS~J⁢kj⁢k
+  
+
+and the mixed density
+
+g0=∏I=1N(gI)1N.
+  
+
+Special cases of this action have been studied in the contexts of cosmology Hohmann:2010vt  and gravitational waves Hohmann:2011gb , and a subset of their PPN parameters has been calculated Hohmann:2010ni . Using the formalism presented in this article we can now generalize these previous results to the action (78) and calculate the full set of PPN parameters. For brevity we will only sketch this calculation. We will further restrict ourselves to theories which are consistent with the measured values (31) of the PPN parameters in the solar system. Instead of displaying the full result for the PPN parameters we will therefore discuss which restrictions we obtain on the parameters c1,…,c12 and display the PPN parameters for this restricted case.
+
+An important property of the action (78) is its symmetry with respect to arbitrary permutations of the sectors (gI,φI). This can be understood as a generalized Copernican principle, in the sense that the equations of motion both for gravity and matter are the same in each of the N sectors. As a consequence of this symmetry all constants PI1⁢⋯⁢In characterizing the theory, and thus in particular the PPN parameters and the expansion coefficients used in section V, obey the same permutation symmetry, i.e., they satisfy the relation
+
+PI1⁢⋯⁢In=∑J1,…,Jn=1NPJ1⁢⋯⁢Jn⁢πI1⁢J1⁢…⁢πIn⁢Jn
+  
+
+for arbitrary permutation matrices πI⁢J. Constants P2I⁢J and P3I⁢J⁢K with 2 and 3 indices hence take the most general form
+
+P2I⁢J=P¯2N+P^2⁢δI⁢J,P3I⁢J⁢K=P¯3N2+P3⁢δI⁢J+P3⁢δI⁢K+P~3⁢δJ⁢KN+P^3⁢δI⁢J⁢δI⁢K,
+  
+
+and can thus be expressed by the tuples (P¯2,P^2) or (P¯3,P3,P3,P~3,P^3), respectively. We will make use of this notation for the remainder of this section.
+
+For the Newtonian limit given by the metric perturbation (3a) this symmetry implies that all diagonal elements αI⁢I are equal, which means that the effective gravitational constant is the same in all sectors (gI,φI). They can thus be rescaled to αI⁢I=1, in analogy to the parameter α in the standard PPN metric (IV). It further follows that also all off-diagonal elements αI⁢J for I≠J, which determine the Newtonian gravitational force between the different matter types φI, must be equal. Denoting their common value by αI⁢J=z and using the notation introduced in equation (82) we thus find
+
+α¯=N⁢z,α^=1−z.
+  
+
+We are particularly interested in gravity theories in which the different standard model copies φI mutually repel each other in the Newtonian limit, and in which this repulsive gravitational force is of equal strength compared to the attractive gravitational force within each matter sector. This corresponds to the case z=−1. In the following derivation we will keep z arbitrary and discuss the particular consequences of the value z=−1 later towards the end of this section.
+
+Similar symmetry considerations as for αI⁢J also apply to all other PPN parameters that appear in the metric perturbations (III.1). They are constants carrying 2 or 3 indices and can hence be written in the form (82). Thus, the diagonal elements are equal for each of the PPN parameters. By comparison with the measured values (30) in the visible sector I=1 we then derive the experimental consistency conditions
+
+γ¯N+γ^=1,ψ¯1N2+ψ1+ψ1+ψ~1N+ψ^1=0,
+  
+
+and analogue expressions for the remaining PPN parameters. Similarly, the gauge conditions discussed in section III.3 take the form
+
+θ¯N+θ^=0,ψ¯1N2+ψ1+ψ1+ψ~1N+ψ^1=ψ¯5N2+ψ5+ψ5+ψ~5N+ψ^5.
+  
+
+Using these conditions we can calculate the PPN parameters for the multimetric gravity theory defined by the action (78). Consistency with the experimentally measured values (30) and the Newtonian limit (83) then yields the conditions
+
+c1=(2−N)⁢(z−1)4⁢(z+N−1)⁢(2⁢c4−c6+c8)+13⁢N+6+(19⁢N−6)⁢z4⁢(z+N−1)⁢c10
++1−3⁢N+(N2−2⁢N−2)⁢z−(2⁢N2−5⁢N−1)⁢z24⁢(z−1)⁢(z+N−1)⁢(N⁢z−z+1),
+c2=(N−2)⁢(z−1)4⁢(z+N−1)⁢(2⁢c4−c6+c8)−13⁢N+6+(19⁢N−6)⁢z4⁢(z+N−1)⁢c10+3−N+(2⁢N−3)⁢z4⁢(z−1)⁢(z+N−1),
+c3=3⁢N2−19⁢N+14−(13⁢N2−28⁢N+28)⁢z−(2⁢N2+9⁢N−14)⁢z26⁢(z+N−1)⁢(N⁢z−z+1)⁢c4
++(N−2)⁢(z−1)⁢(3⁢N−1+(2⁢N+1)⁢z)12⁢(z+N−1)⁢(N⁢z−z+1)⁢(c6−c8)
++19⁢N2+N+18+(39⁢N2+36⁢N−36)⁢z+(38⁢N2−37⁢N+18)⁢z212⁢(z+N−1)⁢(N⁢z−z+1)⁢c10
+−N2+18⁢N−15+(4⁢N2−14⁢N+30)⁢z+(4⁢N2−4⁢N−15)⁢z212⁢(z−1)⁢(z+N−1)⁢(N⁢z−z+1),
+c5=(2−N)⁢(z−1)⁢(6⁢N−5+(N+5)⁢z)12⁢(z+N−1)⁢(N⁢z−z+1)⁢(2⁢c4+c8)
+−6⁢N2+7⁢N−14+(19⁢N2−28⁢N+28)⁢z−(N2−21⁢N+14)⁢z212⁢(z+N−1)⁢(N⁢z−z+1)⁢c6
++38⁢N2−37⁢N+18+(39⁢N2+36⁢N−36)⁢z+(19⁢N2+N+18)⁢z212⁢(z+N−1)⁢(N⁢z−z+1)⁢c10
+−2⁢N2+3⁢N−3−(N2−2⁢N−6)⁢z+(2⁢N2−5⁢N−3)⁢z212⁢(z−1)⁢(z+N−1)⁢(N⁢z−z+1),
+c7=(N−2)⁢(z−1)⁢(3⁢N−2+(N+2)⁢z)4⁢(z+N−1)⁢(N⁢z−z+1)⁢(2⁢c4−c6)
+−3⁢N2−4+(6⁢N2−8⁢N+8)⁢z−(N2−8⁢N+4)⁢z24⁢(z+N−1)⁢(N⁢z−z+1)⁢c8
+−19⁢N2−12⁢N+12+(26⁢N2+24⁢N−24)⁢z+(19⁢N2−12⁢N+12)⁢z24⁢(z+N−1)⁢(N⁢z−z+1)⁢c10
++N2+7⁢N−6+(N2−4⁢N+12)⁢z+(2⁢N2−3⁢N−6)⁢z24⁢(z−1)⁢(z+N−1)⁢(N⁢z−z+1),
+c9=(N−2)⁢(z−1)⁢(3⁢N−4−(N−4)⁢z)12⁢(z+N−1)⁢(N⁢z−z+1)⁢(2⁢c4−c6+c8)
+−19⁢N2−14⁢N−24+(24⁢N2−48⁢N+48)⁢z−(19⁢N2−62⁢N+24)⁢z212⁢(z+N−1)⁢(N⁢z−z+1)⁢c10
++N2+9⁢N−12+(7⁢N2−20⁢N+24)⁢z−(2⁢N2−11⁢N+12)⁢z212⁢(z−1)⁢(z+N−1)⁢(N⁢z−z+1)
+  
+
+  
+
+on the parameters c1,…,c12 in the multimetric gravity action (78). The full set of PPN parameters for this experimentally consistent gravity theory is displayed in appendix A. Note that these parameters satisfy the conditions (III.4), so that there are no preferred-frame effects. This is a consequence of our assumption (ii) that the vacuum solution is given by a set of flat metrics, which do not single out a preferred frame.
+
+We now turn our focus from the physics of the solar system, where the dynamics of gravity is dominated by only a single standard model copy constituting the sun and the planets, to the cosmological dynamics of our model. The crucial assumption we make in this context is that on cosmological scales, much larger than the size of structures such as galaxies, the matter content of the universe can be modeled by a homogeneous and isotropic fluid, which is constituted by equal amounts of all standard model copies. The latter can be understood as a version of the Copernican principle, which states that no matter sector is distinguished, and which is also reflected by the symmetry of the action (78) under permutations of the sectors. From this assumption follows that the gravitational interaction between the different matter sectors significantly influences the cosmological dynamics. In the following we study these dynamics and discuss in particular the case z=−1 in which different standard model copies repel each other.
+
+The assumption of large-scale homogeneity and isotropy implies that on cosmological scales the metrics must be of Robertson–Walker type,
+
+gI=−(nI)2⁢(t)⁢d⁢t⊗d⁢t+(aI)2⁢(t)⁢γα⁢β⁢d⁢xα⊗d⁢xβ,
+  
+
+with lapse functions nI⁢(t), scale factors aI⁢(t), and a common purely spatial metric γα⁢β of constant curvature k∈{−1,0,1} and Riemann tensor R⁢(γ)α⁢β⁢γ⁢δ=2⁢k⁢γα[γ⁢γδ]β. Moreover, it follows that all matter is co-moving in the universe rest frame, v→I=0. We further assume that we can neglect the internal energy ΠI=0 and apply the Copernican principle in the sense that all matter densities and pressures become equal, ρI=ρ and pI=p. From the symmetry of the action (78) it then follows that the metrics gI=g, and thus in particular the scale factors aI⁢(t)=a⁢(t) and lapse functions nI⁢(t)=n⁢(t) become equal. By rescaling the cosmological time t we can then set the common lapse function to n⁢(t)≡1. For this simple cosmological model the connection difference tensors SI⁢J⁢ij⁢k vanish and the gravitational field equations derived from the action (78) reduce to
+
+(c1+c2)⁢(Ra⁢b−12⁢R⁢ga⁢b)=8⁢π⁢Ta⁢b.
+  
+
+Using the Robertson–Walker form (87) of the metric we then find the cosmological equations of motion
+
+8⁢π⁢ρ=3⁢(c1+c2)⁢(a˙2a2+ka2),
+8⁢π⁢p=−(c1+c2)⁢(2⁢a¨a+a˙2a2+ka2),
+  
+
+  
+
+from which we derive the acceleration equation
+
+a¨a=−4⁢π3⁢(c1+c2)⁢(ρ+3⁢p).
+  
+
+Using the conditions (VI.2) on the parameters of our multimetric gravity model we find the simple expression
+
+c1+c2=11+(N−1)⁢z,
+  
+
+which in the repulsive gravity case z=−1 becomes singular for N=2 and negative for N≥3. This reproduces our previous results that repulsive gravity cannot be achieved with a bimetric theory Hohmann:2009bi  and that the acceleration (90) becomes positive for N≥3 metrics Hohmann:2010vt . The full set of conditions (VI.2) further reproduces our result that the simple action used in our first cosmological model Hohmann:2010vt , which is obtained from the action (78) for c3=…=c12=0, is not consistent with experiments, but consistency can be achieved for non-vanishing values of the parameters c3,…,c12, while still retaining the cosmological acceleration Hohmann:2010ni . In summary, we have thus confirmed the consistency of repulsive gravity models for dark energy with solar system experiments at the post-Newtonian level.
+
+
+
+Conclusion
+
+In this article we developed an extension of the parameterized post-Newtonian (PPN) formalism to gravity theories with N≥2 standard model copies and a corresponding number of metric tensors. Our results allow a characterization of multimetric gravity theories by a set of constant PPN parameters, in analogy to the standard PPN formalism for a single metric. We found that thirteen parameters are physical and accessible through experiments in the visible matter sector. The calculated values of these visible PPN parameters can thus be compared to their measured values obtained from high precision solar system experiments. As an illustrative example with N=1 metric we applied our formalism to general relativity and re-calculated its post-Newtonian limit. We then calculated the post-Newtonian limit of a previously discussed class of multimetric theories. Comparing our result with the measured PPN parameters we found that a subclass of these theories is compatible with all tests of post-Newtonian gravity in the solar system. This in particular applies to repulsive gravity models, in which a repulsive gravitational interaction between the different standard model copies causes an accelerating expansion of the universe.
+
+The parameters obtained from the standard PPN formalism for theories with a single metric tensor are closely linked to physical effects, such as preferred-frame effects. We have shown that a similar interpretation is also possible for the multimetric PPN parameters. We derived conditions on the PPN parameters which indicate whether the underlying multimetric gravity theory exhibits preferred-frame effects. Relations to further physical effects will be examined in future work. Of particular interest will be the study of conservation laws in multimetric gravity. While local conservation laws, such as the covariant conservation of the energy-momentum tensor, always exist, the existence of global conservation laws, such as the conservation of total energy and momentum, depends on the gravitational background. At the post-Newtonian level their existence or non-existence can be deduced from the standard PPN parameters. For multimetric gravity we expect more general conservation laws to hold: while the total energy and momentum may be conserved, they may be transferred from one matter sector to another, leading to an apparent violation of energy and momentum conservation.
+
+We finally remark that although we have confirmed the experimental consistency of a class of multimetric gravity theories, we have not excluded the existence of further viable theories with different PPN parameters. This is due to the fact that our formalism comprises a larger number of thirteen visible PPN parameters, compared to ten standard PPN parameters which have been measured by current experiments. A theory for which the newly introduced PPN parameters vanish, while the standard PPN parameters agree with their measured values, is thus experimentally consistent. Theories in which the three additional parameters take different values may or may not be experimentally consistent. Further calculations need to show how non-vanishing values of these parameters would influence the outcomes of current solar system tests of post-Newtonian gravity, and which bounds we can obtain from current experiments. If it turns out that some of the newly introduced parameters are still experimentally undetermined, it needs to be studied which experiments would be necessary for their measurement.
+
+
+Parameterized post-Newtonian formalism for multimetric gravity
+
+The author is happy to thank Laur Järv, Piret Kuusk, Hannes Liivat and Erik Randla for helpful discussions and support. He gratefully acknowledges full financial support from the Estonian Research Council through the Postdoctoral Research Grant ERMOS115. 
+
+
+References
+
+ M. Hohmann and M. N. R. Wohlfarth, Phys. Rev. D 80 (2009) 104011 [arXiv:0908.3384 [gr-qc]]. 
+ M. Hohmann and M. N. R. Wohlfarth, Phys. Rev. D 81 (2010) 104006 [arXiv:1003.1379 [gr-qc]]. 
+ M. Hohmann and M. N. R. Wohlfarth, Phys. Rev. D 82 (2010) 084028 [arXiv:1007.4945 [gr-qc]]. 
+ M. Hohmann, Phys. Rev. D 85 (2012) 084024 [arXiv:1105.2555 [gr-qc]]. 
+ K. Nordtvedt, Phys. Rev. 169 (1968) 1017. 
+ K. S. Thorne and C. M. Will, Astrophys. J. 163 (1971) 595, Astrophys. J. 163 (1971) 611, Astrophys. J. 169 (1971) 125. 
+ C. M. Will, Theory and experiment in gravitational physics, Cambridge University Press 1993. 
+ C. M. Will, Living Rev. Rel. 9 (2006) 3 [gr-qc/0510072]. 
+ C. M. Will, arXiv:1403.7377 [gr-qc]. 
+ N. Rosen, Gen. Rel. and Grav. 4 (1973) 435. 
+ N. Rosen, Annals Phys. 84 (1974) 455. 
+ P. Rastall, Can. J. Phys. 54 (1976) 66. 
+ P. Rastall, Can. J. Phys. 55 (1977) 38. 
+ A. P. Lightman and D. L. Lee, Phys. Rev. D 8 (1973) 3293. 
+ D. L. Lee, C. M. Caves, W. -T. Ni and C. M. Will, Astrophys. J. 206 (1976) 555. 
+ C. J. Isham, A. Salam and J. A. Strathdee, Phys. Rev. D 3 (1971) 867. 
+ T. Damour and I. I. Kogan, Phys. Rev. D 66 (2002) 104024 [hep-th/0206042]. 
+ D. G. Boulware and S. Deser, Phys. Rev. D 6 (1972) 3368. 
+ C. de Rham and G. Gabadadze, Phys. Rev. D 82 (2010) 044020 [arXiv:1007.0443 [hep-th]]. 
+ C. de Rham, G. Gabadadze and A. J. Tolley, Phys. Rev. Lett. 106 (2011) 231101 [arXiv:1011.1232 [hep-th]]. 
+ S. F. Hassan and R. A. Rosen, JHEP 1107 (2011) 009 [arXiv:1103.6055 [hep-th]]. 
+ S. F. Hassan and R. A. Rosen, Phys. Rev. Lett. 108 (2012) 041101 [arXiv:1106.3344 [hep-th]]. 
+ C. de Rham, G. Gabadadze and A. J. Tolley, Phys. Lett. B 711 (2012) 190 [arXiv:1107.3820 [hep-th]]. 
+ S. F. Hassan, R. A. Rosen and A. Schmidt-May, JHEP 1202 (2012) 026 [arXiv:1109.3230 [hep-th]]. 
+ S. F. Hassan and R. A. Rosen, JHEP 1202 (2012) 126 [arXiv:1109.3515 [hep-th]]. 
+ C. de Rham, A. Matas and A. J. Tolley, arXiv:1311.6485 [hep-th]. 
+ T. Clifton, M. Banados and C. Skordis, Class. Quant. Grav. 27 (2010) 235020 [arXiv:1006.5619 [gr-qc]]. 
+ Y. Akrami, T. S. Koivisto, D. F. Mota and M. Sandstad, JCAP 1310 (2013) 046 [arXiv:1306.0004 [hep-th]]. 
+ N. Tamanini, E. N. Saridakis and T. S. Koivisto, JCAP 1402 (2014) 015 [arXiv:1307.5984 [hep-th]]. 
+ Z. Berezhiani, D. Comelli, F. Nesti and L. Pilo, Phys. Rev. Lett. 99 (2007) 131101 [hep-th/0703264]. 
+ Z. Berezhiani, D. Comelli, F. Nesti and L. Pilo, JHEP 0807 (2008) 130 [arXiv:0803.1687 [hep-th]]. 
+ Z. Berezhiani, F. Nesti, L. Pilo and N. Rossi, JHEP 0907 (2009) 083 [arXiv:0902.0144 [hep-th]]. 
+ S. Hossenfelder, Phys. Rev. D 78 (2008) 044015 [arXiv:0807.2838 [gr-qc]]. 
+ R. V. Eötvös, D. Pekár and E. Fekete, Annalen Phys. 68 (1922) 11. 
+ P. G. Roll, R. Krotkov and R. H. Dicke, Annals Phys. 26 (1964) 442. 
+ K. Nordtvedt, Phys. Rev. 169 (1968) 1014. 
+ Y. Su, B. R. Heckel, E. G. Adelberger, J. H. Gundlach, M. Harris, G. L. Smith and H. E. Swanson, Phys. Rev. D 50 (1994) 3614. 
+ A. Peters, K. Y. Chung and S. Chu, Nature 400 (1999) 849. 
+ J. G. Williams, S. G. Turyshev and D. H. Boggs, Int. J. Mod. Phys. D 18 (2009) 1129 [arXiv:gr-qc/0507083]. 
+ C. C. Speake and C. M. Will, Class. Quant. Grav. 29 (2012) 180301. 
+ E. Fomalont, S. Kopeikin, G. Lanyi and J. Benson, Astrophys. J. 699 (2009) 1395 [arXiv:0904.3992 [astro-ph.CO]]. 
+ B. Bertotti, L. Iess and P. Tortora, Nature 425 (2003) 374. 
+ F. Hofmann, J. Müller, and L. Biskupek, Astronomy and Astrophysics 522 (2010) L5. 
+ S. B. Lambert and C. Le Poncin-Lafitte, Astronomy and Astrophysics 529 (2011) A70. 
+ A. Fienga, J. Laskar, P. Kuchynka, H. Manche, G. Desvignes, M. Gastineau, I. Cognard and G. Theureau, Celest. Mech. Dyn. Astron. 111 (2011) 363 [arXiv:1108.5546 [astro-ph.EP]]. 
+ E. V. Pitjeva and N. P. Pitjev, MNRAS 432 (2013) 3431 [arXiv:1306.3043 [astro-ph.EP]]. 
+ S. Chandrasekhar and G. Contopoulos, Proc. R. Soc. Lond. A 1453 (1967) 123. 
+
+PPN parameters of multimetric repulsive gravity
+
+In this appendix we display the full set of multimetric PPN parameters for the gravity theory defined by the action (78) under the experimental consistency conditions (VI.2), using the notation introduced in (82).
+
+α¯=N⁢z,α^=1−z,
+γ¯=N⁢z,γ^=1−z,
+θ¯=0,θ^=0,
+σ¯+=−2⁢N⁢z,σ^+=2⁢(z−1),
+σ¯−=N2⁢(1−4⁢z),σ^−=2⁢(z−1),
+ω¯1=N⁢(5⁢z−1),ω^1=5⁢(1−z),
+ω¯2=N⁢(1−z),ω^2=z−1,
+ϕ¯p=2⁢N⁢(4⁢z−1),ϕ^p=8⁢(1−z),
+ϕ¯Π=2⁢N⁢z,ϕ^Π=2⁢(1−z),
+  
+
+ψ¯1=N⁢(z−1)3⁢(3⁢N−4−(N−4)⁢z)2⁢(z+N−1)⁢(c6−c8−2⁢c4)−19⁢N2⁢(z−1)3⁢(z+1)2⁢(z+N−1)⁢c10
++N⁢(z−1)2⁢(N+1+(2⁢N−1)⁢z)2⁢(z+N−1),
+ψ1=(2⁢N−1)⁢(z−1)3⁢(3⁢N−4−(N−4)⁢z)6⁢(z+N−1)⁢(2⁢c4−c6+c8)+19⁢N⁢(2⁢N−1)⁢(z−1)3⁢(z+1)6⁢(z+N−1)⁢c10
++2⁢(z−1)2⁢(N⁢z−z+1)⁢(c11+2⁢c12)
++(z−1)⁢(2⁢N2+3⁢N−3+(8⁢N2−13⁢N+6)⁢z−(4⁢N2−10⁢N+3)⁢z2)6⁢(z+N−1),
+ψ1=(z−1)3⁢(3⁢N−4−(N−4)⁢z)2⁢(z+N−1)⁢(2⁢c4−c6+c8)+19⁢N⁢(z−1)3⁢(z+1)2⁢(z+N−1)⁢c10
+−(z−1)2⁢(N+1+(2⁢N−1)⁢z)2⁢(z+N−1),
+ψ~1=(N+1)⁢(z−1)3⁢(3⁢N−4−(N−4)⁢z)6⁢(z+N−1)⁢(2⁢c4−c6+c8)+19⁢N⁢(N+1)⁢(z−1)3⁢(z+1)6⁢(z+N−1)⁢c10
+−2⁢(z−1)2⁢(N⁢z−z+1)⁢(c11+2⁢c12)
++(z−1)⁢(N2+3−(5⁢N2−7⁢N+6)⁢z−(2⁢N2+7⁢N−3)⁢z2)6⁢(z+N−1),
+ψ^1=(z−1)3⁢(3⁢N−4−(N−4)⁢z)2⁢(z+N−1)⁢(c6−c8−2⁢c4)−19⁢N⁢(z−1)3⁢(z+1)2⁢(z+N−1)⁢c10
++(z−1)2⁢(N+1+(2⁢N−1)⁢z)2⁢(z+N−1),
+  
+
+  
+
+ψ¯2=0,ψ2=0,ψ2=0,ψ~2=0,ψ^2=0,
+  
+
+ψ¯3=N⁢(z−1)3⁢(15⁢N−22−(7⁢N−22)⁢z)4⁢(z+N−1)⁢(c6−c8−2⁢c4)−19⁢N⁢(z−1)3⁢(5⁢N+2+(7⁢N−2)⁢z)4⁢(z+N−1)⁢c10
++N⁢5⁢N+9+(2⁢N2+2⁢N−27)⁢z−(10⁢N2+11⁢N−27)⁢z2+(4⁢N−9)⁢z34⁢(z+N−1),
+ψ3=(z−1)3⁢(24⁢N2−35⁢N−2−(8⁢N2−27⁢N−2)⁢z)12⁢(z+N−1)⁢(2⁢c4−c6+c8)
+−(z−1)2⁢(152⁢N2+29⁢N+66+(48⁢N2+18⁢N−132)⁢z−(152⁢N2+47⁢N−66)⁢z2)12⁢(z+N−1)⁢c10
++4⁢(z−1)2⁢(N⁢z−z+1)⁢(c11+2⁢c12)
++(z−1)(8N2+15N+3+(62N2−67N−6)z−(16N2−52N−3)z212⁢(z+N−1),
+ψ3=(z−1)3⁢(15⁢N−22−(7⁢N−22)⁢z)4⁢(z+N−1)⁢(2⁢c4−c6+c8)
+−(z−1)2⁢(111⁢N+22+(16⁢N2+6⁢N−44)⁢z−(117⁢N−22)⁢z2)4⁢(z+N−1)⁢c10
++(z−1)⁢(5⁢N+9+(8⁢N2+N−18)⁢z−(6⁢N−9)⁢z2)4⁢(z+N−1),
+ψ~3=(z−1)3⁢(21⁢N2−31⁢N+2−(13⁢N2−39⁢N+2)⁢z)12⁢(z+n−1)⁢(2⁢c4−c6+c8)
+−(z−1)2(133N2+37N−18+(18N2−150N+36)z−(247N2−113N+18)z212⁢(z+n−1)⁢c10
+−4⁢(z−1)2⁢(N⁢z−z+1)⁢(c11+2⁢c12)
++(z−1)⁢(N2+18⁢N−3+(N2−29⁢N+6)⁢z−(26⁢N2−11⁢N+3)⁢z2)12⁢(z+n−1),
+ψ^3=(z−1)3⁢(15⁢N−22−(7⁢N−22)⁢z)4⁢(z+N−1)⁢(c6−c8−2⁢c4)−19⁢(z−1)3⁢(5⁢N+2+(7⁢N−2)⁢z)4⁢(z+N−1)⁢c10
+−(z−1)2⁢(5⁢N−19−(14⁢N−19)⁢z)4⁢(z+N−1),
+  
+
+  
+
+ψ¯4=0,ψ4=0,ψ4=0,ψ~4=0,ψ^4=0,
+  
+
+ψ¯5=N⁢(z−1)3⁢(3⁢N−4−(N−4)⁢z)2⁢(z+N−1)⁢(c6−c8−2⁢c4)−19⁢N2⁢(z−1)3⁢(z+1)2⁢(z+N−1)⁢c10
++N⁢(z−1)⁢(z−N−1)⁢(N⁢z−z+1)2⁢(z+N−1),
+ψ5=(2⁢N−1)⁢(z−1)3⁢(3⁢N−4−(N−4)⁢z)6⁢(z+N−1)⁢(2⁢c4−c6+c8)+19⁢N⁢(2⁢N−1)⁢(z−1)3⁢(z+1)6⁢(z+N−1)⁢c10
++2⁢(z−1)2⁢(N⁢z−z+1)⁢(c11+2⁢c12)
++(z−1)⁢(2⁢N2+3⁢N−3+(8⁢N2−13⁢N+6)⁢z−(4⁢N2−10⁢N+3)⁢z2)6⁢(z+N−1),
+ψ5=(z−1)3⁢(3⁢N−4−(N−4)⁢z)2⁢(z+N−1)⁢(2⁢c4−c6+c8)+19⁢N⁢(z−1)3⁢(z+1)2⁢(z+N−1)⁢c10
+−(z−1)⁢(z−N−1)⁢(N⁢z−z+1)2⁢(z+N−1),
+ψ~5=(N+1)⁢(z−1)3⁢(3⁢N−4−(N−4)⁢z)6⁢(z+N−1)⁢(2⁢c4−c6+c8)+19⁢N⁢(N+1)⁢(z−1)3⁢(z+1)6⁢(z+N−1)⁢c10
+−2⁢(z−1)2⁢(N⁢z−z+1)⁢(c11+2⁢c12)
+−(z−1)⁢(2⁢N2−3⁢N−3+(2⁢N2−N+6)⁢z+(2⁢N2+4⁢N−3)⁢z2)6⁢(z+N−1),
+ψ^5=(z−1)3⁢(3⁢N−4−(N−4)⁢z)2⁢(z+N−1)⁢(c6−c8−2⁢c4)−19⁢N⁢(z−1)3⁢(z+1)2⁢(z+N−1)⁢c10
++(z−1)2⁢(N⁢z−z+1)z+N−1,
+  
+
+  
+
+ψ¯6=3⁢N⁢(N−2)⁢(z−1)44⁢(z+N−1)⁢(2⁢c4−c6+c8)−19⁢N⁢(z−1)3⁢(N+2+(3⁢N−2)⁢z)4⁢(z+N−1)⁢c10
++N⁢N+5+(4⁢N−15)⁢z−(8⁢N2+3⁢N−15)⁢z2−(2⁢N+5)⁢z34⁢(z+N−1),
+ψ6=−(z−1)2⁢(12⁢N2−70⁢N+62−(55⁢N2−142⁢N+124)⁢z+(13⁢N2−72⁢N+62)⁢z2)6⁢(z+N−1)⁢c4
++(z−1)2⁢(12⁢N2−28⁢N+20−(13⁢N2−58⁢N+40)⁢z+(13⁢N2−30⁢N+20)⁢z2)12⁢(z+N−1)⁢c6
+−(z−1)2⁢(12⁢N2−76⁢N+68−(61⁢N2−154⁢N+136)⁢z+(13⁢N2−78⁢N+68)⁢z2)12⁢(z+N−1)⁢c8
+−(z−1)2⁢(76⁢N2−200⁢N+48−(105⁢N2+18⁢N+96)⁢z−(247⁢N2−218⁢N−48)⁢z2)12⁢(z+N−1)⁢c10
++14⁢(z−1)2⁢(N⁢z−z+1)⁢(c11+c12)
++(z−1)⁢(4⁢N2+36⁢N−48+(49⁢N2−119⁢N+96)⁢z−(26⁢N2−83⁢N+48)⁢z2)12⁢(z+N−1),
+ψ6=(z−1)2⁢(12⁢N2−88⁢N+98−(55⁢N2−178⁢N+196)⁢z+(13⁢N2−90⁢N+98)⁢z2)6⁢(z+N−1)⁢c4
+−(z−1)2⁢(12⁢N2−46⁢N+56−(13⁢N2−94⁢N+112)⁢z+(13⁢N2−48⁢N+56)⁢z2)12⁢(z+N−1)⁢c6
++(z−1)2⁢(12⁢N2−94⁢N+104−(61⁢N2−190⁢N+208)⁢z+(13⁢N2−96⁢N+104)⁢z2)12⁢(z+N−1)⁢c8
++(z−1)2⁢(76⁢N2−410⁢N−84−(201⁢N2+54⁢N−168)⁢z−(247⁢N2−464⁢N+84)⁢z2)12⁢(z+N−1)⁢c10
+−14⁢(z−1)2⁢(N⁢z−z+1)⁢(c11+c12)
+−(z−1)⁢(4⁢N2+30⁢N−78+(N2−101⁢N+156)⁢z−(26⁢N2−71⁢N+78)⁢z2)12⁢(z+N−1),
+ψ~6=−(z−1)2⁢(19⁢N2−13⁢N−6+(6⁢N2−50⁢N+12)⁢z−(57⁢N2−63⁢N+6)⁢z2)4⁢(z+N−1)⁢c10
++3⁢(N−1)⁢(N−2)⁢(z−1)44⁢(z+N−1)⁢(c6−c8−2⁢c4)−(N−1)⁢(z−1)2⁢(N+5+(6⁢N−5)⁢z)4⁢(z+N−1),
+ψ^6=3⁢(N−2)⁢(z−1)44⁢(z+N−1)⁢(2⁢c4−c6+c8)−19⁢(z−1)3⁢(N+2+(3⁢N−2)⁢z)4⁢(z+N−1)⁢c10
+−(z−1)2⁢(7⁢N−13−(6⁢N−13)⁢z)4⁢(z+N−1),
+  
+
+  
+
+ψ¯7=0,ψ7=0,ψ7=0,ψ~7=0,ψ^7=0.
+  
+
