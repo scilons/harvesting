@@ -93,6 +93,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
     # if no raw reference string is available, we create one from the parsed reference, this is
     # very short string so no need to use StringIO
     reference_string = None
+    ref_marker_produced = False
 
     # formula is a bit tricky with different notations, so we pre-build it
     formula_string = None
@@ -223,6 +224,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.in_table = True
 
         elif name == "ref" and not self.in_header:
+            self.ref_marker_produced = False
             if self.config["reference_markers"] != "original":
                 # we need the target of the reference to build an alternative reference marker
                 if attrs.getLength() != 0:
@@ -241,12 +243,13 @@ class TEIContentHandler(xml.sax.ContentHandler):
                             if current_ref.startswith("bib."):
                                 is_biblio_ref = True
 
-                    if "target" in attrs:
-                        if current_ref == None:
-                            current_ref = attrs.getValue("target")
-                            # remove starting "#" for the @target
-                            if current_ref.startswith("#"):
-                                current_ref = current_ref[1:]
+                    if is_biblio_ref:
+                        if "target" in attrs:
+                            if current_ref == None:
+                                current_ref = attrs.getValue("target")
+                                # remove starting "#" for the @target
+                                if current_ref.startswith("#"):
+                                    current_ref = current_ref[1:]
 
                             if current_ref in self.reference_map:
                                 reference_struct = self.reference_map[current_ref]
@@ -254,7 +257,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
                                 if self.config["reference_markers"] == "author_title":
                                     ref_string = _serialize_author_title(reference_struct)
                                     if ref_string != None:
-                                        self.document.write(_serialize_author_title(reference_struct))
+                                        self.document.write("[START_REF]" + ref_string + "[END_REF]")
+                                        self.ref_marker_produced = True
+
 
     def endElement(self, name):
         if name == "head":
@@ -346,7 +351,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.in_abstract = False
 
         elif name == "ref" and not self.in_header:
-            if self.config["reference_markers"] == "original":
+            if self.config["reference_markers"] == "original" or not self.ref_marker_produced:
                 self.document.write(self.accumulated.getvalue())
 
         elif name == "item" and not self.in_header:
