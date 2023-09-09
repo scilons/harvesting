@@ -21,8 +21,10 @@ import re
 
 try:
     import StringIO
+    import BytesIO
 except ImportError:
     from io import StringIO
+    from io import BytesIO
 
 class TEIContentHandler(xml.sax.ContentHandler):
     """
@@ -555,7 +557,7 @@ class TEIReferenceMapHandler(xml.sax.ContentHandler):
                     self.idno_type = attrs.getValue("type")
 
     def endElement(self, name):
-        if name == "biblStruct" and self.current_ref_index != None:
+        if (name == "biblStruct" or name == "bibl") and self.in_references and self.current_ref_index != None:
             self.reference_map[self.current_ref_index] = self.current_reference
 
         elif name == "title" and self.in_references:
@@ -652,7 +654,7 @@ def convert_tei_string(stringXml, config=None):
         handler = TEIReferenceMapHandler(config=config)
         parser.setContentHandler(handler)
         try:
-            parser.parse(tei_file)
+            parser.parseString(stringXml)
             reference_map = handler.getReferenceMap()
         except Exception as e:
             print(e)
@@ -670,7 +672,7 @@ def convert_tei_string(stringXml, config=None):
     return handler.getDocument()
 
 
-def convert_tei_file(tei_file, config=None):
+def create_reference_map(tei_file, config=None):
     # de we need to create a reference map to serialize the reference marker ? 
     reference_map = None
     if config["reference_markers"] != "original":
@@ -681,14 +683,18 @@ def convert_tei_file(tei_file, config=None):
             parser.parse(tei_file)
             reference_map = handler.getReferenceMap()
         except Exception as e:
+            print("failed reference map parsing")
             print(e)
+    return reference_map
 
+
+def convert_tei_file(tei_file, config=None, reference_map=None):
+    print(tei_file)
     # as we have XML mixed content, we need a real XML parser...
     parser = make_parser()
     handler = TEIContentHandler(config=config)
     handler.reference_map = reference_map
     parser.setContentHandler(handler)
-    print(tei_file)
     try:
         parser.parse(tei_file)
     except Exception as e:
@@ -713,7 +719,10 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None):
                 continue
             input_file_path = os.path.join(root, filename)
             if filename.endswith(".xml"):
-                txt_content = convert_tei_file(input_file_path, config=config)
+                map_reference = None
+                if config["reference_markers"] != "original":
+                    map_reference = create_reference_map(input_file_path, config=config)
+                txt_content = convert_tei_file(input_file_path, config=config, reference_map=map_reference)
                 if txt_content is None:
                     continue
                 if output_path is not None:
@@ -730,7 +739,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None):
             elif filename.endswith(".zip"):
                 output_zip_file_name = Path(input_file_path).name
                 output_zip_file_name = output_zip_file_name.replace("tei", "txt")
-                if output_zip_file_name == input_file and output_path == None:
+                if output_zip_file_name == Path(input_file_path).name:
                     output_zip_file_name = output_zip_file_name.replace(".zip", "_txt.zip")
                 input_file_dir = Path(input_file_path).parent
                 if output_path is None:
@@ -743,12 +752,20 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None):
                             tei_file_in_zip = info.filename
                             if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
                                 continue
+                            # note: we can't read multiple time a zip file from the archive, there is no seek(0)
+                             # method for instance to reset the stream, so we have to open two times the zipped file
+                            map_reference = None
                             with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
-                                txt_content = convert_tei_file(tei_content_in_zip, config=config)
-                                if txt_content is None:
+                                if the_config["reference_markers"] != "original":
+                                    map_reference = create_reference_map(tei_content_in_zip, config=the_config)
+
+                            with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
+                                txt_content = convert_tei_file(tei_content_in_zip, config=the_config, reference_map=map_reference)
+                                if txt_content == None:
                                     continue
-                                output_file = get_output_file_zip(tei_file_in_zip, input_file_path, output_path)
+                                output_file = get_output_file_zip(tei_file_in_zip, input_file, output_path)
                                 zip_output.writestr(output_file, txt_content)
+
 
 def get_output_file_zip(filename_in_zip, input_zip_file, output_path):
     if output_path is None:
@@ -761,12 +778,14 @@ def get_output_file_zip(filename_in_zip, input_zip_file, output_path):
 
     return output_file
 
+
 def _load_config(config_path):
     yaml_settings = dict()
     yaml_config_file = os.path.abspath(config_path)
     with open(yaml_config_file) as f:
         yaml_settings.update(yaml.load(f, Loader=yaml.FullLoader))
     return yaml_settings
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
@@ -807,7 +826,10 @@ if __name__ == "__main__":
             if output_path != None and not os.path.exists(output_path):
                 os.makedirs(output_path, exist_ok=True)
             if input_file.endswith(".xml"):
-                txt_content = convert_tei_file(input_file, config=the_config)
+                map_reference = None
+                if the_config["reference_markers"] != "original":
+                    map_reference = create_reference_map(input_file, config=the_config)
+                txt_content = convert_tei_file(input_file, config=the_config, reference_map=map_reference)
                 if txt_content != None:
                     output_file = get_output_filename(input_file, output_path)
                     with open(output_file, 'w') as outfile:
@@ -815,7 +837,7 @@ if __name__ == "__main__":
             elif input_file.endswith(".zip") or zipfile.is_zipfile(input_file):
                 output_zip_file_name = Path(input_file).name
                 output_zip_file_name = output_zip_file_name.replace("tei", "txt")
-                if output_zip_file_name == input_file and output_path == None:
+                if output_zip_file_name == Path(input_file).name:
                     output_zip_file_name = output_zip_file_name.replace(".zip", "_txt.zip")
                 input_file_dir = Path(input_file).parent
                 if output_path is None:
@@ -828,8 +850,15 @@ if __name__ == "__main__":
                             tei_file_in_zip = info.filename
                             if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
                                 continue
+                             # note: we can't read multiple time a zip file from the archive, there is no seek(0)
+                             # method for instance to reset the stream, so we have to open two times the zipped file
+                            map_reference = None
                             with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
-                                txt_content = convert_tei_file(tei_content_in_zip, config=the_config)
+                                if the_config["reference_markers"] != "original":
+                                    map_reference = create_reference_map(tei_content_in_zip, config=the_config)
+
+                            with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
+                                txt_content = convert_tei_file(tei_content_in_zip, config=the_config, reference_map=map_reference)
                                 if txt_content == None:
                                     continue
                                 output_file = get_output_file_zip(tei_file_in_zip, input_file, output_path)
