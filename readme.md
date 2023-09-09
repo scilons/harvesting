@@ -58,10 +58,29 @@ _Convert the rich, unambiguous, standard, generic, extendable TEI XML format of 
 
 This script supports reading from the Zip files produced by the full text harvester, without decompressing either the zip files are specified with `--input-file` or if they are located under `--input-corpus` specified directory path. 
 
-Notes on the current state of the parser: 
-1. references callout are kept in text, as well as the reference section
-2. sentences if present, are concatenated in paragraphs (one space is added between sentences, when not present)
-3. If no `--output` is provided, the default directory is the same directory as the input file
+We can configure the serialization with the `config.yml` file: 
+
+```yaml
+# configuration for the transformation of full text TEI XML into txt
+
+# formula serialization, one of "tex" (original latex formula) or "semantics" (series of symbols rendered in the 
+# right encoding, e.g. n−∑j=β)  
+formula: "semantics"
+
+# bibliographical reference section, if true it will be serialized too, otherwise entirely skipped
+bibliographical_section: true
+
+# serialization of reference markers, one of "original" for original callout or "author_title" for replacing reference
+# markers by these two metadata (like Galactic)
+reference_markers: "author_title"
+
+# table formatting, one of "text" or "markdown" (not implemented yet)
+table: "text"
+```
+
+Other usage information: 
+1. sentences if present, are concatenated in paragraphs (one space is added between sentences, when not present)
+2. If no `--output` is provided, the default directory is the same directory as the input file
 
 ```bash
 usage: TEI2text.py [-h] [--input-file INPUT_FILE] [--input-corpus INPUT_CORPUS] [--output OUTPUT]
@@ -135,7 +154,7 @@ huggingface-cli login
 
 ### Config file
 
-Enter your HuggingFace repo token in the config file `config.yaml`:
+Enter your HuggingFace repo token in the config file `config.yml`:
 
 ```yaml
 token: ~
@@ -173,7 +192,7 @@ python3 -m harvesting.upload --input ~/huggingface/test_dataset/sandbox2.tar.gz
 Upload the archive files recursively in a repository and specify a config file containing the HuggingFace access token:
 
 ```console
-python3 -m harvesting.upload --input ~/huggingface/test_dataset --config myconfig.yaml
+python3 -m harvesting.upload --input ~/huggingface/test_dataset --config myconfig.yml
 ```
 
 All the files with extensions `.tar.gz`, `.zip` and `.bz2` are considered as archives.

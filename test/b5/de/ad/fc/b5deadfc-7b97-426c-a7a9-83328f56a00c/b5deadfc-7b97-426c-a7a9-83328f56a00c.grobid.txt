@@ -1,0 +1,735 @@
+PhD Anthea M Burnett 
+email: aburnett@hollows.org
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+ 2  School of Optometry and Vision Science, University of New South Wales, Sydney, Australia.
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+ 2  School of Optometry and Vision Science, University of New South Wales, Sydney, Australia.
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+ 2  School of Optometry and Vision Science, University of New South Wales, Sydney, Australia.
+  
+PhD Ling Lee 
+email: linglee@hollows.org
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+ 2  School of Optometry and Vision Science, University of New South Wales, Sydney, Australia.
+ 3  Department of Paediatrics, University of Melbourne, Melbourne, Australia
+ 4  Murdoch Children's Research Institute, Melbourne, Australia
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+ 2  School of Optometry and Vision Science, University of New South Wales, Sydney, Australia.
+ 3  Department of Paediatrics, University of Melbourne, Melbourne, Australia
+ 4  Murdoch Children's Research Institute, Melbourne, Australia
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+ 2  School of Optometry and Vision Science, University of New South Wales, Sydney, Australia.
+ 3  Department of Paediatrics, University of Melbourne, Melbourne, Australia
+ 4  Murdoch Children's Research Institute, Melbourne, Australia
+  
+PhD Myra B Mcguinness 
+email: myra.mcguinness@unimelb.edu.au
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+  
+Yadira Perez 
+email: yperez@hollows.org
+  
+Hazel Phd 
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+ 1  The Fred Hollows Foundation, Melbourne, Australia.
+  
+PhD Suit May Ho 
+  
+Perez Hazel 
+  
+Anthea; Fred Hollows Foundation;
+  
+University of New South Wales Lee, Ling;
+  
+Fred Hollows Foundation; University of New South Wales Varga, Beatrice;
+  
+Fred Hollows Foundation Perez Hazel, Yadira ;
+  
+Fred Hollows Foundation Ho, Suit May;
+  
+Fred Hollows Foundation McGuinness, Myra;
+  
+University of Melbourne Institute, Centre for Epidemiology and Biostatistics ; Centre for Eye Research Australia ,
+  
+ 5  Centre for Eye Research Australia, Royal Victorian Eye and Ear Hospital, Melbourne, Australia
+  
+ 6  Melbourne School of Population and Global Health, University of Melbourne, Melbourne, Australia
+  
+The Fred Hollows Foundation 52 Barry Street Carlton. VIC. 3053
+  
+Anthea; Fred Hollows Foundation;
+  
+University of New South Wales Lee, Ling;
+  
+Fred Hollows Foundation; University of New South Wales McGuinness, Myra;
+  
+University of Melbourne Institute, Centre for Epidemiology and Biostatistics ; Centre for Eye Research Australia , Varga, Beatrice;
+  
+Fred Hollows Foundation
+  
+ 5  Centre for Eye Research Australia, Royal Victorian Eye and Ear Hospital, Melbourne, Australia
+  
+ 6  Melbourne School of Population and Global Health, University of Melbourne, Melbourne, Australia
+  
+The Fred Hollows Foundation 52 Barry Street Carlton. VIC. 3053
+  
+Anthea; Fred Hollows Foundation;
+  
+University of New South Wales Lee, Ling;
+  
+Fred Hollows Foundation; University of New South Wales McGuinness, Myra;
+  
+University of Melbourne Institute, Centre for Epidemiology and Biostatistics ; Centre for Eye Research Australia , Varga, Beatrice;
+  
+Fred Hollows Foundation
+  
+ 5  Centre for Eye Research Australia, Royal Victorian Eye and Ear Hospital, Melbourne, Australia
+  
+ 6  Melbourne School of Population and Global Health, University of Melbourne, Melbourne, Australia
+  
+The Fred Hollows Foundation 52 Barry Street Carlton. VIC. 3053
+  
+Quality of Refractive Error Care (Q.REC) in Cambodia, Malaysia and Pakistan: A cross-sectional unannounced standardised patient study protocol
+
+Keywords: Quality, optometry, public health Quality, optometry, public health Quality, optometry, public health
+
+BMJ Open is committed to open peer review. As part of this commitment we make the peer review history of every article we publish publicly available. 
+When an article is published we post the peer reviewers' comments and the authors' responses online. We also post the versions of the paper that were used during peer review. These are the versions that the peer review comments apply to. 
+The versions of the paper that follow are the versions that were submitted during the peer review process. They are not the versions of record or the final published versions. They should not be cited or distributed as the published version of this manuscript. 
+
+BMJ
+
+Open is an open access journal and the full, final, typeset and author-corrected version of record of the manuscript is available on our site with no access controls, subscription charges or pay-per-view fees (http://bmjopen.bmj.com). 
+If you have any questions on BMJ Open's open peer review process please email 
+
+million people living with distance vision and an additional 510 million people living with near vision impairment. 1 The WHO World Report on Vision states that integrated people-centred eye care, and a commitment to Universal Health Coverage, is the model of choice for quality and affordable eye care services, and that quality eye care services need to be provided according to population needs. 2 The Lancet Global Commission on Global Eye Health argues that universal health coverage is not universal without affordable, high quality, equitable eye care. 3 In 2021, the United National General Assembly adopted a resolution committing the international community to provide eye health for the 1.1 billion people living with vision impairment by 4 To be able to monitor progress towards universal health coverage and the quality of eye care services, a broader set of measurement indicators are required to monitor progress and drive change. Indicators should provide insights to shape change and stimulate action, track outcome progress and the quality of an intervention. 3 dicators have recently been established, 5 to assess the 'real world' quality of refractive care. These Quality of Refractive Error Care (Q.REC) criteria provide information on the proportion of prescribed spectacles that are clinically optimal for patients, by comparing a baseline prescription with dispensed spectacles. This Q.REC indicator can also be used to assess core dimensions of quality, such as whether refractive error services are effective, equitable, safe and people-centred, and have the potential to identify particular aspects of clinical practice that require improvement, or further training. 
+A Q.REC study employs simulated patients -the gold standard for evaluating quality in clinical practice 6 -and can be easily administered in urban settings. Simulated patients, or Unannounced Standardised Patients (USPs), are 'actors' who are trained to act covertly as patients in a standardised fashion, while observing clinical techniques and services provided. 
+USPs have been used extensively in low-and middle-income countries, often in evaluating family planning, pharmaceutical dispensing patterns, and clinical prescribing patterns. 7 Studies employing USPs have also previously been conducted to evaluate refractive error outcomes. 5,8,[START_REF] Nie | Using incognito standardised patients to evaluate quality of eye care in China[END_REF]  executed well, the distinct advantage of this method is that observation bias is minimised, as care providers are likely to modify their behaviours if they feel that they are being observed or examined. 
+A pilot Q.REC study in Vietnam in 2018 found that out of 417 pairs of spectacles purchased from 93 optical outlets, only 44% of spectacles resulted in both good vision and comfort for patients. 5 This highlights a significant gap in current models of care and represents an opportunity for improving quality outcomes within the existing infrastructure. 
+It is anticipated that a Q.REC study will identify the proportion of people that are prescribed and dispensed spectacles appropriate for their refractive error needs and identify specific opportunities for quality improvement which can then be translated into policy changes or The overall objective of this study is to evaluate the quality of refractive error care in Cambodia, Malaysia and Pakistan. The primary outcome of interest is the proportion of spectacles dispensed from optical service providers that meet 'optimal' quality standards, as defined by Lee et al, 2021. 5 Secondary outcomes of interest are the association between 'optimal' quality spectacles and refraction/dispensing techniques, subjective visual acuity, USP's comfort while wearing dispensed spectacles. 
+
+Methods
+
+
+Study setting
+
+In each location we have drawn a representative sample of eligible optical services using simple random sampling. The sampling frame is comprised of all optical services within provinces with more than five optical services in Cambodia, all optical services within the Klang Valley in Malaysia and all optical services within the Jhang, Sahiwal and Khanewal districts of Punjab in Pakistan. 
+
+Study population
+
+The inclusion criteria for USPs are adults aged 18 years or above, fluent native speaker of the primary language of the district, good ocular health and a refractive error profile of interest. This includes adults who need spectacles, as well as adults who have emmetropic eyes and do not need spectacles. We will exclude USPs who have had prior refractive eye surgery, eye surgery within the past 3 months, USPs with manifest or intermittent strabismus, USPs with amblyopia, and USPs that have an ocular or health conditions that can cause variable spectacle prescription. Each USP will order a maximum of one pair of glasses from each service, and may visit multiple services. 
+Eligible optical services are those that provide refractive error services in Cambodia, Malaysia (Klang Valley) and Pakistan (Jhang, Sahiwal and Khanewal districts of the Punjab province). 
+Optical services that are part of a franchise or chain will be considered a different service. Optical services will be excluded from the study if the optical service is personally known to the USP, or if it is identified that the optical service has staff working across multiple services that have already been selected. All known optical services in each location will be sent the Participant Information Statement and Withdrawal Form, in their local language, at least one month in advance advising that the services might be visited for research purposes. During this time, the optical service owner/manager will be asked to read the form, assess whether they meet the inclusion/exclusion criteria, consider whether they would like to opt-out of the study and identify whether study feedback is desired. If the randomly selected services do not return the Form for Withdrawal of Participation by the due date and the first USP attending says they are unlikely to be detected, the services are considered successfully enrolled. 
+
+Sampling strategy
+
+Lists of all eligible services were compiled by consulting with relevant Ministries of Health, Optical Councils, Optometry Associations, and cross-referencing with Google Maps. Services will be selected by computer-generated simple random sampling by study coordinators. 
+
+Sample size
+
+The anticipated proportion of spectacles optimal quality (p) was chosen based on previous studies and local knowledge (see Table 1). 5,[START_REF] Nie | Using incognito standardised patients to evaluate quality of eye care in China[END_REF] The margin of error for the 95% confidence interval was chosen to provide sufficient precision with the available resources. For Malaysia and Pakistan, the desired margin of error was set at 7%, and 4% in Cambodia. The intraclass correlation was estimated to be 0.1, and the design effect was estimated to be 1.2. Based on the parameters presented in Table 1, a total of 691 spectacles will need to be dispensed. 
+It is anticipated that up to 40 USPs will be employed for this, and that each USP will be able to visit 3 to 4 services per day. 
+
+* The number of spectacles in Cambodia has been increased to provide an update on the precision of the intraclass coefficient.
+
+
+Development of USPs
+
+
+Recruitment of USPs
+
+To recruit USPs, study flyers have been advertised in ophthalmology outpatient clinics and at adult education institutions in local languages. Participating USPs will be reimbursed for participation, plus any travel, accommodation or meal expenses. 
+
+Training
+
+All USPs will be briefed/trained in person on the tasks involved by a study coordinator and will be allowed sufficient time to practice acting as a patient. Training packages have been developed to provide USPs with a 'script' that they can use during optical service visits. Post-Training Assessment will be conducted to identify whether the USPs can accurately identify elements of refraction and dispensing techniques. 
+
+Baseline refraction
+
+Baseline refractions of each USP will be conducted by three study skilled optometrists/refractionists who will be recruited within each country to conduct individual clinical refractions, in order to establish the USP's average baseline prescription and their bestcorrected visual acuity. 
+
+Procedures
+
+
+USP Optical service visit
+
+In order to assess the quality of the spectacles prescribed and dispensed, USPs will visit individual optical services, undergo a refraction, purchase spectacles (if recommended) and Although a schedule will be developed for each USP to attend selected optical services, no prior appointment will be made unless it is standard practice for the optical service. Once the eye examination is complete, the USP will place an order for new spectacles/lenses. After the visit, the USP will find a suitable location to complete the optical services visit checklist electronically. 
+The USP will return to each service to collect the purchased spectacles/lenses and obtain a copy of the spectacle prescription. 
+
+Spectacle quality
+
+Each pair of spectacles dispensed will be assessed by the study optometrist/refractionist to determine whether the prescribed spectacles pass or fail the criteria for optimally prescribed spectacles (Table 2), and assess the visual acuity and vision comfort at distance and near. 
+Evidence-based spectacle quality criteria were developed from published mean subjective intolerance to spectacles for lens power and induced prism, 10,11 and published dispensing standards for tolerance to cylindrical axis [START_REF] Brown | Revisions to tolerances in cylinder axis and in progressive addition lens power in ANSI Z80.1-2005[END_REF] (Table 1). Achieving all criteria in both eyes with a pair of spectacles is defined as 'optimally prescribed spectacles'. 
+
+Analysis
+
+
+Service characteristics
+
+The distribution of spectacle characteristics will be compared between and across regions using Pearson's chi squared test. Spectacle characteristic will include lens type (single vision near, single vision distance) and refractive error type (binary variable for each of presbyopia, astigmatism, myopia and hypermetropia). 
+
+Primary outcome
+
+The unit of analysis will be one pair of spectacles. The proportion of spectacles that are 'optimal' within each country and district will be estimated using sampling weights, and logittransformed 95% confidence intervals will be estimated using robust standard errors to account for intra-service correlation. 
+
+Secondary outcomes
+
+Service characteristics (refraction techniques and refraction equipment used), USP comfort, and USP corrected visual acuity while wearing dispensed spectacles (dichotomised as achieving best-corrected binocular visual acuity versus not achieving) will be compared between spectacles of optimal and suboptimal quality via logistic regression, adjusting for sampling weights and intra-service correlation. 
+Analyses will be conducted using Stata/BE v17.0 (StataCorp LLC, College Station, TX) or equivalent. 
+
+Ethics and dissemination
+
+As specified above, enrolment of services in this study will be on an opt-out basis, with written information on the nature of the study being provided to the service owners. Consent will also be obtained from the USPs after the nature of the study and potential harms have been explained. Ethics approvals have been obtained from the following Ethics Committees: 
+• Cambodia: National Ethics Committee for Health Research, Cambodia (043 NECHR) Results will be disseminated to local Government partners through workshops to discuss potential study and policy implications. In addition, the results will be published in peerreviewed publications and presented at national and international conferences. 
+
+Patient and public involvement
+
+There was no patient or public involvement in the design of this protocol, although all coauthors have lived experience with refractive errors. 
+All participants will have the opportunity to receive a summary of the results in their preferred language. 
+
+Database management
+
+Study data will be collected, managed, and securely stored using Research Electronic Data Capture (REDCap) hosted at The Fred Hollows Foundation. 13,14 Study data will be entered into the database by the USPs and study optometrists/refractionists. 
+
+Discussion
+
+The Q.REC study aims to provide a much-needed methodology for assessing the quality of refractive error care, as experienced by patients. This study will identify the proportion of spectacles obtained from optical services that provide quality vision and comfort outcomes and the associations between spectacle quality and refraction and dispensing techniques. The results of this study will provide valuable information on the quality of refractive error care and identify specific opportunities for quality improvement in Cambodia, Malaysia and Pakistan. 
+This information will provide much-needed empirical evidence to aid policy makers, education institutions and service providers on how to ensure that refractive error services provide quality care. The findings can be translated into policy changes or quality improvement initiatives and The Lancet Global Health Commission on Global Eye Health stated that concerted efforts are needed to improve quality eye health outcomes, and that reliable survey and service data should be available and used by implementers and policy makers to monitor progress. 3 A Q.REC study provides clearly defined indicators that capture refractive error service outputs and outcomes, along with 'insights to shape change and stimulate action'. 3 In addition, a Q.REC study includes broader dimensions of refractive error quality. Using visual acuity alone as the indicator of refractive error quality, does not take into account components of spectacle quality that can exacerbate binocular vision disorders or contribute to visual discomfort. Nor does visual acuity alone take into account timeliness, visual comfort, effectiveness, safety or any assessment of the extent to which services are people-centred. These additional aspects of quality care are a core component of advancing universal health coverage through eye care. 
+It could be argued that by only including an immediate assessment of comfort, the possibility of any positive or negative adaptation that might occur with extended wear is ignored. However, this methodology is not designed to assess spectacle compliance, which is likely to be heavily impacted by adaptation that occurs during extended wear. Although prior studies have indicated that spectacle wear compliance rates can be as low as 40% [START_REF] Dhirar | Compliance to spectacle use in children with refractive errors-a systematic review and meta-analysis[END_REF] which infers that as many as 60% of dispensed spectacles remain unworn, this study may provide evidence on the proportion of spectacles that are likely to be unsuitable for population needs. These insights can be used to stimulate action and provide refractive error services according to population needs -resulting in higher rates of spectacle wear. 
+Currently the Q.REC indicators are focused on whether they are people-centred, effective, equitable and safe. Additional questions and components could be added to assess other dimensions of quality, such as whether they are timely, integrated, and efficient. 
+This study will produce a set of validated tools for assessing the quality of spectacles obtained from optical services, resulting in solution-focused contextually relevant research that will encourage high quality and universal eye health for all.  The 'gold-standard' for evaluating clinical practice quality will be used, employing USPs with a range of refractive error profiles  As all USPs will be adults, the findings may not be applicable to the quality of children's refractive error care. 
+
+F
+
+ As only an immediate assessment of comfort with spectacles is included, any 
+
+Introduction
+
+Uncorrected refractive errors are the leading global cause of vision impairment, with 161 million people living with distance vision and an additional 510 million people living with near vision impairment. 1 The WHO World Report on Vision states that integrated people-centred eye care, and a commitment to Universal Health Coverage, is the model of choice for quality and affordable eye care services, and that quality eye care services need to be provided according to population needs. 2 The Lancet Global Commission on Global Eye Health argues that universal health coverage is not universal without affordable, high quality, equitable eye care. 3 In 2021, the United National General Assembly adopted a resolution committing the international community to provide eye health for the 1.1 billion people living with vision impairment by 2030. 4 To be able to monitor progress towards universal health coverage and the quality of eye care services, a broader set of measurement indicators are required to monitor progress and drive change. Indicators should provide insights to shape change and stimulate action, track outcome progress and the quality of an intervention. 3 dicators have recently been established, 5 to assess the 'real world' quality of refractive care. 
+These Quality of Refractive Error Care (Q.REC) criteria provide information on the proportion of prescribed spectacles that are clinically optimal for patients, by comparing a baseline prescription with dispensed spectacles. The Q.REC criteria were tested in Vietnam, in 93 optical stores and 480 indiviudal visits, and demonstrated a strong association between the criteria for optimally prescribed spectacles and both vision and comfort. 
+This Q.REC indicator can also be used to assess core dimensions of quality, such as whether refractive error services are effective, equitable, safe and people-centred, and have the potential to identify particular aspects of clinical practice that require improvement, or further training. 
+A Q.REC study employs simulated patients -the gold standard for evaluating quality in clinical practice 6 -and can be easily administered in urban settings. Simulated patients, or Unannounced Standardised Patients (USPs), are 'actors' who are trained to act covertly as patients in a standardised fashion, while observing clinical techniques and services provided. 
+USPs have been used extensively in low-and middle-income countries, often in evaluating family planning, pharmaceutical dispensing patterns, and clinical prescribing patterns. 7 Studies employing USPs have also previously been conducted to evaluate refractive error outcomes. 5,8,[START_REF] Nie | Using incognito standardised patients to evaluate quality of eye care in China[END_REF]  executed well, the distinct advantage of this method is that observation bias is minimised, as care providers are likely to modify their behaviours if they feel that they are being observed or examined. 
+A pilot Q.REC study in Vietnam in 2018 found that out of 417 pairs of spectacles purchased from 93 optical outlets, only 44% of spectacles resulted in both good vision and comfort for patients. 5 This highlights a significant gap in current models of care and represents an opportunity for improving quality outcomes within the existing infrastructure. 
+It is anticipated that a Q.REC study will identify the proportion of people that are prescribed and dispensed spectacles appropriate for their refractive error needs and identify specific opportunities for quality improvement which can then be translated into policy changes or quality improvement initiatives. Q.REC studies can also be used to monitor ongoing delivery of quality refractive error care services, within the context of integrated people-centred eye care. 
+The overall objective of this study is to evaluate the quality of refractive error care in Cambodia, Malaysia and Pakistan. The primary outcome of interest is the proportion of spectacles dispensed from optical service providers that meet 'optimal' quality standards, as defined by Lee et al, 2021. 5 Secondary outcomes of interest are the association between 'optimal' quality spectacles and refraction/dispensing techniques, subjective visual acuity, USP's comfort while wearing dispensed spectacles. 
+
+Methods and Analysis
+
+
+Study setting
+
+In each location we have drawn a representative sample of eligible optical services using simple random sampling. The sampling frame is comprised of all optical services within provinces with more than five optical services in Cambodia, all optical services within the Klang Valley in Malaysia and all optical services within the Jhang, Sahiwal and Khanewal districts of Punjab in Pakistan. It is anticipated that enrolment will commence in October 2021 and be completed by June 2022. 
+
+Study population
+
+The inclusion criteria for USPs are adults aged 18 years or above, fluent native speaker of the primary language of the district, good ocular health and a refractive error profile of interest. 
+This includes adults who need spectacles, as well as adults who have emmetropic eyes and do not need spectacles. We will exclude USPs who have had prior refractive eye surgery, eye surgery within the past 3 months, USPs with manifest or intermittent strabismus, USPs with Optical services that are part of a franchise or chain will be considered a different service. 
+Optical services will be excluded from the study if the optical service is personally known to the USP, or if it is identified that the optical service has staff working across multiple services that have already been selected. The Participant Information Statement and Withdrawal Form, will be hand delivered, or sent via registered post, in their local language, at least one month in advance advising that the services might be visited for research purposes. During this time, the optical service owner/manager will be asked to read the form, consider whether they would like to opt-out of the study and identify whether study feedback is desired. If the randomly selected services do not return the form for Withdrawal of Participation by the due date and the first USP attending says they are unlikely to be detected, the services are considered successfully enrolled. As the public (potential optical service clients/patients) have a right to understand the quality of the services that they might expect to receive in each location an optout approach will be used to ensure that there is a high participation rate. Also, the research is likely to be compromised if optical stores are aware that they are providing optical services to a USP due to the Hawthorne effect (where clinicians modify their behaviour in response to being observed). The quality of each individual store will not be published in any way so the privacy of each store will be maintained. 
+
+Sampling strategy
+
+Lists of all eligible services were compiled by consulting with relevant Ministries of Health, Optical Councils, Optometry Associations, and cross-referencing with Google Maps. Services will be selected by computer-generated simple random sampling by study coordinators. 
+
+Sample size
+
+The anticipated proportion of spectacles optimal quality (p) was chosen based on previous studies and local knowledge (see Table 1). 5,[START_REF] Nie | Using incognito standardised patients to evaluate quality of eye care in China[END_REF] Malaysia has a more developed and regulated optometry industry than Cambodia or Pakistan, so it was anticipated that the proportion of spectacles that are optimal quality was higher. The margin of error for the 95% confidence interval was chosen to provide sufficient precision with the available resources, as each study was funded seperately. For Malaysia and Pakistan, the desired margin of error was set at 7%. In Cambodia, margin of error was set at 4% as the study budget provided the opportunity to maximise the sample size, so as to reduce the margin or error and make additional learnings on the precision of the intraclass coefficient. The intraclass correlation was estimated to be 0.1, and the design effect was estimated to be 1.2. Based on the parameters presented in Table 1, a total of 691 spectacles will need to be dispensed. 
+It is anticipated that up to 40 USPs will be employed for this, and that each USP will be able to visit 3 to 4 services per day. 
+
+* The number of spectacles in Cambodia has been increased to provide an update on the precision of the intraclass coefficient.
+
+
+Development of USPs
+
+
+Recruitment of USPs
+
+To recruit USPs, study flyers have been advertised in ophthalmology outpatient clinics and at adult education institutions in local languages. Participating USPs will be reimbursed for participation, plus any travel, accommodation, meal or spectacle purchase expenses. 
+
+Baseline refraction
+
+Baseline refractions of each USP will be conducted by three study skilled optometrists/refractionists who will be recruited within each country to conduct individual clinical refractions, in order to establish the USP's average baseline prescription and their bestcorrected visual acuity. All USPs undergo three baseline refractions by the study optometrists/refractionists. For USPs with significant refractive error where a modified prescription might be required for adaptation, the study optometrists/refractionists will agree on level of modification that is to be considered the baseline refraction; otherwise full prescription will be considered for baseline. If the refraction components (spherical and cylindrical powers) are not within 0.75D of each other, a fourth refraction is required. The most senior optometrist will then decide which three refraction results will be used for the averaged baseline refraction for that USP. 
+
+Procedures
+
+
+USP Optical service visit
+
+In order to assess the quality of the spectacles prescribed and dispensed, USPs will visit individual optical services, undergo a refraction, purchase spectacles (if recommended) and record observations about which elements of a refraction and dispensing were conducted (Supplementary File 1). Although a schedule will be developed for each USP to attend selected optical services, no prior appointment will be made unless it is standard practice for the optical service. Once the eye examination is complete, the USP will place an order for new spectacles/lenses. After the visit, the USP will find a suitable location to complete the optical services visit checklist electronically. The USP will return to each service to collect the purchased spectacles/lenses and obtain a copy of the spectacle prescription. 
+
+Spectacle quality
+
+Each pair of spectacles dispensed will be assessed by the study optometrist/refractionist to determine whether the prescribed spectacles pass or fail the criteria for optimally prescribed spectacles (Table 2), and assess the visual acuity and vision comfort at distance and near. 
+Evidence-based spectacle quality criteria were developed from published mean subjective intolerance to spectacles for lens power and induced prism, 10,11 and published dispensing standards for tolerance to cylindrical axis 12 (Table 2). Achieving all criteria in both eyes with a pair of spectacles is defined as 'optimally prescribed spectacles'. 
+
+Analysis
+
+
+Spectacle characteristics
+
+The distribution of spectacle characteristics will be compared between and across regions using Pearson's chi squared test. Spectacle characteristic will include lens type (single vision near, single vision distance) and refractive error type (binary variable for each of presbyopia, astigmatism, myopia and hypermetropia). The unit of analysis will be one pair of spectacles. The proportion of spectacles that are 'optimal' within each country and district will be estimated using sampling weights, and logittransformed 95% confidence intervals will be estimated using robust standard errors to account for intra-service correlation. 
+
+Secondary outcomes
+
+Service characteristics (refraction techniques and refraction equipment used), USP comfort, and USP corrected visual acuity while wearing dispensed spectacles (dichotomised as achieving best-corrected binocular visual acuity versus not achieving (worse than 1.5 lines on a logMAR chart) will be compared between spectacles of optimal and suboptimal quality via logistic regression, adjusting for sampling weights and intra-service correlation. 
+Analyses will be conducted using Stata/BE v17.0 (StataCorp LLC, College Station, TX) or equivalent. 
+
+Database management
+
+Study data will be collected, managed, and securely stored using Research Electronic Data Capture (REDCap) hosted at The Fred Hollows Foundation. 13,14 Study data will be entered into the database by the USPs and study optometrists/refractionists. Data quality will be assured by conducting daily queries to identify and resolve discrepencies, and by using data quality rules. 
+
+Patient and public involvement
+
+There was no patient or public involvement in the design of this protocol, although all coauthors have lived experience with refractive errors. 
+All participating USPs and service owners will have the opportunity to receive a summary of the results in their preferred language. 
+
+Ethics and dissemination
+
+As specified above, enrolment of services in this study will be on an opt-out basis, with written information on the nature of the study being provided to the service owners. Services owners will be offered the opportunity to decline participation, verbally or in writing. Written informed • Australia: University of New South Wales Human Research Ethics Committee (HC210210) 
+Results will be disseminated to local Government partners through workshops to discuss potential study and policy implications. In addition, the results will be published in peerreviewed publications and presented at national and international conferences. 
+
+Discussion
+
+The Q.REC study aims to provide a much-needed methodology for assessing the quality of refractive error care, as experienced by patients. This study will identify the proportion of spectacles obtained from optical services that provide quality vision and comfort outcomes and the associations between spectacle quality and refraction and dispensing techniques. The results of this study will provide valuable information on the quality of refractive error care and identify specific opportunities for quality improvement in Cambodia, Malaysia and Pakistan. 
+This information will provide much-needed empirical evidence to aid policy makers, education institutions and service providers on how to ensure that refractive error services provide quality care. The findings can be translated into policy changes or quality improvement initiatives and additional Q.REC studies can be used to monitor progress towards delivering quality refractive error care. 
+The Lancet Global Health Commission on Global Eye Health stated that concerted efforts are needed to improve quality eye health outcomes, and that reliable survey and service data should be available and used by implementers and policy makers to monitor progress. 3 A Q.REC study There are several limitations to this study that should be acknowledeged. First, as all USPs will be adults, the findings may not be applicable to the quality of children's refractive error care. Second, USPs may inadvertently mislead optical service staff and give an unclear version of their symptoms. To reduce this poential bias training will be provided to ensure USPs are confident at presenting symptoms and history in a clear manner. Third, it could be argued that by only including an immediate assessment of comfort, the possibility of any positive or negative adaptation that might occur with extended wear is ignored. However, this methodology is not designed to assess spectacle compliance, which is likely to be heavily impacted by adaptation that occurs during extended wear. Although prior studies have indicated that spectacle wear compliance rates can be as low as 40% [START_REF] Dhirar | Compliance to spectacle use in children with refractive errors-a systematic review and meta-analysis[END_REF] which infers that as many as 60% of dispensed spectacles remain unworn, this study may provide evidence on the proportion of spectacles that are likely to be unsuitable for population needs. These insights can be used to stimulate action and provide refractive error services according to population needs -resulting in higher rates of spectacle wear. 
+Currently the Q.REC indicators are focused on whether they are people-centred, effective, equitable and safe. Additional questions and components could be added to assess other dimensions of quality, such as whether they are timely, integrated, and efficient. Future trials could also include more aspects of dispensing techniques, such as frame fit and comfort. Was the USP able to correctly identify and record if focimetry was or was not performed? 
+
+F
+
+Was the USP able to correctly identify and record if distance visual acuity was or was not measured? 
+Was the USP able to correctly identify and record if pinhole visual acuity was or was not measured? 
+Was the USP able to correctly identify and record if near visual acuity was or was not measured? 
+Was the USP able to correctly identify and record if retinoscopy was or was not performed? 
+Was the USP able to correctly identify and record if auto-refraction was or was not performed? 
+Was the USP able to correctly identify and record what type of subjective refraction was or was not performed? 
+Was the USP able to correctly identify and record if the spherical component of subjective refraction was or was not performed? 
+Was the USP able to correctly identify and record if the cylindrical component of subjective refraction was or was not performed? 
+Was the USP able to correctly identify and record if the subjective near refraction was or was not performed? 
+Was the USP able to correctly identify and record if the pupillary distance was or was not measured? 
+Did the USP request a written prescription? 
+Did the USP assess the visual acuity chart distance? 
+Did the USP stick to the script? This form is to be filled out by the USP immediately after each optical service visit. Authors: Anthea M Burnett PhD (aburnett@hollows.org) 1,2 , Ling Lee PhD (linglee@hollows.org) 1,2,3,4 , Myra B. McGuinness PhD MBiostat (myra.mcguinness@unimelb.edu.au ) 5,6 , Beatrice Varga MPH (bvarga@hollows.org ) 1 , Yadira Perez Hazel PhD (yperez@hollows.org) 1 , Suit May Ho PhD (sho@hollows.org ) 1  The 'gold-standard' for evaluating clinical practice quality will be used, employing USPs with a range of refractive error profiles  As all USPs will be adults, the findings may not be applicable to the quality of children's refractive error care. 
+
+ As only an immediate assessment of comfort with spectacles is included, any
+
+
+Introduction
+
+Uncorrected refractive errors are the leading global cause of vision impairment, with 161 million people living with distance vision and an additional 510 million people living with near vision impairment. 1 The WHO World Report on Vision states that integrated people-centred eye care, and a commitment to Universal Health Coverage, is the model of choice for quality and affordable eye care services, and that quality eye care services need to be provided according to population needs. 2 The Lancet Global Commission on Global Eye Health argues that universal health coverage is not universal without affordable, high quality, equitable eye care. 3 In 2021, the United National General Assembly adopted a resolution committing the international 4 To be able to monitor progress towards universal health coverage and the quality of eye care services, a broader set of measurement indicators are required to monitor progress and drive change. Indicators should provide insights to shape change and stimulate action, track outcome progress and the quality of an intervention. 3 dicators have recently been established, 5 to assess the 'real world' quality of refractive care. These Quality of Refractive Error Care (Q.REC) criteria provide information on the proportion of prescribed spectacles that are clinically optimal for patients, by comparing a baseline prescription with dispensed spectacles. The Q.REC criteria were tested in Vietnam, in 93 optical stores and 480 individual visits, and demonstrated a strong association between the criteria for optimally prescribed spectacles and both vision and comfort. This Q.REC indicator can also be used to assess core dimensions of quality, such as whether refractive error services are effective, equitable, safe and people-centred, and have the potential to identify particular aspects of clinical practice that require improvement, or further training. 
+A Q.REC study employs simulated patients -the gold standard for evaluating quality in clinical practice 6 -and can be easily administered in urban settings. Simulated patients, or Unannounced Standardised Patients (USPs), are 'actors' who are trained to act covertly as patients in a standardised fashion, while observing clinical techniques and services provided. 
+USPs have been used extensively in low-and middle-income countries, often in evaluating family planning, pharmaceutical dispensing patterns, and clinical prescribing patterns. 7 Studies employing USPs have also previously been conducted to evaluate refractive error outcomes. 5,8,[START_REF] Nie | Using incognito standardised patients to evaluate quality of eye care in China[END_REF]  executed well, the distinct advantage of this method is that observation bias is minimised, as care providers are likely to modify their behaviours if they feel that they are being observed or examined. 
+A pilot Q.REC study in Vietnam in 2018 found that out of 417 pairs of spectacles purchased from 93 optical outlets, only 44% of spectacles resulted in both good vision and comfort for patients. 5 This highlights a significant gap in current models of care and represents an opportunity for improving quality outcomes within the existing infrastructure. 
+It is anticipated that a Q.REC study will identify the proportion of people that are prescribed and dispensed spectacles appropriate for their refractive error needs and identify specific opportunities for quality improvement which can then be translated into policy changes or quality improvement initiatives. Q.REC studies can also be used to monitor ongoing delivery of quality refractive error care services, within the context of integrated people-centred eye care. 
+The overall objective of this study is to evaluate the quality of refractive error care in Cambodia, Malaysia and Pakistan. The primary outcome of interest is the proportion of spectacles dispensed from optical service providers that meet 'optimal' quality standards, as defined by Lee et al, 2021. 5 Secondary outcomes of interest are the association between 'optimal' quality spectacles and refraction/dispensing techniques, subjective visual acuity, USP's comfort while wearing dispensed spectacles. 
+
+Methods and Analysis
+
+
+Study setting
+
+In each location we have drawn a representative sample of eligible optical services using simple random sampling. The sampling frame is comprised of all optical services within provinces with more than five optical services in Cambodia, all optical services within the Klang Valley in Malaysia and all optical services within the Jhang, Sahiwal and Khanewal districts of Punjab in Pakistan. It is anticipated that enrolment will commence in October 2021 and be completed by June 2022. 
+
+Study population
+
+The inclusion criteria for USPs are adults aged 18 years or above, fluent native speaker of the primary language of the district, good ocular health and a refractive error profile of interest. This includes adults who need spectacles, as well as adults who have emmetropic eyes and do not need spectacles. We will exclude USPs who have had prior refractive eye surgery, eye surgery within the past 3 months, USPs with manifest or intermittent strabismus, USPs with Optical services that are part of a franchise or chain will be considered a different service. Optical services will be excluded from the study if the optical service is personally known to the USP, or if it is identified that the optical service has staff working across multiple services that have already been selected. The Participant Information Statement and Withdrawal Form will be hand delivered, or sent via registered post, in their local language, at least one month in advance advising that the services might be visited for research purposes. During this time, the optical service owner/manager will be asked to read the form, consider whether they would like to opt-out of the study and identify whether study feedback is desired. If the randomly selected services do not return the form for Withdrawal of Participation by the due date and the first USP attending says they are unlikely to be detected, the services are considered successfully enrolled. As the public (potential optical service clients/patients) have a right to understand the quality of the services that they might expect to receive in each location an optout approach will be used to ensure that there is a high participation rate. Also, the research is likely to be compromised if optical stores are aware that they are providing optical services to a USP due to the Hawthorne effect (where clinicians modify their behaviour in response to being observed). The quality of each individual store will not be published in any way so the privacy of each store will be maintained. 
+
+Sampling strategy
+
+Lists of all eligible services were compiled by consulting with relevant Ministries of Health, Optical Councils, Optometry Associations, and cross-referencing with Google Maps. Services will be selected by computer-generated simple random sampling by study coordinators after the due date to withdraw from participation. 
+
+Sample size
+
+The anticipated proportion of spectacles optimal quality (p) was chosen based on previous studies and local knowledge (see Table 1). 5,[START_REF] Nie | Using incognito standardised patients to evaluate quality of eye care in China[END_REF] Malaysia has a more developed and regulated optometry industry than Cambodia or Pakistan, so it was anticipated that the proportion of spectacles that are optimal quality was higher. The margin of error for the 95% confidence interval was chosen to provide sufficient precision with the available resources, as each study was funded separately. For Malaysia and Pakistan, the desired margin of error was set at 7%. In Cambodia, margin of error was set at 4% as the study budget provided the opportunity to maximise the sample size, so as to reduce the margin of error and make additional learnings on the precision of the intraclass coefficient. The intraclass correlation was estimated to be 0.1, and the design effect was estimated to be 1.2. Based on the parameters presented in Table 1, a total of 691 spectacles will need to be dispensed. 
+It is anticipated that up to 40 USPs will be employed for this, and that each USP will be able to visit 3 to 4 services per day. 
+
+* The number of spectacles in Cambodia has been increased to provide an update on the precision of the intraclass coefficient.
+
+
+Development of USPs
+
+
+Recruitment of USPs
+
+To recruit USPs, study flyers have been advertised in ophthalmology outpatient clinics and at adult education institutions in local languages. Participating USPs will be reimbursed for participation, plus any travel, accommodation, meal or spectacle purchase expenses. 
+
+Baseline refraction
+
+Baseline refractions of each USP will be conducted by three study skilled optometrists/refractionists who will be recruited within each country to conduct individual clinical refractions, in order to establish the USP's average baseline prescription and their bestcorrected visual acuity. All USPs undergo three baseline refractions by the study optometrists/refractionists. For USPs with significant refractive error where a modified prescription might be required for adaptation, the study optometrists/refractionists will agree on level of modification that is to be considered the baseline refraction; otherwise full prescription will be considered for baseline. If the refraction components (spherical and cylindrical powers) are not within 0.75D of each other, a fourth refraction is required. The most senior optometrist will then decide which three refraction results will be used for the averaged baseline refraction for that USP. 
+
+Procedures USP Optical service visit
+
+To assess the quality of the spectacles prescribed and dispensed, USPs will visit individual optical services, undergo a refraction, purchase spectacles (if recommended) and record observations about which elements of a refraction and dispensing were conducted (Supplementary File 1). Although a schedule will be developed for each USP to attend selected optical services, no prior appointment will be made unless it is standard practice for the optical service. Once the eye examination is complete, the USP will place an order for new spectacles/lenses. After the visit, the USP will find a suitable location to complete the optical services visit checklist electronically. The USP will return to each service to collect the purchased spectacles/lenses and obtain a copy of the spectacle prescription. 
+
+Spectacle quality
+
+Each pair of spectacles dispensed will be assessed by the study optometrist/refractionist to determine whether the prescribed spectacles pass or fail the criteria for optimally prescribed spectacles (Table 2), and assess the visual acuity and vision comfort at distance and near. 
+Evidence-based spectacle quality criteria were developed from published mean subjective intolerance to spectacles for lens power and induced prism, 10,11 and published dispensing standards for tolerance to cylindrical axis 12 (Table 2). Achieving all criteria in both eyes with a pair of spectacles is defined as 'optimally prescribed spectacles'. 
+
+Analysis
+
+
+Spectacle characteristics
+
+The distribution of spectacle characteristics will be compared between and across regions using Pearson's chi squared test. Spectacle characteristic will include lens type (single vision near, single vision distance) and refractive error type (binary variable for each of presbyopia, astigmatism, myopia and hypermetropia). The unit of analysis will be one pair of spectacles. The proportion of spectacles that are 'optimal' within each country and district will be estimated using sampling weights, and logittransformed 95% confidence intervals will be estimated using robust standard errors to account for intra-service correlation. 
+
+Secondary outcomes
+
+Service characteristics (refraction techniques and refraction equipment used), USP comfort, and USP corrected visual acuity while wearing dispensed spectacles (dichotomised as achieving best-corrected binocular visual acuity versus not achieving (worse than 1.5 lines on a logMAR chart) will be compared between spectacles of optimal and suboptimal quality via logistic regression, adjusting for sampling weights and intra-service correlation. 
+Analyses will be conducted using Stata/BE v17.0 (StataCorp LLC, College Station, TX) or equivalent. 
+
+Database management
+
+Study data will be collected, managed, and securely stored using Research Electronic Data Capture (REDCap) hosted at The Fred Hollows Foundation. 13,14 Study data will be entered into the database by the USPs and study optometrists/refractionists. Data quality will be assured by conducting daily queries to identify and resolve discrepancies, and by using data quality rules. 
+
+Patient and public involvement
+
+There was no patient or public involvement in the design of this protocol, although all coauthors have lived experience with refractive errors. 
+All participating USPs and service owners will have the opportunity to receive a summary of the results in their preferred language. 
+
+Ethics and dissemination
+
+As specified above, enrolment of services in this study will be on an opt-out basis, with written information on the nature of the study being provided to the service owners. Services owners will be offered the opportunity to decline participation, verbally or in writing. Written informed • Australia: University of New South Wales Human Research Ethics Committee (HC210210) 
+Results will be disseminated to local Government partners through workshops to discuss potential study and policy implications. In addition, the results will be published in peerreviewed publications and presented at national and international conferences. 
+
+Discussion
+
+The Q.REC study aims to provide a much-needed methodology for assessing the quality of refractive error care, as experienced by patients. This study will identify the proportion of spectacles obtained from optical services that provide quality vision and comfort outcomes and the associations between spectacle quality and refraction and dispensing techniques. The results of this study will provide valuable information on the quality of refractive error care and identify specific opportunities for quality improvement in Cambodia, Malaysia and Pakistan. 
+This information will provide much-needed empirical evidence to aid policy makers, education institutions and service providers on how to ensure that refractive error services provide quality care. The findings can be translated into policy changes or quality improvement initiatives and additional Q.REC studies can be used to monitor progress towards delivering quality refractive error care. 
+The Lancet Global Health Commission on Global Eye Health stated that concerted efforts are needed to improve quality eye health outcomes, and that reliable survey and service data should be available and used by implementers and policy makers to monitor progress. 3  There are several limitations to this study that should be acknowledged. First, as all USPs will be adults, the findings may not be applicable to the quality of children's refractive error care. Second, USPs may inadvertently mislead optical service staff and give an unclear version of their symptoms. To reduce this potential bias training will be provided to ensure USPs are confident at presenting symptoms and history in a clear manner. Third, it could be argued that by only including an immediate assessment of comfort, the possibility of any positive or negative adaptation that might occur with extended wear is ignored. However, this methodology is not designed to assess spectacle compliance, which is likely to be heavily impacted by adaptation that occurs during extended wear. Although prior studies have indicated that spectacle wear compliance rates can be as low as 40% [START_REF] Dhirar | Compliance to spectacle use in children with refractive errors-a systematic review and meta-analysis[END_REF] which infers that as many as 60% of dispensed spectacles remain unworn, this study may provide evidence on the proportion of spectacles that are likely to be unsuitable for population needs. These insights can be used to stimulate action and provide refractive error services according to population needs -resulting in higher rates of spectacle wear. 
+Currently the Q.REC indicators are focused on whether they are people-centred, effective, equitable and safe. Additional questions and components could be added to assess other dimensions of quality, such as whether they are timely, integrated, and efficient. Future trials could also include more aspects of dispensing techniques, such as frame fit and comfort. 
+
+Introduction
+
+  Uncorrected refractive errors are the leading global cause of vision impairment, with 161 
+
+
+
+
+  improvement initiatives. Q.REC studies can also be used to monitor ongoing delivery of quality refractive error care services, within the context of integrated people-centred eye care. 
+
+
+
+
+  which elements of a refraction and dispensing were conducted. 
+
+
+
+
+  REC studies can be used to monitor progress towards delivering quality refractive error care. 
+
+
+
+
+  USPs that have an ocular or health conditions that can cause variable spectacle prescription. Each USP will order a maximum of one pair of glasses from each service, and may visit multiple services.Eligible optical services are those that provide refractive error services in Cambodia, Malaysia (Klang Valley) and Pakistan (Jhang, Sahiwal and Khanewal districts of the Punjab province). 
+
+
+
+
+  TrainingAll USPs will be briefed/trained in person on the tasks involved by a study coordinator and will be allowed sufficient time to practice acting as a patient. Training packages have been developed to provide USPs with a 'script' that they can use during optical service visits. Post-Training observations by a study optometrist will be conducted to identify whether the USPs can accurately identify elements of refraction and dispensing techniques. If USPs are unableto accurately identify elements of refraction and dispensing techniques, further training will be provided. 
+
+
+
+
+  be obtained from the USPs after the nature of the study and potential harms have been explained. Ethics approvals have been obtained from the following Ethics Committees: • Cambodia: National Ethics Committee for Health Research, Cambodia (043 NECHR) • Malaysia: National Medical Research Registry and the Medical Research and Ethics Committee (NMRR-21-689-59279) • Pakistan: College of Ophthalmology & Allied Vision Sciences Ethical Review Board (COAVS 545/2021) 
+
+
+
+
+  indicators that capture refractive error service outputs and outcomes, along with 'insights to shape change and stimulate action'.3 In addition, a Q.REC study includes broader dimensions of refractive error quality. Using visual acuity alone as the indicator of refractive error quality, does not take into account components of spectacle quality that can exacerbate binocular vision disorders or contribute to visual discomfort. Nor does visual acuity alone take into account timeliness, visual comfort, effectiveness, safety (e.g. spectacle prescriptions that result in unnecessarily reduced vision) or any assessment of the extent to which services are people-centred. These additional aspects of quality care are a core component of advancing universal health coverage through eye care. 
+
+
+
+
+  USP Optical service visit checklist 
+
+
+
+
+  Written prescription (can be scanned and uploaded to database) r and direction) Distance Near Pupil distance (mm) Additional notes (e.g. specifying lens type): ______________________________________________ Does the written prescription have any information about the optical services' registration? ☐ Yes -a registration number ☐ Yes -other indication Please describe: _____________________________ ☐ Quality of Refractive Error Care (Q.REC) in Cambodia, Malaysia and Pakistan: protocol for a cross-sectional unannounced standardised patient study 
+
+
+
+
+  There are 161 million people living with vision impairment, due to uncorrected refractive errors. A further 510 million people are living with near vision impairment. There is a need for clearly defined indicators that capture the quality of refractive error service outputs and outcomes and provide insights to shape, change and stimulate action. This study aims to evaluate the quality of refractive error care in Cambodia, Malaysia and Pakistan, by using Unannounced Standardised Patients (USPs) to identify the proportion of prescribed and dispensed spectacles appropriate for people's refractive error needs and pinpoint/detail opportunities for quality improvement.Method and Analysis: Across-sectional Q.REC study will be conducted in randomly selected optical services in Cambodia (180 services, 900 USP visits), the Klang Valley in Malaysia (66 services, 198 USP visits) and in Jhang, Sahiwal and Khanewal districts of Punjab region/state in Pakistan (64 services, 256 USP visits). USPs will receive baseline refractions by three skilled study optometrists/refractionists trained in the Q.REC protocol. USPs will then visit individual optical services, undergo a refraction, purchase spectacles or lenses (if recommended) and record observations about which elements of a refraction and dispensing were conducted. The study optometrist/refractionist will assess each pair of dispensed spectacles by examining the USP's aided visual acuity, visual comfort at distance and/or near, and compare the lens prescription to the averaged baseline refraction. 
+
+
+
+
+  This multi-site study evaluates the 'real-world' quality of refractive error care and identifies specific opportunities for quality improvement. 
+
+
+
+
+  eye health for the 1.1 billion people living with vision impairment by 2030. 
+
+
+
+
+  USPs that have an ocular or health conditions that can cause variable spectacle prescription. Each USP will order glasses from each service, and may visit multiple services.Eligible optical services are those that provide refractive error services in Cambodia, Malaysia (Klang Valley) and Pakistan (Jhang, Sahiwal and Khanewal districts of the Punjab province). 
+
+
+
+
+  be briefed/trained in person on the tasks involved by a study coordinator and will be allowed sufficient time to practice acting as a patient. Training packages have been developed to provide USPs with a 'script' that they can use during optical service visits. Post-Training observations by a study optometrist will be conducted to identify whether the USPs can accurately identify elements of refraction and dispensing techniques. If USPs are unable to accurately identify elements of refraction and dispensing techniques, further training will be provided. 
+
+
+•
+
+  be obtained from the USPs after the nature of the study and potential harms have been explained. Ethics approvals have been obtained from the following Ethics Committees: Cambodia: National Ethics Committee for Health Research, Cambodia (043 NECHR) • Malaysia: National Medical Research Registry and the Medical Research and Ethics Committee (NMRR-21-689-59279) • Pakistan: College of Ophthalmology & Allied Vision Sciences Ethical Review Board (COAVS 545/2021) 
+
+
+ooo
+
+  My prescription has changed a lot (1) o My current glasses are poor quality (2) o No reason provided (3) o Other. Please describe (4Distance only (1) o Near only (2) o Both distance and near as separate glasses My prescription has not changed, my current glasses are still good (1) o I do not need to wear glasses (2) o No reason was provided. (3) only -http://bmjopen. 
+
+
+Form D :
+
+ : Assessment of Spectacles/GlassesThis form is to be filled out by the research optometrist / refractionist. acuity (6/6 or 20/20 format including incomplete lines, e.g. 6/7.5 +2 ) (in cm): :________________ With the spectacles, does the USP experience any eye strain or discomfort with: r and direction) Distance prescription Near prescription Lens centration distance (mm) Page 23 of 24 For peer review only -http://bmjopen.bmj.com/site/about/guidelines.Written prescription (can be scanned and uploaded to database) r and direction) Distance Near Pupil distance (mm) Additional notes (e.g. specifying lens type): ______________________________________________ Does the written prescription have any information about the optical services' registration? ☐ Yes -a registration number ☐ Yes -other indication Please describe: _____________________________ ☐ No ☐ Unsure Page 24 of 24 For peer review only -http://bmjopen.bmj.com/site/about/guidelines.xhtml BMJ Open 
+
+
+Table 1 :
+
+ 1 Parameters for sample size estimates 
+
+
+	Total number required
+
+Table 2 :
+
+ 2 Criteria for Optimally Prescribed Spectacles 
+
+
+	Spectacle component	Tolerance limits
+	Spherical power (most plus power)	±0.50D
+	Cylindrical power	±0.50D
+	Cylindrical axis (if baseline cylinder power ≤ -0.50DC)	± 7 degrees
+	Cylindrical axis (if baseline > -0.50DC -≤ -1.50DC)	± 5 degrees
+	Cylindrical axis (if baseline > -1.50DC)	± 2 degrees
+	Horizontal prism	<1 prism dioptre (in/out
+		direction)
+	Vertical prism	<0.50 prism diopter (up/down
+		direction)
+
+Quality of Refractive Error Care (Q.REC) in Cambodia, Malaysia and Pakistan: protocol for a cross-sectional unannounced standardised patient study
+
+  
+	Abstract	
+	Introduction: There are 161 million people living with vision impairment, due to uncorrected
+	refractive errors. A further 510 million people are living with near vision impairment. There is a
+	need for clearly defined indicators that capture the quality of refractive error service outputs
+	Authors: Anthea M Burnett PhD (aburnett@hollows.org) 1,2 , Ling Lee PhD and outcomes and provide insights to shape, change and stimulate action. This study aims to
+	(linglee@hollows.org) 1,2,3,4 , Myra B. McGuinness PhD MBiostat evaluate the quality of refractive error care in Cambodia, Malaysia and Pakistan, by using
+	(myra.mcguinness@unimelb.edu.au ) 5,6 , Beatrice Varga MPH (bvarga@hollows.org ) 1 , Yadira Perez Hazel PhD (yperez@hollows.org) 1 , Suit May Ho PhD (sho@hollows.org ) 1 Unannounced Standardised Patients (USPs) to identify the proportion of prescribed and
+	F F F F dispensed spectacles appropriate forpeople's refractive error needs and pinpoint/detail F
+	o r o r o r o r o r opportunities for quality improvement. o r	
+	p e e r p e e r p e e r p e e r p e e r Method and Analysis: Across-sectional Q.REC study will be conducted in randomly selected p optical services in Cambodia (180 services, 900 USP visits), the Klang Valley in Malaysia (66 e services, 198 USP visits) and in Jhang, Sahiwal and Khanewal districts of Punjab region/state in Pakistan (64 services, 256 USP visits). USPs will receive baseline refractions by three skilled e r
+	r e v i e w r e v i e w r e v i e w r e v i e w r e v i e w study optometrists/refractionists trained in the Q.REC protocol. USPs will then visit individual r e optical services, undergo a refraction, purchase spectacles or lenses (if recommended) and v record observations about which elements of a refraction and dispensing were conducted. The i e study optometrist/refractionist will assess each pair of dispensed spectacles by examining the USP's aided visual acuity, visual comfort at distance and/or near, and compare the lens w
+	prescription to the averaged baseline refraction.	o o o o o o
+		n n n n n n
+		l y l y l y l y l y l y
+
+Article Summary Strengths and limitations of this study
+
+  
+	 This multi-site study evaluates the 'real-world' quality of refractive error care and
+	identifies specific opportunities for quality improvement.
+
+Table 1 :
+
+ 1 Parameters for sample size estimates 
+
+
+	Total number required
+
+Table 2 :
+
+ 2 Criteria for Optimally Prescribed Spectacles 
+
+
+	Spectacle component	Tolerance limits*
+	Spherical power (most plus power)	±0.50D
+	Cylindrical power	±0.50D
+	Cylindrical axis (if baseline cylinder power ≤ -0.50DC)	± 7 degrees
+	Cylindrical axis (if baseline > -0.50DC -≤ -1.50DC)	± 5 degrees
+	Cylindrical axis (if baseline > -1.50DC)	± 2 degrees
+	Horizontal prism	<1 prism dioptre (in/out
+		direction)
+	Vertical prism	<0.50 prism diopter (up/down
+		direction)
+
+* Development and testing of the tolerance limits is described inLee et al, 2021. 
+
+
+  This study will produce a set of validated tools for assessing the quality of spectacles obtained from optical services, resulting in solution-focused contextually relevant research that will encourage high quality and universal eye health for all. Dudeja S, Duggal M, et al. Compliance to spectacle use in children with refractive errors-a systematic review and meta-analysis. BMC Ophthalmology 2020;20:71. doi:10.1186/s12886-020-01345-9 
+
+
+	o r F o r F o r Dhirar N, F Optometrist or 15 Checklist o Refractionist name: USP ID: o F	Yes, recorded or observed	Additional training needs
+	p e e r r e v i e w o n l y p e e r r e v i e w o n l y r r p e e r r p e e r Right lens Left lens p e e r e v i e w o n r e v i e w o r e v i Monocular distance VA* USP Gender: USP Age: Sph Cyl Axis Binocular distance VA* Near addition e w Monocular near VA* Binocular near VA* o l y n l y Pupillary distance in mm (dist/near) n * Visual acuity (VA) should be in 6/6 or 20/20 format including incomplete lines, e.g. 6/7.5 +2 l y
+	With the amount of refractive error, would you prescribe spectacles?		
+	☐ Yes		
+	☐ No		
+	What types of spectacles would be suitable for this USP? (tick all that apply)	
+	☐ Distance		
+	☐ Near		
+	☐ Bifocal		
+	☐ Multifocal / Progressive		
+
+Q.REC Study: Record FormsForm A:Baseline USP Data Record FormThis form is to be filled out by the research optometrist / refractionist.Form B: Post-training AssessmentThis form is to be filled out by the research optometrist / refractionist.1.Conduct a refraction with the USP including a spectacle recommendation Or Attend an optical service with a USP to observe.2. Observe the USP completing the 'Optical service visit checklist' immediately after the visit. 
+Table 1 :
+
+ 1 Parameters for sample size estimates 
+
+
+	Total number required
+
+Table 2 :
+
+ 2 Criteria for Optimally Prescribed Spectacles 
+
+
+	Spectacle component	Tolerance limits*
+	Spherical power (most plus power)	±0.50D
+	Cylindrical power	±0.50D
+	Cylindrical axis (if baseline cylinder power ≤ -0.50DC)	± 7 degrees
+	Cylindrical axis (if baseline > -0.50DC -≤ -1.50DC)	± 5 degrees
+	Cylindrical axis (if baseline > -1.50DC)	± 2 degrees
+	Horizontal prism	<1 prism dioptre (in/out
+		direction)
+	Vertical prism	<0.50 prism diopter (up/down
+		direction)
+	* Development and testing of the tolerance limits are described in Lee et al, 2021.
+
+
+
+  provides clearly defined indicators that capture refractive error service outputs and outcomes, along with 'insights to shape change and stimulate action'.3In addition, a Q.REC study includes broader dimensions of refractive error quality. Using visual acuity alone as the indicator of refractive error quality, does not take into account components of spectacle quality that can exacerbate binocular vision disorders or contribute to visual discomfort. Nor does visual acuity alone take into account timeliness, visual comfort, effectiveness, safety (e.g. spectacle prescriptions that result in unnecessarily reduced vision) or any assessment of the extent to which services are people-centred. These additional aspects of quality care are a core component of advancing universal health coverage through eye care. 
+
+
+	F
+	o r
+	p
+	e
+	e r
+	r e
+	v
+	i e
+	w
+	o
+	n
+	l y
+	A Q.REC study
+
+REC Study: Record Forms Form A:
+
+  This study will produce a set of validated tools for assessing the quality of spectacles obtained from optical services, resulting in solution-focused contextually relevant research that will encourage high quality and universal eye health for all.Baseline USP Data Record FormThis form is to be filled out by the research optometrist / refractionist. This form is to be filled out by the USP immediately after each optical service visit. 
+
+
+		BMJ Open	Page 18 of 24
+	15	Dhirar N, Dudeja S, Duggal M, et al. Compliance to spectacle use in children with
+		refractive errors-a systematic review and meta-analysis. BMC Ophthalmology
+		2020;20:71. doi:10.1186/s12886-020-01345-9
+	USP ID: _______________
+	Optical Service ID: _______________
+	F o r p e e r r e v i e w o n l y F o r p e e r r e v i e w o n l y F o r p e e r r F o r p e e r Yes, Refractionist name: Checklist Optometrist or USP ID: USP Gender: USP Age: Right lens Left lens F o r p e e r recorded or observed Was the USP able to correctly identify and record if focimetry was or was not performed? Was the USP able to correctly identify and record if distance visual acuity was or was not measured? Was the USP able to correctly identify and record if pinhole visual acuity was or was not measured? Was the USP able to correctly identify and record if near visual F o r p e e r Q No. Question Response (Code) Go to Additional training needs 1 Do you feel the optical service has identified you as an unannounced standardised patient (USP)? o Yes (1) o No (0) o Unsure (88) If yes: Q2 If no or F o unsure: r Q4 2 When do you think you were identified? o Before the eye test (1) o During the eye test (2) o At the end of the eye test (3) Q3 p e e r e v i e w o n l y r e v i e w o n l y Sph Cyl Axis Monocular distance VA* Binocular distance VA* Near addition Monocular near VA* Binocular near VA* Pupillary distance in mm (dist/near) * Visual acuity (VA) should be in 6/6 or 20/20 format including incomplete lines, e.g. 6/7.5 +2 With the amount of refractive error, would you prescribe spectacles? ☐ Yes ☐ No What types of spectacles would be suitable for this USP? (tick all that apply) ☐ Distance r e v i e w o n l y acuity was or was not measured? Was the USP able to correctly identify and record if retinoscopy was or was not performed? Was the USP able to correctly identify and record if auto-refraction was or was not performed? Was the USP able to correctly identify and record what type of subjective refraction was or was not performed? Was the USP able to correctly identify and record if the spherical component of subjective refraction was or was not performed? Was the USP able to correctly identify and record if the cylindrical component of subjective refraction was or was not performed? check distance visual o No (0) Did the USP request a written prescription? 7 Did the clinician o Yes, (1) Q8 distance was or was not measured? refraction? Was the USP able to correctly identify and record if the pupillary acuity before o Unsure (88) near refraction was or was not performed? check distance visual o No (0) Was the USP able to correctly identify and record if the subjective r e v i e w o n l y o When I went to pick up the glasses (4) 3 Why do you think you were or might [Open comment] Q4 r e v i have been identified as a USP? 4 Did you bring your glasses with you? o Yes, I wore them (1) o Yes, I had them with me (2) o No (0) If yes: Q5 e w If no: Q6 5 Did any of the staff perform focimetry on your glasses? o Yes (1) o Q6 n o No (0) o Unsure (88) 6 Did the clinician o Yes (1) Q7 l y
+	☐ Near ☐ Bifocal Did the USP assess the visual acuity chart distance? acuity with a pinhole? o Unsure (88)
+	☐ Multifocal / Progressive
+	Did the USP stick to the script?
+
+Q.Form B:Post-training AssessmentThis form is to be filled out by the research optometrist / refractionist.1.Conduct a refraction with the USP including a spectacle recommendation Or Attend an optical service with a USP to observe.2.Observe the USP completing the 'Optical service visit checklist' immediately after the visit.Form C: USP Optical service visit checklistFor peer review only -http://bmjopen.bmj.com/site/about/guidelines.xhtml 
+For peer review only -http://bmjopen.bmj.com/site/about/guidelines.xhtml BMJ Open 
+
+Ethics and dissemination: This study has been approved by the University of New South Wales Human Research Ethics Committee (HC210210), the National Ethics Committee for Health Research in Cambodia (043 NECHR), National Medical Research Registry and the Medical Research and Ethics Committee (NMRR-21-689-59279) in Malaysia and the College of Ophthalmology & Allied Vision Sciences Ethical Review Board (COAVS 545/2021
+
+
+Funding
+
+This work was funded by The Fred Hollows Foundation with support from the Australia Government through the Australian NGO Cooperation Program (ANCP).
+
+Funding
+
+This work was funded by The Fred Hollows Foundation with support from the Australia Government through the Australian NGO Cooperation Program (ANCP).
+
+Funding
+
+This work was funded by The Fred Hollows Foundation with support from the Australia Government through the Australian NGO Cooperation Program (ANCP).
+
+
+Author Contributions
+
+AB and LL led the design of the study, developed the protocol. AB applied for ethical approvals and drafted the manuscript. MM contributed to design of statistical analysis methods, sample size calculations, and drafting the protocol. BV, YPH and SMH provided advice on key study issues and feedback on the protocol. All authors read, revised and approved the final manuscript. 
+
+Competing interests statement
+
+None declared. Written informed consent will be obtained from USPs. Service owners will have the opportunity to opt-out verbally, or in writing. Results will be disseminated locally through workshops including the relevant local ministry of health personnel and stakeholders, published in peerreviewed publications and presented at national and international conferences. 
+
+Ethics and dissemination:
+
+
+Author Contributions
+
+AB and LL led the design of the study, developed the protocol. AB applied for ethical approvals and drafted the manuscript. MM contributed to design of statistical analysis methods, sample size calculations, and drafting the protocol. BV, YPH and SMH provided advice on key study issues and feedback on the protocol. All authors read, revised and approved the final manuscript. 
+
+Competing interests statement
+
+None declared. Written informed consent will be obtained from USPs. Service owners will have the opportunity to opt-out verbally, or in writing. Results will be disseminated locally through workshops including the relevant local ministry of health personnel and stakeholders, published in peerreviewed publications and presented at national and international conferences. 
+
+Ethics and dissemination:
+
+
+Author Contributions
+
+AB and LL led the design of the study, developed the protocol. AB applied for ethical approvals and drafted the manuscript. MM contributed to design of statistical analysis methods, sample size calculations, and drafting the protocol. BV, YPH and SMH provided advice on key study issues and feedback on the protocol. All authors read, revised and approved the final manuscript. 
+
+Competing interests statement
+
+None declared. 
+
+
+References
+
+Adelson, J. et al. Causes of blindness and vision impairment in 2020 and trends over 30 years : evaluating the prevalence of avoidable blindness in relation to VISION 2020: the Right to Sight. Lancet Global Health (2020) doi:doi.org/10.1016/ S2214-109X(20)30489-7.
+World Health Organization (WHO). World report on vision. (2019).
+Burton, M. J. et al. The Lancet Global Health Commission on Global Eye Health: vision beyond 2020. The Lancet Global Health 9, e489-e551 (2021).
+United Nations General Assembly. Vision for Everyone: accelerating action to achieve the Sustainable Development Goals. https://undocs.org/en/A/RES/75/310 (2021).
+Lee, L. et al. Indicators for Assessing the Quality of Refractive Care. Optometry and Vision Science 98, 24-31 (2021).
+Rethans, J.-J., Gorter, S., Bokken, L. & Morrison, L. Unannounced standardised patients in real practice: a systematic literature review. Medical Education 41, 537-549 (2007).
+Wiseman, V. et al. Using unannounced standardised patients to obtain data on quality of care in low-income and middle-income countries: Key challenges and opportunities. BMJ Global Health 4, 1-3 (2019).
+Shah, R., Ctori, I., Edgar, D. F. & Parker, P. Use of standardised patients in optometry training. Clinical and Experimental Optometry (2021) doi:10.1080/08164622.2021.1896332.
+Nie, J. et al. Using incognito standardised patients to evaluate quality of eye care in China. British Journal of Ophthalmology bjophthalmol-2019-315103 (2020) doi:10.1136/bjophthalmol-2019-315103.
+Toit, R. du, Ramke, J. & Brian, G. Tolerance to prism induced by readymade spectacles: Setting and using a standard. Optometry and Vision Science 84, 1053-1059 (2007).
+Freeman, C. E. & Evans, B. J. W. Investigation of the causes of non-tolerance to optometric prescriptions for spectacles. Ophthalmic and Physiological Optics 30, 1-11 (2010).
+Brown, W. L. Revisions to tolerances in cylinder axis and in progressive addition lens power in ANSI Z80.1-2005. Optometry -Journal of the American Optometric Association 77, 343-349 (2006).
+Harris, P. A. et al. Research electronic data capture (REDCap)-A metadata-driven methodology and workflow process for providing translational research informatics support. Journal of Biomedical Informatics 42, 377-381 (2009).
+Harris, P. A. et al. The REDCap consortium: Building an international community of software platform partners. Journal of Biomedical Informatics 95, 103208 (2019).
+Dhirar, N. et al. Compliance to spectacle use in children with refractive errors-a systematic review and meta-analysis. BMC Ophthalmology 20, 71 (2020). References
+Adelson J, Bourne RRA, Briant PS, et al. Causes of blindness and vision impairment in 2020 and trends over 30 years : evaluating the prevalence of avoidable blindness in relation to VISION 2020: the Right to Sight. Lancet Global Health Published Online First: 2020. doi:doi.org/10.1016/ S2214-109X(20)30489-7
+World Health Organization (WHO). World report on vision. Geneva: 2019.
+Burton MJ, Ramke J, Marques AP, et al. The Lancet Global Health Commission on Global Eye Health: vision beyond 2020. The Lancet Global Health 2021;9:e489-551. doi:10.1016/S2214-109X(20)30488-5
+United Nations General Assembly. Vision for Everyone: accelerating action to achieve the Sustainable Development Goals. 2021.https://undocs.org/en/A/RES/75/310 (accessed 3 Sep 2021).
+Lee L, Burnett AM, D'Esposito F, et al. Indicators for Assessing the Quality of Refractive Care. Optometry and Vision Science 2021;98:24-31. doi:10.1097/OPX.0000000000001629
+Rethans J-J, Gorter S, Bokken L, et al. Unannounced standardised patients in real practice: a systematic literature review. Medical Education 2007;41:537-49. doi:10.1111/j.1365-2929.2006.02689.x
+Wiseman V, Lagarde M, Kovacs R, et al. Using unannounced standardised patients to obtain data on quality of care in low-income and middle-income countries: Key challenges and opportunities. BMJ Global Health 2019;4:1-3. doi:10.1136/bmjgh-2019-001908
+Shah R, Ctori I, Edgar DF, et al. Use of standardised patients in optometry training. Clinical and Experimental Optometry Published Online First: 2021. doi:10.1080/08164622.2021.1896332
+9 Nie J, Zhang L, Gao J, et al. Using incognito standardised patients to evaluate quality of eye care in China. British Journal of Ophthalmology 2020;:bjophthalmol-2019-315103. doi:10.1136/bjophthalmol-2019-315103
+Toit R du, Ramke J, Brian G. Tolerance to prism induced by readymade spectacles: Setting and using a standard. Optometry and Vision Science 2007;84:1053-9. doi:10.1097/OPX.0B013E318159AA69
+Freeman CE, Evans BJW. Investigation of the causes of non-tolerance to optometric prescriptions for spectacles. Ophthalmic and Physiological Optics 2010;30:1-11. doi:10.1111/J.1475-1313.2009.00682.X 12 Brown WL. Revisions to tolerances in cylinder axis and in progressive addition lens power in ANSI Z80.1-2005. Optometry -Journal of the American Optometric Association 2006;77:343-9. doi:10.1016/J.OPTM.2006.04.108
+Harris PA, Taylor R, Thielke R, et al. Research electronic data capture (REDCap)-A metadata-driven methodology and workflow process for providing translational research informatics support. Journal of Biomedical Informatics 2009;42:377-81. doi:10.1016/J.JBI.2008.08.010
+Harris PA, Taylor R, Minor BL, et al. The REDCap consortium: Building an international community of software platform partners. Journal of Biomedical Informatics 2019;95:103208. doi:10.1016/J.JBI.2019.103208
+Adelson J, Bourne RRA, Briant PS, et al. Causes of blindness and vision impairment in 2020 and trends over 30 years : evaluating the prevalence of avoidable blindness in relation to VISION 2020: the Right to Sight. Lancet Global Health Published Online First: 2020. doi:doi.org/10.1016/ S2214-109X(20)30489-7
+World Health Organization (WHO). World report on vision. Geneva: 2019.
+Burton MJ, Ramke J, Marques AP, et al. The Lancet Global Health Commission on Global Eye Health: vision beyond 2020. The Lancet Global Health 2021;9:e489-551. doi:10.1016/S2214-109X(20)30488-5
+United Nations General Assembly. Vision for Everyone: accelerating action to achieve the Sustainable Development Goals. 2021.https://undocs.org/en/A/RES/75/310 (accessed 3 Sep 2021).
+Lee L, Burnett AM, D'Esposito F, et al. Indicators for Assessing the Quality of Refractive Care. Optometry and Vision Science 2021;98:24-31. doi:10.1097/OPX.0000000000001629
+Rethans J-J, Gorter S, Bokken L, et al. Unannounced standardised patients in real practice: a systematic literature review. Medical Education 2007;41:537-49. doi:10.1111/j.1365-2929.2006.02689.x
+Wiseman V, Lagarde M, Kovacs R, et al. Using unannounced standardised patients to obtain data on quality of care in low-income and middle-income countries: Key challenges and opportunities. BMJ Global Health 2019;4:1-3. doi:10.1136/bmjgh-2019-001908
+Shah R, Ctori I, Edgar DF, et al. Use of standardised patients in optometry training. Clinical and Experimental Optometry Published Online First: 2021. doi:10.1080/08164622.2021.1896332
+9 Nie J, Zhang L, Gao J, et al. Using incognito standardised patients to evaluate quality of eye care in China. British Journal of Ophthalmology 2020;:bjophthalmol-2019-315103. doi:10.1136/bjophthalmol-2019-315103
+Toit R du, Ramke J, Brian G. Tolerance to prism induced by readymade spectacles: Setting and using a standard. Optometry and Vision Science 2007;84:1053-9. doi:10.1097/OPX.0B013E318159AA69
+Freeman CE, Evans BJW. Investigation of the causes of non-tolerance to optometric prescriptions for spectacles. Ophthalmic and Physiological Optics 2010;30:1-11. doi:10.1111/J.1475-1313.2009.00682.X 12 Brown WL. Revisions to tolerances in cylinder axis and in progressive addition lens power in ANSI Z80.1-2005. Optometry -Journal of the American Optometric Association 2006;77:343-9. doi:10.1016/J.OPTM.2006.04.108
+Harris PA, Taylor R, Thielke R, et al. Research electronic data capture (REDCap)-A metadata-driven methodology and workflow process for providing translational research informatics support. Journal of Biomedical Informatics 2009;42:377-81. doi:10.1016/J.JBI.2008.08.010
+Harris PA, Taylor R, Minor BL, et al. The REDCap consortium: Building an international community of software platform partners. Journal of Biomedical Informatics 2019;95:103208. doi:10.1016/J.JBI.2019.103208
+

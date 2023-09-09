@@ -1,0 +1,490 @@
+
+The quantization of isomonodromic deformation of a meromorphic connection on the torus is shown to lead directly to the Knizhnik-Zamolodchikov-Bernard equations in the same way as the problem on the sphere leads to the system of Knizhnik-Zamolodchikov equations. The Poisson bracket required for a Hamiltonian formulation of isomonodromic deformations is naturally induced by the Poisson structure of Chern-Simons theory in a holomorphic gauge fixing. This turns out to be the origin of the appearance of twisted quantities on the torus.
+
+DESY 95-202
+
+hep-th/9511087
+
+November 1995
+
+On the quantization of isomonodromic deformations on
+
+the torus
+
+On leave of absence from Steklov Mathematical Institute, Fontanka, 27, St.Petersburg 191011 Russia
+
+ and J.A.H. Samtleben
+
+II. Institut für Theoretische Physik, Universität Hamburg,
+
+Luruper Chaussee 149, 22761 Hamburg, Germany
+
+E-mail: korotkin@x4u2.desy.de, jahsamt@x4u2.desy.de
+
+  
+
+  
+
+Introduction
+
+The fundamental role of the Knizhnik-Zamolodchikov (KZ) equations is well-known. Originally discovered in conformal field theory — resulting from the Ward-identities as differential equations for correlation functions in WZW models [1] — further appearance in Chern-Simons theory [2]–[8] shows these equations to represent underlying links between different physical areas in the fundamental mathematical framework of affine algebras and quantum groups. In the context of geometrical quantization of Chern-Simons theory [2, 4, 5], KZ equations arise as conditions of invariance of the quantization procedure with respect to a holomorphic change of polarization.
+
+In [9] it was realized the link of KZ equations with a classical mathematical object — the Schlesinger equations on the Riemann sphere [10]. Playing in particular an important role in the theory of integrable systems [11], Schlesinger equations describe monodromy preserving deformations of matrix differential equations with rational coefficients on the sphere. The procedure of canonical quantization of the Schlesinger equations in the framework of “multi-time” Hamiltonian formalism derived in [12] leads (in the Schrödinger picture) to the KZ equations. Being rewritten in the Heisenberg picture [13] the KZ equations turn out to coincide with the Schlesinger system for higher dimensional matrices supplied with additional commutation relations. It is interesting to note that the Schlesinger equations, being the classical counterpart of the KZ equations, in general case do not admit solutions in terms of quadratures, although the KZ system does [14]. In this sense the quantized system (KZ) turns out to be simpler then the classical one (Schlesinger).
+
+In [15] a similar “two-time” quantization procedure was applied to the stationary axisymmetric Einstein equations and allowed to express the explicit solutions of related Wheeler-deWitt equations in terms of the integral representation for solutions of KZ equations found in [14].
+
+The main result of the present paper is the existence of a similar link between KZ and the Schlesinger system on the torus. The KZ equations on the torus — usually referred to as Knizhnik-Zamolodchikov-Bernard (KZB) equations — were first derived in the framework of conformal field theory on higher genus Riemann surfaces [16] and further studied by several authors (see [17In hidden form these equations were exploited, for example, in the investigation of the XYZ Landau-Lifshitz equations [18], where the associated spectral problem lives on the curve of genus one.
+
+
+
+The main differences to the case of the Riemann sphere are the following:
+
+  • The basic variables, meromorphic Lie-algebra valued one-forms, are non-singlevalued (“twisted”) on the torus. The origin of the twist becomes clear, if one considers this one-form as the holomorphic gauge of a general (single-valued) flat connection on the torus: the gauge transformation which leads to holomorphic gauge turns out to be non-invariant with respect to translation along the basic periods in general.
+
+In WZW models on the torus, twisted quantities were introduced by hand to achieve completeness of the Ward identities by defining a proper action of affine zero modes on character valued correlation functions, which led to the KZB equations [16].
+
+  
+  • In addition to the deformation with respect to the positions of the poles of the connection on the torus, the Schlesinger system on the torus contains a deformation equation with respect to the moduli (i.e. b-period) of the torus. Thus the set of the deformation parameters coincides with the full set of coordinates on the moduli space of punctured Riemann surfaces.
+
+  
+  
+
+The multi-time Hamiltonian formulation of the genus one Schlesinger equations with respect to these deformation parameters reveals the link with Chern-Simons theory on the torus — the relevant Poisson bracket turns out to be the Dirac bracket of Chern-Simons Poisson bracket [2The related fact on the sphere was noticed without proof in [19].
+
+ Canonical quantization of this Hamiltonian formulation is shown to give the KZB equations in the form of [17].
+
+In Section 2 we discuss the links between all these objects for the case of the sphere. In Section 3 we show how to extend this treatment on the torus with the main focus on the features which arise due to topological non-triviality. Section 4 contains some further comments.
+
+
+Holomorphic Poisson bracket and isomonodromic quantization on the sphere
+
+We consider the space of holomorphic Lie-algebra valued one-forms on the punctured Riemann sphere, that are meromorphic with simple poles on the whole sphere. These forms may be viewed as connections on a trivial bundle. To simplify notation and without any loss of generality, in the explicit expressions we restrict to the case of 𝔤=𝔰⁢u⁢(2).
+
+Introducing local coordinates on the sphere by marking a point ∞, an element A⁢(z)⁢d⁢z of this space is uniquely determined by its poles zj and the corresponding residues Aj taking values in 𝔤:
+
+A⁢(z)=∑j=1NAjz−zj
+  
+
+Holomorphic behavior at infinity is ensured by
+
+Q:=∑jAj=0
+  
+
+There is a natural Poisson structure on the space of holomorphic connections on the punctured complex plane, that may be formulated in the equivalent expressions:
+
+{Aia,Ajb}=2⁢δi⁢j⁢εa⁢b⁢c⁢Aic
+⇔ {Aa⁢(z),Ab⁢(w)}=−εa⁢b⁢c⁢Ac⁢(z)−Ac⁢(w)z−w
+⇔ {A⁢(z),⊗A⁢(w)}=[r⁢(z−w),A⁢(z)⊗I+I⊗A⁢(w)]
+  
+
+with a classical r-matrix r⁢(z)=Πz, Π being the 4×4 permutation operator.
+
+The condition (2.2) that restricts the connections to live on the sphere, transforms as a first-class constraint under this bracket: {Qa,Qb}=εa⁢b⁢c⁢Qc
+
+Holomorphic bracket from gauge fixed Chern-Simons theory
+
+Let us shortly describe the relation of the bracket (2.3) to the fundamental Atiyah-Bott symplectic structure, that was claimed by Fock and Rosly [19].
+
+The space of smooth connections on a Riemann surface is endowed with the natural symplectic form [20]:
+
+Ω=tr⁢∫δ⁢A∧δ⁢A,
+  
+
+that leads to the Poisson bracket
+
+{Aza⁢(z),Az¯b⁢(w)}=δa⁢b⁢δ(2)⁢(z−w),
+  
+
+where the connection A is split into Az⁢d⁢z+Az¯⁢d⁢z¯ and the δ-function is understood as a real two-dimensional δ-function: δ(2)⁢(x+i⁢y)≡δ⁢(x)⁢δ⁢(y).
+
+The condition of flatness is F=d⁢A+A∧A=0 and transforms as a first-class constraint under the bracket:
+
+{Fa⁢(z),Fb⁢(w)}=εa⁢b⁢c⁢Fc⁢(z)⁢δ(2)⁢(z−w)
+  
+
+This constraint generates gauge transformations
+
+A↦g⁢A⁢g−1+d⁢g⁢g−1
+  
+
+that leave the symplectic structure invariant.
+
+These brackets and constraints arise naturally from the Chern-Simons action [2]. They may be extended to punctured Riemann surfaces if the singularities of the connection restrict to first order poles, leading to δ-function-like singularities of the curvature [2, 3].
+
+We may now fix the gauge freedom by choosing the gauge Az¯=0 that makes flatness turn into holomorphy. Whereas there is certainly no problem to achieve this gauge on the complex plane, in the case of the punctured sphere a few comments are in order:
+
+  • Poles in Az¯ may be removed by gauge transformations of the local form (z−zj)Aj⁢(z¯−zj¯)Aj. Even though these gauge transformations are singular in zj they should yield no severe problems, as they do not change the residue of the pole, but shift it into a pole of the surviving (1,0)-form Az⁢d⁢z.
+
+  
+  • A more subtle problem is the non-existence of appropriate global gauge-transformations in general. The space of smooth Lie-algebra-valued (0,1)-forms on the sphere is naturally isomorphic to the space of holomorphic bundles, the pure gauge forms corresponding to the trivial bundle.
+
+This means, in general gauging away Az¯ may be interpreted as Az⁢d⁢z becoming a connection on a nontrivial bundle on the sphere. An additional degree of freedom, measuring the non-triviality of the transition functions would have to be introduced, the ℤ-valued Chern number in the case of the sphere. We will work out an example of only locally defined gauge transformations in the next section on the torus.
+
+However, as on the sphere the space of pure gauge (0,1)-forms builds a dense subset in the space of smooth (0,1)-forms [20, 7], we restrict the following considerations to this subspace. A closer investigation of this restriction determines the subspace of physical Chern-Simons states [7, 8]. In our framework this identification should be achieved in terms of the monodromy algebra of the connection A, see last section.
+
+  
+  
+
+The bracket between constraints and gauge-fixing condition is of the form:
+
+{Fa⁢(z),Az¯b⁢(w)}=−δa⁢b⁢∂z¯δ(2)⁢(z−w)+εa⁢b⁢c⁢Az¯c⁢(z)⁢δ(2)⁢(z−w)
+  
+
+Following the Dirac procedure of gauge fixing [21], the bracket (2.4) has to be modified to make it consistent with the now second-class constraints. The matrix of brackets (2.6) can be inverted using ∂z¯1z=δ(2)⁢(z) and yields exactly the bracket (2.3). Notice that in the framework of geometric quantization the variables Az¯ and Az are, according to (2.4), considered as canonically conjugated coordinate and momentum, respectively. After the holomorphic gauge fixing the surviving variable A⁢(z)≡Az⁢(z) looks, according to (2.3), more like a combination of angular momenta. 
+
+Note that because of the appearance of ∂z¯ in (2.6), the holomorphic part of the constraints Fa⁢(z) survives as a first-class constraint. As holomorphic functions on the sphere are constants, the remaining flatness conditions become
+
+∫Fa⁢(z)⁢𝑑z⁢𝑑z¯=∫∂z¯Aa⁢(z)⁢d⁢z⁢d⁢z¯=∑jAja=Qa
+  
+
+The holomorphic bracket (2.3) is therefore induced by restricting the fundamental Poisson structure on the space of smooth connections to the space of flat connections and fixing holomorphic gauge. The first-class constraint (2.2) ensuring A⁢(z) to live on the sphere, arises naturally as surviving flatness condition, generating the constant gauge transformations.
+
+
+Hamiltonian formulation of isomonodromic deformation
+
+We now describe isomonodromic deformation on the sphere in terms of the introduced holomorphic Poisson structure. Consider the system of linear differential equations:
+
+∂Ψ⁢(z)=A⁢(z)⁢Ψ⁢(z)
+  
+
+As A⁢(z) has simple poles, the Lie-group-valued function Ψ⁢(z) lives on a covering of the punctured sphere. Let Ψ be normalized to Ψ⁢(∞)=I, thereby marking one of the points ∞ on this covering. In the neighborhood of the points zi, the function Ψ is given by:
+
+Ψ⁢(z)=Gi⁢Ψi⁢(z)⁢(z−zi)Ti⁢Ci
+  
+
+with Ψi⁢(z)=I+𝒪⁢(z−zi) being holomorphic and invertible. The relation to the residues of the connection is given by Ai=Gi⁢Ti⁢Gi−1.
+
+The local behavior (2.8) also yields explicit expressions for the monodromies around the singularities:
+
+Ψ⁢(z)↦Ψ⁢(z)⁢Mi for z encircling zi
+  
+
+with
+
+Mi=Ci−1⁢exp⁡(2⁢π⁢i⁢Ti)⁢Ci
+  
+
+Note that the normalization Ψ⁢(∞)=I couples the freedom of right multiplication in the linear system (2.7) to the left action of constant gauge transformations (2.5) on Ψ to Ψ↦g⁢Ψ⁢g−1 and therefore Mi↦g⁢Mi⁢g−1
+
+The aim of isomonodromic deformation [11] is the investigation of a family of linear systems (2.7) parameterized by the choice of singular points zi, that have the same monodromies. In other words, one studies the change of the connection data Ai with respect to a change in the parameters of the Riemann surface that is required to keep the monodromy data constant. Treating A⁢(z) and Ψ⁢(z) as functions of z and zi, these isomonodromy conditions impose a formal condition of zi-independence of the monodromy data Ti and Ci. This ensures the function ∂ziΨ⁢Ψ−1⁢(z) to have a simple pole in zi:
+
+∂ziΨ⁢(z)=−Aiz−zi⁢Ψ⁢(z)
+  
+
+Compatibility of these equations with the system (2.7) yields the classical Schlesinger equations [10]
+
+∂ziAj=[Ai,Aj]zi−zj for j≠i ,∂ziAi=−∑j≠i[Ai,Aj]zi−zj
+  
+
+A Hamiltonian description of this dependence is given by [12]
+
+Hi=∑j≠itr⁢(Ai⁢Aj)zi−zj
+  
+
+in the described holomorphic Poisson-bracket (2.3).
+
+As was first noticed by Reshetikhin [9] and realized in a simpler form in [13], quantization of this system leads directly to the Knizhnik-Zamolodchikov equations, that are known as differential equations for correlation functions in conformal field theory [1].
+
+Quantization of the system is performed straight-forward by replacing the Poisson structure by commutators. Shifting the zi-dependence of the operators Aia (2.10) into the states on which these operators act, corresponds to a transition from the Heisenberg picture to the Schrödinger picture in ordinary quantum mechanics. In the Schrödinger representation the quantum states |ω⟩ then are sections of a holomorphic V≡⨂jVj vector bundle over X0≡ℂN∖{diagonal hyperplanes}. The zi-independent operator-valued coordinates of Ai are realized as
+
+Aia=i⁢ℏ⁢I⊗…⊗tia⊗…⊗I
+  
+
+where tia acts in the representation Vi.
+
+In this Schrödinger picture the quantum states |ω⟩ obey the following multi-time zi-dynamics:
+
+∂zi|ω⟩=Hi⁢|ω⟩=i⁢ℏ⁢∑j≠iΩi⁢jzi−zj⁢|ω⟩
+  
+
+Here, Ωi⁢j=tr⁢(ti⊗tj) is the Casimir operator of the algebra acting non-trivially only on Vi and Vj.
+
+System (2.13) may be equivalently rewritten in the Heisenberg picture introducing the multi-time evolution operator U⁢({zi}) by
+
+∂ziU=Hi⁢U,U⁢({zi=0})=id
+  
+
+Then in terms of the variables
+
+A^ia≡U⁢Aia⁢U−1
+  
+
+the quantum equations of motion give rise to higher-dimensional Schlesinger equations with the matrix entries Aia being operators in V. These equations turn out to be a very special case of the general (dim⁢𝔤×dim⁢V)-dimensional classical Schlesinger system since all operators A^ia may be simultaneously transformed to (2.12) by some similarity transformation (2.14).
+
+The system (2.13) that defines horizontal sections on the bundle of quantum states is the famous Knizhnik-Zamolodchikov system [1] that arises here in a different context.
+
+
+
+Quantization of Schlesinger equations in genus one
+
+We are going to repeat the analysis of the last section for the case of the torus now, which will show the link between isomonodromic deformation and the KZB-equations on the torus. The conceptual novelty of twisted functions, that is introduced more or less by hand in WZW conformal field theories on the torus in order to get a proper description of the action of inserted affine zero modes in the correlation functions [16], enters the game in a very natural way in our treatment.
+
+Holomorphic gauge fixing
+
+We start again from a smooth 𝔰⁢𝔲⁢(2)-valued one-form A on the torus. In the explicit formulae we will use standard Chevalley generators t3,t±. Denote the periods of the torus by 1 and τ.
+
+Holomorphic gauge Az¯=0 can not be achieved in general. However, taking into account our remarks from the previous section, the essential fact is [8], that a dense subspace of smooth (0,1)-forms can be gauged into constants of the form
+
+Az¯=2⁢π⁢i⁢λτ−τ¯⁢σ3,λ∈ℂ
+  
+
+The holomorphic gauge condition would require an additional gauge transformation of the kind g=exp⁡(2⁢π⁢i⁢λ⁢z−z¯τ−τ¯⁢σ3). This is obviously multi-valued on the torus, having a multiplicative twist: g↦exp⁡(2⁢π⁢i⁢λ⁢σ3)⁢g for z encircling the fundamental (0,τ)-cycle. The result of a gauge transformation of this kind is a twist in the remaining holomorphic (1,0)-form A⁢(z):
+
+A⁢(z+1)=A⁢(z) A⁢(z+τ)=e2⁢π⁢i⁢λ⁢ad⁢σ3⁢A⁢(z)
+  
+
+In components this reads:
+
+A3⁢(z+τ)=A3⁢(z) A±⁢(z+τ)=e±4⁢π⁢i⁢λ⁢A±⁢(z)
+  
+
+Even though in general gauge transformations must be defined globally single-valued in order to conserve physics, in this case our proceeding is justified by the fact, that the non-gauge-trivial part of Az¯ survives as an arising twist of the holomorphic connection.
+
+This is how the holomorphic gauge causes the appearance of twisted quantities in a very natural way.
+
+
+Some meromorphic functions on the torus
+
+Before we start to investigate isomonodromic quantization on the torus, let us collect some simple facts about twisted meromorphic functions on the torus. A basic ingredient to describe functions of this kind, is Jacobi’s theta-function:
+
+θ⁢(z):=∑n∈ℤe2⁢π⁢i⁢(12⁢n2⁢τ+n⁢z),
+  
+
+which is holomorphic, twisted as: θ⁢(z+1)=θ⁢(z),θ⁢(z+τ)=e−i⁢π⁢(τ+2⁢z)⁢θ⁢(z) and has simple zeros for z∈12⁢(τ+1)+ℤ+τ⁢ℤ.
+
+Standard combinations are the functions [17]:
+
+ρ⁢(z):=θ′⁢(z−12⁢(τ+1))θ⁢(z−12⁢(τ+1))+i⁢π and σλ⁢(z):=θ⁢(λ−z−12⁢(τ+1))⁢θ′⁢(12⁢(τ+1))θ⁢(z+12⁢(τ+1))⁢θ⁢(λ−12⁢(τ+1))
+  
+
+which have simple poles with normalized residue in z=0 and additive and multiplicative twist respectively:
+
+ρ(z+τ)=ρ(z)−2πi ;σλ(z+τ)=e2⁢π⁢i⁢λσλ(z)
+  
+
+We should still mention the properties
+
+ρ(−z)=−ρ(z) ;σλ(z)=−σ−λ(−z)
+  
+
+and the identity
+
+∂λσλ⁢(x−y)=σλ⁢(x−y)⁢(ρ⁢(z−x)−ρ⁢(z−y))−σ−λ⁢(z−x)⁢σλ⁢(z−y)
+  
+
+They can be proved checking residues and twist properties. All the following calculations rely on the fact, that meromorphic functions on the torus with simple poles are uniquely determined by their residues if they are multiplicatively twisted, whereas functions with additive or vanishing twist are determined only up to constants. Note further that in generic situation there are no holomorphic twisted functions on the torus.
+
+
+Isomonodromic deformation
+
+Equipped with these tools we can now start to describe the twisted meromorphic connection A⁢(z). Because of its twist properties (3.2), A⁢(z) is of the form:
+
+A±⁢(z)=∑jAj±⁢σ±2⁢λ⁢(z−zj)
+A3⁢(z)=∑jAj3⁢ρ⁢(z−zj)−B3
+  
+
+Define again Ψ by the linear system
+
+∂Ψ⁢(z)=A⁢(z)⁢Ψ⁢(z)
+  
+
+The function Ψ will get monodromies Mi and M(0,1) from the right hand side, if z encircles zi or the (0,1) cycle of the torus. If z runs along the (0,τ) cycle, Ψ will exhibit an additional left monodromy due to the twist of A:
+
+Ψ⁢(z)↦e2⁢π⁢i⁢λ⁢σ3⁢Ψ⁢(z)⁢M(0,τ)
+  
+
+Under isomonodromic deformation we will understand the invariance of the right hand side monodromy data under the change of the parameters of the punctured torus, which are the singular points zi and the period τ. The connection data in this case are the residues Ai, the additive constant B3 and the twist λ.
+
+Let us first investigate their zi-dependence. In addition to the residues of ∂ziΨ⁢Ψ−1 we have to determine its twist around (0,τ) from isomonodromy conditions. Equation (3.6) yields:
+
+(∂ziΨ⁢Ψ−1)⁢(z)↦e2⁢π⁢i⁢λ⁢ad⁢σ3⁢(∂ziΨ⁢Ψ−1)⁢(z)+2⁢π⁢i⁢∂ziλ⁢σ3
+  
+
+This determines the form of the zi-dependence of Ψ to:
+
+(∂ziΨ⁢Ψ−1)±⁢(z)=−Ai±⁢σ±2⁢λ⁢(z−zi)
+(∂ziΨ⁢Ψ−1)3⁢(z)=−Ai3⁢ρ⁢(z−zi)+Bi3
+  
+
+and further on yields the zi-dependence of the twist parameter λ:
+
+∂iλ=Ai3
+  
+
+We can now proceed as in the previous section. Compatibility of the equations (3.5) and (3.7) implies the following Schlesinger equations on the torus:
+
+∂ziAj3=−Ai+Aj−σ2⁢λ(zj−zi)+Ai−Aj+σ−2⁢λ(zj−zi) ;j≠i
+∂ziAi3=∑j≠iAi+⁢Aj−⁢σ2⁢λ⁢(zj−zi)−∑j≠iAi−⁢Aj+⁢σ−2⁢λ⁢(zj−zi)
+∂ziAj±=±2Ai±Aj3σ±2⁢λ(zj−zi)∓2Ai3Aj±ρ(zj−zi)±2Bi3Aj± ;j≠i
+∂ziAi±=±2⁢∑j≠iAi±⁢Aj3⁢ρ⁢(zi−zj)∓2⁢∑j≠iAi3⁢Aj±⁢σ±2⁢λ⁢(zi−zj)∓2⁢B3⁢Ai±±2⁢Bi3⁢Ai±
+∂iB3=12⁢∑j≠i(Ai−⁢Aj+⁢∂λσ2⁢λ⁢(zi−zj)−Ai+⁢Aj−⁢∂λσ2⁢λ⁢(zj−zi))
+  
+
+and a curvature condition on the constants Bi:
+
+∂iBj3−∂jBi3=12⁢Ai−⁢Aj+⁢∂λσ2⁢λ⁢(zi−zj)−12⁢Ai+⁢Aj−⁢∂λσ2⁢λ⁢(zj−zi)
+  
+
+As on the sphere, it is possible to formulate this dependence as a multi-time Hamiltonian structure. The Hamiltonians can be written down as
+
+Hi=∑j≠i(2⁢Ai3⁢Aj3⁢ρ⁢(zi−zj)+Ai+⁢Aj−⁢σ−2⁢λ⁢(zi−zj)+Ai−⁢Aj+⁢σ2⁢λ⁢(zi−zj))−2⁢B3⁢Ai3+2⁢Bi3⁢∑jAj3
+  
+
+in the Poisson structure:
+
+{Aia,Ajb}=2⁢δi⁢j⁢εa⁢b⁢c⁢Aic
+{λ,B3}=12
+  
+
+We strongly suppose that this structure arises from holomorphic gauge-fixing of the original bracket (2.4) in the same way, as does the bracket (2.3) on the sphere. In particular, remembering the origin of λ (3.1), the second equation may be viewed as a reminiscent of (2.4) for the constant terms of Az and Az¯.
+
+In analogy with (2.3) this Poisson structure admits a generalized r-matrix formulation
+
+{A⁢(z),⊗A⁢(w)}=[r⁢(z−w),A⁢(z)⊗I+I⊗A⁢(w)]−∂λr⁢(z−w)⁢(∑jAj3)
+  
+
+with the twisted r-matrix
+
+r⁢(z)=12⁢ρ⁢(z)⁢(t3⊗t3)+σ2⁢λ⁢(z)⁢(t+⊗t−)+σ−2⁢λ⁢(z)⁢(t−⊗t+)
+  
+
+that in some sense restricts to a classical r-matrix formulation on the constraint surface (3.15) below. Validity of the Jacobi identities is expressed by a twisted version of the classical Yang-Baxter equation. Notice that the twisted r-matrix (3.14) reminds the elliptic r-matrix arising in the Hamiltonian formulation of the XYZ Landau-Lifshitz equation [22], which, however, has different twist properties and satisfies standard (non-twisted) Yang-Baxter equation. 
+
+In addition to (3.9), compatibility of the linear systems implies
+
+∑jAj3=0
+  
+
+In the holomorphic Poisson-structure this simply generates the remaining constant gauge transformations compatible with (3.1). In contrast to the sphere, the gauge has been fixed more rigorously on the torus in order to diagonalize the twist around the (0,τ)-cycle. Ref. [23] treats the weaker gauge of arbitrary twist that accordingly leads to a stronger constraint. In this gauge it is still possible to achieve a normalization Ψ⁢(z0)=I of zi-independence of Ψ at a fixed point z0 like on the sphere, which turns out to be inconsistent with our restrictive choice of gauge.
+
+A consequence of this restrictive gauge on the torus is the appearance of the undetermined constants Bi in the Schlesinger equations (3.9) on which we still have to spend some comments. The way they arise in the Hamiltonians (3.11) proves them to generate gauge transformations. This suggests to simply skip these terms from the Hamiltonians, as is in fact done in the sequel, leading to the KZB equations. However, this is certainly not compatible with the curvature condition (3.10) which in turn implies that these truncated Hamiltonians only commute up to (3.15), meaning that the generated zi dynamics of the connection data produces isomonodromic deformation only up to certain shifts in the gauge orbit. Nevertheless, this seems to be the most elegant way to treat these gauge constants.
+
+We will finally study isomonodromic deformation with respect to a change in the period τ of the torus. This can be done in complete analogy with the just treated case. From (3.6) the twist of ∂τΨ⁢Ψ−1 around (0,τ) turns out to be
+
+(∂τΨ⁢Ψ−1)⁢(z)↦e2⁢π⁢i⁢λ⁢ad⁢σ3⁢(∂τΨ⁢Ψ−1)⁢(z)−e2⁢π⁢i⁢λ⁢ad⁢σ3⁢A⁢(z)+2⁢π⁢i⁢∂τλ⁢σ3
+  
+
+which leads to the following τ-dependence of the function Ψ:
+
+2⁢π⁢i⁢(∂τΨ⁢Ψ−1)±⁢(z)=∓12⁢∑jAj±⁢∂λσ±2⁢λ⁢(z−zj)
+2⁢π⁢i⁢(∂τΨ⁢Ψ−1)3⁢(z)=12⁢∑jAj3⁢(ρ⁢(z−zj)2−℘⁢(z−zj))+Bτ3
+  
+
+and determines the τ-dependence of the twist parameter
+
+∂τλ=−12⁢π⁢i⁢B3
+  
+
+Compatibility of (3.5) and (3.16) now yields additional Schlesinger-type equations:
+
+2⁢π⁢i⁢∂τAi3=−12⁢∑jAi+⁢Aj−⁢∂λσ−2⁢λ⁢(zi−zj)−12⁢∑jAi−⁢Aj+⁢∂λσ2⁢λ⁢(zi−zj)
+2⁢π⁢i⁢∂τAi±=±∑jAi±⁢Aj3⁢(ρ⁢(zi−zj)2−℘⁢(zi−zj))+∑jAi3⁢Aj±⁢∂λσ±2⁢λ⁢(zi−zj)±2⁢Bτ3⁢Ai±
+2⁢π⁢i⁢∂τB3=−18⁢∑i,j(Ai+⁢Aj−⁢∂λ2σ−2⁢λ⁢(zi−zj)−Ai−⁢Aj+⁢∂λ2σ2⁢λ⁢(zi−zj))
+  
+
+together with a curvature condition for 12⁢π⁢i⁢∂ziBτ3−∂τBi3.
+
+This dependence is described by the Hamiltonian
+
+2⁢π⁢i⁢Hτ=12⁢∑i,jAi3⁢Aj3⁢(ρ⁢(zi−zj)2−℘⁢(zi−zj))+14⁢∑i≠j(Ai+⁢Aj−⁢∂λσ−2⁢λ⁢(zi−zj)−Ai−⁢Aj+⁢∂λσ2⁢λ⁢(zi−zj))+B3⁢B3+2⁢Bτ3⁢∑jAj3
+  
+
+where again we will skip Bτ3 under the above remarks.
+
+
+KZB-equations
+
+Quantization is again performed straightforward with (3.12) being replaced by
+
+[Aia,Ajb]=2⁢i⁢ℏ⁢δi⁢j⁢εa⁢b⁢c⁢Aic
+[λ,B3]=12⁢i⁢ℏ
+  
+
+In the zi-independent Schrödinger representation of the operators they can be realized as:
+
+Aia=i⁢ℏ⁢I⊗…⊗tia⊗…⊗I
+B3=−12⁢i⁢ℏ⁢∂λ
+  
+
+acting on quantum states |ω⟩ that are λ-dependent sections of a V≡⨂jVj bundle overX1≡{fundamental domain of τ}⊗ℂN∖{diagonal hyperplanes}.
+
+The quantization of (3.9) and (3.18) in the Schrödinger picture provides this bundle with the horizontal connection:
+
+∂zi|ω⟩=Hi⁢|ω⟩=12⁢i⁢ℏ⁢ti3⁢∂λ|ω⟩+i⁢ℏ⁢∑j≠iΩi⁢jz⁢(zi−zj,τ,λ)⁢|ω⟩
+2⁢π⁢i⁢∂τ|ω⟩=2⁢π⁢i⁢Hτ⁢|ω⟩=14⁢i⁢ℏ⁢∂λ2|ω⟩+i⁢ℏ⁢∑i,jΩi⁢jτ⁢(zi−zj,τ,λ)⁢|ω⟩
+  
+
+with
+
+Ωi⁢jz⁢(z,τ,λ)=12⁢ρ⁢(z)⁢(ti3⊗tj3)+σ−2⁢λ⁢(z)⁢(ti+⊗tj−)+σ2⁢λ⁢(z)⁢(ti−⊗tj+)
+Ωi⁢jτ⁢(z,τ,λ)=18⁢(ρ⁢(z)2−℘⁢(z))⁢(ti3⊗tj3)+14⁢∂λσ−2⁢λ⁢(z)⁢(ti+⊗tj−)−14⁢∂λσ2⁢λ⁢(z)⁢(ti−⊗tj+)
+  
+
+acting non-trivially only on Vi and Vj.
+
+This is the KZB connection, found in Ref. [16] as differential equations for character-valued correlation functions. The form (3.20) coincides exactly with the form presented in Ref. [17]. In particular, the term that includes the derivative with respect to the twist parameter λ is the explicit analogue of the action of affine zero modes on correlation functions in WZW models. We have thereby proved the fundamental role of the KZB connection in the context of isomonodromic deformation on the torus.
+
+We stress again that in contrast to the KZ-system on the sphere these Hamiltonians only commute up to the constraint (3.15) which implies the fact that the KZB-connection is flat only as a connection on the subbundle of states annihilated by ∑jtj3, see [17].
+
+
+
+Concluding Remarks
+
+We have studied isomonodromic deformation on the torus and shown that quantization of the Schlesinger system on the torus leads to the KZB system of differential equations. The result suggests further that the quantization procedure of isomonodromic deformations on higher genus Riemann surfaces should lead to the corresponding higher KZB equations [16, 23].
+
+Let us close with some general remarks.
+
+  • There obviously seem to be two fundamental links between quantization of Chern-Simons theory and the system of KZ(B) equations, that arise from geometric quantization [4, 5, 6] and isomonodromic quantization, respectively. The idea may be roughly sketched as follows:
+
+ClassicalChern-Simons theory{Aza⁢(z),Az¯b⁢(w)}=δa⁢b⁢δ(2)⁢(z−w)holomorphicgauge fixing(Twisted) Lie-Poisson algebra ofholomorphic connections{A⁢(z),⊗A⁢(w)}=[r⁢(z−w),A⁢(z)⊗I+I⊗A⁢(w)]+∑{constraints}⁢∂{twists}r⁢(z−w)(for genus g≥1)KZ(B) connectionpolarization invariantgeometric quantizationof the moduli spaceisomonodromicquantization
+  • As both approaches lead directly to the KZ(B) connection, preserving some structure on the bundle of quantum states, they should be regarded as fundamental and probably somehow equivalent. In particular, one is tempted to consider further properties of KZ(B) equations, that were discovered in [7] and [8] — namely that these connections preserve the space of physical Chern-Simons states by preserving a certain fusion-rule-like condition — to be a corollary of this more fundamental structure, the more, as the KZ(B) systems prove to be sufficient but by no means unique in that context.
+
+  
+  • The physical subspace of Chern-Simons theory may be isolated in the framework of isomonodromic quantization in the same way as in the combinatorial quantization of Chern-Simons theory [24], which we have not depicted in the diagram. The basic variables here are the monodromies of the connection A; their quantized algebra then turns out to be a certain quantum group. As this approach yields the same dimensions (Verlinde indices) of the physical spaces, on which these operators are nontrivially represented, that are known from geometrical quantization, it seems to be essentially equivalent. The link to KZ(B) equations in this framework should be provided by their appearance in the theory of quantum groups [25].
+
+  
+  • In spite of the close relation between the Poisson structures, classically the Chern-Simons and Schlesinger systems are essentially different: the dynamics is trivial in the first case and non-trivial in the second one. “Times” of the Schlesinger system on a Riemann surface may be chosen as coordinates of the the moduli space of punctured Riemann surfaces which play in (quantum) Chern-Simons theory the role of formal deformation parameters. The natural question is: what is the role of Schlesinger system in classical Chern-Simons theory?
+
+In this context one also has to notice an obvious link to 2+1 gravity: in the approach of Witten [26] 2+1 gravity is treated as a Chern-Simons theory, which suggests relevance of Schlesinger equations in this context; this agrees with the results of [27] where Schlesinger equations arise directly in 2+1 gravity treated in the framework of canonical Arnowitt-Deser-Misner formulation.
+
+  
+  
+
+Acknowledgments
+
+We thank V. Schomerus and J. Teschner for useful discussions. D. K. is supported by Deutsche Forschungsgemeinschaft. H. S. thanks Studienstiftung des deutschen Volkes for financial support.
+
+
+
+1 Introduction
+
+References
+
+ V. Knizhnik and A.B. Zamolodchikov, Nucl. Phys. B247 (1984) 83. 
+ E. Witten, Comm. Math. Phys. 121 (1989) 351. 
+ S. Elitzur, G. Moore, A. Schwimmer and N. Seiberg, Nucl. Phys. B326 (1989) 104. 
+S. Axelrod, E. Witten and S. Della Pierra, J. Diff. Geom. 33 (1991) 787. 
+ N. Hitchin, Comm. Math. Phys. 131 (1990) 347. 
+ M.A. Olshanetsky, Generalized Hitchin systems and Knizhnik-Zamolodchikov-Bernard equation on elliptic curves, preprint SISSA Ref. 125/95/EP, ITEP-TH3/95 (1995), hep-th/9510143. 
+ K. Gawedzki and A. Kupiainen, Comm. Math. Phys. 135 (1991) 531. 
+ F. Falceto and K. Gawedzki, Comm. Math. Phys. 159 (1994) 549. 
+ N. Reshethikin, Lett. Math. Phys. 26 (1992) 167. 
+ L. Schlesinger, J. Reine u. Angew. Math. 141 (1912) 96. 
+ M. Jimbo, T. Miwa and K. Ueno, Physica 2D (1981) 306. 
+ M. Jimbo, T. Miwa, Y. Môri and M. Sato, Physica 1D (1980) 80. 
+ J. Harnad, Quantum isomonodromic deformations and the Knizhnik-Zamolodchikov equations, preprint CRM-2890 (1994), hep-th/9406078. 
+ V.V. Schechtman and A.N. Varchenko, Lett. Math. Phys. 20 (1990) 279. 
+D. Korotkin and H. Nicolai, Phys. Rev. Lett. 74 (1995) 1272; Phys. Lett. 356B (1995) 211. 
+ D. Bernard, Nucl. Phys. B303 (1988) 77; Nucl. Phys. B309 (1988) 145. 
+ G. Felder and C. Wieczerkowski, in: Mathematical Quantum Theory I: Field Theory and Many-Body Theory, CRM Proceedings & Lecture notes, vol. 7, ed. by J. Feldman, R. Froese and L.M. Rosen (1994);G. Felder and C. Wieczerkowski, Conformal blocks on elliptic curves and the Knizhnik-Zamolodchikov-Bernard equations, preprint hep-th/9411004 (1994). 
+ R.F. Bikbaev and A.R. Its, Theor. Math. Phys. 76 (1988) 665. 
+ V.V. Fock and A.A. Rosly, Poisson structures on moduli of flat connections on Riemann surfaces and r-matrices, preprint ITEP 72-92 (1992), Moscow. 
+ M.F. Atiyah and R. Bott, Phil. Trans. R. Soc. Lond. A308 (1982) 523. 
+ P.A.M. Dirac, Lectures on quantum mechanics, Yeshiva University (1967), Academic Press, New York. 
+ L.D. Faddeev and L.A. Takhtadjan, Hamiltonian methods in the theory of solitons, 1987, Springer, Berlin. 
+ D. Ivanov, Int. J. Mod. Phys. A10 (1995) 2507. 
+ A.Y. Alekseev and V. Schomerus, Representation theory of Chern-Simons observables, preprint HUTMP-95-B-342 (1995), q-alg/9503016. 
+ V.G. Drinfeld in: Problems of modern quantum field theory, Proceedings Alushta 1989, Research reports in physics, 1989, Springer, Heidelberg;A. Varchenko, Multidimensional hypergeometric functions and representation theory of Lie algebras and quantum groups, Advanced series in mathematical physics. 21, 1995, World Scientific, Singapore;C. Kassel, Quantum groups, 1995, Springer, New York. 
+ E. Witten, Nucl. Phys. B368 (1988) 46. 
+ M. Welling, Gravity in 2+1 dimensions as a Riemann- Hilbert problem, preprint THU 95/24 (1995), hep-th/9510060; A. Bellini, M. Ciafaloni and P. Valtancoli, Phys. Lett. B357 (1995) 532. 
+

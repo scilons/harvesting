@@ -1,0 +1,255 @@
+Foodomics: A Data-Driven Approach to Revolutionize Nutrition and Sustainable Diets
+
+Ahmed Selena 
+email: Selena.ahmed@heart.org
+
+de la Parra John 
+
+Elouafi Ismahane 
+
+German Bruce 
+
+Jarvis Andy 
+
+Lal Vincent 
+
+Lartey Anna 
+
+Longvah T. 
+
+Malpica Carlos 
+
+Vázquez-Manjarrez Natalia 
+
+Prenni Jessica 
+
+Aguilar-Salinas Carlos A. 
+
+Srichamnong Warangkana 
+
+Rajasekharan Maya 
+
+Shafizadeh Tracy 
+
+Siegel Justin Bloomfield 
+
+Steiner Roy 
+
+Tohme Joe 
+
+Watkins Steve 
+
+Journal: Frontiers in Nutrition
+
+
+Globally, we are failing to meet numerous nutritional, health, and environmental targets linked to food. Defining food composition in its full chemical and quantitative diversity is central to data-driven decision making for supporting nutrition and sustainable diets. “Foodomics”—the application of omics-technology to characterize and quantify biomolecules to improve wellbeing—has the potential to comprehensively elucidate what is in food, how this composition varies across the food system, and how diet composition as an ensemble of foods guides outcomes for nutrition, health, and sustainability. Here, we outline: (i) challenges of evaluating food composition; (ii) state-of-the-art omics technology and innovations for the analysis of food; and (iii) application of foodomics as a complementary data-driven approach to revolutionize nutrition and sustainable diets. Featuring efforts of the Periodic Table of Food Initiative, a participatory effort to create a globally shared foodomics platform, we conclude with recommendations to accelerate foodomics in ways that strengthen the capacity of scientists and benefit all people.
+
+Keywords: Nutrition
+Keywords: food analysis, food composition, food biomolecules, omics technology, mass spectrometry
+Introduction
+
+Globally, we are failing to meet numerous nutritional, health, and environmental targets linked to food. Unacceptable levels of malnutrition in all its forms (undernutrition, micronutrient deficiency, and overweight and obesity) persist in every country, inequitably affecting the most vulnerable (1). Poor diets are responsible for one in five deaths globally, more than any other risk factor ([START_REF]Global, regional, and national incidence, prevalence, and years lived with disability for 354 diseases and injuries for 195 countries and territories, 1990-2017: a systematic analysis for the global burden of disease study 2017.[END_REF]). While poor diets vary, they are crudely characterized by low intake of whole grains, fruits, nuts, and seeds, and vegetables and, in some contexts, as having excess intake of sugars ([START_REF] Speakman | Carbohydrates, insulin, and obesity.[END_REF]), saturated fats, calories, and highly processed foods of non-nutritive substances ([START_REF] Lustig | Ultraprocessed food: addictive, toxic, and ready for regulation.[END_REF], [START_REF] Monteiro | Ultra-processed products are becoming dominant in the global food system.[END_REF]). Dietary challenges have compounded with the homogenization of food supplies over the past eight decades ([START_REF] Baker | Ultra-processed foods and the nutrition transition: global, regional and national trends, food systems transformations and political economy drivers.[END_REF]–[START_REF] Ronto | The global nutrition transition: trends, disease burdens and policy interventions.[END_REF]).
+
+As a threat multiplier, malnutrition perpetuates ill-health and cycles of poverty. Poor diets are associated with reduced educational outcomes and labor productivity ([START_REF]Global, regional, and national incidence, prevalence, and years lived with disability for 354 diseases and injuries for 195 countries and territories, 1990-2017: a systematic analysis for the global burden of disease study 2017.[END_REF]). Concurrently, unsustainable agricultural practices, food-based greenhouse gas emissions, market disruptions, food distribution, and waste, and a growing population are degrading the natural resource base that supports nutrition and food security ([START_REF] Campbell | Agriculture production as a major driver of the Earth system exceeding planetary boundaries.[END_REF]–[START_REF] Willett | Food in the anthropocene: the EAT–lancet commission on healthy diets from sustainable food systems.[END_REF]). Overall, poor diets impede achieving multiple sustainable development goals ([START_REF] Fanzo | Healthy and sustainable diets and food systems: the key to achieving sustainable development goal 2?[END_REF]).
+
+Food composition databases emerged in the 1900s as an essential public health tool to combat malnutrition. Tremendous progress on food composition evaluation has occurred since the 1895 publication of the United States Department of Agriculture (USDA) bulletin featuring Wilbur O. Atwater’s data on food composition and nutritional needs ([START_REF] Fukagawa | USDA’s FoodData central: what is it and why is it needed today?[END_REF]). Numerous food composition database efforts, including those of the USDA’s FoodData Central and the International Network of Food Data Systems (INFOODS) administered by the Food and Agriculture Organization (FAO) of the United Nations, have led efforts for multiple decades to advance guidelines, tools, and harmonization of data on food and nutrient profiles for the global community. As the science of human nutrition has evolved from consideration of foods simply as sources of energy and essential nutrients, to recognizing the role of dietary bioactive components to modulate metabolic processes and reduce disease risk ([START_REF] Capozzi | Foodomics: a new comprehensive approach to food and nutrition.[END_REF]) within the context of sustainable diets and food systems, food composition data also needs to continue to evolve. Phenol-Explorer ([START_REF] Neveu | Phenol–explorer: an online comprehensive database on polyphenol contents in foods.[END_REF]), Carotenoids Database ([START_REF] Yabuzaki | Carotenoids database: structures, chemical fingerprints and distribution among organisms.[END_REF]), PhytoHub ([START_REF] Giacomoni | PhytoHub, an online platform to gather expert knowledge on polyphenols and other dietary phytochemicals.[END_REF]), and FoodDB ([START_REF] Harrington | Nutrient composition databases in the age of big data: foodDB, a comprehensive, real-time database infrastructure.[END_REF]) have emerged to offer food composition data focused on dietary bioactive components.
+
+Foodomics, or the application of omics-technology to characterize and quantify biomolecules in food to explicitly improve wellbeing ([START_REF] Cifuentes | Food analysis and foodomics.[END_REF]), has the potential to meet food composition needs with unprecedented knowledge ([START_REF] Capozzi | Foodomics: a new comprehensive approach to food and nutrition.[END_REF], 20–[START_REF] Álvarez-Rivera | Chapter 1:Foodomics – fundamentals, state of the art and future trends.[END_REF]). In a post-genome biology era, advances in analytical chemistry, omics technology (approaches that enable a global assessment of a set of molecules), and computational science provide an enabling environment to address technical challenges of evaluating food composition ([START_REF] Gallo | The evolution of analytical chemistry methods in foodomics.[END_REF]). Innovations in foodomics can complement existing approaches to drive a revolution where we can apply knowledge of food composition across food systems to advance nutrition, health, and environmental targets (Figure 1).
+
+FIGURE 1
+
+Application of foodomics across the food system. Foodomics can be applied across the food system to enhance human and planetary health.
+
+This Perspective outlines: (i) challenges of evaluating food composition; (ii) state-of-the-art omics; and; (iii) application of foodomics. Featuring efforts of the Periodic Table of Food Initiative (PTFI), a participatory effort to create a globally shared foodomics platform, we conclude with recommendations to accelerate foodomics as a complement to other food and dietary approaches in ways that benefit people and the planet.
+
+
+Challenges of Evaluating Food Composition for Data-Driven Decision Making
+
+Three key technical challenges limit the potential of evaluating food composition: (i) reproducibility and standardization; (ii) representation and quantification; and (iii) accessibility.
+
+Reproducibility and Standardization
+
+Beyond the most commonly measured nutrients, there are limited globally accepted standardized methods to evaluate the multitude of bioactive molecules in food. Labs generally use different protocols for evaluating food biomolecules and focus on identifying and quantifying different sets of biomolecules. The lack of standardized pipelines for data processing results in variation in what biomolecules are identified and quantified. For example, the PTFI sent identical apple reference sample material to three high-profile laboratories and found (Figure 2). The lack of standardized analytical protocols, along with divergent sets of biomolecules measured, are limiting factors to compare data across studies that prevent the identification of global trends in food composition over time ([START_REF] Ahmed | Environmental factors variably impact tea secondary metabolites in the context of climate change.[END_REF]–[START_REF] Somsong | Assessing polyphenol components and antioxidant activity during fermented assam tea ball processing.[END_REF]).
+
+FIGURE 2
+
+Variability of apple analytes across labs. The Periodic Table of Food Initiative sent identical apple reference sample material to three high-profile laboratories and found tremendous variation in the analytes identified and annotated between the labs. These findings highlight the lack of standardization in food composition analysis while calling for the need for standardized pipelines for analysis and data processing.
+
+
+Representation and Quantification Challenges
+
+The planet has abundant edible biodiversity, with some estimates of over 30,000 edible species (27). However, only the most commonly consumed foods are generally represented in food composition databases (approximately 300–400 single-ingredient foods in many food composition databases) due to resource constraints. The FAO/INFOODS Food Composition Database for Biodiversity was developed to broaden the representation of edible biodiversity reported below the species level (i.e., variety/cultivar/breed level) and wild foods in food composition databases (28). Given the impact of socio-ecological factors (i.e., cultivar, soil, climate, growing practices, season, elevation, geography, processing, storage, and cooking) on variability of the presence and quantity of food biomolecules ([START_REF] Ahmed | Beyond yields: climate change effects on specialty crop quality and agroecological management.[END_REF]), there is a need for food composition databases to provide metadata on these factors as well as update food composition data over time. The Foundation Foods data type of USDA FoodData Central has evolved to focus on the variability of raw foods in the US food supply with metadata associated with foods including genetics, environment, management, and processing ([START_REF] Fukagawa | USDA’s FoodData central: what is it and why is it needed today?[END_REF]).
+
+Comprehensive profiling of the broad diversity of food biomolecules is missing from food composition databases ([START_REF] Barabási | The unmapped chemical complexity of our diet.[END_REF]). Most highlight up to 150 biomolecules of the most well studied macro- and micronutrients in food, which represent less than 1% of the more than 26,000 distinct, definable biochemicals in the scientific literature ([START_REF] Barabási | The unmapped chemical complexity of our diet.[END_REF]). There are thousands of additional unknown compounds in food based on unidentified spectral data, which collectively with poorly studied identified compounds represent the dark matter of nutrition that may play a powerful role in health ([START_REF] Barabási | The unmapped chemical complexity of our diet.[END_REF]). A notable percentage of biomolecules in food composition databases are not quantified ([START_REF] Barabási | The unmapped chemical complexity of our diet.[END_REF]), which limits the utility of these data for informing health and nutrition. The specific concentration of biochemicals can be critical for preventing deleterious health impacts, or providing sensory benefits for consumers.
+
+Further, food composition databases need quantitative data on biomolecules both endogenous (produced through a species’ metabolic and survival processes) and exogenous (natural and synthetic compounds derived from production, postharvest handling, processing, and packaging) to food species. While endogenous food compounds often have the potential for health-promoting effects ([START_REF] Neveu | Phenol–explorer: an online comprehensive database on polyphenol contents in foods.[END_REF], [START_REF] Yabuzaki | Carotenoids database: structures, chemical fingerprints and distribution among organisms.[END_REF]), many exogenous food components can have adverse effects on human and environmental wellbeing. For example, multiple exogenous food components are associated with metabolic diseases, neurodevelopmental disorders, estrogenic activity, and carcinogenicity ([START_REF] Giacomoni | PhytoHub, an online platform to gather expert knowledge on polyphenols and other dietary phytochemicals.[END_REF]–20).
+
+
+Accessibility Challenges
+
+The complexity of food drives accessibility challenges of costly, time-consuming, and low-throughput extraction and analytical methods. Highly sensitive regulatory assays used to populate many national food composition databases are cost-prohibitive. As a result, many lower and middle-income countries maintain and utilize incomplete and/or outdated food composition databases, although some have championed efforts for food composition databases that represent a diversity of their local foods. Further, some national food composition tables are not open-access and/or are only available in the local language with ambiguous codes. With scientific data on more detailed food composition typically staying within peer reviewed journals, only a small fraction of food composition data informs databases. These limitations make it near impossible to use advanced data-mining approaches to discover food compositional patterns and drivers. Additionally, data that are presented in databases are often not in a format for users beyond the research or clinical community.
+
+
+
+State-of-the-Art Omics Technology
+
+Foodomics is driving a knowledge revolution toward a comprehensive understanding of what is in our food, how this composition varies with production and processing factors, and application of detailed food composition knowledge to improve nutrition and health. Here, we highlight three key advances in omics technology enabling unprecedented food composition analysis and application: (i) high-throughput platforms for analysis of a broad range of food molecules; (ii) high-resolution biochemical libraries; and (iii) data integration and machine learning.
+
+High-Throughput Platforms
+
+State-of-the-art foodomics is based on high-throughput omics platforms (including metabolomics, glycomics, lipidomics, ionomics, and proteomics) to comprehensively profile complex mixtures of biomolecules using mass spectrometry (MS) techniques, nuclear magnetic resonance, and bioinformatics tools ([START_REF] Gallo | The evolution of analytical chemistry methods in foodomics.[END_REF]). The analytical capability of MS, including high-resolution MS instrumentation such as quadrupole time-of-flight and orbitrap systems, coupled with separation instrumentation, enables characterization of the complex components in food at the biomolecule level. More recently, low-cost benchtop instrumentation and software to manage data from complex mixtures are allowing for reengineering and integration of MS methods into cost-effective high-throughput versions to profile food with high sensitivity.
+
+
+High-Resolution Biochemical Libraries
+
+High-resolution MS for food composition analysis has led to robust chemical libraries to provide standard reference for identifying biomolecules based on their mass spectra with greater accuracy and confidence. The physical availability of compounds allows us to confirm the presence of a molecule in a sample, while spectral libraries are beginning to allow us to categorize unknown molecules based on chemical similarity, leading to more accurate annotation of unknowns. Emerging open-source high-resolution biochemical libraries offer comprehensive spectral libraries that increase the efficiency of identifying and quantifying thousands of food biomolecules.
+
+
+Data Integration and Machine Learning
+
+Advances in data science and informatics are enabling data integration across multiple omics platforms as well as opportunities for untargeted analysis of food components ([START_REF] Gallo | The evolution of analytical chemistry methods in foodomics.[END_REF], [START_REF] Álvarez-Rivera | Chapter 1:Foodomics – fundamentals, state of the art and future trends.[END_REF]). Data integration opportunities are allowing us to make linkages between diverse datasets for addressing critical questions across the food system. Once we can comprehensively profile food using standardized means, we can identify agricultural and production drivers of food composition, while identifying health attributes of food biomolecules. We can further mine integrated datasets on dietary interventions to explore health attributes of food biomolecules and dietary patterns ([START_REF] Eetemadi | The computational diet: a review of computational methods across diet, microbiome, and health.[END_REF], [START_REF] Chin | Nutrient estimation from 24-hour food recalls using machine learning and database mapping: a case study with lactose.[END_REF]).
+
+
+
+Application of Foodomics
+
+Since the emergence of the concept in 2009, foodomics has been applied to create solutions to address global challenges ([START_REF] Braconi | Foodomics for human health: current status and perspectives.[END_REF], [START_REF] Álvarez-Rivera | Chapter 1:Foodomics – fundamentals, state of the art and future trends.[END_REF]). As a data-driven approach, foodomics can be applied in complement to other approaches across the food system for informing evidence-based programs, policies, and practices to improve human and planetary health (Figure 1).
+
+Nutrition and Health
+
+Foodomics can provide solutions for malnutrition through data on the beneficial and adverse effects of food biomolecules at the biochemical, molecular, and cellular levels ([START_REF] Braconi | Foodomics for human health: current status and perspectives.[END_REF], [START_REF] Álvarez-Rivera | Chapter 1:Foodomics – fundamentals, state of the art and future trends.[END_REF]). The creation of population and individualized diets was considered unapproachable just a few years ago because of the complexities of food, technical challenges, bioavailability and transformation of food biomolecules in the human digestive tract, and the numerous health targets in the human body ([START_REF] Álvarez-Rivera | Chapter 1:Foodomics – fundamentals, state of the art and future trends.[END_REF]). While still having accessibility challenges to benefit the global community, precision diets are being made possible by identifying foods and dietary patterns on the basis of individual genomes, lifestyles, food preferences, and food access ([START_REF] Braconi | Foodomics for human health: current status and perspectives.[END_REF]).
+
+Data from foodomics can be applied to improve dietary quality by informing dietary guidelines, food procurement, food safety, food labels, product development, food authenticity and traceability, and agricultural guidelines. For example, application of foodomics has proven valuable for identifying dietary biomarkers ([START_REF] Scalbert | The food metabolome: a window over dietary exposure.[END_REF]) to elucidate dietary intake to complement traditional dietary assessment methods ([START_REF] Gibbons | Demonstration of the utility of biomarkers for dietary intake assessment; proline betaine as an example.[END_REF]–[START_REF] Olarini | Vertical transfer of metabolites detectable from Newborn’s dried blood spot samples using UPLC-MS: a chemometric study.[END_REF]) for a more comprehensive understanding of food intake patterns. Governments can include foodomics as part of their food risk assessment ([START_REF] Álvarez-Rivera | Chapter 1:Foodomics – fundamentals, state of the art and future trends.[END_REF]). Food composition data with associated metadata can be applied to inform food supply and food procurement by enabling enterprises in the food environment to optimize for food composition, price, diversity, and sustainability attributes. Such data can be used to inform purchasing for national nutritional assistance programs.
+
+Foodomics can be applied to develop food products with biomolecules that support healthy and sustainable diets ([START_REF] Claus | Development of personalized functional foods needs metabolic profiling.[END_REF]) without sacrificing desirable food properties. For example, peptidomic efforts led to the identification of an immunodominant peptide in gluten responsible for inflammation and subsequent symptoms for people with Celiac disease ([START_REF] Shan | Structural basis for gluten intolerance in celiac sprue.[END_REF]), which has enabled efforts to precisely and efficaciously tackle Celiac disease, ranging from engineering varieties of wheat ([START_REF] García-Molina | Gluten free wheat: are we there?[END_REF]) that lack these epitopes to new drugs and supplements that detoxify the epitope in real time within the stomach ([START_REF] Gordon | Computational design of an α-gliadin peptidase.[END_REF], [START_REF] Pultz | Gluten degradation, pharmacokinetics, safety, and tolerability of TAK-062, an engineered enzyme to treat celiac disease.[END_REF]). Another example of the application of foodomics for product development is the recent discovery of a natural product to replace synthetic blue dye #1 with a unique anthocyanin discovered in red cabbage ([START_REF] Denish | Discovery of a natural cyan blue: a unique food-sourced anthocyanin could replace synthetic brilliant blue.[END_REF]).
+
+
+Sustainable Diets
+
+Imagine a world where we can use half the land and water for growing nutrient-dense foods by optimizing production for multiple nutritional and environmental targets. Foodomics applied to agriculture can support sustainability through evidence on impacts and mechanisms of abiotic and biotic factors on crop metabolome and proteome toward informing farm- and crop-improvement investments and policies. While health outcomes remain unknown, a meta-analysis demonstrated that organically produced crops and foods have statistically higher concentrations of antioxidant phytochemical concentrations compared to those produced in conventional systems ([START_REF] Barański | Higher antioxidant and lower cadmium concentrations and lower incidence of pesticide residues in organically grown crops: a systematic literature review and meta-analyses.[END_REF]). Additionally, foodomics can provide nuanced understanding of food composition in underutilized crops and next-generation crop varieties to support population health while considering multiple sustainability targets. Foodomics applied to the food industry can reduce barriers to enter regulated markets while driving a paradigm shift toward increased availability of affordable functional foods from sustainable agriculture as mainstream in a knowledge-based bioeconomy ([START_REF] Sasson | Bioeconomy in Latin America.[END_REF]).
+
+Foodomics approaches can provide evidence for the conservation of biocultural diversity associated with Indigenous Peoples’ Food Systems. Efforts led by, or in partnership with, Indigenous communities can apply foodomics to validate biochemical, sensory, and health attributes of Indigenous foods. For example, Lin et al. ([START_REF] Lin | Variation of microbiological and biochemical profiles of Laowo dry-cured ham, an indigenous fermented food, during ripening by GC-TOF-MS and UPLC-QTOF-MS.[END_REF]) demonstrated variation of microbiological and biochemical profiles during ripening of Laowo dry-cured ham, an Indigenous fermented food.
+
+
+
+Discussion
+
+There is much to be gained by deepening our knowledge of food composition. Foodomics provides data-driven opportunities to complement existing approaches such as those on dietary quality for advancing nutrition and sustainable diets. Highlighting efforts of PTFI, a participatory effort to create a globally shared foodomics platform, we outline three recommendations to move foodomics forward for people and the planet while addressing unintended consequences.
+
+Recommendations to Advance Foodomics for Long-Term Translational Impact
+
+Global Coordination and Standardization
+
+Foodomics needs to draw from the globally coordinated approach of the Human Genome Project to advance the contribution of food for health. PTFI is developing standardized and democratized protocols to comprehensively evaluate what is in food. This data will be shared in an accessible database that is connected and integrated with existing food composition databases. The success of foodomics requires partnership across sectors and disciplines in ways that respond to evolving needs and opportunities.
+
+
+Integrated Food Systems Approach
+
+Given the complexity of the diet, we need to shift the paradigm away from a reductionist approach, focusing on a limited set of biomolecules. Rather, we need a sustainable food systems approach that evaluates a broad range of what is in food and recognizes the connections of food composition with the environment, socio-economics, equity, and health. PTFI is creating a data platform that brings together socio-ecological metadata associated with foods and health outcomes to understand the complex interactions and trends in food composition.
+
+
+Capacity Strengthening, Inclusion, and Access
+
+For foodomics to realize benefits for societies globally, inclusive and co-creative processes are called for that build on existing knowledge and resources. Food and health outcomes data must be representative and generated by scientists in all countries, as well as shared in ways that are accessible and have meaning to all. PTFI strives to boost foodomics capacity in low- and middle-income countries through laboratory infrastructure development while offering continuing education modules for different users of food composition data.
+
+
+
+Addressing Unintended Consequences of Foodomics
+
+Avoiding Access and Benefit Sharing Issues/Biopiracy
+
+Given the reliance of foodomics on genetic resources, it is critical to co-create and operationalize clear access and benefit-sharing statements of genetic resources to protect Indigenous groups and other populations and prevent biopiracy. Foodomics efforts need to abide by the guiding philosophies for genetic resource acquisition set by the International Treaty on Plant Genetic Resources for Food and Agriculture, the Convention on Biodiversity, and the Nagoya Protocol. It is the highest hope that PTFI can act to protect the inherent value of underutilized crops and Indigenous resources from private interests that may seek to benefit unfairly from data.
+
+
+Preventing Biodiversity Loss of Food Species
+
+It is essential for foodomics to acknowledge the conservation status of species and not promote overharvesting. Multiple food species utilized by populations around the world are on the IUCN Red List. These foods may have been historically important to the culture, nutrition, and survival of a population and may continue to be part of cultural identity. Foodomics efforts should not include resources listed as endangered or vulnerable on the IUCN Red List, or listed under CITES. PTFI seeks to promote sustainable use of biodiversity and conservation of habitats that support culturally relevant foods and nutrition.
+
+
+Mitigating Health Disparities
+
+Foodomics approaches must intentionally foster inclusion and justice in food and health systems. Researchers, practitioners, and policy makers need to identify and tackle the technical issues in the application of foodomics that impede equity and exacerbate disparities. The PTFI is developing a health equity framework to guide the application of foodomics in research, programming, practice, and policy.
+
+
+
+
+Conclusion
+
+Foodomics is leading the way for a data-driven revolution for improving nutritional, health, and environmental targets linked to food. With foodomics data, we have the potential to more precisely define what comprises poor diets as well as healthy and sustainable diets at the biomolecule level. Foodomics is enabling robust determination of environment–diet–health associations. We are at a legacy moment for changing the history of food knowledge. However, without a globally coordinated approach, the potential of foodomics will be stalled. We call for global intersectoral collaboration through PTFI for long-term translational impacts for human and planetary health.
+
+
+Data Availability Statement
+
+The original contributions presented in the study are included in the article/supplementary material, further inquiries can be directed to the corresponding author/s.
+
+
+Author Contributions
+
+SA, JPa, IE, BG, AJ, VL, AL, TL, CM, NV-M, JPr, CA-S, WS, MR, TS, JS, RS, JT, and SW contributed to the writing, editing, and approval of this perspective. SA, JPa, and BG contributed to the conceptualization of this perspective. All authors contributed to the article and approved the submitted version
+
+
+Conflict of Interest
+
+SA was employed by the American Heart Association, Inc. TS and SW was employed by the Verso Biosciences, Inc. The remaining authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+
+
+Publisher’s Note
+
+All claims expressed in this article are solely those of the authors and do not necessarily represent those of their affiliated organizations, or those of the publisher, the editors and the reviewers. Any product that may be evaluated in this article, or claim that may be made by its manufacturer, is not guaranteed or endorsed by the publisher.
+
+
+Funding
+
+The Periodic Table of Food Initiative (PTFI) highlighted in this perspective piece was funded by The Rockefeller Foundation, Foundation for Food and Agriculture Research, and Seerave Foundation. The content was solely the responsibility of the authors and does not necessarily represent the official views of the funders of the PTFI or the institutions with which the authors are affiliated.
+
+
+Troy Viss created the graphics for the figures presented here. Elizabeth Georgian led the editing of this manuscript.
+
+
+References
+
+2021 Global Nutrition Report: The State of Global Nutrition. . 2021. 
+Global, regional, and national incidence, prevalence, and years lived with disability for 354 diseases and injuries for 195 countries and territories, 1990-2017: a systematic analysis for the global burden of disease study 2017.  doi: 10.1016/S0140-6736(18)32279-7.  pmid: 30496104. Lancet. . 2018. 392, 1789, 858, 
+Carbohydrates, insulin, and obesity. Speakman JR, Hall KD.,  doi: 10.1126/science.aav0448.  pmid: 33958466. Science. . 2021. 372, 577, 8, 
+Ultraprocessed food: addictive, toxic, and ready for regulation. Lustig RH.,  doi: 10.3390/nu12113401.  pmid: 33167515. Nutrients. . 2020. 12, 3401, 
+Ultra-processed products are becoming dominant in the global food system. Monteiro CA, Moubarac J-C, Cannon G, Ng SW, Popkin B.,  doi: 10.1111/obr.12107.  pmid: 24102801. Obes Rev. . 2013. 14, 21, 8, 
+Ultra-processed foods and the nutrition transition: global, regional and national trends, food systems transformations and political economy drivers. Baker P, Machado P, Santos T, Sievert K, Backholer K, Hadjikakou M, ,  doi: 10.1111/obr.13126.  pmid: 32761763. Obes Rev. . 2020. 21, e13126, 
+Nutrition transition and the global diabetes epidemic. Popkin BM.,  doi: 10.1007/s11892-015-0631-4.  pmid: 26209940. Curr Diab Rep. . 2015. 15, 64, 
+The global nutrition transition: trends, disease burdens and policy interventions. Ronto R, Wu JH, Singh GM.,  doi: 10.1017/S1368980018000423.  pmid: 29506593. Public Health Nutr. . 2018. 21, 2267, 70, 
+Agriculture production as a major driver of the Earth system exceeding planetary boundaries. Campbell B, Beare D, Bennett E, Hall-Spencer J, Ingram J, Jaramillo F, ,  doi: 10.5751/ES-09595-220408.  pmid: 30174746. Ecol Soc. . 2017. 22, 8, 
+Planetary boundaries: guiding human development on a changing planet. Steffen W, Richardson K, Rockström J, Cornell SE, Fetzer I, Bennett EM, ,  doi: 10.1126/science.1259855.  pmid: 25592418. Science. . 2015. 347, 1259855, 
+Food in the anthropocene: the EAT–lancet commission on healthy diets from sustainable food systems. Willett W, Rockström J, Loken B, Springmann M, Lang T, Vermeulen S, ,  doi: 10.1016/S0140-6736(18)31788-4.  pmid: 30660336. Lancet. . 2019. 393, 447, 92, 
+Healthy and sustainable diets and food systems: the key to achieving sustainable development goal 2?. Fanzo J.,  doi: 10.1007/s41055-019-00052-6. Food Ethics. . 2019. 4, 159, 74, 
+USDA’s FoodData central: what is it and why is it needed today?. Fukagawa NK, McKillop K, Pehrsson PR, Moshfegh A, Harnly J, Finley J.,  doi: 10.1093/ajcn/nqab397.  pmid: 34893796. Am J Clin Nutr. . 2022. 115, 619, 24, 
+Foodomics: a new comprehensive approach to food and nutrition. Capozzi F, Bordoni A.,  doi: 10.1007/s12263-012-0310-x.  pmid: 22933238. Genes Nutr. . 2013. 8, 1, 4, 
+Phenol–explorer: an online comprehensive database on polyphenol contents in foods. Neveu V, Perez-Jimenez J, Vos F, Crespy V, du Chaffaut L, Mennen L, ,  doi: 10.1093/database/bap024.  pmid: 20428313. Database. . 2010. 2010, ba024, 024, 
+Carotenoids database: structures, chemical fingerprints and distribution among organisms. Yabuzaki J.,  doi: 10.1093/database/bax004.  pmid: 28365725. Database (Oxford). . 2017. 2017, bax004, 
+PhytoHub, an online platform to gather expert knowledge on polyphenols and other dietary phytochemicals. Giacomoni F, Silva AB, Bronze M, Gladine C, Hollman P, Kopec R, , Undefined. . 2017. 
+Nutrient composition databases in the age of big data: foodDB, a comprehensive, real-time database infrastructure. Harrington RA, Adhikari V, Rayner M, Scarborough P.,  doi: 10.1136/bmjopen-2018-026652.  pmid: 31253615. BMJ Open. . 2019. 9, e026652, 
+Food analysis and foodomics. Cifuentes A.,  doi: 10.1016/j.chroma.2009.09.018.  pmid: 19765718. J Chromatogr A. . 2009. 1216, 7109, 
+Cifuentes A.,  doi: 10.1002/9781118537282.ch1. Foodomics: Principles and Applications, Foodomics. . 2013. p. 1, 13, 
+The evolution of analytical chemistry methods in foodomics. Gallo M, Ferranti P.,  doi: 10.1016/j.chroma.2015.09.007.  pmid: 26363946. J Chromatogr A. . 2016. 1428, 3, 15, 
+Foodomics for human health: current status and perspectives. Braconi D, Bernardini G, Millucci L, Santucci A.,  doi: 10.1080/14789450.2018.1421072.  pmid: 29271263. Expert Rev Proteomics. . 2018. 15, 153, 64, 
+Chapter 1:Foodomics – fundamentals, state of the art and future trends. Álvarez-Rivera G, Valdés A, León C, Cifuentes A., Barros-Velázquez J  doi: 10.1039/9781839163005-00001. Foodomics: Omic Strategies and Applications in Food Science. . 2020. p. 1, 53, 
+Environmental factors variably impact tea secondary metabolites in the context of climate change. Ahmed S, Griffin TS, Kraner D, Schaffner MK, Sharma D, Hazel M, ,  doi: 10.3389/fpls.2019.00939.  pmid: 31475018. Front Plant Sci. . 2019. 10, 939, 
+Beyond yields: climate change effects on specialty crop quality and agroecological management. Ahmed S, Stepp JR.,  doi: 10.12952/journal.elementa.000092. Elementa Sci Anth. . 2016. 4, 000092, 
+Assessing polyphenol components and antioxidant activity during fermented assam tea ball processing. Somsong P, Santivarangkna C, Tiyayon P, Hsieh C-M, Srichamnong W.,  doi: 10.3390/su12145853. Sustainability. . 2020. 12, 5853, 
+Füleky G., Cultivated Plants, Primarily as Food Sources. . 2009. Vol. II, 440, 
+FAO, Charrondiere UR, Stadlmayr B, Rittenschober D, Grande F., FAO/INFOODS Food Composition Database for Biodiversity – Version 4.0 (BioFoodComp4.0). . 2017. 
+The unmapped chemical complexity of our diet. Barabási A-L, Menichetti G, Loscalzo J.,  doi: 10.1038/s43016-019-0005-1. Nat Food. . 2020. 1, 33, 7, 
+The computational diet: a review of computational methods across diet, microbiome, and health. Eetemadi A, Rai N, Pereira BMP, Kim M, Schmitz H, Tagkopoulos I.,  doi: 10.3389/fmicb.2020.00393.  pmid: 32318028. Front Microbiol. . 2020. 11, 393, 
+Nutrient estimation from 24-hour food recalls using machine learning and database mapping: a case study with lactose. Chin EL, Simmons G, Bouzid YY, Kan A, Burnett DJ, Tagkopoulos I, ,  doi: 10.3390/nu11123045.  pmid: 31847188. Nutrients. . 2019. 11, 3045, 
+The food metabolome: a window over dietary exposure. Scalbert A, Brennan L, Manach C, Andres-Lacueva C, Dragsted LO, Draper J, ,  doi: 10.3945/ajcn.113.076133.  pmid: 24760973. Am J Clin Nutr. . 2014. 99, 1286, 308, 
+Demonstration of the utility of biomarkers for dietary intake assessment; proline betaine as an example. Gibbons H, Michielsen CJR, Rundle M, Frost G, McNulty BA, Nugent AP, ,  doi: 10.1002/mnfr.201700037.  pmid: 28556565. Mol Nutr Food Res. . 2017. 61, 1700037, 
+Identifying biomarkers of dietary patterns by using metabolomics. Playdon MC, Moore SC, Derkach A, Reedy J, Subar AF, Sampson JN, ,  doi: 10.3945/ajcn.116.144501.  pmid: 28031192. Am J Clin Nutr. . 2017. 105, 450, 65, 
+Vertical transfer of metabolites detectable from Newborn’s dried blood spot samples using UPLC-MS: a chemometric study. Olarini A, Ernst M, Gürdeniz G, Kim M, Brustad N, Bønnelykke K, ,  doi: 10.3390/metabo12020094.  pmid: 35208170. Metabolites. . 2022. 12, 94, 
+Development of personalized functional foods needs metabolic profiling. Claus SP.,  doi: 10.1097/MCO.0000000000000107.  pmid: 25137506. Curr Opin Clin Nutr Metab Care. . 2014. 17, 567, 73, 
+Structural basis for gluten intolerance in celiac sprue. Shan L, Molberg Ø, Parrot I, Hausch F, Filiz F, Gray GM, ,  doi: 10.1126/science.1074129.  pmid: 12351792. Science. . 2002. 297, 2275, 9, 
+Gluten free wheat: are we there?. García-Molina MD, Giménez MJ, Sánchez-León S, Barro F.,  doi: 10.3390/nu11030487.  pmid: 30813572. Nutrients. . 2019. 11, 487, 
+Computational design of an α-gliadin peptidase. Gordon SR, Stanley EJ, Wolf S, Toland A, Wu SJ, Hadidi D, ,  doi: 10.1021/ja3094795.  pmid: 23153249. J Am Chem Soc. . 2012. 134, 20513, 20, 
+Gluten degradation, pharmacokinetics, safety, and tolerability of TAK-062, an engineered enzyme to treat celiac disease. Pultz IS, Hill M, Vitanza JM, Wolf C, Saaby L, Liu T, ,  doi: 10.1053/j.gastro.2021.03.019.  pmid: 33741317. Gastroenterology. . 2021. 161, 81, 93.e3, 
+Discovery of a natural cyan blue: a unique food-sourced anthocyanin could replace synthetic brilliant blue. Denish PR, Fenger J-A, Powers R, Sigurdson GT, Grisanti L, Guggenheim KG, ,  doi: 10.1126/sciadv.abe7871.  pmid: 33827818. Sci Adv. . 2021. 7, eabe7871, 
+Higher antioxidant and lower cadmium concentrations and lower incidence of pesticide residues in organically grown crops: a systematic literature review and meta-analyses. Barański M, Średnicka-Tober D, Volakakis N, Seal C, Sanderson R, Stewart GB, ,  doi: 10.1017/S0007114514001366.  pmid: 24968103. Br J Nutr. . 2014. 112, 794, 811, 
+Bioeconomy in Latin America. Sasson A, Malpica C.,  doi: 10.1016/j.nbt.2017.07.007.  pmid: 28716653. N Biotechnol. . 2018. 40, 40, 5, 
+Variation of microbiological and biochemical profiles of Laowo dry-cured ham, an indigenous fermented food, during ripening by GC-TOF-MS and UPLC-QTOF-MS. Lin F, Cai F, Luo B, Gu R, Ahmed S, Long C.,  doi: 10.1021/acs.jafc.0c03254.  pmid: 32706588. J Agric Food Chem. . 2020. 68, 8925, 35, 
+

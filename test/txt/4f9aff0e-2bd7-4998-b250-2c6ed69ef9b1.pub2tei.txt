@@ -1,0 +1,212 @@
+The Efficacy and Toxicity of Lobaplatin-contained Chemotherapy in Extensive-stage Small-cell Lung Cancer
+
+Zhou Ning-ning 
+*
+
+Zhao Yuan-yuan 
+*
+
+Zhai Lin-zhu 
+*
+
+Ruan Chao-mei 
+
+Yang Yun-peng 
+
+Huang Yan 
+
+Hou Xue 
+
+Chen Li-kun 
+
+Zhou Ting 
+
+Zhang Li 
+
+Journal: Journal of Cancer
+
+
+2222 IV on day 1. From May 2015 to August 2016, 36 patients were enrolled in the study at our cancer center. For the 30 first-line patients, the median overall survival (OS) and the median progression-free survival (PFS) was 13.0 months (ranging from 11.2 to 14.7 months) and 4.7 months (ranging from 1.6 to 7.7 months) respectively, with overall response rate of 57 % and disease control rate of 85.7%. For the 6 patients with second-line treatment or above, one patient got a partial response (PR) and four patients got a stable disease (SD). The most frequent drug-related adverse effects were leukopenia and neutropenia, and no grade 3/4 hepatotoxicity or nephrotoxicity was observed. These results indicated that LBP-contained chemotherapy was effective and tolerable for extensive stage SCLC in terms of response and survival. However, due to the small sample size of this study, we need to wait for the OS data of phase Ⅲ clinical trial and the final data of this multicenter Phase IV study to draw the conclusion.
+
+Keywords: Research Paper
+Keywords: Small cell lung cancer, Lobaplatin, Chemotherapy
+Introduction
+
+Lung cancer is one of the most common cancers in the world. It is the leading cause of death in China, with increasing incidence and death rate [START_REF] Chen | Annual report on status of cancer in China, 2011[END_REF], [START_REF] Chen | Annual report on status of cancer in China, 2010[END_REF]. Small cell lung cancer represents 15-20 % of the newly diagnosed lung cancer around the world, and is also the most aggressive subtype [START_REF] Herbst | Lung cancer[END_REF]. As reported, the median survival of SCLC without treatment is only 2-4 months. About two-thirds of the SCLC patients present to clinic with obvious metastasis, which is classified as extensive stage SCLC (ES-SCLC) [START_REF] van Meerbeeck | Small-cell lung cancer[END_REF].
+
+The recommended treatment for untreated ES-SCLC patients is a combination chemotherapy of platinum-based drug and etoposide, which has been the standard regimen since mid-1980s [START_REF] Mascaux | A systematic review of the role of etoposide and cisplatin in the chemotherapy of small cell lung cancer with methodology assessment and meta-analysis[END_REF], [START_REF] Pujol | Is there a case for cisplatin in the treatment of small-cell lung cancer? A meta-analysis of randomized trials of a cisplatin-containing regimen versus a regimen without this alkylating agent[END_REF]. Although this chemotherapy produces a good response rate at 60%-70% for ES-SCLC, all the patients experience relapses, with a median survival of 9.3-12.8 months. Several attempts have been made to improve the efficacy, including alternating non-cross-resistant drugs, increasing total dose and dose intensity, or adding treatment courses and number of drugs, but none of them led to improved survival [START_REF] Demedts | Treatment of extensive-stage small cell lung carcinoma: current status and future prospects[END_REF].
+
+As a common platinum therapy, cisplatin treatment frequently causes severe toxicities, such as gastrointestinal toxicity, nephrotoxicity and neurotoxicity. Lobaplatin is a third-generation platinum derivative, which has been approved in China for treating metastatic breast cancer, chronic myelogenous leukemia and SCLC (http://app2.sfda.gov.cn/datasearchp/index1.do?tableId=25&tableName=TABLE25&scdw=scdw&Id=182332). It has showed promising activities in several preclinical studies, with incomplete cross-resistance with other platinum drugs, and lower renal toxicity compared to cisplatin [START_REF] McKeage | Lobaplatin: a new antitumour platinum drug[END_REF]. Our cancer center has participated in the prospective, single-arm and multicenter Phase IV clinical study to assess the safety and efficacy of Lobaplatin-contained chemotherapy for small cell lung cancer. The clinical study has registered in Chinese Clinical Trial Registry (ChiCTR-ONC-13003471). In this paper, we prospectively assessed the efficacy and toxicities of Lobaplatin-contained chemotherapy for ES-SCLC using the clinical data obtained from our cancer center.
+
+
+Materials and methods
+
+Patient inclusion and exclusion criteria
+
+Inclusion criteria: Age more than 18 years old; confirmation of ES-SCLC by pathological or cytology tests (extensive stage is required in our cancer center); at least one measurable lesion; the Eastern Cooperative Oncology Group (ECOG) performance status ranging from 0 to 2; at least 3 months of life expectancy; with sufficient organ functions: absolute neutrophil count ≥1.5×109/L, platelet count ≥100×109/L, hemoglobin ≥90 g/L, serum total bilirubin ≤ 1.5 × the upper limit of normal (ULN), serum ALT and AST≤2.5× ULN (≤5 ×ULN if patients had liver problems), serum creatinine ≤ULN, Creatinine clearance (Ccr) ≥60 ml/min (Cockcroft-Gault); under contraception during and 6 months post treatment; not under breastfeeding; voluntarily participated and signed informed consent document.
+
+Exclusion criteria: Allergic to platinum drugs used in the trial; with coagulation dysfunction; not meeting inclusion criteria for any reasons.
+
+
+Study design
+
+Previously untreated ES-ECLC patients were treated with LBP intravenously (IV) at 30 mg/m2 on day 1, and etoposide IV at 100 mg/m2 on day 1, 2, and 3. The treatment was cycled every 21 days, lasting for four to six cycles. Granulocyte colony stimulating factors were allowed to use at cycle 2 and beyond if the patients developed febrile neutropenia. The patients with second-line treatment or above were also included in the study. The specific Lobaplatin-contained regimen for these patients was determined by researchers: Using single drug, LBP50 mg/m2 intravenously (IV) on day 1; combined application, LBP30 mg/m2 intravenously (IV) on day 1.
+
+
+Toxicity and response evaluation
+
+Before the start of every treatment cycle, blood cell count, urinalysis, and biochemistry tests were performed to assess renal and hepatic functions, as well as electrolytes. Toxicity was graded based on the National Cancer Institute Common Terminology Criteria for adverse events version 3.0 (http://ctep.cancer.gov/protocolDevelopment/electronic_applications/docs/ctcaev3.pdf). To measure the tumor sizes and locations, and to assess the responses, radiographic studies including computerized tomography (CT) scan were performed within 4 weeks prior to the treatment, as well as after every two cycles of treatment. All the response evaluation was based on the Response Evaluation Criteria in Solid Tumors (RECIST) [START_REF] Eisenhauer | New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1)[END_REF].
+
+
+Dose modifications for toxicity
+
+For patients with grade 3 febrile neutropenia and grade 4 hematologic toxic effects, the doses of etoposide and LBP in subsequent cycles were reduced to 80% of the original doses. In addition, treatment was postponed until neutrophil count ≥1.0×109/L, platelet count ≥85×109/L, hemoglobin ≥85 g/L, and creatinine clearance (Ccr) ≥60 ml/min (Cockcroft-Gault). The patients with therapy delay caused by toxicity for more than 2 weeks were removed from the study.
+
+
+Tumor marker assessment
+
+The serum tumor markers (TM) of lung cancer, including pro-gastrin-releasing peptide (Pro-GRP), neuron-specific enolase (NSE), carcino-embryonic antigen (CEA), cytokeratin 19 fragment (Cyfra21-1), cancer antigen125 (CA125), and cancer antigen153 (CA153) were tested at baseline and before each treatment cycle. The tests were performed in the clinical laboratory of our cancer center.
+
+
+Statistical analysis
+
+An intention-to-treat (ITT) analysis was used to evaluate the efficacy and safety of the treatment. PFS was defined as the time interval between the date of registration and the date of progression/death, or the last known date of progression free (censored). OS was defined as the time interval between the date of registration and the date of death from any causes, or the last date of follow-up (censored). PFS and OS were plotted and calculated using the Kaplan-Meier method. All analyses were carried out using SPSS software version 22.0 (SPSS Statistics, IBM, and New York, NY).
+
+
+Ethics approval
+
+The study protocol was reviewed and approved by the ethics committee of Sun Yat-sen University Cancer Centre. The written informed consent was obtained from every study participant.
+
+
+
+Results
+
+Patients
+
+Between May 2015 and August 2016, thirty-six patients were enrolled in the study at our cancer center. All patients received the treatment as planned and were assessed in intent-to-treat (ITT) analysis for toxicity, response, and survival measurements. The clinical characteristics of these patients were as follows: 83.3% male; 88.9% with ECOG PS ranging from 0 to 1; median age of 57.5 years old (ranging from 31 to 71 years old; Table 1).
+
+
+Treatment delivery
+
+A total of 131 cycles of treatment were administered, with the median cycle number of 3.5 for all patients and 4 for the 30 first-line patients. 16 (53.3%) out of the 30 first-line patients completed the entire 4-6 cycles of chemotherapy as scheduled. From all patients (36), 18 (50%) had prolonged treatment; 3 received reduced doses, and 2 of them terminated the treatment because of severe neutropenia or anemia.
+
+
+Efficacy
+
+From the 30 first-line patients, 28 were eligible for response assessment. Objective tumor response was observed in 16 patients, and stable disease appeared in 8 patients, with the overall response rate of 57 % and disease control rate of 85.7%. Among the six patients with second-line treatment or above, one patient got a PR and four patients got a SD. By the time of survival assessment in Feb 2017, twenty patients had died. The median progression-free survival (PFS) for the 36 patients was 4.7 months (ranging from 2.8 to 6.5 months), and the median overall survival (OS) was 11.8 months (ranging from 8.0 to 15.6 months). The PFS and OS for the first-line patients were 4.7 months (ranging from 1.6 to 7.7 months) and 13.0 months (ranging from 11.2 to 14.7 months), respectively (Figure 1).
+
+
+Safety
+
+All the 36 patients were tested for toxicity. The most commonly observed toxicity was hematologic toxicity. Major toxicities with grade ≥3 were listed in Table 2. Grade 3 or 4 leukopenia and neutropenia were observed in 55.5% and 58.3% of the patients, respectively. The patients with Grade 3 leukopenia or neutropenia were successfully treated with granulocyte colony-stimulating factor (G-CSF). In addition, 25-30% of the patients experienced Grade 3 or 4 thrombocytopenia and anemia. For two patients, the treatment was terminated due to severe neutropenia or anemia. No treatment-related death occurred in this study. The non-hematologic toxicities occurred in this study were all in grade 1 or 2. No grade 3/4 hepatotoxicity or nephrotoxicity was observed. Due to the preventive use of antiemetics during chemotherapy, most patients experienced mild nausea/vomiting.
+
+
+Serum tumor markers
+
+According to the test report from the clinical laboratory, the upper normal limits (UNL) of the test variables were: Pro-GRP 43ng/L, NSE 15.2ng/ml, CEA 5ng/ml, Cyfra21-1 3.3ng/ml, CA125 35U/ml, and CA153 25U/ml. We analyzed the tumor markers in 30 first-line patients, and found that the basal levels of Pro-GRP and NSE were elevated in more than 90% of the patients; Cyfra21-1 and CA153 were not changed or slightly elevated; CEA and CA125 were increased in 46% and 52% of the patients. These results suggested that Pro-GRP and NSE were the most sensitive indicators of small cell lung cancer.
+
+
+
+Discussion
+
+Studies have shown that Lobaplatin has various advantages as a drug, including potent antineoplastic activities, no significant nephrotoxicity or neurotoxicity [START_REF] Wheate | The status of platinum anticancer drugs in the clinic and in clinical trials[END_REF], and no cross-resistance with cisplatin [START_REF] Ali | Platinum compounds: a hope for future cancer chemotherapy[END_REF]. Preclinical study has demonstrated that Lobaplatin had significant antitumor activity against NSCLC both in vitro and in vivo [START_REF] Xie | Antitumor activity of lobaplatin alone or in combination with antitubulin agents in non-small-cell lung cancer[END_REF]. In phase II clinical trials, Lobaplatin exhibited an active anti-tumor activity in multiple solid tumors, such as hepatocellular carcinoma [START_REF] Zhou | Chemoembolization with lobaplatin mixed with iodized oil for unresectable recurrent hepatocellular carcinoma after orthotopic liver transplantation[END_REF], breast cancer [START_REF] Deng | Phase II trial of Loubo(R) (Lobaplatin) and pemetrexed for patients with metastatic breast cancer not responding to anthracycline or taxanes[END_REF], and metastatic nasopharyngeal cancer (NPC)[START_REF] Zhang | An open-label, single-arm phase II clinical study of docetaxel plus lobaplatin for Chinese patients with pulmonary and hepatic metastasis of nasopharyngeal carcinoma[END_REF], [START_REF] Long | Single-arm, multi-centre phase II study of lobaplatin combined with docetaxel for recurrent and metastatic nasopharyngeal carcinoma patients[END_REF].
+
+The outcomes of ES-SCLC patients are often dismal, with median overall survival less than 10 months and 5-year survival <5% [START_REF] Nicholson | The International Association for the Study of Lung Cancer Lung Cancer Staging Project: Proposals for the Revision of the Clinical and Pathologic Staging of Small Cell Lung Cancer in the Forthcoming Eighth Edition of the TNM Classification for Lung Cancer[END_REF]. Currently, the choice of first-line treatment for ES-SCLC is four to six cycles of etoposide combined with a platinum salt (cisplatin or carboplatin), which results in a median survival of 8 to 10 months [START_REF] Roth | Randomized study of cyclophosphamide, doxorubicin, and vincristine versus etoposide and cisplatin versus alternation of these two regimens in extensive small-cell lung cancer: a phase III trial of the Southeastern Cancer Study Group[END_REF]. Combination chemotherapy of irinotecan and cisplatin for ES-SCLC leads to equal or better survival than etoposide and cisplatin, with a median survival of 9.3-12.8 months [START_REF] Noda | Irinotecan plus cisplatin compared with etoposide plus cisplatin for extensive small-cell lung cancer[END_REF], [START_REF] Hanna | Randomized phase III trial comparing irinotecan/cisplatin with etoposide/cisplatin in patients with previously untreated extensive-stage disease small-cell lung cancer[END_REF]. In our study, the median OS for the first-line patients was 13.0 months. To our best knowledge, this is the first overall survival data of Lobaplatin in SCLC. Our results demonstrated that the EL regimen was better than or equal to previous standard regimens in terms of OS. However, due to the small patient number in our study, we still need to wait for the final OS results of the phase III study on Lobaplatin and etoposide for ES-SCLC 21, as well as the final data of this multicenter Phase IV study.
+
+In the previous phase III study of Lobaplatin and etoposide in ES-SCLC patients, the median PFS and the disease control rate (DCR) were 5.37 months and 82.64% in the first-line treatment 21, which is consistent with our results (median PFS of 4.7 months and disease control rate of 85.7% for the first-line patients).
+
+Welink et al. reported that the dose-limiting toxicity of Lobaplatin was thrombocytopenia, with the threshold dose of 50 mg/m2 [START_REF] Welink | Pharmacokinetics and pharmacodynamics of lobaplatin (D-19466) in patients with advanced solid tumors, including patients with impaired renal of liver function[END_REF]. However, in our study, the most common hematological toxicities were leukopenia and neutropenia, which occurred in 17 patients with Grade 3/4 (56.6%) in first-line treatment. The Lobaplatin dose used in our study was 30 mg/m2, which was different from the previous study and might lead to different side effects [START_REF] Welink | Pharmacokinetics and pharmacodynamics of lobaplatin (D-19466) in patients with advanced solid tumors, including patients with impaired renal of liver function[END_REF]. The toxicity profile of our study was consistent with another two Phase II studies [START_REF] Long | Single-arm, multi-centre phase II study of lobaplatin combined with docetaxel for recurrent and metastatic nasopharyngeal carcinoma patients[END_REF], [START_REF] Chen | The efficacy and toxicities of combined lobaplatin with paclitaxel as a first-line chemotherapy for advanced esophageal squamous cell carcinoma[END_REF], which also showed that when the Lobaplatin dose was reduced to 30 mg/m2, the most common hematological toxicities were leukopenia and neutropenia. Moreover, no grade 3/4 hepatotoxicity or nephrotoxicity was observed in our study. Therefore, our study suggested that Lobaplatin regimen could be well tolerated in SCLC patients.
+
+In our study, the effects of Lobaplatin in second-line therapy or above were investigated in a small patient cohort. Among the six patients with second-line treatment or above, one patient got PR and four patients got SD. We found that the combined Lobaplatin regimen showed effect in the second line treatment with tolerable toxicity, which needs to be further verified. Tumor markers including Pro-GRP, NSE, Cyfra21-1, CA153, CEA and CA125 were evaluated in our study. As reported previously, NSE and Pro-GRP were useful markers for the diagnosis and therapeutic monitoring in SCLC patients [START_REF] Huang | Pro-gastrin-releasing peptide and neuron-specific enolase: useful predictors of response to chemotherapy and survival in patients with small cell lung cancer[END_REF], [START_REF] Hirose | Are levels of pro-gastrin-releasing peptide or neuron-specific enolase at relapse prognostic factors after relapse in patients with small-cell lung cancer?[END_REF]. In our study, elevated Pro-GRP and NSE were detected in more than 90% of ES-SCLC patients before treatment, which confirmed the role of these two markers in SCLC diagnosis.
+
+In summary, according to the results in our cancer center, Lobaplatin-contained chemotherapy was effective in terms of response and survival compared with other regimens for ES-SCLC. However, due to the small sample size, the OS data of phase III clinical study 21 and the final data of this multicenter Phase IV study are needed to draw the final conclusion.
+
+
+Figure 1
+
+Kaplan-Meier survival curves of the ES-SCLC patients with Lobaplatin-contained first-line treatment.
+
+
+Table: Table 1
+
+
+Table: The baseline characteristics of the patients
+
+	Characteristics	No. of patients (%)
+	Gender	
+	Male	30(83.3)
+	Female	6 (16.7)
+	Age (years)	
+	Median	57.5
+	Range	(31.71)
+	Performance status (ECOG)	
+	0-1	32 (88.9)
+	2	4 (11.1)
+	LDH	
+	≤ ULN	24 (66.7)
+	> ULN	12 (33.3)
+	Smoking status	
+	Non-smoker	8 ( 22.2)
+	smoker	28 ( 77.8)
+	Chemotherapy lines	
+	First line	30 (83.3)
+	Second and more lines	6 (16.7)
+	Brain radiotherapy	
+	Yes	13 (36.1)
+	No	23 (63.9)
+	TRT	
+	Yes	11 (30.6)
+	No	25 (69.4)
+Abbreviations: LDH, lactate dehydrogenase; ULN, upper limit of normal; ECOG, Eastern Cooperative Oncology Group; TRT, thorax radiotherapy
+
+
+
+Table: Table 2
+
+
+Table: The adverse events with maximum severity (Grade 3/4) across all cycles of treatment
+
+		all patients (N=36)	first line patients (N=30)
+	Toxicity (Grade 3/4)		
+	Hematologic		
+	Neutropenia	21 (58.3)	17 (56.7)
+	Leukopenia	20 (55.6)	17 (56.7)
+	Thrombocytopenia	9 (25.0)	8 (26.7)
+	Anemia	10 (27.8)	9 (30.0)
+	Non-hematological		
+	Hepatotoxicity	None	None
+	Nephrotoxicity	None	None
+	Nausea/vomiting	None	None
+
+
+This work was funded by the China National Natural Science Foundation (81502352 and 81501986), Guangzhou University of Chinese Medicine “High Level University Construction” Project (A1-AFD018171Z11069).
+
+
+References
+
+Annual report on status of cancer in China, 2011. Chen W, Zheng R, Zeng H, Zhang S, He J,  pmid: 25717220. Chinese journal of cancer research = Chung-kuo yen cheng yen chiu. 2015. 27, 2, 12, 
+Annual report on status of cancer in China, 2010. Chen W, Zheng R, Zhang S, Zhao P, Zeng H, Zou X,  pmid: 24653626. Chinese journal of cancer research = Chung-kuo yen cheng yen chiu. 2014. 26, 48, 58, 
+Lung cancer. Herbst RS, Heymach JV, Lippman SM,  pmid: 18815398. The New England journal of medicine. 2008. 359, 1367, 80, 
+Small-cell lung cancer. van Meerbeeck JP, Fennell DA, De Ruysscher DK,  pmid: 21565397. Lancet. 2011. 378, 1741, 55, 
+A systematic review of the role of etoposide and cisplatin in the chemotherapy of small cell lung cancer with methodology assessment and meta-analysis. Mascaux C, Paesmans M, Berghmans T, Branle F, Lafitte JJ, Lemaitre F,  pmid: 11008007. Lung cancer. 2000. 30, 23, 36, 
+Is there a case for cisplatin in the treatment of small-cell lung cancer? A meta-analysis of randomized trials of a cisplatin-containing regimen versus a regimen without this alkylating agent. Pujol JL, Carestia L, Daures JP,  pmid: 10883661. British journal of cancer. 2000. 83, 8, 15, 
+Treatment of extensive-stage small cell lung carcinoma: current status and future prospects. Demedts IK, Vermaelen KY, van Meerbeeck JP,  pmid: 20044461. The European respiratory journal. 2010. 35, 202, 15, 
+Lobaplatin: a new antitumour platinum drug. McKeage MJ,  pmid: 11116285. Expert opinion on investigational drugs. 2001. 10, 119, 28, 
+New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1). Eisenhauer EA, Therasse P, Bogaerts J, Schwartz LH, Sargent D, Ford R,  pmid: 19097774. European journal of cancer. 2009. 45, 228, 47, 
+The status of platinum anticancer drugs in the clinic and in clinical trials. Wheate NJ, Walker S, Craig GE, Oun R,  pmid: 20593091. Dalton transactions. 2010. 39, 8113, 27, 
+Platinum compounds: a hope for future cancer chemotherapy. Ali I, Wani WA, Saleem K, Haque A,  pmid: 22583420. Anti-cancer agents in medicinal chemistry. 2013. 13, 296, 306, 
+Antitumor activity of lobaplatin alone or in combination with antitubulin agents in non-small-cell lung cancer. Xie CY, Xu YP, Jin W, Lou LG,  pmid: 22441567. Anti-cancer drugs. 2012. 23, 698, 705, 
+Chemoembolization with lobaplatin mixed with iodized oil for unresectable recurrent hepatocellular carcinoma after orthotopic liver transplantation. Zhou B, Shan H, Zhu KS, Jiang ZB, Guan SH, Meng XC,  pmid: 20116286. Journal of vascular and interventional radiology: JVIR. 2010. 21, 333, 8, 
+Phase II trial of Loubo(R) (Lobaplatin) and pemetrexed for patients with metastatic breast cancer not responding to anthracycline or taxanes. Deng QQ, Huang XE, Ye LH, Lu YY, Liang Y, Xiang J,  pmid: 23534764. Asian Pacific journal of cancer prevention: APJCP. 2013. 14, 413, 7, 
+An open-label, single-arm phase II clinical study of docetaxel plus lobaplatin for Chinese patients with pulmonary and hepatic metastasis of nasopharyngeal carcinoma. Zhang S, Chen J, Yang S, Lin S,  pmid: 27088576. Anti-cancer drugs. 2016. 27, 685, 8, 
+Single-arm, multi-centre phase II study of lobaplatin combined with docetaxel for recurrent and metastatic nasopharyngeal carcinoma patients. Long GX, Lin JW, Liu DB, Zhou XY, Yuan XL, Hu GY,  pmid: 24844985. Oral oncology. 2014. 50, 717, 20, 
+The International Association for the Study of Lung Cancer Lung Cancer Staging Project: Proposals for the Revision of the Clinical and Pathologic Staging of Small Cell Lung Cancer in the Forthcoming Eighth Edition of the TNM Classification for Lung Cancer. Nicholson AG, Chansky K, Crowley J, Beyruti R, Kubota K, Turrisi A, Journal of thoracic oncology: official publication of the International Association for the Study of Lung Cancer. 2016. 11, 300, 11, 
+Randomized study of cyclophosphamide, doxorubicin, and vincristine versus etoposide and cisplatin versus alternation of these two regimens in extensive small-cell lung cancer: a phase III trial of the Southeastern Cancer Study Group. Roth BJ, Johnson DH, Einhorn LH, Schacter LP, Cherng NC, Cohen HJ,  pmid: 1310103. Journal of clinical oncology: official journal of the American Society of Clinical Oncology. 1992. 10, 282, 91, 
+Irinotecan plus cisplatin compared with etoposide plus cisplatin for extensive small-cell lung cancer. Noda K, Nishiwaki Y, Kawahara M, Negoro S, Sugiura T, Yokoyama A,  pmid: 11784874. The New England journal of medicine. 2002. 346, 85, 91, 
+Randomized phase III trial comparing irinotecan/cisplatin with etoposide/cisplatin in patients with previously untreated extensive-stage disease small-cell lung cancer. Hanna N, Bunn PA Jr, Langer C, Einhorn L, Guthrie T Jr, Beck T,  pmid: 16648503. Journal of clinical oncology: official journal of the American Society of Clinical Oncology. 2006. 24, 2038, 43, 
+Ying Cheng YF, Xiaoqing Liu, A randomized, multicenter phase III study of lobaplatin/etoposide versus cisplatin/etoposide as first-line therapy in patients with extensive-stage small-cell lung cancer and circulating tumor cells (CTCs) as an exploratory biomarker. 2014. 
+Pharmacokinetics and pharmacodynamics of lobaplatin (D-19466) in patients with advanced solid tumors, including patients with impaired renal of liver function. Welink J, Boven E, Vermorken JB, Gall HE, van der Vijgh WJ,  pmid: 10499604. Clinical cancer research: an official journal of the American Association for Cancer Research. 1999. 5, 2349, 58, 
+The efficacy and toxicities of combined lobaplatin with paclitaxel as a first-line chemotherapy for advanced esophageal squamous cell carcinoma. Chen MQ, Chen C, Lu HJ, Xu BH,  pmid: 26623097. Journal of thoracic disease. 2015. 7, 1749, 55, 
+Pro-gastrin-releasing peptide and neuron-specific enolase: useful predictors of response to chemotherapy and survival in patients with small cell lung cancer. Huang Z, Xu D, Zhang F, Ying Y, Song L, Clinical & translational oncology: official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico. 2016. 18, 1019, 25, 
+Are levels of pro-gastrin-releasing peptide or neuron-specific enolase at relapse prognostic factors after relapse in patients with small-cell lung cancer?. Hirose T, Okuda K, Yamaoka T, Ishida K, Kusumoto S, Sugiyama T,  pmid: 20537424. Lung cancer. 2011. 71, 224, 8, 
+

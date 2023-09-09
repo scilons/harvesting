@@ -1,0 +1,286 @@
+Open AccessEffect of heat inactivation and bulk lysis on real-time reverse transcription PCR detection of the SARS-COV-2: an experimental study
+
+Leta Dereje 
+
+Gutema Gadissa 
+
+Hagos Gebremedhin Gebremichael 
+
+Diriba Regasa 
+
+Bulti Gutema 
+
+Sura Tolawak 
+
+Ayana Desta 
+
+Chala Dawit 
+
+Lenjiso Boki 
+
+Bulti Jaleta 
+
+Abdella Saro 
+
+Tola Habteyes Hailu 
+
+Journal: BMC Research Notes
+
+
+Objective
+
+This study aimed to investigate the effect of heat inactivation and chemical bulklysis on SARS-CoV-2 detection.
+
+
+Results
+
+About 6.2% (5/80) of samples were changed to negative results in heat inactivation at 60 °C and about 8.7% (7/80) of samples were changed to negative in heat inactivation at 100 °C. The Ct values of heat-inactivated samples (at 60 °C, at 100 °C, and bulk lysis) were significantly different from the temperature at 56 °C. The effect of heat on Ct value should be considered when interpreting diagnostic PCR results from clinical samples which could have an initial low virus concentration. The efficacy of heat-inactivation varies greatly depending on temperature and duration. Local validation of heat-inactivation and its effects is therefore essential for molecular testing.
+
+
+
+
+Keywords: Research Note
+Keywords: Heat inactivation, SARS-COV-2, RT- PCR, Ct value
+Introduction
+
+Background
+
+Coronavirus disease 2019 (COVID-19) is a newly emerged human infectious disease caused by severe acute respiratory syndrome coronavirus-2 (SARS-CoV-2) (1). SARS-COV-2 is a single-stranded Ribonucleic acid (ssRNA). Based on the rapid rate of increase in humans, the World Health Organization (WHO) classified the COVID-19 outbreak as a pandemic by the end of 2019 [1–[START_REF] B | Diagnosing COVID-19: the disease and tools for detection[END_REF]]. Since it reached a critical point in March 2020, WHO declared that the world needs speedy and quick solutions to diagnose and tackle the further spread of COVID-19 [[START_REF] B | Responding to covid-19—a once-in-a-century pandemic?[END_REF], 5]. The nucleocapsid region and the open reading frame (ORF)-1 of SARS-COV-2 are the most ideal amplification target [[START_REF] JB | Growth, detection, quantification, and inactivation of SARS-CoV-2[END_REF], [START_REF] S | Applications of machine learning and artificial intelligences for Covid-19 (SARS-CoV-2) pandemic[END_REF]].
+
+The CDC rRT-PCR panel for detection of SARS-CoV-2 demonstrated high sensitivity and specificity for detecting RNA with no observed false-positive reaction [8]. These assays have proven to be valuable for rapid laboratory diagnosis and control of COVID-19 [[START_REF] KA | Unreliable inactivation of viruses by commonly used lysis buffers[END_REF], 10]. Laboratory viral nucleic acid (NA) testing using RT-PCR assays is currently the “gold standard” for the diagnosis of COVID-19 [1, [START_REF] B | Responding to covid-19—a once-in-a-century pandemic?[END_REF], [START_REF] RJ | Laboratory testing methods for novel severe acute respiratory syndrome-Coronavirus-2 (SARS-CoV-2)[END_REF], [START_REF] B | Evaluation of chemical protocols for inactivating SARS-COV-2 infectious samples[END_REF]].
+
+Buffer-based NA extraction methods to obtain high-quality NA has not been developed primarily for the inactivation of infectious samples [[START_REF] M | Inactivation and safety testing of Middle East Respiratory Syndrome Corona virus[END_REF], [START_REF] G | Rapid detection of COVID-19 causative virus (SARS-CoV-2) in human nasopharyngeal swab specimens[END_REF]]. Automated NA extraction is often performed outside of the biosafety cabinet. To avoid aerosol formation, a pre-inactivation step under appropriate biosafety conditions is an absolute requirement [[START_REF] M | Inactivation and safety testing of Middle East Respiratory Syndrome Corona virus[END_REF]–16].
+
+Accordingly, the extraction of viral RNA requires the first step of lysis or heat inactivation of the virus at different temperatures and minutes [[START_REF] S | Applications of machine learning and artificial intelligences for Covid-19 (SARS-CoV-2) pandemic[END_REF], [START_REF] KH | The effects of temperature and relative humidity on the viability of the SARS Coronavirus[END_REF]]. In our laboratory at the Ethiopian Public Health Institute (EPHI), we usually do heat inactivation for 30 min at 56 °C. The impact of a higher temperature on SARS-COV-2 detection has not been thoroughly examined [[START_REF] KH | The effects of temperature and relative humidity on the viability of the SARS Coronavirus[END_REF], [START_REF] G | Inactivation of corona virus by heat[END_REF]]. Still, there is a lack of understanding of the molecular-level changes that are taking place in the virus due to the different heat and chemical conditions [[START_REF] SL | Investigation of the effect of temperature on the structure of SARS-CoV-2 spike protein by molecular dynamics simulations[END_REF], [START_REF] KH | Factors affecting stability and infectivity of SARS-CoV-2[END_REF]].
+
+The effect of heating at different temperatures and time periods prior to testing remains unclear (still under investigation). Thus, this study aims to evaluate the effect of heat inactivation at different temperatures and times and to determine the effect of chemical inactivation by bulk lysis on SARS-CoV-2 detection.
+
+
+
+Main text
+
+Materials and methods
+
+Study area and design
+
+The laboratory-based experimental study design was conducted at EPHI National HIV Reference laboratory from August to November 2020. The laboratory has a well-established quality system and is ISO 15189; 2012 accredited for HIV Viral load testing and early infant diagnosis.
+
+
+Sample size determination and sampling method
+
+Eighty Nasopharyngeal/Oropharyngeal swab samples were selected and taken out from -800C storage. Positive samples with known threshold cycle (CT) value were selected by simple random sampling technique, from 9,520 positive samples within one month, from 28.4% prevalence of Covid-19 in Ethiopia as of August 20/2020. About 2380 samples were done in one week, then dividing this sample by 80 is 30, which was the interval number by which samples were selected. The first sample was selected by the lottery method.
+
+
+Specimen collection and testing
+
+All samples were tested with 2 controls (1 positive, 1 negative) when testing by reference method (Abbott Real-Time SARS-COV-2(EUA)). Figure 1Fig. 1
+
+Process of specimen testing
+
+Fig. 2
+
+Mean cyclic threshold comparison between the three temperatures and bulklysis. (The standard errors bar shows mean ± SD): T1-Temperature1 = at 56 °C; T2-temperature 2 = at 60 °C and T3- temperature 3 = at 100 °C; SD standard deviation)
+
+
+
+
+
+Experiment
+
+Tests were performed using the Abbott Real-time SARS-CoV-2 assay, a rRT-PCR test for the qualitative detection of SARS-CoV-2 in the samples [[START_REF] FA | Scaling up testing for COVID-19 in Africa: responding to the pandemic in ways that strengthen health systems[END_REF]]. A dual target assay for RNA-dependent RNA polymerase (RdRp) and N-genes detection of NAs from SARS-CoV-2 was analyzed. Results were reported as positive if the Ct value was < 32, and defined as negative if the Ct value was 32 or more, based upon the manufacturer [1].
+
+The effects of heat treatment at different temperatures and durations and chemical inactivation on the SARS-CoV-2 rRT-PCR Ct-value were evaluated. The samples were inactivated at different temperatures and minutes in a water bath (at 56 °C for 30 min (n = 80), at 60 °C for 30 min (n = 80), and at 100 °C for 10 min (n = 80)) and by chemical bulklysis (n = 80). WHO recommends heat inactivation at 56 °C for 30 min and Abbott real-time RT-PCR as the golden method for SARS-COV-2 detection [[START_REF] H | Influence of different inactivation methods on severe acute respiratory syndrome Corona virus 2 RNA copy number[END_REF]–24].
+
+After viral heat inactivation, NA extraction was done from a 0.6 ml sample volume on the Abbott m2000SP instrument by using the Abbott mSample Preparation System. On the other hand, Chemical inactivation was performed to see the effect of bulk lysis on the SARS-CoV-2 rRT-PCR. For chemical inactivation, bulk lysis was tested with the appropriate composition of sample and lysis proportion. Each sample was incubated with the bulk lysis buffer at room temperature for 30 min; then, the sample was extracted.
+
+After the extraction was completed, the samples of heat and chemical treated group was detected by Abbott m2000rt (12). The viral RNA was extracted from 500 μL of each sample, and the final elute was 200 μL by using elution buffer [1, [START_REF] H | Influence of different inactivation methods on severe acute respiratory syndrome Corona virus 2 RNA copy number[END_REF]]. The SARS-CoV-2 and IC-specific probes were each labeled with a different fluorophore (FAM™ (Carboxyfluorescein), ROX™, (Carboxy-X-rhodamine), and VIC® P (Proprietary dye) for target and IC detection [1].
+
+
+Quality assurance
+
+All laboratory procedures were performed as per the documented SOP as manufacturing recommendations.
+
+
+Data analysis
+
+Data was analyzed and described by mean and standard deviation (mean ± SD). Normality was assessed for the three temperature scenarios and bulk lysis, and they were violated normality. However, after we transformed by natural logarithm all of them were normally distributed. Repeated measurement analysis of variance was used to assess the mean difference between temperatures and bulk lysis. To identify the place of significant difference post hoc analysis with modified Bonferroni correction was used.
+
+
+Results
+
+Reverse transcriptase real-time polymerase chain reaction results of heat-inactivated samples at different temperatures and durations
+
+The effect of heat treatment at different temperatures and durations on the SARS-CoV-2 rRT-PCR Ct-value was evaluated. All heat-inactivated samples at 56 °C for 30 min were tested positive. The Ct values of RdRp were 4.37–31.03 CN (cyclic number) at 56 °C for 30 min, 3.68–30.64 CN at 60 °C for 30 min, 3.37–28.74 CN at 100 °C for 10 min. Chemical bulklysis inactivated samples were from 3.62 to 27.74 CN except for those with weak positive samples (Table 1) which were turned to negative results, as compared to the heat-inactivated samples at 56 °C. Heat inactivation methods resulted in the reduction of positive SARS-CoV-2 samples to undetectable levels, especially in weak positive samples. About 6.2% (5/80) and 8.7% (7/80) of samples were changed to negative results in heat inactivation at 60 °C (30 min) and 100 °C (10 min) respectively. A comparison of heat inactivation of weakly positive samples at 56 °C with (at 60 °C, 100 °C, and chemical bulklysis) was summarized (Table 1
+Table: Table 1
+
+
+Table: Cycle threshold values for RdRp measured from swab samples following heat treatments at different temperatures and chemical bulklysis
+
+	S.N	Ct values results
+	T1	T2	T3	Bulklysis
+	1	31.03 CN	Negative	Negative	Negative
+	2	30.11 CN	Negative	Negative	Negative
+	3	28.57 CN	Negative	Negative	Negative
+	4	27.13 CN	28.37 CN	Negative	27.74 CN
+	5	26.22 CN	30.64 CN	Negative	26.62 CN
+	6	29.65 CN	Negative	Negative	28.89 CN
+	7	30.54 CN	Negative	Negative	28.99 CN
+	%		62%	8.7%	3.7%
+T1 temperature at 56 °C, T2 temperature at 60 °C, T3 temperature at 100 °C, CN Cyclic number, Ct Cyclic threshold
+
+
+
+
+The Ct values of heat-inactivated samples at (60 °C, 100 °C) were significantly different from the temperature at 56 °C (as compared to 56 °C) (p = 0.01, p = 0.001) respectively. The place of significant difference was identified by using post hoc analysis with modified Bonferroni correction (Table 2
+Table: Table 2
+
+Mean difference of group with their confidence interval and p
+Table: -value following heat inactivation at different temperatures and durations EPHI, Ethiopia
+
+	Group	Groups	MD (95%CI)P	-value
+	T1	T1 vs T2	0.10 (0.02 to 0.18)	0.01
+	T1 vs T3	0.15 (0.10 to 0.24)	0.001
+	T1 vs Bulk lysis	0.13 (0.02 to 0.24)	0.02
+	T2	T2 vs T1	− 0.1 (− 0.20 to − 0.02)	0.01
+	T2 vs T3	0.05 (− 0.01 to 0.11)	0.16
+	T2 vs Bulk lysis	0.03 (− 0.01 to 0.13)	0.999
+	T3	T3 vs T1	− 0.15 (− 0.24 to − 0.1)	0.001
+	T3 vs T2	− 0.05 (− 0.11 to 0.01)	0.16
+	T3 vs Bulk lysis	− 0.02 (− 0.12 to 0.10)	0.999
+	Bulk lysis	T1	− 0.13 (− 0.24 to − 0.20)	0.02
+	T2	− 0.03 (− 0.13 to 0.10)	0.999
+	T3	0.02 (− 0.10 to 0.12)	0.999
+MD mean in difference, CI Confidence interval, T1 temperature at 56 °C, T2 temperature at 60 °C, T3 temperature at 100 °C
+
+
+
+
+
+Heat inactivation by chemical bulk lysis
+
+All samples were incubated with chemical bulk lysis buffer, (as it was compared with AVL buffer, AVL serves as the standard for the comparison of the diverse chemical inactivation methods). The decline in the viral RNA quantity was observed in some of the samples treated with chemical bulklysis, especially for those with high Ct values. It was shown that 3.7% (3/80) of analyzed samples were turned to negative. There were significant differences between the Ct values of bulklysis and heat inactivation at 56 °C for the RdRp genes (Repeated measure ANOVA; P = 0.02). Following the comparison of bulk lysis to all other forms of inactivation used in this study, only heat-inactivated at 56 °C was significantly different from bulklysis inactivation (Fig. 2).
+
+
+
+Discussion
+
+The SARS-CoV-2 disease has as of late risen and quickly spread in people causing a critical danger to universal wellbeing and the economy.
+
+Respiratory specimens have been used to diagnose SARS-CoV-2 infection by Abbott rRT-PCR, and are regarded as the main detection method. Following the rapid global spread of SARS-CoV-2 and the need for universal testing, more and more individuals are exposed to non-inactivated virus samples. The WHO and United States CDC have released laboratory guidelines to mitigate the risk of exposure during diagnostic and research procedures [25–27]. The proceeded to require COVID-19 testing worldwide requires the utilization of straightforward and viable inactivation techniques.
+
+It has appeared that within the SARS-COV-2 swab test, the amount of SARS-COV-2 might be decreased at 60 °C for 30 min and in bulklysis, but still irresistible. As it was heating at a temperature of 100 °C for 10 min was able to inactivate it [[START_REF] B | Evaluation of chemical protocols for inactivating SARS-COV-2 infectious samples[END_REF]].
+
+However, we have been trying to demonstrate that it is possible to ensure the test integrity by applying heat inactivation under several conditions. RT-PCR Ct values are defined as the number of cycles of amplification required for the accumulated fluorescence (produced by target gene amplification) and are inversely related; low Ct values indicate high viral loads and high Ct values indicate low virus NA concentration in the sample [28]. In this study, the Ct value was essentially influenced by warming at 60 °C and 100 °C for those with weak positive samples. This is in agreement with the studies of Pastorino [[START_REF] B | Evaluation of chemical protocols for inactivating SARS-COV-2 infectious samples[END_REF]]. The less eminent increase in Ct value observed when the virus was heated to 100 °C, can be ascribed to the shorter warming time, this can be in line with the study by Zou et al. [[START_REF] J | Heat inactivation decreases the qualitative real-time RT-PCR detection rates of clinical samples with high cycle threshold values in COVID-19[END_REF]]. Lower temperature heat treatment combined with chemical inactivation, short-duration high-temperature heat treatments, or chemical inactivation alone may be more suitable to protect RNA integrity and maximize PCR optimization for the discovery of SARS-COV-2 RNA from low-concentration SARS-COV-2 samples. Our results show significant variation in the effect of heat-treatment inactivation on the SARS-CoV-2 detection. This emphasizes the significance of local approval of inactivation strategies and the need for consistency in inactivation protocols.
+
+Weak positive samples may become false negatives in SARS-CoV-2 RT-PCR detection. Our study also has shown that the heat-inactivated samples at 56 °C were consistent with those in heat-inactivated ones at 60 °C, 100 °C, and chemical bulk lysis for low Ct value results, which agrees with the study done by Pastorino, Rao, and Pan [[START_REF] B | Evaluation of chemical protocols for inactivating SARS-COV-2 infectious samples[END_REF], [START_REF] SN | A systematic review of the clinical utility of cycle threshold values in the context of COVID-19[END_REF], [START_REF] Y | Potential false-negative nucleic acid testing results for severe scute respiratory syndrome coronavirus 2 from thermal inactivation of samples with low viral loads[END_REF]].
+
+Warming at 100℃ for 10 min would result in untrue negative, which is steady with that of warming at 92℃ for 15 min, the SARS-CoV-2 RNA in a test was dropped altogether as the study done by Zou et al. and Burton [[START_REF] J | Heat inactivation decreases the qualitative real-time RT-PCR detection rates of clinical samples with high cycle threshold values in COVID-19[END_REF], [START_REF] J | The effect of heat-treatments on SARS-CoV-2 viability and detection[END_REF]]. In reality, considers has been proposed that the test cells should pass on and burst within the occasion of moderately high temperature and long terms, driving to the discharge high number of cell nucleases, and after that, a huge sum of RNA debasement, which may contribute to untrue negative in NA detection. We hypothesize that heating at 100℃ for a long period of time lyse a huge number of cells, and leaves out RNA to RNases enzyme shown within the tests.
+
+Although our study showed that heating at 100 ℃ for 10 min was steady with heat at 56 °C, except for those tests with frail positive, strong positive samples appeared an inclination to diminish in Ct values to a few extents, this is in agreement with the study done by Wang [32]. The RNA conservation may be due to the conservation chemical, which contains guanidine isothiocyanate. This proposed that the nearness of the conservation chemical can viably ensure the keenness of the viral NA, in this manner expanding the extent of recognizable NAs. However, numerous components can impact the effect of the lysis buffer, the amount of virus, nature of the network, contact time, and response temperature, concentration/composition of the lysis buffer used.
+
+
+Conclusion
+
+We found that the effect of heat-inactivation varies greatly depending on temperature and duration. The impact of chosen inactivation method on the sensitivity of subsequent SARS-CoV-2 detection should be assessed locally. The effect of heat on Ct value should be considered when interpreting diagnostic PCR results.
+
+
+Limitation
+
+Use of the Abbott Real-time SARS-CoV-2 assay is limited to trained personnel.
+
+Performance has only been established with the specimen types listed in the Intended Use. Other specimen types have not been used with this assay.
+
+
+
+Abbreviations
+
+, CDC- 
+, CT- 
+, CN- 
+, EPHI- 
+, EUA- 
+, IC- 
+, ISO- 
+, SARS-COV-2- 
+, SOP- 
+, RNA- 
+, WHO- 
+, RT-PCR- 
+, RdRp- 
+, VTM- 
+
+Publisher's Note
+
+Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+
+
+Acknowledgements
+
+We are grateful in extending our thanks to Ethiopian Public Health Institute for allowing as the setup, ethically approve our research and allow as to use the leftover samples. We also extend our appreciation to Mr. Atsbeha G/eigziebxier for his unreserved contribution.
+
+
+Author contributions
+
+DL has participated in the design, coordination of the study, and data collection, analysis, and interpretation. GG has contributed in, drafting, revising, or critically reviewing the article and revision and amendment of the draft manuscript. GGH has contributed in wright up, analysis, and review, RD has contributed in wright up, analysis, and review, GB has contributed in data collection and analysis, TS has contributed in data collection and analysis, DA has contributed in data collection and analysis, DC has contributed in data collection, analysis, and manuscript preparation, BL has contributed in wright up, analysis and review, JB has contributed to conceptualization and methodology, SA has contributed to conceptualization and writeup, HHT has contributed to the design, including final approval of the version to be published. All authors read and approved the final manuscript.
+
+Funding
+
+The author(s) received no specific funding for this work.
+
+Availability of data and materials
+
+The original contributions presented in the study are included in this published article /supplementary material. Further inquiries can be directed to the corresponding author.
+
+Declarations
+
+Ethics approval and consent to participate
+
+Ethical clearance was obtained from EPHI Scientific ethical review committee. Approval and official permission was obtained from the EPHI research committee to use the leftover samples in the laboratory (EPHI-IRB-296–2020). The confidentiality of the data collected was kept to a maximum and each patient identity was coded.
+
+Facilities available for the study
+
+The study was conducted in the Ethiopian public health institute. We were also, using suitable data storage devices and a recent version of statistical packages that are available at EPHI for data storage and analysis.
+
+Consent to publish
+
+Not applicable.
+
+Competing interests
+
+"The authors declare that they have no competing interests".
+
+References
+
+Abbott Molecular. Abbott real-time SARS-COV-2. Abbott real-time SARS-CoV-2 emergency use authorization package 236 Insert, REF 09N77-095, 51-608445/R1. Abbott Molecular Inc., Des Plaines, IL; 2020.
+Inactivation of severe acute respiratory syndrome coronavirus-2 by WHO-recommended hand rub formulations and alcohols. Kratzel A, Todt D, V’kovski P, Steiner S, Gultom M, Thao TT, ,  doi: 10.3201/eid2607.200915.  pmid: 32284092. Emerg Infect Dis. 2020. 26, 1592, 1595, 
+Diagnosing COVID-19: the disease and tools for detection. Udugama B, Kadhiresan P, Kozlowski HN, Malekjahani A, Osborne M, Li VYC, ,  doi: 10.1021/acsnano.0c02624. ACS Nano. 2020. 
+Responding to covid-19—a once-in-a-century pandemic?. Gates B, N Engl J Med. 2020. 323, 2019, 2020, 
+World meter. Countries where Coronavirus has spread. World meter; 2020.
+Growth, detection, quantification, and inactivation of SARS-CoV-2. Case JB, Bailey AL, Kim AS, Chen RE, Diamond MS,  doi: 10.1016/j.virol.2020.05.015. J Virol. 2020. 
+Applications of machine learning and artificial intelligences for Covid-19 (SARS-CoV-2) pandemic. Lalmuanawma S, Hussain J, Chhakchhuak L,  doi: 10.1016/j.chaos.2020.110059. Chaos Solitons Fractals. 2020. 
+World Health Organization. Laboratory testing strategy recommendations for COVID-19. Evaluation of chemical protocols for inactivating SARS-CoV-2 infectious samples. 2020: 6.
+Unreliable inactivation of viruses by commonly used lysis buffers. Ngo KA, Jones SA, Church TM,  doi: 10.1177/1535676017703383. Appl Biosaf. 2017. 22, 56, 59, 
+World Health Organization. Risk-based classification of diagnostics for WHO prequalification of diagnostics. 2014: 1–18.
+Laboratory testing methods for novel severe acute respiratory syndrome-Coronavirus-2 (SARS-CoV-2). D'Cruz RJ, Currier AW, Sampson VB,  doi: 10.3389/fcell.2020.004686. Cell Dev Biol. 2020. 
+Evaluation of chemical protocols for inactivating SARS-COV-2 infectious samples. Pastorino B, Touret F, Gilles M, Luciani L, Lamballerie X, Charrel RN,  doi: 10.3390/v12060624. Viruses. 2020. 12, 624, 
+Inactivation and safety testing of Middle East Respiratory Syndrome Corona virus. Kumar M, Mazur S, Ork BL, Postnikova E, Hensley LE, Jahrling PB, ,  doi: 10.1016/j.jviromet.2015.07.002.  pmid: 26190637. J Virol Methods. 2015. 223, 13, 18, 
+Rapid detection of COVID-19 causative virus (SARS-CoV-2) in human nasopharyngeal swab specimens. Seo G, Lee G, Kim MJ, Baek S, Choi M, Ku KB, ,  doi: 10.1021/acsnano.0c02823. ACS Nano. 2020. 
+Africa CDC. Africa Joint Continental Strategy for COVID-19 outbreak.
+WHO-COVID-19-lab-testing-2020. (Internet). sur: https://apps.who.int/iris/bitstream/handle/10665/331509/WHO-COVID-19-lab-testing-2020.1-eng.pdf.
+The effects of temperature and relative humidity on the viability of the SARS Coronavirus. Chan KH, MalikPeiris JS, Lam SY, Poon LLM, Yuen KY, Seto WH,  doi: 10.1155/2011/734690. Adv Virol. 2011. 
+Inactivation of corona virus by heat. Kampf G, Voss A, Scheithauer S,  doi: 10.1016/j.jhin.2020.03.025.  pmid: 32243951. J Hosp Infect. 2020. 105, 348, 349, 
+Investigation of the effect of temperature on the structure of SARS-CoV-2 spike protein by molecular dynamics simulations. Rath SL, Kumar K,  doi: 10.3389/fmolb.2020.583523. Front Mol Biosci. 2020. 
+Factors affecting stability and infectivity of SARS-CoV-2. Chan KH, Sridhar S, Zhang RR, Chu H, Fung AY-F, Chan G, ,  doi: 10.1016/j.jhin.2020.07.009. J Hosp Infect. 2020. 
+Scaling up testing for COVID-19 in Africa: responding to the pandemic in ways that strengthen health systems. Umaru FA,  doi: 10.4102/ajlm.v9i1.1244. Afr J Lab Med. 2020. 9, 19, 20, 
+Influence of different inactivation methods on severe acute respiratory syndrome Corona virus 2 RNA copy number. Chen H, Wu R, Xing Y, Du Q, Xue Z, Xi Y, ,  doi: 10.1128/JCM.00958-20. J Clin Microbiol. 2020. 
+Heat inactivation of serum interferes with the immunoanalysis of antibodies to SARS-CoV-2. Hu X, An T, Situ B, Hu Y, Ou Z, Li Q, ,  doi: 10.1101/2020.03.12.20034231. J Clin Lab Anal. 2020. 
+Lu X, Wang L, Sakthivel SK, Whitaker B, Murray J, Kamili S, et al. Real-time reverse transcription PCR panel for detection of severe acute respiratory syndrome Corona virus 2. 2020;26(8). doi: 10.1101/2020.05.19.20101469.
+PG. S. Interim laboratory biosafety guidelines for handling and processing specimens associated with Corona virus Disease 2019 (COVID-19).
+Heat inactivation decreases the qualitative real-time RT-PCR detection rates of clinical samples with high cycle threshold values in COVID-19. Zou J, Zhi S, Chen M, Su X, Kang L, Li C, ,  doi: 10.1016/j.diagmicrobio.2020.115109.  pmid: 32593875. Diagn Microbiol Infect Dis. 2020. 98, 115109, 
+World Health Organization. Laboratory testing for coronavirus disease 2019 (COVID-19) in suspected human cases: interim guidance. 2020.
+United States Centers for Disease Control and Prevention. Interim laboratory biosafety guidelines for handling and processing specimens associated with coronavirus disease 2019 (COVID-19). 2020.
+A systematic review of the clinical utility of cycle threshold values in the context of COVID-19. Rao SN, Manissero D, Steele VR, Pareja J,  doi: 10.1007/s40121-020-00324-3.  pmid: 32725536. Infect Dis Ther. 2020. 9, 573, 586, 
+Potential false-negative nucleic acid testing results for severe scute respiratory syndrome coronavirus 2 from thermal inactivation of samples with low viral loads. Pan Y, Long L, Zhang D, Yan T, Cui S, Yang P, ,  doi: 10.1093/clinchem/hvaa091. J Clin Chem. 2020. 66, 794, 801, 
+The effect of heat-treatments on SARS-CoV-2 viability and detection. Burton J, Love H, Richards K, Burton C, Summers S, Pitman J, ,  doi: 10.1016/j.jviromet.2021.114087.  pmid: 33515663. J Virol Methods. 2021. 290, 114087, 
+Wang T, Lien C, Liu S, Selvaraj P. Effective heat inactivation of SARS-CoV-2. medRxiv. 2020. 10.1101/2020.04.29.20085498.
+

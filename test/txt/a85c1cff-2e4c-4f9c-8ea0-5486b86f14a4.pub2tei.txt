@@ -1,0 +1,417 @@
+Two-Dimensional Augmented State–Space Approach with Applications to Sparse Representation of Radar Signatures
+
+Wu Kejiang 
+email: wukejiang88@buaa.edu.cn
+
+Xu Xiaojian 
+email: wukejiang88@buaa.edu.cn
+email: xiaojianxu@buaa.edu.cn
+
+Journal: Sensors (Basel, Switzerland)
+
+
+In this work, we focus on sparse representation of two-dimensional (2-D) radar signatures for man-made targets. Based on the damped exponential (DE) model, a 2-D augmented state–space approach (ASSA) is proposed to estimate the parameters of scattering centers on complex man-made targets, i.e., the complex amplitudes and the poles in down-range and aspect dimensions. An augmented state–space approach is developed for pole estimation of down-range dimension. Multiple-range search strategy, which applies one-dimensional (1-D) state–space approach (SSA) to the 1-D data for each down-range cell, is used to alleviate the pole-pairing problem occurring in previous algorithms. Effectiveness of the proposed approach is verified by the numerical and measured inverse synthetic aperture radar (ISAR) data.
+
+Keywords: Article
+Keywords: damped exponential (DE) model, inverse synthetic aperture radar (ISAR), radar signatures, state–space approach (SSA), sparse representation
+1. Introduction
+
+Sparse representation of two-dimensional (2-D) radar signatures has been widely used in many applications, such as super-resolution radar imaging, data compression, and target identification [[START_REF] Wang | Sparse Representation-Based ISAR Imaging Using Markov Random Fields[END_REF],[START_REF] Lasserre | New Sparse-Promoting Prior for the Estimation of a Radar Scene with Weak and Strong Targets[END_REF],[START_REF] Tseng | A very Efficient RCS Data Compression and Reconstruction Technique[END_REF],[START_REF] Dong | Sparse Representation of Monogenic Signal: With Application to Target Recognition in SAR Images[END_REF]]. 2-D radar signatures can be reconstructed with fewer data, where a set of parameters including the locations, amplitudes, and damping factors are used to represent the returned signals from spatial distributed scattering centers. Moreover, 2-D ultra-wideband images of radar targets can be obtained through parameter interpolation or extrapolation [[START_REF] Xu | An Iterative Procedure for Ultra-Wideband Imagery of Space Objects from Distributed Multi-Band Radar Signatures[END_REF]].
+
+Over the years, several model-based spectral estimation approaches have been developed for sparse representation of 2-D radar signatures, in which the common idea of these approaches is the development of a parametric model based on electromagnetic scattering mechanisms. In this way, a set of parameters may be found to represent the original signatures. Please note that most sparse representation approaches are considered to have super-resolution capabilities because they are supposed to estimate the parameters of scattering centers that cannot be distinguished by standard processing [[START_REF] Li | An Adaptive Filtering Approach to Spectral Estimation and SAR Imaging[END_REF],[START_REF] Graaf | Parametric Estimation of Complex 2-D Sinusoids[END_REF],[START_REF] Choi | Two-Dimensional Evolutionary Programming-Based CLEAN[END_REF],[START_REF] Varshney | Sparse Representation in Structured Dictionaries With Application to Synthetic Aperture Radar[END_REF],[START_REF] Potter | Sparsity and Compressed Sensing in Radar Imaging[END_REF],[START_REF] Liu | Superresolution ISAR Imaging Based on Sparse Bayesian Learning[END_REF],[START_REF] Odendaal | Two-Dimensional Superresolution Radar Imaging Using the MUSIC Algorithm[END_REF],[START_REF] Hua | Matrix Pencil Method for Estimating Parameters of Exponentially Damped/undamped Sinusoids in Noise[END_REF],[START_REF] Hua | Estimating Two-Dimensional Frequencies by Matrix Enhancement and Matrix Pencil[END_REF],[START_REF] Sacchini | Two-Dimensional Prony Modeling and Parameter Estimation[END_REF],[START_REF] Vanpoucke | An Efficient Subspace Algorithm for 2-D Harmonic Retrieval[END_REF],[START_REF] Rouquette | Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods[END_REF],[START_REF] Piou | System Realization Using 2-D Output Measurements[END_REF],[START_REF] Piou | Application of the Fornasini-Marchesini First Model to Data Collected on a Complex Target Model[END_REF],[START_REF] Chen | Estimation of Two-Dimensional Frequencies Using Modified Matrix Pencil Method[END_REF],[START_REF] Qian | Unitary PUMA Algorithm for Estimating the Frequency of a Complex Sinusoid[END_REF]]. Typically, these approaches include the amplitude and phase estimation of a sinusoid (APES) algorithm [[START_REF] Li | An Adaptive Filtering Approach to Spectral Estimation and SAR Imaging[END_REF]], fast Fourier transform (FFT)-based technique (CLEAN) [[START_REF] Graaf | Parametric Estimation of Complex 2-D Sinusoids[END_REF],[START_REF] Choi | Two-Dimensional Evolutionary Programming-Based CLEAN[END_REF]], the compressed sensing (CS)-based procedure [[START_REF] Varshney | Sparse Representation in Structured Dictionaries With Application to Synthetic Aperture Radar[END_REF],[START_REF] Potter | Sparsity and Compressed Sensing in Radar Imaging[END_REF],[START_REF] Liu | Superresolution ISAR Imaging Based on Sparse Bayesian Learning[END_REF]] and the subspace-based approach [[START_REF] Odendaal | Two-Dimensional Superresolution Radar Imaging Using the MUSIC Algorithm[END_REF],[START_REF] Hua | Matrix Pencil Method for Estimating Parameters of Exponentially Damped/undamped Sinusoids in Noise[END_REF],[START_REF] Hua | Estimating Two-Dimensional Frequencies by Matrix Enhancement and Matrix Pencil[END_REF],[START_REF] Sacchini | Two-Dimensional Prony Modeling and Parameter Estimation[END_REF],[START_REF] Vanpoucke | An Efficient Subspace Algorithm for 2-D Harmonic Retrieval[END_REF],[START_REF] Rouquette | Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods[END_REF],[START_REF] Piou | System Realization Using 2-D Output Measurements[END_REF],[START_REF] Piou | Application of the Fornasini-Marchesini First Model to Data Collected on a Complex Target Model[END_REF],[START_REF] Chen | Estimation of Two-Dimensional Frequencies Using Modified Matrix Pencil Method[END_REF],[START_REF] Qian | Unitary PUMA Algorithm for Estimating the Frequency of a Complex Sinusoid[END_REF]]. The APES algorithm could provide accurate estimation of the complex amplitudes whereas it does not estimate the locations of scattering centers. The 2-D CLEAN technique is a computationally efficient procedure which uses the undamped exponential model and deconvolution algorithm for optimization [[START_REF] Graaf | Parametric Estimation of Complex 2-D Sinusoids[END_REF],[START_REF] Naishadham | A Robust State-Space Model for the Characterization of Extended Returns in Radar Target Signatures[END_REF]]. The main process of the CS-based procedure is to represent the signatures using an over-complete dictionary and the corresponding coefficients [[START_REF] Varshney | Sparse Representation in Structured Dictionaries With Application to Synthetic Aperture Radar[END_REF],[START_REF] Potter | Sparsity and Compressed Sensing in Radar Imaging[END_REF]]. The performance of this approach depends on the initial coefficients and the threshold used in terminating iterations.
+
+Another important group of 2-D sparse representation technique is the subspace-based approaches. The representative algorithms of this kind include the 2-D multiple signal classification (MUSIC) [[START_REF] Odendaal | Two-Dimensional Superresolution Radar Imaging Using the MUSIC Algorithm[END_REF]], matrix enhancement and matrix pencil (MEMP) [[START_REF] Hua | Matrix Pencil Method for Estimating Parameters of Exponentially Damped/undamped Sinusoids in Noise[END_REF],[START_REF] Hua | Estimating Two-Dimensional Frequencies by Matrix Enhancement and Matrix Pencil[END_REF]], 2-D total least squares (TLS) Prony [[START_REF] Sacchini | Two-Dimensional Prony Modeling and Parameter Estimation[END_REF]], algebraically coupled matrix pencils (ACMP) [[START_REF] Vanpoucke | An Efficient Subspace Algorithm for 2-D Harmonic Retrieval[END_REF]], 2-D estimation of signal parameters via rotational invariance techniques (2-D ESPRIT) [[START_REF] Rouquette | Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods[END_REF]] and 2-D system realization technique [[START_REF] Piou | System Realization Using 2-D Output Measurements[END_REF],[START_REF] Piou | Application of the Fornasini-Marchesini First Model to Data Collected on a Complex Target Model[END_REF]]. The rationale and pole-pairing scheme of these algorithms are listed in Table 1.
+
+While these subspace-based algorithms are demonstrated to be useful for the signatures of targets or simulated scattering centers, there are still some technique challenges, especially for sparse representation of the wideband radar signatures collected on complex man-made targets. First, the pairing schemes used by many existing algorithms cannot provide correct pole pairs in certain circumstances. i.e., MEMP, ACMP and 2-D system realization meet with the pole-pairing problem when there are numerous repeated poles in either the down-range or aspect dimension [[START_REF] Rouquette | Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods[END_REF],[START_REF] Chen | Estimation of Two-Dimensional Frequencies Using Modified Matrix Pencil Method[END_REF],[START_REF] Ying | Complex SAR Phase History Modeling Using Two-dimensional Parametric Estimation Techniques[END_REF]]. Second, the model order, which directly affects the result of parameter estimation such as 2-D MUSIC, MEMP, and 2-D ESPRIT et al., is difficult to be determined in the measurement environment [[START_REF] Choi | Two-Dimensional Evolutionary Programming-Based CLEAN[END_REF]]. Third, the compromises between the computational complexity and accuracy should be considered in the application of these algorithms [[START_REF] Odendaal | Two-Dimensional Superresolution Radar Imaging Using the MUSIC Algorithm[END_REF]]; for instance, the 2-D TLS Prony has smaller computational complexity than MEMP but with loss in accuracy [[START_REF] Sacchini | Two-Dimensional Prony Modeling and Parameter Estimation[END_REF]].
+
+In this paper, we focus on developing an approach for sparse representation of 2-D radar signatures collected on man-made targets. An augmented state–space approach is proposed for pole estimation of the down-range dimension. Multiple-range search strategy is then applied to estimate the pairing poles and corresponding amplitudes along the aspect dimension. Compared to the existing methods [[START_REF] Hua | Estimating Two-Dimensional Frequencies by Matrix Enhancement and Matrix Pencil[END_REF],[START_REF] Rouquette | Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods[END_REF],[START_REF] Piou | System Realization Using 2-D Output Measurements[END_REF]], the advantages of the 2-D augmented state–space approach (ASSA) are: (1) Computational complexity of the algorithm is much reduced since the newly defined Hankel matrix and several time-saving operations are adopted, whereas the pole-estimation accuracy is still at the same level; (2) The pole-pairing problem can be alleviated because all the poles are adaptively paired by using the multiple-range search strategy; And (3) an eigenvalue sequences transform algorithm is proposed, which could provide fast model order selection.
+
+The remainder of the paper is organized as follows. Section 2 briefly presents the damped exponential models for 1-D and 2-D signals. In Section 3, a two-step procedure for 2-D ASSA is developed. Results for numerical and measured inverse synthetic aperture radar (ISAR) data representation are demonstrated to validate the effectiveness of the proposed procedure in Section 4. We conclude the paper in Section 5. Appendices are given to show more mathematical details of the proposed approach.
+
+
+2. Data Model
+
+2.1. 1-D Damped Exponential Model
+
+As described in DE model [[START_REF] Naishadham | A Robust State-Space Model for the Characterization of Extended Returns in Radar Target Signatures[END_REF],[START_REF] Xu | Fast and Accurate RCS Calculation for Squat Cylinder Calibrators[END_REF]], the 1-D radar signatures  can be expressed as a summation of K scattering centers corrupted with noise 
+ where n = 1,2,…,N and N denotes the number of pulses, Ak is the complex amplitude of the k-th scattering center; βk is the damping factor with respect to frequency;  denotes the relative range; The parameter fn denotes the radar frequency  where  is the center frequency and N2 = ceil(N/2) denotes the smallest integer less than or equal to N/2;  represents the amplitude of the k-th scattering center in pole form, the pole  represents the transfer function of the k-th scattering center; c = 3 × 108 m/s is the propagation velocity. It worth noting that the data models used in this paper are all considered in a stepped frequency radar [[START_REF] Augusto | High Range Resolution Profile Estimation via a Cognitive Stepped Frequency Technique[END_REF],[START_REF] Pia | HRR profile estimation using SLIM[END_REF]].
+
+According to the discrete-time control theory and auto-regressive moving average (ARMA) model, Piou and Naishadham proposed a one-dimensional state–space approach (1-D SSA) which use a state–space description to the 1-D radar signatures in (1) [[START_REF] Naishadham | A Robust State-Space Model for the Characterization of Extended Returns in Radar Target Signatures[END_REF]
+
+ where  is the state vector,  denotes the signal sequence ,  is the input vector,  represents the open-loop matrix,  and 
+
+
+As described in [[START_REF] Naishadham | A Robust State-Space Model for the Characterization of Extended Returns in Radar Target Signatures[END_REF]], 1-D SSA could precisely estimate the state matrices A, B, and C. Once these three state matrices are computed, the model parameters in (1) can be estimated by using the eigen-decomposition technique.
+
+
+2.2. 2-D Damped Exponential Model
+
+As a 2-D extension of 1-D DE model, the radar signatures obtained from different aspect angles are considered to be the summation of a finite number of dispersive scattering centers [[START_REF] Hua | Matrix Pencil Method for Estimating Parameters of Exponentially Damped/undamped Sinusoids in Noise[END_REF],[START_REF] Hua | Estimating Two-Dimensional Frequencies by Matrix Enhancement and Matrix Pencil[END_REF],[START_REF] Sacchini | Two-Dimensional Prony Modeling and Parameter Estimation[END_REF],[START_REF] Vanpoucke | An Efficient Subspace Algorithm for 2-D Harmonic Retrieval[END_REF],[START_REF] Rouquette | Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods[END_REF],[START_REF] Piou | System Realization Using 2-D Output Measurements[END_REF]]. Typically, it is applicable to modeling the 2-D radar signatures with small aspect ranges [[START_REF] Potter | Attributed Scattering Centers for SAR ATR[END_REF]
+
+ where  and ; {,} give the relative locations of the k-th scattering center; {, } characterize the frequency and aspect dependence of scattering;  denotes the m-th aspect angle where  is the starting angle and  represents the angle interval;  is the Gaussian noise with zero-mean;  denotes the signal sequences ; {, 
+
+
+
+
+
+3. Two-Dimensional Augmented State–Space Approach
+
+From the 2-D DE model in (5), the vector , which represents the n-th column of the noiseless signature matrix  (where 
+ where  denotes the number of scattering centers,  indicates the column vector of ones with length K.
+
+Actually, we often meet the one-to-multiple matching situation, i.e., one pole  is corresponding to more than one poles 
+ where  represents the number of non-repeated poles in the down-range dimension.  denote the number of repeated poles, respectively, for the corresponding poles .
+
+We define the matrix P
+ where * denotes the Hermitian operator; Q is a unitary matrix which satisfies , E is the identity matrix.
+
+Two constant matrices, i.e., S and D
+
+
+
+
+
+
+Thus, the noiseless signatures 
+
+
+Comparing (15) with (4), it can be found that these two equations have extremely similar structures. Thus, the parameters ,  and  can be estimated by 2-D augmentation of 1-D SSA, which is called 2-D augmentation state–space approach (2-D ASSA).
+
+Here, the 2-D ASSA consists of two steps. An augmented state–space approach is applied to estimating the pole  in down-range dimension. Then multiple-range search strategy is used for estimating the matching pole  as well as the corresponding amplitude . Details are as follows.
+
+3.1. Pole Estimation of the Down-Range Dimension
+
+First, we introduce a single augmented Hankel matrix  of size 
+ where each element , first mentioned in (9), represents the n-th column of the matrix Y; L is the step size of the correlation window, which is heuristically set to be L= [[START_REF] Naishadham | A Robust State-Space Model for the Characterization of Extended Returns in Radar Target Signatures[END_REF]].
+
+
+ where ,, and  are unitary matrices;  and  are diagonal matrices; The matrices with subscript ‘sn’ refer to the components of signal space and those matrices with subscript ‘n’ denote the components of noise space; The rank of the noiseless matrix  is known as the model order which has been widely used in [[START_REF] Hua | Estimating Two-Dimensional Frequencies by Matrix Enhancement and Matrix Pencil[END_REF],[START_REF] Naishadham | A Robust State-Space Model for the Characterization of Extended Returns in Radar Target Signatures[END_REF],[START_REF] Potter | Attributed Scattering Centers for SAR ATR[END_REF]].
+
+As proved in [[START_REF] Hua | Estimating Two-Dimensional Frequencies by Matrix Enhancement and Matrix Pencil[END_REF],[START_REF] Rouquette | Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods[END_REF]], the model order in the down-range dimension is equal to  and should be less than the number of columns or rows of H at least. Thus, the number of non-repeated poles 
+
+
+Model order selection is an inevitable problem in modeling the 2-D signatures [[START_REF] Hua | Estimating Two-Dimensional Frequencies by Matrix Enhancement and Matrix Pencil[END_REF],[START_REF] Naishadham | A Robust State-Space Model for the Characterization of Extended Returns in Radar Target Signatures[END_REF],[START_REF] Potter | Attributed Scattering Centers for SAR ATR[END_REF]]. A series of eigenvalue-based criteria, such as Akaike information criterion (AIC), minimum description length (MDL) criterion and the minimum eigenvalue (MEV) criterion, have been proposed for solving this problem [[START_REF] Wax | Detection of Signals by Information Theoretic Criteria[END_REF],[START_REF] Wax | Detection of the Number of Coherent Signals by the MDL Principle[END_REF]]. Those criteria are useful in model order selection but with time consuming process [[START_REF] Aksasse | Two-Dimensional Autoregressive (2-D AR) Model Order Estimation[END_REF]]. Here an eigenvalue sequences transform algorithm is proposed for estimating the model order due to its low computational complexity. This algorithm can provide fast estimation but with loss in robustness to noise. More details of this algorithm are presented in Appendix A.
+
+Based on the linear systems theory [[START_REF] Kung | State-space and Singular-Value Decomposition based Approximation Methods for the Harmonic Retrieval Problem[END_REF]] and the matrix expression in (14) and (16), the noiseless matrix 
+ where  is the  observability matrix which can be further expressed by the matrices S and P
+ and  is the  controllability matrix which can be expressed by the matrices P and D
+
+
+
+
+
+ where .
+
+As an analogy of the open-loop matrix in 1-D SSA, the augmented open-loop matrix P
+
+
+Or it can be computed by the controllability matrix 
+ where  is the first (N − L)M rows of  and  denotes the last (N − L)M rows of ;  represents the first (L − 1) columns of  and  is the last (L − 1) columns of 
+
+
+
+
+
+More details of the derivation of the matrices S, P, and D are listed in Appendix B.
+
+According to (11), the vector 
+
+ where  denotes the diagonal element of matrix .
+
+
+3.2. Pole Estimation of the Aspect Dimension
+
+In this step, multiple-range search, which applies one-dimensional (1-D) state–space approach (SSA) to the 1-D data for each down-range cell, is used for pole estimation of the aspect dimension and pole adaptive pairing. Details are as follows.
+
+We introduce the Vandermonde sub-matrix O
+
+
+From (5), the noiseless signatures  can be factorized as a product of the pairing matrix  and O, where each column of  is associated with each row of O
+ 
+
+Thus, the pairing matrix 
+
+
+The k-th column of the pairing matrix 
+ where k = 1, 2, …, K1.
+
+Using (36), each column of the pairing matrix is constructed in a same structure to 1-D DE model defined in (1). This indicates that the pole  and , which correspond to the k-th pole  in (32), can be solved by using 1-D SSA [[START_REF] Naishadham | A Robust State-Space Model for the Characterization of Extended Returns in Radar Target Signatures[END_REF]] to each column of the pairing matrix . For example, for the first column of the pairing matrix  corresponds to , the parameter matrices (C, A, B
+
+
+The eigenvalue decomposition of the open-loop matrix 
+
+
+The matching pole  and the corresponding amplitude 
+
+
+
+Thus, the pairing matrix  can be searched column by column until all poles  and the corresponding amplitudes  are estimated. No extra pairing scheme is required because the poles  and the amplitudes  have already been adaptively paired to the poles 
+
+
+
+
+
+4. Results and Discussion
+
+In this Section, three examples are presented to demonstrate the usefulness of the proposed procedure, i.e., the numerical signatures with 14 point scattering centers, the numerical signatures of a sphere tipped cone-cylinder-frustum combination model, the measured ISAR data for an aircraft model. The results obtained by 2-D ESPRIT are used for comparison since it is one of the very few techniques which have been used in real radar applications [[START_REF] Rouquette | Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods[END_REF],[START_REF] Michael | Two-Dimensional ESPRIT With Tracking for Radar Imaging and Feature Extraction[END_REF]].
+
+4.1. Numerical Signatures with Point Scattering Centers
+
+
+ where (M, N) = (41, 41);  is set to be 1;  and ;  rad and  rad; The setting of coupled ranges are shown in Figure 1; All the damping factors including  and  are set as −0.05/ and −0.05/ except the far left scattering points (, ) = (−0.02/, −0.02/);  denotes the additive white Gaussian noise.
+
+As shown in Figure 1, these scattering points form a missile-like shape in Cartesian coordinates. It contains 13 pole pairs which have repeated poles in either the down-range or aspect dimensions. The noisy signatures in space domain by Fourier transform-based imaging algorithm (add Taylor window) are displayed in Figure 2a,b. As can be seen, the positions and decay rates of these scattering points are consistent with the corresponding ranges and damping factors. To sparse representation of these noisy signatures, the parameter for 2-D ASSA is chosen to be L = 20; the parameters for 2-D ESPRIT are set as: (P, Q) = (20, 20), , which are suggested in [[START_REF] Rouquette | Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods[END_REF]]. For each signal to noise ratio (SNR), the number of Monte Carlo simulation is 200. A series of range estimation results in different SNRs are presented in Figure 3. Please note that the model order in 2-D ESPRIT is pre-specified because the singular values-based criterion [[START_REF] Wax | Detection of Signals by Information Theoretic Criteria[END_REF],[START_REF] Wax | Detection of the Number of Coherent Signals by the MDL Principle[END_REF]] cannot be used when there are repeated poles in either the down-range or aspect dimensions. Because of different pairing strategies, K1 and K in 2-D ASSA could be estimated by the eigenvalue sequences transform algorithm (Appendix A) when SNR > 10 dB. However, the numbers K1 and K in 2-D ASSA should be pre-specified or use the other criterion [[START_REF] Aksasse | Two-Dimensional Autoregressive (2-D AR) Model Order Estimation[END_REF]] when the noise level is higher (SNR  10 dB).
+
+As can be seen in Figure 3a,b, the positions of scattering points estimated by 2-D ESPRIT are generally according to the preset poles in Figure 1, except for some missing or incorrect points (shown by the black rectangular). The possible reason of this problem is that the pairing procedure in 2-D ESPRIT may provide incorrect pole pairs when there are repeated poles in either the down-range or aspect dimension, i.e., six pole pairs , , , , , . In contrast, the results estimated by 2-D ASSA showed higher accuracy than 2-D ESPRIT for different pairing strategies.
+
+The estimation accuracy of cross/down ranges and damping factors are displayed in Figure 4
+ where  = 2000 denotes the number of Monte Carlo runs,  and  are the esimated and real parameters.
+
+Figure 5 also presents the statistic result with 2000 Monte Carlo runs (SNR = 0 dB). The result demonstrates that the multiple-range search strategy used by 2-D ASSA is robust in pole-pairing for low SNR.
+
+
+4.2. Numerical Signatures of Computer-Aided Design (CAD) Model
+
+The numerical signatures are obtained using method of moment (MOM), where the target is from a computer-aided design (CAD) model of a sphere tipped cone-cylinder-frustum combination, (shown in Figure 6). The data was calculated from 8–12 GHz in 10 MHz frequency step size, view angle ranging from −5 to 5 deg with an increment of 0.25 deg. Figure 7a presents 2-D radar image processed using 2-D FFT. As it can be seen, strong scattering points can be observed at differential discontinuities, such as the base-edge, the body groove, and nosetip. To sparsely represent the numerical data, the parameters of this example are set as follows. For 2-D ASSA, L is set as N2. For 2-D ESPRIT, (P, Q) = (M2, N2), where M2 = ceil(M/2) denotes the smallest integer less than or equal to M/2, and β = 0.8.
+
+Location estimation of key scattering points for these two algorithms are shown in Figure 7b–e. As can be seen, when the number of scattering centers is set to be 14, all key scattering points are accurately estimated by these two algorithms except for some minor differences. However, when K is set to be 18, 2-D ESPRIT encountered the pole-pairing problem and could not provide the right estimation. Relative reconstruction error (RRE)  (defined in (45)) of these two algorithms are shown in Figure 8. We can see that the RRE of 2-D ASSA has been falling when K increased from 10 to 30, whereas the RRE of 2-D ESPEIT stopped falling after K
+ where Yrecon denotes the signatures reconstructed by the estimated parameters. Yreal is the original signatures.
+
+Figure 9a displays the sub-band data image (8–10 GHz, from −5 to 5 deg) which was extracted from the full-band data. Compared to the full-band data image in Figure 7a, scattering centers of the base-edge and the body groove cannot be distinguished when the signal bandwidth is only 2 GHz. Figure 9b presents the scattering points estimated by 2-D ASSA and Figure 9c shows the full-band data image extrapolated by these extracted pole pairs. As can be seen, scattering centers of the base-edge and the body groove are distinguished from the extracted scattering points. The full-band data image extrapolated by 2-D ASSA is in keeping with the main scattering centers distributed in the original full-band data image (Figure 7a). It is clear from these figures that 2-D ASSA results in higher-resolution images than traditional 2-D FFT imagery.
+
+
+4.3. Measured ISAR Signatures
+
+In the third example, the measured ISAR signatures are acquired in an indoor test range where a mocked aircraft model is used. The data was collected using S-band radar with center frequency 3 GHz and 1.5 GHz bandwidth. The range of aspect angle is from −4° to 4° with an interval of 0.1°. Figure 10a shows the ISAR image of the aircraft model generated by 2-D FFT. As it can be seen, the scattering distribution of this model is more complex than the previous model, i.e., many scattering points are densely distributed in the fuselage. The estimation parameter for 2-D ASSA is set to be L = ; For 2-D ESPRIT, (P, Q) =  and β = 0.8.
+
+Location estimation of main scattering centers for measured data are shown in Figure 10b–e. As we can see, both 2-D ESPRIT and 2-D ASSA could estimate the right positions of strong scattering centers. The scattering points estimated by 2-D ASSA are more densely distributed around the strong scattering centers than 2-D ESPRIT’s for different pole-pairing strategies. A few relatively weak scattering points, i.e., the red point in rectangle box, are wrongly estimated by 2-D ESPRIT when the number of scattering points is set to be 115, and more wrongly estimated pole pairs can be seen in K > 115 which are not displayed in Figure 10.
+
+Figure 11a–h display a set of reconstructed 2-D images by the estimated pole pairs. Please note that the number of scattering points K in 2-D ESPRIT should be equal to the model order whereas K in 2-D ASSA could be larger than the model order K1 (the number of non-repeated poles in the down-range dimension) when there are one-to-multiple pairing poles. That is the reason K could be set to 607 which is already exceed the limitation of model order in [[START_REF] Rouquette | Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods[END_REF]]. As we can see from the figures, all those two algorithms can reconstruct those strong scattering centers of target which are in consistent with the estimated poles in Figure 10a–d. As displayed in Figure 11f–h, more and more relatively weak scattering centers have been reconstructed by 2-D ASSA with the increasing number of K and the reconstruction result with compression ratio of 91.04% is extremely similar to the original data in Figure 10a.
+
+Evaluation of the reconstructed results by 2-D ASSA are listed in Table 2. Compression ratio (CR)  and image similarity degree (ISD) are defined in (46) and (47). The RRE  is used for evaluating the reconstructed result in frequency-domain, whereas the ISD  is for the result in image-domain. From the table, we can see that the numbers of scattering points in 2-D ASSA are negatively correlated with RRE (or ISD). In contrast, 2-D ESPRIT performs higher RRE than 2-D ASSA when the number of scattering centers remains the same. Please note that part of evaluation results by 2-D ESPRIT are abnormal because 2-D ESPRIT cannot do the right reconstruction when K  307. The possible reason is that for 2-D ESPRIT, all amplitudes factors 
+
+ where  = 3 represents parameter number of each paired pole , K is the number of scattering points, M × N denotes size of the original signatures. Irecon, Ireal represent the reconstructed and original 2-D images-domain data.
+
+Running time of the processed examples are listed in Table 3. All the results are carried out by Matlab (R2016b) with same hardware platform: Intel Core i7-6900k 3.2 GHz and 128 G memory. Please note that the running time of 2-D ESPRIT does not contain the estimation of model order. According to the table, 2-D ASSA performs higher efficiency than 2-D ESPRIT in processing the same data with the following differences.
+
+(1) The size of the augmented Hankel matrix used by 2-D ASSA is approximate 1/(M/4) of the block-Hankel matrix used by 2-D ESPRIT when L = Q = N2 and P =M2. Moreover, the data size of the Hankel matrix could be further reduced by using the operation (22)–(24);
+
+(2) No extra pairing scheme is required by using multiple-range search strategy which can finish the pairing process once the pole estimation of the aspect dimension is confirmed. Moreover, calculation of the block-Hankel matrix for the aspect dimension in 2-D ESPRIT is simplified as calculating multiple small Hankel matrices with size M2 × (M − M2 + 1).
+
+
+
+5. Conclusions
+
+In this paper, we have presented a two-dimensional augmented state–space approach for sparse representation of 2-D wideband radar signatures collected on man-made targets. To do this, a two-step procedure, i.e., an augmented state–space approach followed by multiple-range search strategy, is proposed to estimate the complex amplitudes and poles in down-range and aspect dimensions. In general, there are mainly two contributions provided in this paper. First, we develop a computationally efficient approach by adopting several time-saving operations, whereas the pole-estimation accuracy is still at the same level; second, the proposed approach can apparently alleviate the pole-pairing problem by using the multiple-range search strategy.
+
+Numerical as well as measured ISAR data are processed to validate the proposed approach. Experimental results demonstrate that 2-D ASSA is robust and accurate in pole-paring for different SNRs, and is applicable for sparse representation of 2-D wideband radar signatures collected on man-made targets with low computational cost.
+
+Future works are considered to be as follows. On the one hand, physical meanings of the extracted parameters of scattering centers by 2-D ASSA might be further studied to the possible applications in automatic target recognition (ATR). On the other hand, the extension of the proposed approach to 3-D radar signatures obtained from different azimuth and elevation angles would also be an interesting study.
+
+
+Figure 1
+
+Spatial distribution of the simulated poles.
+
+Figure 2
+
+Simulated radar image with different SNR by Fourier transform. (a) Simulated radar image with SNR = 5 dB; (b) Simulated radar image with SNR = 0 dB.
+
+Figure 3
+
+Estimation of the coupled ranges by 2-D ASSA and 2-D ESPRIT with different SNR. (a) Estimation by 2-D ESPRIT with SNR = 5 dB; (b) Estimation by 2-D ESPRIT with SNR = 0 dB; (c) Estimation by 2-D ASSA with SNR = 5 dB; (d) Estimation by 2-D ASSA with SNR = 0 dB.
+
+Figure 4
+
+Estimation accuracy of r11, r21, β11 and β21 with different SNR. (a) Estimation of r11 with different SNR; (b) Estimation of r21 with different SNR; (c) Estimation of β11 with different SNR; (d) Estimation of β21 with different SNR.
+
+Figure 5
+
+Estimation of the coupled ranges by 2-D ASSA with 2000 Monte Carlo runs (SNR = 0 dB).
+
+Figure 6
+
+CAD model of the sphere tipped cone-cylinder-frustum combination.
+
+Figure 7
+
+2-D radar image of the CAD model and location estimation of main scattering points result by 2-D ESPRIT and 2-D ASSA. (a) 2-D radar image in aspect angle from −5 to 5 deg; (b) Pole estimation by 2-D ESPRIT(K = 14); (c) Pole Estimation by 2-D ASSA(K = 14); (d) Pole estimation by 2-D ESPRIT(K = 18); (e) Pole Estimation by 2-D ASSA(K = 18).
+
+Figure 8
+
+Relative reconstruction error of the numerical signatures of CAD model with different numbers of scattering centers.
+
+Figure 9
+
+Sub-band data image and extrapolated data image by 2-D ASSA. (a) Sub-band data image by 2-D FFT (8–10 GHz); (b) Scattering points estimated by 2-D ASSA; (c) Full-band data image extrapolated by 2-D ASSA (8–12 GHz).
+
+Figure 10
+
+Pole-estimation result of the measured data with different K. (a) Measured ISAR image of the aircraft model by using 2-D FFT (b) Pole estimation by 2-D ESPRIT (K = 57); (c) Pole estimation by 2-D ASSA (K = 57); (d) Pole estimation by 2-D ESPRIT(K = 115); (e) Pole estimation by 2-D ASSA (K = 115).
+
+Figure 11
+
+Reconstruction result of the measured data with different K. (a) Reconstruction result by 2-D ESPRIT(K = 57); (b) Reconstruction result by 2-D ESPRIT (K = 115); (c) Reconstruction result by 2-D ESPRIT (K = 304); (d) Reconstruction result by 2-D ASSA(K = 57);(e) Reconstruction result by 2-D ASSA(K = 115); (f) Reconstruction result by 2-D ASSA(K = 304); (g) Reconstruction result by 2-D ASSA(K = 507); (h) Reconstruction result by 2-D ASSA(K = 607).
+
+
+Table: Table 1
+
+
+Table: Synopsis of the 2-D subspace-based algorithms.
+
+	Technique	RationalePole (1)	 Pairing Scheme
+	2-D MUSIC	Signal-noise subspace decomposition	No need for pole-pairing
+	MEMP	Enhanced matrix decomposition	Maximizing a certain criterion
+	2-D TLS Prony	TLS-based Prony model	Minimizing a certain distance
+	ACMP	Signal subspace decomposition	Rank-restoration scheme
+	2-D ESPRIT	Shift-invariance structure of the signal subspace	Joint diagonalization scheme
+	2-D system realization	State–space model	Algebraic method
+(1). Pole denotes a transfer function of the scattering center collected on target. Usually, the scattering centers are characterized via pairing the complex amplitudes and the poles in down-range and aspect dimensions.
+
+
+
+Table: Table 2
+
+
+Table: Evaluation of the reconstruction result of the measured data by 2-D ESPRIT and 2-D ASSA.
+
+	 	2-D ASSA	2-D ESPRIT
+	Number of Scattering  	  	  	  	 
+K = 57 (	 = 99.16%)	3.26	0.90	3.93	0.88
+K = 115 (	 = 98.30%)	2.60	0.92	3.20	0.90
+K = 156 (	 = 97.70%)	2.53	0.92	3.11	0.90
+K = 207 (	 = 96.95%)	2.47	0.93	2.96	0.91
+K = 256 (	 = 96.22%)	2.27	0.94	2.94	0.91
+K = 304 (	 = 95.51%)	2.07	0.94	2.90	0.91
+K = 407 (	 = 93.99%)	1.76	0.95	41.28	0.26
+K = 507 (	 = 92.52%)	1.60	0.96	68.69	0.12
+K = 607 (	 = 91.04%)	1.51	0.96	43.57	0.24
+
+
+Table: Table 3
+
+
+Table: Running time of the numerical radar signatures and the measured ISAR data by 2-D ESPRIT and 2-D ASSA.
+
+	 	Method K	  	  	 	Running Time
+	Numerical data (41 × 401)	2-D ESPRIT	14	4000 × 4444	4000 × 4444	34.81 s
+	2-D ASSA	14	8282 × 200K1	 × 20 × 22	0.94 s
+	Measured ISAR data (81 × 251)	2-D ESPRIT	57	5000 × 5334	5000 × 5334	53.27 s
+	115	5000 × 5334	5000 × 5334	94.18 s
+	2-D ASSA	57	10287 × 125K1	 × 40 × 42	1.04 s
+	115	10287 × 125K1	 × 40 × 42	1.19 s
+
+
+Author Contributions
+
+Methodology, K.W.; validation, K.W. and X.X.; writing—original draft preparation, K.W.; writing—review and editing, K.W. and X.X.
+
+Funding
+
+This research was funded by National Natural Science Foundation of China: 61371005.
+
+Conflicts of Interest
+
+The authors declare no conflict of interest.
+
+In the appendix, we provide an eigenvalue sequences transform algorithm to estimate the model order K1. Details are as follows.
+
+Suppose that the size of the input matrix H is (), do the SVD of the matrix 
+ where  is unitary matrix;  is the diagonal matrix.
+
+ is the diagonal vector of 
+ where i = 1, 2, …, n;  and  denote the maximum and minimum elements of .
+
+
+ where  denotes the n-th points.
+
+Based on information theory and principal factor analysis [[START_REF] Wax | Detection of Signals by Information Theoretic Criteria[END_REF]], the separable signals and noises in H
+
+ where K1 is the number of separable signals which also denotes the model order.
+
+From (A5), it can be deduced that the point  belonging to  has the longest distance to line 
+ where i = 1, 2, …, K1,  denotes the slope of line , D is a point which satisfies the slope condition (A6).
+
+Here, an approximate calculation is used to estimate the slop of 
+
+
+ where  represents the point in  which has the longest distance to line ;  denotes the distance from point  to ; i = 1, 2, …, n.
+
+Thus,  can be confirmed by searching the longest distance from point  to line 
+
+ where i = 1, 2, …, n;  denotes the distance from point  to .
+
+
+
+From the observability matrix  given by (20), controllability matrix  given by (21) and the matrices , , , in (27),(28),(29) and (30), it is not difficult to deduce that the augmented open-loop matrix P
+
+
+
+Then the augmented open-loop matrix P
+
+
+
+Moreover, here are two ways to compute the corresponding constant matrices S and P. The first way is for matrix P computed by (A14), the corresponding matrix S is defined as the first M rows of the observability matrix 
+
+
+Using (A14) and (A16), we calculate the matrix 
+
+
+From (15) and (A17), the original 2-D signatures 
+
+
+By using least square again, the matrix D
+
+
+The second way is for matrix P computed by (A15), the corresponding matrix D
+
+
+Using (A15) and (A20), we calculate the matrix 
+
+
+Similar to (A18), the original 2-D signatures Y
+
+
+By using least square, the matrix S
+
+
+In this appendix, we provide two ways to estimate the parameter matrices (S, P, D). For consideration of the robustness to noise, (A23), (A14) (or (A15)) and (A19) are preferred. It is also worth mentioning that 2-D ASSA has two ways, which include the matrix form (S, P, D) and the pole form , to reconstruct the original signatures Y. The matrix form could provide more accurate reconstruction result than the pole form but with much more parameters.
+
+
+
+
+References
+
+Sparse Representation-Based ISAR Imaging Using Markov Random Fields. Wang L., Zhao L.F., Bi G., Wan C.,  doi: 10.1109/JSTARS.2014.2359250. IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens. 2015. 8, 3941, 3953, 
+New Sparse-Promoting Prior for the Estimation of a Radar Scene with Weak and Strong Targets. Lasserre M., Bidon S., Chevalier F.L.,  doi: 10.1109/TSP.2016.2563409. IEEE Trans. Signal Process. 2016. 64, 4634, 4643, 
+A very Efficient RCS Data Compression and Reconstruction Technique. Tseng N., Master’s Thesis. 1992. 
+Sparse Representation of Monogenic Signal: With Application to Target Recognition in SAR Images. Dong G.G., Wang N., Kuang G.Y., IEEE Signal Process. Lett. 2014. 21, 952, 956, 
+An Iterative Procedure for Ultra-Wideband Imagery of Space Objects from Distributed Multi-Band Radar Signatures. Xu X.J., He F.Y.,  doi: 10.1117/12.2061697. Proc. SPIE. 2014. 9227, 
+An Adaptive Filtering Approach to Spectral Estimation and SAR Imaging. Li J., Stoica P., IEEE Trans. Signal Process. 1996. 44, 1469, 1484, 
+Graaf S.R.D., Parametric Estimation of Complex 2-D Sinusoids. Proceedings of the IEEE Fouth Annual ASSP Workshop on Spectrum Estimation and Modeling. 391, 396, 
+Two-Dimensional Evolutionary Programming-Based CLEAN. Choi I.S., Kim H.T.,  doi: 10.1109/TAES.2003.1188920. IEEE Trans. Aerosp. Electron. Syst. 2003. 39, 373, 382, 
+Sparse Representation in Structured Dictionaries With Application to Synthetic Aperture Radar. Varshney K.R., Cethin M., Fisher J.W., Willsky A.S.,  doi: 10.1109/TSP.2008.919392. IEEE Trans. Signal Process. 2008. 56, 3548, 3561, 
+Sparsity and Compressed Sensing in Radar Imaging. Potter L.C., Erthin E., Parker J.T., Cethin M.,  doi: 10.1109/JPROC.2009.2037526. Proc. IEEE. 2010. 98, 1006, 1020, 
+Superresolution ISAR Imaging Based on Sparse Bayesian Learning. Liu H.C., Jiu B., Liu H.W., Bao Z., IEEE Trans. Geosci. Remote Sens. 2014. 52, 5005, 5013, 
+Two-Dimensional Superresolution Radar Imaging Using the MUSIC Algorithm. Odendaal J.W., Barnard E., Pistorius C.W.I.,  doi: 10.1109/8.320744. IEEE Trans. Antennas Propag. 1994. 42, 1386, 1391, 
+Matrix Pencil Method for Estimating Parameters of Exponentially Damped/undamped Sinusoids in Noise. Hua Y., Sarkar T.K.,  doi: 10.1109/29.56027. IEEE Trans. Signal Process. 1990. 36, 814, 824, 
+Estimating Two-Dimensional Frequencies by Matrix Enhancement and Matrix Pencil. Hua Y.,  doi: 10.1109/78.157226. IEEE Trans. Signal Process. 1992. 40, 2267, 2280, 
+Two-Dimensional Prony Modeling and Parameter Estimation. Sacchini J.J., Steedly W.M., Moses R.L.,  doi: 10.1109/78.257242. IEEE Trans. Signal Process. 1993. 41, 3127, 3137, 
+Vanpoucke F., Moonen M., Berthoumieu Y., An Efficient Subspace Algorithm for 2-D Harmonic Retrieval. Proceedings of the ICASSP ’94. IEEE International Conference on Acoustics, Speech and Signal Processing. 461, 464, 
+Estimation of Frequencies and Damping Factors by Two-Dimensional ESPRIT Type Methods. Rouquette S., Najim M.,  doi: 10.1109/78.890367. IEEE Trans. Signal Process. 2001. 49, 237, 245, 
+Piou J.E., System Realization Using 2-D Output Measurements. Proceedings of the 2004 American Control Conference (ACC). 
+Piou J.E., Dumanian A.J., Application of the Fornasini-Marchesini First Model to Data Collected on a Complex Target Model. Proceedings of the 2014 American Control Conference (ACC). 
+Estimation of Two-Dimensional Frequencies Using Modified Matrix Pencil Method. Chen F.J., Fung C.C., Kok C.W., Kwong S.,  doi: 10.1109/TSP.2006.885813. IEEE Trans. Signal Process. 2007. 55, 718, 724, 
+Unitary PUMA Algorithm for Estimating the Frequency of a Complex Sinusoid. Qian C., Huang L., So H.C., Sidiropoulos N.D., Xie J.,  doi: 10.1109/TSP.2015.2454471. IEEE Trans. Signal Process. 2015. 63, 5358, 5368, 
+A Robust State-Space Model for the Characterization of Extended Returns in Radar Target Signatures. Naishadham K., Piou J.E.,  doi: 10.1109/TAP.2008.916932. IEEE Trans. Antennas Propag. 2008. 56, 1742, 1750, 
+Complex SAR Phase History Modeling Using Two-dimensional Parametric Estimation Techniques. Ying C.J., Chiang H.C., Moses R.L., Potter L.C.,  doi: 10.1117/12.242046. Proc. SPIE. 1996. 2757, 174, 185, 
+Fast and Accurate RCS Calculation for Squat Cylinder Calibrators. Xu X.J., He F.Y.,  doi: 10.1109/MAP.2015.2401760. IEEE Antennas Propagation Mag. 2015. 57, 33, 40, 
+High Range Resolution Profile Estimation via a Cognitive Stepped Frequency Technique. Augusto A., Vincenzo C., Antonio D.M., Luca P., IEEE Trans. Aerosp. Electron. Syst. 2019. 1, 444, 458, 
+HRR profile estimation using SLIM. Pia A., Augusto A., Antonio D.M., Luca P., Silvia L.U., IET Radar Sonar Navig. 2019. 4, 512, 521, 
+Attributed Scattering Centers for SAR ATR. Potter L.C., Moses R.L.,  doi: 10.1109/83.552098.  pmid: 18282880. IEEE Trans. Image Process. 1997. 6, 79, 91, 
+Detection of Signals by Information Theoretic Criteria. Wax M., Kailath T.,  doi: 10.1109/TASSP.1985.1164557. IEEE Trans. Signal Process. 1995. 33, 387, 392, 
+Detection of the Number of Coherent Signals by the MDL Principle. Wax M., Ziskind I.,  doi: 10.1109/29.31267. IEEE Trans. Signal Process. 1989. 27, 1190, 1196, 
+Two-Dimensional Autoregressive (2-D AR) Model Order Estimation. Aksasse B., Radouane L.,  doi: 10.1109/78.771063. IEEE Trans. Signal Process. 1999. 47, 2072, 2077, 
+State-space and Singular-Value Decomposition based Approximation Methods for the Harmonic Retrieval Problem. Kung S.Y., Arun K.S., Rao D.V.B.,  doi: 10.1364/JOSA.73.001799. J. Opt. Soc. Am. 1983. 73, 1799, 1811, 
+Two-Dimensional ESPRIT With Tracking for Radar Imaging and Feature Extraction. Michael L.B., IEEE Trans. Antennas Propag. 2004. 2, 524, 532, 
+

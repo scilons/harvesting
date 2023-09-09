@@ -1,0 +1,391 @@
+   Neven Bilić 
+  
+Holographic cosmology and tachyon inflation
+
+
+After a brief introduction to the AdS/CFT holography a tachyon inflation will be discussed in the framework of holographic cosmology. The model is based on a holographic braneworld scenario with an effective tachyon field on a D3-brane located at the holographic bound of an asymptotic ADS5 bulk.
+
+Introduction
+
+Branewarld cosmology is based on the scenario in which matter is confined on a brane moving in the higher dimensional bulk with only gravity allowed to propagate in the bulk [1, 2, 3, 4]. The brane can be placed, e.g., at the boundary of a 5-dim asymptotically anti de Sitter (AdS) space-time. We shall refer to this type of braneworld as the holographic braneworld [5, 6].
+
+It is important to stress that AdS space appears naturally in the context of M/string theory. The point is that pure supergravity theories, without additional supersymmetric matter in arbitrary dimensions, necessarily satisfy the strong energy condition [7]. After compactification of 10 or 11-dimensional theory down to 4+1-dimensional spacetime X, the stress tensor in X also satisfies the strong energy condition. As a consequence, if we wish X to be a maximally symmetric spacetime, it must be an Einstein space with non-positive cosmological constant, i.e., X must be either Minkowski or anti de Sitter.
+
+In the study of the holographic braneworld a crucial property of an asymptotically AdS bulk is that AdS space is dual to a conformal field theory at its boundary. The so called anti de Sitter/conformal field theory (AdS/CFT) correspondence [8] reflects an obvious symmetry relationship: on the bulk side, AdS5 is a maximally symmetric solution to Einstein’s equations with negative cosmological constant with the symmetry group AdS5≡ SO(4,2); on the boundary side, the boundary conformal field theory is invariant under conformal transformations: Poincaré + dilatations + special conformal transformation. These transformations constitute the conformal group which is locally isomorphic to the SO(4,2) symmetry group.
+
+Our aim here is to study a model of tachyon inflation in the framework of holographic cosmology. In tachyon inflation models [9, 10, 11, 12, 13] inflation is driven by the tachyon field originating in string theory. In particular, our model is based on a holographic braneworld scenario with an effective tachyon field on the D3-brane located at the holographic boundary of an asymptotic ADS5 bulk. This scenario is partly based on our previous works [14, 15, 16].
+
+The remainder of the paper is organized as follows. We begin by section 2 in which we give brief introduction to the AdS/CFT correspondence including the holographic renormalization (section 2.1) and a derivation of holographic cosmology (section 2.2). In this section we add a subsection 2.3 in which we comment on a modified Gauss-Bonnet gravity in relation to holographic cosmology. In section 3 we propose a model for tachyon inflation and present preliminary results. Conclusions and outlook are given in section 4.
+
+Illustration of the AdS5 bulk with two branes: Randall-Sundrum (RSII) brane located at z=zbr and the holographic brane at z=0. 
+
+
+AdS/CFT and holographic cosmology
+
+A general asymptotically AdS5 metric in Fefferman-Graham coordinates [17] is of the form
+
+d⁢s2=Ga⁢b⁢d⁢xa⁢d⁢xb=ℓ2z2⁢(gμ⁢ν⁢d⁢xμ⁢d⁢xν−d⁢z2),
+  
+
+where the length scale ℓ is the AdS curvature radius and we use the Latin alphabet for 4+1 and the Greek alphabet for 3+1 spacetime indices. Consider a 5-dim bulk action in AdS5 background
+
+S(5)⁢[Φ]=∫d5⁢x⁢G⁢ℒ(5)⁢(Φ,Ga⁢b).
+  
+
+Given an induced metric hμ⁢ν on the boundary and a boundary value Φ⁢(x,z=0)≡ϕ⁢(x), the bulk field Φ is completely determined by its field equations obtained from the variational principle
+
+δ⁢S(5)δ⁢Φ=0.
+  
+
+A solution Φ⁢[ϕ,h] to this equation can be used to define a functional
+
+S⁢[ϕ,h]=S(5)sh⁢[Φ⁢[ϕ,h]],
+  
+
+where S(5)sh⁢[Φ⁢[ϕ,h]] is the on shell bulk action. Then the AdS/CFT conjecture states that S⁢[ϕ,h] can be identified with the generating functional of a conformal field theory (CFT) on the boundary, i.e.,
+
+S⁢[ϕ,h]≡ln⁢∫𝑑ψ⁢exp⁡{−∫d4⁢x⁢|h|⁢[ℒCFT⁢(ψ⁢(x))−O⁢(ψ⁢(x))⁢ϕ⁢(x)]},
+  
+
+where ℒCFT is a CFT Lagrangian, O⁢(ψ) are CFT operators of dimension Δ, and the boundary fields serve as sources for CFT operators. In this way the CFT correlation functions can be calculated as functional derivatives of the on-shell bulk action, e.g.,
+
+δ2⁢S(5)δ⁢ϕ⁢(x)⁢δ⁢ϕ⁢(y)=⟨O⁢(ψ⁢(x))⁢O⁢(ψ⁢(y))⟩−⟨O⁢(ψ⁢(x))⟩⁢⟨O⁢(ψ⁢(y))⟩.
+  
+
+Similarly, the induced metric hμ⁢ν serves as the source for the the stress tensor operator of the dual CFT so that its vacuum expectation value is obtained as
+
+12⁢|h|⁢δ⁢S(5)δ⁢hμ⁢ν=⟨Tμ⁢νCFT⟩.
+  
+
+Holographic renormalization
+
+Consider next the bulk action with only gravity in the bulk
+
+S(5)⁢[G]=18⁢π⁢G5⁢∫d5⁢x⁢G⁢[−R(5)⁢[G]2−Λ5],
+  
+
+where G5 is the five-dimensional gravitational constant and Λ5 is the bulk cosmological constant related to the AdS curvature radius as Λ5=−6/ℓ2. The on-shell action is IR divergent and must be regularized and renormalized. The asymptotically AdS metric near z=0 can be expanded as
+
+gμ⁢ν⁢(z,x)=gμ⁢ν(0)⁢(x)+z2⁢gμ⁢ν(2)⁢(x)+z4⁢gμ⁢ν(4)⁢(x)+⋯.
+  
+
+Explicit expressions for gμ⁢ν(2⁢n) in terms of arbitrary gμ⁢ν(0) can be found in Ref. [18]. We regularize the action by placing a brane (RSII brane) near the boundary, i.e., at z=ϵ⁢ℓ, ϵ≪1, so that the induced metric on the brane is
+
+hμ⁢ν=1ϵ2⁢gμ⁢ν⁢(ϵ⁢ℓ,x)=1ϵ2⁢(gμ⁢ν(0)+ϵ2⁢ℓ2⁢gμ⁢ν(2)+ϵ4⁢ℓ4⁢gμ⁢ν(4)+⋯).
+  
+
+The bulk splits in two regions: 0≤z<ϵ⁢ℓ and ϵ⁢ℓ≤z<∞. We can either discard the 0≤z<ϵ⁢ℓ region (one-sided regularization) or invoke the Z2 symmetry and identify two regions (two-sided regularization). For simplicity we shall use the one-sided regularization. The regularized on shell bulk action is [19]
+
+S(5)reg⁢[h]=18⁢π⁢G5⁢∫z≥ϵ⁢ℓd5⁢x⁢G⁢[−R(5)2−Λ5]+SGH⁢[h]+Sbr⁢[h],
+  
+
+where SGH is the Gibbons-Hawking boundary term and the brane action is given by
+
+Sbr⁢[h]=∫d4⁢x⁢|h|⁢(−σ+ℒmatt⁢[h]),
+  
+
+where σ is the brane tension and the Lagrangian ℒmatt describes matter on the brane. The renormalized action is obtained by adding counter-terms and taking the limit ϵ→0
+
+Sren⁢[h]=S(5)reg⁢[h]+S1⁢[h]+S2⁢[h]+S3⁢[h],
+  
+
+The necessary counter-terms are [18, 20]
+
+S1⁢[h]=−616⁢π⁢G5⁢ℓ⁢∫d4⁢x⁢|h|,
+  
+
+S2⁢[h]=−ℓ16⁢π⁢G5⁢∫d4⁢x⁢|h|⁢(−R⁢[h]2),
+  
+
+S3⁢[h]=−ℓ316⁢π⁢G5⁢∫d4⁢x⁢|h|⁢log⁡ϵ4⁢(Rμ⁢ν⁢[h]⁢Rμ⁢ν⁢[h]−13⁢R2⁢[h]).
+  
+
+The last term is scheme dependent and its integrand is proportional to the holographic conformal anomaly [21]. Now we demand that the variation with respect to the induced metric hμ⁢ν of the regularized on shell bulk action (RSII action) vanishes, i.e., we require
+
+δ⁢S(5)reg⁢[h]=0,
+  
+
+which may be expressed as
+
+δ[Sren−S3−(σ−38⁢π⁢G5⁢ℓ)∫d4x|h|+∫d4x|h|ℒmatt
+−ℓ16⁢π⁢G5∫d4x|h|R⁢[h]2]=0.
+  
+
+The third term gives the contribution to the cosmological constant and may be eliminated by imposing the RSII fine-tuning condition
+
+σ=38⁢π⁢G5⁢ℓ.
+  
+
+The variation of the scheme dependent S3 may be combined with the first term so that
+
+2−h⁢δ⁢Srenδ⁢hμ⁢ν−2−h⁢δ⁢S3δ⁢hμ⁢ν=⟨Tμ⁢νCFT⟩,
+  
+
+according to the AdS/CFT prescription (7). The net effect of δ⁢S3 is that it cancels the □⁢R term in the conformal anomaly [22] so the trace of the CFT stress tensor simply reads
+
+⟨TCFTμμ⟩=−ℓ364⁢π⁢G5⁢(Rμ⁢ν⁢Rμ⁢ν−13⁢R2).
+  
+
+The variation equation (18) yields four-dimensional Einstein’s equations on the boundary
+
+Rμ⁢ν−12⁢R⁢gμ⁢ν(0)=8⁢π⁢GN⁢(⟨Tμ⁢νCFT⟩+Tμ⁢νmatt),
+  
+
+where Rμ⁢ν is the Ricci tensor associated with the metric gμ⁢ν(0) and the energy energy-momentum tensor
+
+Tmattνμ=diag⁢(ρ,−p,−p,−p)
+  
+
+corresponds to the Lagrangian ℒmatt and describes matter on the brane. Thanks to the AdS/CFT correspondence, the vacuum expectation value ⟨Tμ⁢νCFT⟩ is obtained in terms of quantities related to the bulk metric [18]
+
+⟨Tμ⁢νCFT⟩=ℓ34⁢π⁢G5⁢{18⁢[(Tr⁢g(2))2−Tr⁢(g(2))2]⁢gμ⁢ν(0)+12⁢(g(2))μ⁢ν2−14⁢Tr⁢g(2)⁢gμ⁢ν(2)−gμ⁢ν(4)}.
+  
+
+In the next section we will specify the boundary metric in the FRW form and derive the evolution equations on the holographic brane.
+
+
+Holographic cosmology
+
+Here we outline a derivation of the Friedmann equations on the holographic brane following Refs. [5, 6]. For this purpose it is convenient to represent the bulk metric in AdS-Schwarzschild static coordinates [23]
+
+d⁢s(5)2=f⁢(r)⁢d⁢τ2−d⁢r2f⁢(r)−r2⁢d⁢Ωk2,
+  
+
+where
+
+f⁢(r)=r2ℓ2+k−μ⁢ℓ2r2
+  
+
+and
+
+d⁢Ωk2=d⁢χ2+sin2⁡(k⁢χ)k⁢(d⁢ϑ2+sin2⁡ϑ⁢d⁢φ2)
+  
+
+is the spatial line element for a closed (k=1), open hyperbolic (k=−1), or open flat (k=0) space. The dimensionless parameter μ is related to the black-hole mass via [24, 25]
+
+μ=8⁢G5⁢Mbh3⁢π⁢ℓ2.
+  
+
+Starting from (25) we make a coordinate transformation
+
+τ=τ⁢(t,z),r=r⁢(t,z),
+  
+
+such that the line element in new coordinates takes the form
+
+d⁢s(5)2=ℓ2z2⁢(𝒩2⁢(t,z)⁢d⁢t2−𝒜2⁢(t,z)⁢d⁢Ωk2−d⁢z2),
+  
+
+where
+
+𝒜2⁢(t,z)=z2ℓ2⁢r2⁢(t,z)
+  
+
+and 𝒩 is fixed by the requirement that the off diagonal elements of the transformed metric vanish. Next, imposing the boundary conditions at z=0:
+
+𝒩⁢(t,0)=1,𝒜⁢(t,0)=a⁢(t),
+  
+
+we obtain the induced metric at the boundary in the FRW form
+
+d⁢s2=gμ⁢ν(0)⁢d⁢xμ⁢d⁢xν=d⁢t2−a2⁢(t)⁢d⁢Ωk2.
+  
+
+Solving Einstein’s equations in the bulk one finds [5]
+
+𝒜2=a2⁢[1−(H2+ka2)⁢z24]2+14⁢μ⁢z4a2,
+  
+
+𝒩=𝒜˙a˙,
+  
+
+where H=a˙/a is the Hubble expansion rate on the z=0 boundary. Comparing the exact solution with the expansion (9) we can extract gμ⁢ν(2) and gμ⁢ν(4). Then, using (24) we find the expression for TCFT in the special case of the boundary metric (33)
+
+⟨Tμ⁢νCFT⟩=tμ⁢ν+14⁢⟨TCFTαα⟩⁢gμ⁢ν(0).
+  
+
+The second term on the right-hand side corresponds to the conformal anomaly
+
+⟨TCFTαα⟩=3⁢ℓ316⁢π⁢G5⁢a¨a⁢(H2+ka2).
+  
+
+The first term on the right-hand side of (36) is a traceless tensor the nonvanishing components of which are
+
+t00=−3⁢tii=3⁢ℓ364⁢π⁢G5⁢[(H2+ka2)2+4⁢μa4−a¨a˙⁢(H2+ka2)].
+  
+
+Hence, apart from the conformal anomaly, the CFT dual to the time dependent asymptotically AdS5 metric (30) is a conformal fluid with the equation of state pCFT=ρCFT/3, where ρCFT=t00, pCFT=−tii.
+
+Next, using the effective Einstein equations (22) we obtain the holographic Friedmann equation [5, 22] which for a spatially flat geometry (k=0) takes the form
+
+H2−ℓ24⁢H4=8⁢π⁢GN3⁢ρ+4⁢μa4.
+  
+
+Hence, one finds a deviation from the standard cosmology in two terms: the term proportional to H4 on the left-hand side and the last term on the right-hand side, the so called “dark radiation”. Combining (39) and the energy conservation equation
+
+ρ˙+3⁢H⁢(p+ρ)=0,
+  
+
+one can easily derive the second Friedmann equation on the holographic brane
+
+H˙⁢(1−ℓ22⁢H2)=−4⁢π⁢GN⁢(p+ρ).
+  
+
+It is worth mentioning that holographic type cosmologies have been studied in other contexts [26, 27, 28, 29, 30, 31]. In particular, a modified Gauss-Bonnett gravity [32] in a cosmological context leads in a special case to the equation of the form (39) with μ=0. It is instructive to briefly elaborate on this special form of modified Gauss-Bonnet gravity following C. Gao [29].
+
+
+Connection with modified Gauss-Bonnet gravity
+
+A modified Gauss-Bonnet gravity belongs to a class of modified gravity models in which the gravitational action is a general function of two variables: the Ricci scalar R and the Gauss-Bonnet invariant
+
+𝒢=R2−4⁢Rμ⁢ν⁢Rμ⁢ν+Rμ⁢ν⁢ρ⁢σ⁢Rμ⁢ν⁢ρ⁢σ.
+  
+
+The total action in such a model can be written in the form
+
+S=∫d4⁢x⁢−g⁢[116⁢π⁢GN⁢(−R+f⁢(R,𝒢))+ℒmatt],
+  
+
+where f is a smooth function. This class of models was shown to be ghost free [33, 34]. In a cosmological context it is natural to require in addition that the second Friedmann equation is linear in H˙. Then it follows [29] that f must be a function of only one variable f=f⁢(J) where
+
+J=112⁢(−R+R2−6⁢𝒢)1/2.
+  
+
+For a spatially flat metric one finds J=a˙/a≡H and the first Friedmann equation takes the form
+
+H2+16⁢(f⁢(H)−H⁢d⁢fd⁢H)=8⁢π⁢GN3⁢ρ.
+  
+
+Hence, the left hand side is a function of H only and the second Friedmann equation will be linear in H˙. In particular, for
+
+f=12⁢ℓ2⁢H4,
+  
+
+the Friedman equation takes the holographic form (39) with μ=0. Thus, the holographic cosmology is reproduced in a modified Gauss-Bonnet gravity with action
+
+S=∫d4⁢x⁢−g⁢[116⁢π⁢GN⁢(−R+ℓ2288⁢(R2−6⁢𝒢−R)2)+ℒmatt].
+  
+
+
+
+Tachyon inflation on the holographic brane
+
+Here we give a brief recapitulation of the results which will be presented in more detail elsewhere [35]. We start from a general tachyon Lagrangian
+
+ℒ=−ℓ−4⁢V⁢(θ/ℓ)⁢1−gμ⁢ν⁢θ,μ⁢θ,ν,
+  
+
+where the field θ is of dimension of length and the AdS5 curvature radius ℓ fixes the scale. The potential V is an arbitrary non-increasing function. Assuming a spatially flat FRW metric on the holographic brane we solve the field equations augmented by the holographic Friedman equation (39) with μ=0,
+
+H2−ℓ24⁢H4=8⁢π⁢GN3⁢ρ,
+  
+
+where ρ=ℓ−4⁢V/1−θ˙2. Solving (49) as a quadratic equation for H2 we find
+
+H2=2ℓ2⁢(1±1−8⁢π⁢GN3⁢ℓ2⁢ρ).
+  
+
+Demanding that this equation reduces to the standard Friedmann equation in the low density limit, i.e., in the limit when GN⁢ℓ2⁢ρ≪1, we can discard the (+) sign solution. Then from (50) it follows that H2 can vary between zero and its maximal value Hmax2=2/ℓ2 corresponding to the maximal energy density ρmax=3/(8⁢π⁢G⁢ℓ2)[6, 36]. If in addition we assume no violation of the weak energy condition ρ≥0, p+ρ≥0, the expansion rate will, according to (41), be a monotonously decreasing function of time. The universe evolution starts from t=0 with an initial Hi≤Hmax with energy density and cosmological scale both finite. Hence, as already noted in Ref. [29], in the modified cosmology described by the Friedmann equation (49) the Big Bang singularity is avoided!
+
+In the following we will examine a simple exponential potential V=e−ω⁢x where ω is a free dimensionless parameter. This potential has been extensively exploited in the tachyon literature [11, 12, 13, 37].
+
+r versus ns for fixed N=70 (dashed red line) and N=90 (full blue line) and varying initial values Hi2 ranging from 0 to 2ℓ−2 along the lines. The parameter ω is also varying in view of (54). The dash-dotted and dotted lines denote the Planck contours of the one and two σ constraints, respectively. 
+
+Tachyon inflation is based upon the slow evolution of θ with the slow-roll conditions
+
+θ˙2≪1,|θ¨|≪3⁢H⁢θ˙.
+  
+
+Then, during inflation we find
+
+H2⁢ℓ2≃2⁢(1−1−κ2⁢V/3),
+  
+
+where κ2=8⁢π⁢G/ℓ2. Using this we can calculate the so called number of e-folds defined as
+
+N≡∫titfH⁢𝑑t,
+  
+
+where the subscripts i and f denote respectively the beginning and the end of inflation. This can be calculated explicitly yielding an expression that relates the initial expansion rate Hi to ω and N
+
+N=12ω2⁢[1−ω23−1+Hi2⁢ℓ22+ln⁡(2−Hi2⁢ℓ22)−ln⁡(1+1−ω23)].
+  
+
+The slow-roll inflation parameters
+
+ε1≡−H˙H2=ω2⁢(4−H2⁢ℓ2)6⁢H2⁢ℓ2⁢(2−H2⁢ℓ2),ε2≡ε1˙H⁢ε1=2⁢ε1⁢(1−2⁢H2⁢ℓ2(2−H2⁢ℓ2)⁢(4−H2⁢ℓ2)),
+  
+
+are related to the tensor-to-scalar ratio r and the scalar spectral index ns defined by
+
+r=𝒫T𝒫S,ns=d⁢ln⁡𝒫Sd⁢ln⁡q,
+  
+
+where 𝒫S and 𝒫T are the power spectra of scalar and tensor perturbations, respectively, evaluated at the horizon, i.e., for a wave-number satisfying q=a⁢H. Combining the previously developed techniques for calculating the power spectra [10, 13, 36, 38] applied to the tachyon fluid we find at the lowest order in ε1 and ε2
+
+r=16⁢ε1⁢(1−H2⁢ℓ22)⁢(1−C⁢ε2−4−2⁢H2⁢ℓ212−3⁢H2⁢ℓ2⁢ε1),
+  
+
+ns=1+(−3+2−3⁢H2⁢ℓ22−H2⁢ℓ2)⁢ε1−ε2,
+  
+
+where C=−2+ln⁡2+γ≃−0.72 and γ is the Euler constant. These expressions substantially deviate from the lowest order results in the canonical scalar inflation and standard tachyon inflation [13]. A comparison of our preliminary results with Planck 2015 [39] data (Fig. 2The Planck 2018 data were released after the delivery of this talk.
+
+[40] shows a reasonable agreement.
+
+
+Conclusions and outlook
+
+In this brief review we have discussed a holographic cosmology in a braneworld scenario applied to tachyon inflation. We have shown that the slow-roll equations of the tachyon inflation with exponentially attenuating potential on the holographic brane are quite distinct from those of the standard tachyon inflation with the same potential. The presented results obtained in the slow roll approximation are preliminary. What remains to be done is to solve the exact equations numerically for the same potential and for various other potentials that have been exploited in the literature.
+
+
+Acknowledgments
+
+This work has been supported by the H2020 CSA Twinning project No. 692194, “RBI-T-WINNING” and partially supported by the ICTP - SEENET-MTP project NT-03 Cosmology - Classical and Quantum Challenges and by the STSM CANTATA-COST grant. The author acknowledges hospitality of the Physics Department, University of Nis, Serbia.
+
+
+Holographic cosmology and tachyon inflation
+
+References
+
+ N. Arkani-Hamed, S. Dimopoulos, and G. Dvali, Phys. Lett. B 429, 263 (1998). 
+ I. Antoniadis, N. Arkani-Hamed, S. Dimopoulos and G. R. Dvali, Phys. Lett. B 436, 257 (1998) [hep-ph/9804398]. 
+ L. Randall and R. Sundrum, Phys. Rev. Lett. 83, 3370 (1999) 
+ L. Randall and R. Sundrum, Phys. Rev. Lett. 83, 4690 (1999) 
+ P. S. Apostolopoulos, G. Siopsis and N. Tetradis, Phys. Rev. Lett. 102, 151301 (2009) [arXiv:0809.3505 [hep-th]]. 
+ N. Bilić, Phys. Rev. D 93, no. 6, 066010 (2016) [arXiv:1511.07323 [gr-qc]]. 
+ G. W. Gibbons, Class. Quant. Grav. 20, S321 (2003) [hep-th/0301117]. 
+ J.M. Maldacena, Adv. Theor. Math. Phys. 2, 231 (1998); Int. J. Theor. Phys. 38, 1113 (1999) [arXiv:hepth/9711200]. 
+ M. Fairbairn and M. H. G. Tytgat, Phys. Lett. B 546, 1 (2002) [hep-th/0204070]; A. Feinstein, Phys. Rev. D 66, 063511 (2002) [hep-th/0204140]; G. Shiu and I. Wasserman, Phys. Lett. B 541, 6 (2002) [hep-th/0205003]; L. Kofman and A. D. Linde, JHEP 0207, 004 (2002) [hep-th/0205121]. 
+ A. V. Frolov, L. Kofman and A. A. Starobinsky, Phys. Lett. B 545, 8 (2002) [hep-th/0204187]; 
+ M. Sami, P. Chingangbam and T. Qureshi, Phys. Rev. D 66, 043530 (2002) [hep-th/0205179]; G. Shiu, S. H. H. Tye and I. Wasserman, Phys. Rev. D 67, 083517 (2003) [hep-th/0207119]; P. Chingangbam, S. Panda and A. Deshamukhya, JHEP 0502, 052 (2005) [hep-th/0411210]; S. del Campo, R. Herrera and A. Toloza, Phys. Rev. D 79, 083507 (2009) [arXiv:0904.1032]; S. Li and A. R. Liddle, JCAP 1403, 044 (2014) [arXiv:1311.4664]. 
+ J. M. Cline, H. Firouzjahi and P. Martineau, JHEP 0211, 041 (2002) [hep-th/0207156]. 
+ D. A. Steer and F. Vernizzi, Phys. Rev. D 70, 043527 (2004) [hep-th/0310139]. 
+ N. Bilić, D. D. Dimitrijevic, G. S. Djordjevic and M. Milosevic, Int. J. Mod. Phys. A 32, no. 05, 1750039 (2017) [arXiv:1607.04524 [gr-qc]]. 
+ N. Bilić, S. Domazet and G. S. Djordjevic, Phys. Rev. D 96, no. 8, 083518 (2017) [arXiv:1707.06023 [hep-th]] 
+ N. Bilić, S. Domazet and G. S. Djordjevic, Class. Quant. Grav. 34, no. 16, 165006 (2017) [arXiv:1704.01072 [gr-qc]]. 
+ C. Fefferman and C. R. Graham, arXiv:0710.0919 [math.DG] 
+ S. de Haro, S. N. Solodukhin and K. Skenderis, Commun. Math. Phys. 217, 595 (2001) [hep-th/0002230]. 
+ S. de Haro, K. Skenderis and S. N. Solodukhin, Class. Quant. Grav. 18, 3171 (2001) [hep-th/0011230]. 
+ S. W. Hawking, T. Hertog and H. S. Reall, Phys. Rev. D 62, 043501 (2000) [hep-th/0003052]. 
+ M. Henningson and K. Skenderis, JHEP 9807, 023 (1998) [hep-th/9806087]. 
+ E. Kiritsis, JCAP 0510, 014 (2005) [hep-th/0504219]. 
+ D. Birmingham, Class. Quant. Grav. 16, 1197 (1999) [hep-th/9808032]. 
+ R. C. Myers and M. J. Perry, Annals Phys. 172, 304 (1986). 
+ E. Witten, Adv. Theor. Math. Phys. 2, 505 (1998) [hep-th/9803131]. 
+ A. O. Barvinsky, C. Deffayet and A. Y. Kamenshchik, JCAP 0805, 020 (2008) [arXiv:0801.2063 [hep-th]]. 
+ J. E. Lidsey, Phys. Rev. D 88, 103519 (2013) [arXiv:0911.3286 [hep-th]]. 
+ S. Viaggiu, Mod. Phys. Lett. A 31, no. 04, 1650016 (2016) [arXiv:1511.06511 [hep-th]]. 
+ C. Gao, Phys. Rev. D 86, 103512 (2012) [arXiv:1208.2790 [gr-qc]]. 
+ E. Kiritsis, JCAP 1311, 011 (2013) [arXiv:1307.5873 [hep-th]]. 
+ P. Binetruy, E. Kiritsis, J. Mabillard, M. Pieroni and C. Rosset, JCAP 1504, no. 04, 033 (2015) [arXiv:1407.0820 [astro-ph.CO]]. 
+ G. Cognola, E. Elizalde, S. Nojiri, S. D. Odintsov and S. Zerbini, Phys. Rev. D 73, 084007 (2006) [hep-th/0601008]. 
+ D. Comelli, Phys. Rev. D 72, 064018 (2005) [gr-qc/0505088]. 
+ I. Navarro and K. Van Acoleyen, Phys. Lett. B 622, 1 (2005) [gr-qc/0506096]. 
+ N. Bilić, D. D. Dimitrijevic, G. S. Djordjevic, M. Milosevic, and M. Stojanovic, work in preparation. 
+ S. del Campo, JCAP 1212, 005 (2012) [arXiv:1212.1315 [astro-ph.CO]]. 
+ A. Sen, Mod. Phys. Lett. A 17, 1797 (2002) [hep-th/0204143]. 
+ J. c. Hwang and H. Noh, Phys. Rev. D 66, 084009 (2002) [hep-th/0206100]. 
+ P. A. R. Ade et al. [Planck Collaboration], Astron. Astrophys. 594, A13 (2016) [arXiv:1502.01589 [astro-ph.CO]]. 
+ N. Aghanim et al. [Planck Collaboration], arXiv:1807.06209 [astro-ph.CO]; Y. Akrami et al. [Planck Collaboration], arXiv:1807.06211 [astro-ph.CO]. 
+

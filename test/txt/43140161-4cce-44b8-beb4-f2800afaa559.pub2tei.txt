@@ -1,0 +1,273 @@
+Analysis of Orthogonal Coupling Structure Based on Double Three-Contact Vertical Hall Device
+
+Wei Rongshan 
+email: n161120017@fzu.edu.cn
+email: wrs08@fzu.edu.cn
+
+Du Yuxuan 
+email: n161120017@fzu.edu.cn
+
+Journal: Micromachines
+
+
+A vertical Hall device is an important component of 3D Hall sensors, used for detecting magnetic fields parallel to the sensor surface. The Hall devices described in existing research still have problems, such as large offset voltage and low sensitivity. Aiming to solve these problems, this study proposes a double three-contact vertical Hall device with low offset voltage, and a conformal mapping analysis method to improve the sensitivity of the device. Secondly, an orthogonal coupling structure composed of two sets of double three-contact vertical Hall devices is proposed, which further reduces the offset voltage of the device. Finally, the TCAD simulation software was used to analyze the performance of the devices, and an existing vertical Hall device was compared to ours. The results show that the orthogonal coupling structure in this study exhibits better performance, reaching an average voltage sensitivity of 17.5222 mV/VT and an average offset voltage of about 0.075 mV. In addition, the structure has the same magnitude of offset voltage in the four phases of the rotating current method. This characteristic enables the back-end circuit to more accurately filter out the offset voltage and acquire the Hall signal.
+
+Keywords: Article
+Keywords: orthogonal coupling, offset voltage, vertical Hall device, conformal mapping
+1. Introduction
+
+The Hall device is the most critical part of a 3D Hall sensor for magnetoelectric conversion [[START_REF] Pascal | Intrinsic limits of the sensitivity of CMOS integrated vertical Hall devices[END_REF],[START_REF] Sander | Monolithic Isotropic 3D Silicon Hall Sensor[END_REF]]. The vertical Hall device is used to detect the magnetic field parallel to the sensor surface, and is still in the development stage due to its special structure. Structurally, the Hall device includes a set of bias electrodes and a set of Hall electrodes [[START_REF] Paun | Three-dimensional simulations in optimal performance trial between two types of Hall sensors fabrication technologies[END_REF],[START_REF] Rajkumar | 3-D Mapping of Sensitivity of Graphene Hall Devices to Local Magnetic and Electrical Fields[END_REF]]. In cases where a bias voltage and a magnetic field are applied, the Hall signal is output by the two Hall electrodes.
+
+In recent years, in order to improve the performance of the device, five-contact, four-contact and six-contact structures have gradually appeared [[START_REF] Banjevic | High-speed CMOS magnetic angle sensor based on miniaturized circular vertical Hall devices[END_REF],[START_REF] Sander | Ultra-low Offset Vertical Hall Sensor in CMOS Technology[END_REF],[START_REF] Roumenin | Linear displacement sensor using a new CMOS double-hall device[END_REF],[START_REF] Tang | A New Design of a Single-Device 3D Hall Sensor: Cross-Shaped 3D Hall Sensor[END_REF],[START_REF] Sung | 2-D Differential Folded Vertical Hall Device Fabricated on a P-Type Substrate Using CMOS Technology[END_REF]], but they still have problems of high offset voltage and low sensitivity. Aiming to solve these problems, this paper proposes a double three-contact vertical Hall device structure and its conformal mapping analysis method to improve the performance of the device. Furthermore, considering the effects of temperature and strain [[START_REF] Qamar | The Dependence of Offset Voltage in p-type 3C-SiC van der Pauw Device on Applied Strain[END_REF],[START_REF] Phan | Correction: The effect of device geometry and crystal orientation on the stress-dependent offset voltage of 3C–SiC(100) four terminal devices[END_REF],[START_REF] Qamar | Pseudo-Hall effect in single crystal 3C-SiC(111) four-terminal devices[END_REF]], this paper proposes an orthogonal coupling structure based on double three-contact vertical Hall devices to further reduce the offset voltage. Finally, several structures studied in this paper were constructed using TCAD software (version 12.0.0.58849, Silvaco International, Santa Clara, CA, USA), and compared with the research results in recent years to verify whether the orthogonal coupling structure exhibits better performance.
+
+
+2. Methods
+
+2.1. Double Three-Contact Vertical Hall Device and Orthogonal Coupling Structure
+
+The structure of the double three-contact vertical Hall device is shown in Figure 1a. The two three-contact structures were mirror images of each other, and the overall structure of the device was completely symmetrical, which can help reduce the initial offset [[START_REF] Sander | Ultra-low Offset Vertical Hall Sensor in CMOS Technology[END_REF]]. When the rotating-current [[START_REF] Heidari | A CMOS Current-Mode Magnetic Hall Sensor With Integrated Front-End[END_REF],[START_REF] Matringe | A Spinning Current Circuit for Hall Measurements Down to the Nanotesla Range[END_REF]] method was applied, the current flow in the phase 0 and 90 was indicated by the arrows in Figure 1a,b respectively. The current flow path was symmetrical, which was advantageous for reducing the offset voltage in different phases. However, the current flow path of the device between different phases will cause a difference in the amplitude of the offset voltage.
+
+In order to solve this problem, this paper proposes an orthogonal coupling structure composed of two sets of the double three- contact devices, as shown in Figure 1c. In either phase of the structure, the two sets of double three-contact devices are in a state of 90 phase difference. This feature is beneficial to further suppress the magnitude of the offset voltage [[START_REF] Osberger | High resolution, low offset Vertical Hall device in Low-voltage CMOS technology[END_REF],[START_REF] Paul | Analysis of the offset of semiconductor vertical Hall devices[END_REF],[START_REF] Sander | Fully symmetric vertical hall devices in CMOS technology[END_REF]] and balance the amplitude of the offset voltage between the different phases, so that the back-end signal processing circuit can more accurately filter out the offset voltage and extract the Hall signal.
+
+
+2.2. Conformal Mapping Principle
+
+Using the conformal mapping method, the parameters affecting the performance of the double three-contact device were analyzed, and the performance optimization of the orthogonal coupling structure was realized. However, existing conformal mapping was mainly applied to five- or four-contact device [[START_REF] Yang | Performance prediction of four-contact vertical traHall-devices using a conformal mapping technique[END_REF]]. The double three-contact device structure proposed includes two independent N wells, so the structure cannot be directly deployed, and needs to be analyzed separately. The coordinate system of the structure was established as shown in Figure 2.
+
+On the other hand, the conventional five- or four-contact structure includes a set of bias electrodes and a set of Hall electrodes to make the conformal mapping process smooth. In this study, since each single three-contact structure needed to be separately analyzed, a necessary Hall electrode was missing, so the missing electrode needed to be virtualized.
+
+In the analysis of a vertical Hall device, the N well with a finite depth and width needs to be transformed to the lower half of the W plane, and the electrodes are distributed on the real axis of the plane. In the structure shown in Figure 2
+
+
+
+
+
+
+In addition, Equation (5) is needed to normalize the sampling points [[START_REF] Besse | Analytical study of vertical Hall (VH)-devices using an adapted conform mapping technique[END_REF]
+
+
+Taking the three-contact structure on the left-hand panel of Figure 2 as an example, the transformation result is shown in Figure 3. The N well was expanded to the lower half of the W plane along the direction from the origin to the sampling point of t15. The original t15 sample point was transformed to W15, which was located at infinity on the W plane. t8 and t9 were the sampling points of the virtual electrode; that is, it was assumed that there is one electrode between t8 and t9. tA was the sampling point between t8 and t9 and tB is the sampling point between t4 and t5. After the transformation was completed, WA was still between W8 and W9 and WB was between W4 and W5.
+
+
+
+
+
+
+
+
+
+β
+ where μh is the carrier mobility [20], the polarity of which is determined by the nature of the carrier. B is the magnetic induction in which the device is located. After the transformation process, each sampling point was mapped to the Z plane and connected to form a quadrilateral. By adjusting the values of WA and WB
+ where WC is located on the real axis of the W plane. 
+
+The sides in which Z2 and Z3 are located corresponded to the bias input electrode of the original structure. In the Z plane the bias current also flowed from the side. The sides in which Z6 and Z7 are located corresponded to the bias output electrodes. The bias current flowed out from the side and the current direction was parallel to the hypotenuse side. The Hall electrode and virtual electrode in the original three-contact structure corresponded to the points on the two hypotenuse sides of the parallelogram, respectively. The difference in height between the two sets of points reflected the properties of the Hall device, including the following:
+
+
+
+
+
+
+
+Voltage sensitivity SV
+ where ρ is the resistivity of the device, which is affected by temperature, material, and doping concentration; q is the charge amount and ND is the carrier concentration; t is the thickness of the Hall device.
+
+The conformal mapping described can only be applied to the device structure of a single N well, and this study focused on the double three-contact structure. The other three-contact structure needed to be transformed using conformal mapping. The position and height difference between the two Hall electrodes in the Z plane reflected the geometric factor and device sensitivity of the double three-contact structure. The transformation results are shown in Figure 4.
+
+By adjusting the values of the variables, such as WA, WB, and WC, the two parallelograms were normalized to the same size and position. By analyzing the corresponding points of the two Hall electrodes in the Z plane and their height difference, the overall property of the double three-contact device structure can be calculated. The geometric factor Geff
+
+
+
+2.3. Structural Analysis and Comparison
+
+This section analyzes and compares the equivalent models [[START_REF] Sander | Fully symmetric vertical hall devices in CMOS technology[END_REF],[START_REF] Madec | Compact modeling of vertical hall-effect devices: Electrical behavior[END_REF]] of several structures based on three-contact devices. Assuming that in the ideal case the distances between adjacent electrodes are the same, the equivalent resistance between adjacent electrodes is R, as shown by the short white square in Figure 5. The equivalent resistance between the two outer electrodes of the three-contact device is 2R, as shown by the long white square in Figure 5.
+
+Figure 5a shows the current flow path for a double three-contact device at phase 0, and Figure 5b shows the equivalent model for this case. When a constant voltage Vbias is applied between ports C1 and C3, the total current Ibias1
+
+
+In the equivalent model, each branch corresponds to a branch current flow path, so the current in a single branch is (1/2) Ibias1.
+
+Figure 5c shows the current flow path for the orthogonal coupling structure at 0 phase, and Figure 5d is the equivalent model in this case. When a constant voltage Vbias is applied between ports C1 and C3, the total current Ibias2
+
+
+The equivalent model of the orthogonal coupling structure consists of four branches, and the equivalent impedance of the branches are the same, so the branch current is (1/4) Ibias2. It can be seen that in the ideal case, the branch currents of the double three-contact structure and the orthogonal coupling structure are the same, so the two structures will have similar output voltages.
+
+In contrast, Figure 5e shows a low-offset structure [[START_REF] Sander | From Three-Contact Vertical Hall Elements to Symmetrized Vertical Hall Sensors with Low Offset[END_REF],[START_REF] Heidari | CMOS vertical hall magnetic sensors on flexible substrate[END_REF],[START_REF] Heidari | Analysis and modeling of four-folded vertical Hall devices in current domain[END_REF]] and its current flow path at 0 phase. In this structure, the two electrodes closest to each other between adjacent three-contact structures are connected by wires, and the two electrodes of the outermost side of the overall structure are connected. Therefore, when a constant voltage Vbias is applied between ports C1 and C3, current needs to flow through the three devices to reach port C3. The equivalent model is shown in Figure 5f. The total current Ibias3
+
+
+The low offset structure has two branches, so its branch current is (1/2) Ibias3. It can be seen that, under ideal conditions, the branch current of the orthogonal coupling structure is twice that of the low offset structure, and the impedance of the branch is lower, so the orthogonal coupling structure has higher output voltage and device sensitivity.
+
+
+
+3. Results and Discussion
+
+3.1. Analysis of Conformal Mapping
+
+Figure 6a shows the effect on the device performance with the width of the virtual electrode as a single variable in the case of three Hall angles. According to the data, the width variation of the virtual electrode only affected the position of the electrode mapped to the hypotenuse of the parallelogram without affecting the position of the Hall electrode mapped to the hypotenuse. Thus, for a single three-contact structure, a larger virtual electrode width will reduce its geometry factor, while the overall performance of the double three-contact device does not change. Similarly, Figure 6b shows the variation of device performance in the case of three kinds of Hall angles, taking the distance from the virtual electrode to the bias electrode as a single variable. It can be seen that with a longer distance, the geometry factor of a single three-contact structure rose slightly, but the overall geometry factor of the double three-contact device did not change. In summary, it can be considered that the concept of the virtual electrode does not affect the correctness of the conformal mapping process of the device.
+
+Using the conformal mapping method of the double three-contact device, several structural parameters that may affect the performance of the device were studied. Figure 7a shows the effect of changing the distance from the bias input electrode to the Hall electrode on the performance of overall structure. It can be seen that the change of the distance affected the position at which the Hall electrode was mapped to the Z plane, and the geometry factor of the device increased as the distance increased, thereby obtaining higher sensitivity. This phenomenon is further verified in Figure 7b, which shows the effect of changing the distance from the Hall electrode to the biased output electrode on the performance of overall structure. It can be seen that the geometry factor of the device decreased as the distance increased. Figure 7c shows the effect of N-well depth on device performance. A larger N-well depth facilitated bias current flowing deep into the device, thus increasing the sensitivity of the device.
+
+
+3.2. Simulation and Experimental Results
+
+The double three-contact structure shown in Figure 8 is a compromise based on the conformal mapping conclusion. The distance between the contact electrodes is the same, and the distance between the Hall electrode and the two bias electrodes is shortened in order to improve sensitivity. In the figures, the same reference numerals indicate that the corresponding electrodes are connected by wires.
+
+In a magnetic field of 0 mT, 5 mT, and 10 mT, the output voltage of the double three-contact structure in four phases is as shown in Figure 9, and is represented by black, red, and blue lines, respectively.
+
+It can be seen that the offset voltage of the double three-contact structure was still at an extremely low level in phase 0 and 180. In phase 90 and 270, the offset voltage increased with the bias voltage, but its maximum value was suppressed to about 0.13 mV.
+
+When the bias voltage was 3 V and in a 10 mT magnetic field, the offset voltage and the voltage sensitivity of the device at different phases is shown in Table 1. The average voltage sensitivity was approximately 17.9799 mV/VT. However, this structure still had the problem that the offset voltage and sensitivity were inconsistent in four phases, which is not conducive to the extraction of the Hall signal by the back-end circuit.
+
+In order to further optimize the device performance, an orthogonal coupling structure is proposed without changing the size parameters of the three-contact device. This design not only helps to further suppress the offset voltage, but also equalizes the sensitivity of the device in four phases, thereby reducing the complexity of the back-end Hall signal processing circuit. The simulation model of the orthogonal coupling structure is shown in Figure 10.
+
+In a magnetic field of 0 mT, 5 mT, and 10 mT, the output voltage of the orthogonal coupling structure in four phases is as shown in Figure 11, which are represented by black, red, and blue lines, respectively.
+
+It can be seen that under four phases, the offset voltage of the orthogonal coupling structure has the same trend, and the maximum value is about 0.075 mV. The offset voltage of the structure is further reduced compared to the double three-contact structure. In addition, the offset voltage values are the same in different phases, which is beneficial to improve the accuracy of the back-end circuit for filtering the offset signal and extracting the Hall signal.
+
+When the bias voltage was 3 V and in a 10 mT magnetic field, the offset voltage and the voltage sensitivity of the device at different phases are shown in Table 2. The average voltage sensitivity was approximately 17.5222 mV/VT. It can be seen that the sensitivity of the orthogonal coupling structure did not decrease, and the sensitivity at four phases was almost the same. This feature led the signal to be processed by the rotating current circuit closer to the standard square wave signal, which is beneficial in the accurate extraction and amplification of the Hall signal by the back-end circuit.
+
+Figure 12a shows the relationship between the output voltage of the orthogonal coupled structure and the magnetic induction at 3 V bias voltage. It can be seen that under four phases, there is a linear trend, which makes the output voltage of the device more accurately reflect the change of the magnetic field.
+
+Figure 12b shows the relationship between the output voltage of the device and the temperature of the orthogonal coupling structure under phase 0. It can be seen that there was no current in the device without bias voltage, so the offset voltage was hardly affected by temperature. After the bias voltage was applied, a current was generated inside the device, and the increase in temperature reduced the mobility of the carrier and Hall factor rh [20]. According to Equation (15), the output voltage and sensitivity of the Hall device would also decrease, which was an overall trend regardless of the structure of the device. Table 3 shows the performance parameters of several structures involved in the previous section, and compares them with the vertical Hall device structure which appeared in recent years.
+
+Comparing to the double three-contact structure, it can be seen that the orthogonal coupling structure greatly suppressed the offset voltage with little sensitivity reduction, and achieved the same magnitude of offset voltage and sensitivity in four phases. This feature helped improve the accuracy of the back-end circuit to extract and process Hall signals. In contrast to the traditional structure [[START_REF] Roumenin | Linear displacement sensor using a new CMOS double-hall device[END_REF],[START_REF] Sander | Fully symmetric vertical hall devices in CMOS technology[END_REF]] and the low offset structure [[START_REF] Sander | Fully symmetric vertical hall devices in CMOS technology[END_REF],[START_REF] Sander | From Three-Contact Vertical Hall Elements to Symmetrized Vertical Hall Sensors with Low Offset[END_REF]], the orthogonal coupling structure still exhibited better performance.
+
+
+
+4. Conclusions
+
+This study proposes an orthogonal coupling structure composed of two sets of double three-contact vertical Hall devices, which achieves the purpose of further reducing the offset voltage of the device while maintaining the sensitivity of the device. 
+
+Compared with existing research, the sensitivity of the orthogonal coupling structure was still at a high level, reaching 17.5222 mV/VT, and the amplitude of the Hall signal was consistent in the four phases of the rotating current method. This characteristic makes the output signal of the rotating current circuit closer to the square wave, and the back-end circuit can extract the Hall signal more accurately. In addition, the offset voltage of the orthogonal coupling structure reached 0.075 mV, and its amplitude was consistent under the four phases of the rotating current method. This feature helps the back-end circuitry to filter out the offset voltage more thoroughly and avoid residual offsets.
+
+The study found that the output signal of the device was affected by temperature, so in future work, calibration circuits need to be designed to correct the effect of operating temperature.
+
+
+Figure 1
+
+The current flow path: (a) the double three-contact vertical Hall device in the phase 0; (b) the double three-contact vertical Hall device in the phase 90; (c) the orthogonal coupling structure in the phase 0.
+
+Figure 2
+
+Double three-contact structure.
+
+Figure 3
+
+Transformation result in W plane.
+
+Figure 4
+
+Results of conformal mapping of double three-contact vertical Hall devices.
+
+Figure 5
+
+(a) The current flow path for a double three-contact device at phase 0; (b) the equivalent model for a double three-contact device; (c) the current flow path for the orthogonal coupling structure at phase 0; (d) the equivalent model for the orthogonal coupling structure; (e) the current flow path for a low-offset structure at phase 0; (f) the equivalent model for a low-offset structure.
+
+Figure 6
+
+The analysis results: (a) effect of width of virtual electrode on device performance; (b) effect of position of virtual electrode on device performance.
+
+Figure 7
+
+(a) Effect of position of bias electrode on device performance; (b) effect of position of Hall electrode on device performance; (c) effect of N-well depth on device performance.
+
+Figure 8
+
+The double three-contact structure.
+
+Figure 9
+
+The output voltages between the Hall electrodes of the double three-contact structure. (a) Phase 0; (b) Phase 90; (c) Phase 180; (d) Phase 270.
+
+Figure 10
+
+The orthogonal coupling structure.
+
+Figure 11
+
+The output voltages between the Hall electrodes of the orthogonal coupled structure. (a) Phase 0; (b) Phase 90; (c) Phase 180; (d) Phase 270.
+
+Figure 12
+
+(a) Effect of magnetic induction on device; (b) Effect of temperature on device.
+
+
+Table: Table 1
+
+
+Table: The offset voltages and voltage sensitivity of the double three-contact structure.
+
+	Performance	Phase 0	Phase 90	Phase 180	Phase 270
+	The output voltage (V)	0.000611491	−0.0003366	−0.00061185	0.000597739
+	The offset voltage (V)	0.00000032	0.000130889	−0.000000336	0.000130328
+	The voltage sensitivity (mV/VT)	20.3724	15.583	20.3838	15.5804
+
+
+Table: Table 2
+
+
+Table: The offset voltages and voltage sensitivity of the orthogonal coupled structure.
+
+	Performance	Phase 0	Phase 90	Phase 180	Phase 270
+	The output voltage (V)	−0.00060061	0.000450623	0.000451527	−0.00059990
+	The offset voltage (V)	−0.00007499	−0.00007499	−0.00007418	−0.00007418
+	The voltage sensitivity (mV/VT)	17.5207	17.5204	17.5236	17.5240
+
+
+Table: Table 3
+
+
+Table: Performance comparison between different vertical Hall devices.
+
+	StructuresVoff	-max (mV)Voff	-ave (mV)SV	 (mV/VT)
+	Double three-contact structure	0.130889	0.065468	17.9799
+	Orthogonal coupling structure	0.07499	0.074585	17.5222
+5CVHS [[START_REF] Sander | Fully symmetric vertical hall devices in CMOS technology[END_REF]	]	5	3.25	17.1
+FSVHS [[START_REF] Sander | Fully symmetric vertical hall devices in CMOS technology[END_REF]	]	3	3	11.6
+ULOVHS [[START_REF] Sander | From Three-Contact Vertical Hall Elements to Symmetrized Vertical Hall Sensors with Low Offset[END_REF]	]	0.25	0.08	11.5
+LV-VHD [[START_REF] Roumenin | Linear displacement sensor using a new CMOS double-hall device[END_REF]	]	2.3	0.9	10.42
+
+
+Acknowledgments
+
+In this section you can acknowledge any support given which is not covered by the author contribution or funding sections. This may include administrative and technical support, or donations in kind (e.g., materials used for experiments).
+
+
+Author Contributions
+
+Conceptualization, R.W.; methodology, R.W. and Y.D.; formal analysis, R.W. and Y.D.; investigation, Y.D.; writing—original draft preparation, R.W. and Y.D.; writing—review and editing, R.W. and Y.D.
+
+Funding
+
+This research was funded by the Natural Science Foundation of Fujian Province, China (Grant NO. 2018J01803).
+
+Conflicts of Interest
+
+The authors declare no conflict of interest.
+
+References
+
+Intrinsic limits of the sensitivity of CMOS integrated vertical Hall devices. Pascal J., Hébrard L., Frick V., Kammerer J.B., Blondé J.P.,  doi: 10.1016/j.sna.2009.03.006. Sens. Actuators A. 2009. 152, 21, 28, 
+Monolithic Isotropic 3D Silicon Hall Sensor. Sander C., Leube C., Aftab T., Ruther P., Paul O.,  doi: 10.1016/j.sna.2016.06.038. Sens. Actuators A Phys. 2016. 247, 587, 597, 
+Three-dimensional simulations in optimal performance trial between two types of Hall sensors fabrication technologies. Paun M.-A.,  doi: 10.1016/j.jmmm.2015.04.113. J. Magn. Magn. Mater. 2015. 391, 122, 128, 
+3-D Mapping of Sensitivity of Graphene Hall Devices to Local Magnetic and Electrical Fields. Rajkumar R.K., Manzin A., Cox D.C., Silva S.R.P., Tzalenchuk A., Kazakova O.,  doi: 10.1109/TMAG.2013.2243708. IEEE Trans. Magn. 2013. 49, 3445, 3448, 
+High-speed CMOS magnetic angle sensor based on miniaturized circular vertical Hall devices. Banjevic M., Furrer B., Blagojevic M., Popovic R.S.,  doi: 10.1016/j.sna.2012.02.019. Sens. Actuators A. 2012. 178, 64, 75, 
+Ultra-low Offset Vertical Hall Sensor in CMOS Technology. Sander C., Vecchi M., Cornils M., Paul O.,  doi: 10.1016/j.proeng.2014.11.641. Procedia Eng. 2014. 87, 732, 735, 
+Linear displacement sensor using a new CMOS double-hall device. Roumenin C.S., Lozanova S.V.,  doi: 10.1016/j.sna.2007.04.042. Sens. Actuators A. 2007. 138, 37, 43, 
+A New Design of a Single-Device 3D Hall Sensor: Cross-Shaped 3D Hall Sensor. Tang W., Lyu F., Wang D., Pan H.,  elocation-id: 1065.  doi: 10.3390/s18041065.  pmid: 29614815. Sensors. 2018. 18, 
+2-D Differential Folded Vertical Hall Device Fabricated on a P-Type Substrate Using CMOS Technology. Sung G.-M., Yu C.-P.,  doi: 10.1109/JSEN.2013.2246564. IEEE Sensors J. 2013. 13, 2253, 2262, 
+The Dependence of Offset Voltage in p-type 3C-SiC van der Pauw Device on Applied Strain. Qamar A., Phan H.-P., Dao D.V., Tanner P., Dinh T., Wang L., Dimitrijev S.,  doi: 10.1109/LED.2015.2435153. IEEE Electron Device Lett. 2015. 36, 1, 
+Correction: The effect of device geometry and crystal orientation on the stress-dependent offset voltage of 3C–SiC(100) four terminal devices. Phan H.-P., Han J., Dinh T., Dimitrijev S., Dao D.V., Qamar A., Tanner P., Wang L., J. Mater. Chem. C. 2015. 3, 9748, 
+Pseudo-Hall effect in single crystal 3C-SiC(111) four-terminal devices. Qamar A., Dao D.V., Han J., Phan H.P., Younis A., Tanner P., Dinh T., Wang L., Dimitrijev S.,  doi: 10.1039/C5TC02984H. J. Mater. Chem. 2015. 3, 12394, 12398, 
+A CMOS Current-Mode Magnetic Hall Sensor With Integrated Front-End. Heidari H., Bonizzoni E., Gatti U., Maloberti F.,  doi: 10.1109/TCSI.2015.2415173. IEEE Trans. Circuits Syst. I Regul. Pap. 2015. 62, 1270, 1278, 
+A Spinning Current Circuit for Hall Measurements Down to the Nanotesla Range. Matringe N., Haddab Y., Mosser V., IEEE Trans. Instrum. Meas. 2017. 66, 637, 650, 
+Osberger L., Frick V., Madec M., Hébrard L., High resolution, low offset Vertical Hall device in Low-voltage CMOS technology. Proceedings of the 2015 IEEE 13th International New Circuits and Systems Conference (NEWCAS). 
+Analysis of the offset of semiconductor vertical Hall devices. Paul O., Raz R., Kaufmann T.,  doi: 10.1016/j.sna.2011.11.021. Sens. Actuators A Phys. 2012. 174, 24, 32, 
+Sander C., Raz R., Ruther P., Paul O., Kaufmann T., Cornils M., Vecchi M.C., Fully symmetric vertical hall devices in CMOS technology. Proceedings of the 2013 IEEE Sensor. 
+Performance prediction of four-contact vertical traHall-devices using a conformal mapping technique. Yang H., Yue X., Yufeng G., J. Semicond. 2015. 36, 1, 5, 
+Besse P.A., Schott C., Popovic R.S., Analytical study of vertical Hall (VH)-devices using an adapted conform mapping technique. Proceedings of the 1998 International Conference on Modeling and Simulation of Microsystems, Semiconductors, Sensors and Actuators, Santa Clara Marriott. 
+Popovic R.S., Hall Effect Devices. 2003. 35, 45, 
+Compact modeling of vertical hall-effect devices: Electrical behavior. Madec M., Schell J.B., Kammerer J.B., Lallement C., Hébrard L.,  doi: 10.1007/s10470-013-0112-0. Analog Integr. Circuits Sign. Proces. 2013. 77, 183, 195, 
+From Three-Contact Vertical Hall Elements to Symmetrized Vertical Hall Sensors with Low Offset. Sander C., Vecchi M.-C., Cornils M., Paul O.,  doi: 10.1016/j.sna.2016.01.040. Sens. Actuators A Phys. 2016. 240, 92, 102, 
+CMOS vertical hall magnetic sensors on flexible substrate. Heidari H., Bonizzoni E., Gatti U., Maloberti F., Dahiya R.,  doi: 10.1109/JSEN.2016.2575802. IEEE Sens. J. 2016. 16, 8736, 8743, 
+Heidari H., Analysis and modeling of four-folded vertical Hall devices in current domain. Proceedings of the 2014 10th Conference on Ph.D. Research in Microelectronics and Electronics (PRIME). 
+

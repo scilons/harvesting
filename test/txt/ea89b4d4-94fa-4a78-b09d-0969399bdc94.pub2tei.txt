@@ -1,0 +1,31 @@
+In Response to Comments Made in “S100B Protein and Chronic Subdural Hematoma”
+
+Thelin Eric Peter 
+email: thelin.eric@gmail.com
+
+Persson Malin Elisabet 
+
+Bellander Bo-Michael 
+
+Journal: Frontiers in Neurology
+
+Keywords: Neuroscience
+We recently published the paper; “Case Report: Extreme Levels of Serum S100B in a Patient with Chronic Subdural Hematoma” (Persson et al., [START_REF] Persson | Case report: extreme levels of serum S-100B in a patient with chronic subdural hematoma[END_REF]), in Frontiers in Neurology. It was a case report concerning a patient with a subdural mass, neurological deterioration, and unusually high S100B levels in serum. Further clinical examination proved that the patient was suffering from a malignant melanoma.
+
+We fully agree with Drs Gelabert-González, Aran-Echabe, and Serramito-Garcíain their manuscript “S-100 B protein and chronic subdural hematoma” that patients presenting chronic subdural hematomas do not normally benefit from biomarker (S100B and NSE) monitoring (Gelabert-González et al., [START_REF] Gelabert-González | S-100B protein and chronic subdural hematoma[END_REF]).
+
+In the present case the patient was admitted to the neurosurgical intensive care unit unconscious, GCS 3, and presenting a dilated pupil. The admission CT showed a subdural mass with severe midline shift.
+
+The biomarker S100B is used frequently in our NICU to monitor comatose patients and in this case the level was significantly increased. Although the CT findings indicated that the patient was suffering from a chronic subdural hematoma, it later on was found to harbor metastatic growth from an initially unknown recurrence of a malignant melanoma.
+
+Patients suffering from malignant melanomas might present “false” high S100B levels after traumatic brain injury which has to be considered when there seems to be a discrepancy between clinical findings and the serum level of S100B.
+
+The title was chosen because of the initial confusion concerning CT findings and neurology, and is kept to illustrate the complexity of this case.
+
+In the article, as is proposed by the authors Gelabert-González, Aran-Echabe, and Serramito-García, we never suggest that S100B is an important marker for chronic subdural hematoma. Instead we highlight the potential influence of other, non-glial sources of S100B that could affect diagnosis and clinical decision-making of patients in the neurointensive care unit.
+
+References
+
+S-100B protein and chronic subdural hematoma. Gelabert-González M., Aran-Echab E., Serramito-García R.,  doi: 10.3389/fneur.2013.00024. Front. Neurol. 2013. 4, 24, 
+Case report: extreme levels of serum S-100B in a patient with chronic subdural hematoma. Persson M. E., Thelin E. P., Bellander B. M.,  doi: 10.3389/fneur.2012.00170.  pmid: 23227020. Front. Neurol. 2012. 3, 170, 
+

@@ -1,0 +1,260 @@
+Delirium during Weaning from Mechanical Ventilation
+
+Leite Marcela Aparecida 
+
+Osaku Erica Fernanda 
+
+Costa Claudia Rejane Lima de Macedo 
+
+Cândia Maria Fernanda 
+
+Toccolini Beatriz 
+
+Covatti Caroline 
+
+Costa Nicolle Lamberti 
+
+Nogueira Sandy Teixeira 
+
+Ogasawara Suely Mariko 
+
+de Albuquerque Carlos Eduardo 
+
+Pilatti Cleverson Marcelo 
+
+Piana Pitágoras Augusto 
+
+Jorge Amaury Cezar 
+
+Duarte Péricles Almeida Delfino 
+email: pericles.duarte@unioeste.br
+
+Journal: Critical Care Research and Practice
+
+
+BackgrounddeliriumdeliriumMethodsdeliriumResultsdeliriumdeliriumPPPPdeliriumdeliriumConclusiondeliriumdelirium developed predominantly before or on the same day of extubation and was generally hypoactive (more difficult to detect). Therefore, while planning early prevention strategies, attention must be focused on neurological patients who are receiving MV and possibly even on patients who are still under sedation.
+
+Keywords: Research Article
+1. Introduction
+
+ One of the principal complications in patients in the intensive care unit (ICU), particularly in those receiving mechanical ventilation (MV), is delirium [[START_REF] Ouimet | delirium [END_REF]], which is an organic dysfunction with a multifactorial origin [[START_REF] Levy | The use of continuous intravenous sedation is associated with prolongation of mechanical ventilation[END_REF], [START_REF] Girard | Delirium in the intensive care unit[END_REF]] and complex physiopathology, including inflammatory response of the brain to injury, hormonal influences, and changes in neurotransmission and neural network connectivity [[START_REF] Ouimet | delirium [END_REF], [START_REF] Sanders | Delirium, neurotransmission, and network connectivity: the search for a comprehensive pathogenic framework[END_REF]]. The impact of delirium on critical patients has been greatly studied, as its occurrence is an independent predictor of mortality, the length of mechanical ventilation, long-term complications as seen in the ICU, and length of stay in the hospital for patients with posttraumatic stress disorder (PTSD) [[START_REF] Shehabi | Delirium duration and mortality in lightly sedated, mechanically ventilated intensive care patients[END_REF]–[START_REF] Jones | Precipitants of post-traumatic stress disorder following intensive care: a hypothesis generating study of diversity in care[END_REF]]. However, the prevalence of delirium in ICU patients reported in the literature varies; it affects up to 80% of critically ill patients receiving MV. This phenomenon could be attributed to various factors, including patient characteristics and the instruments used for diagnosis [[START_REF] Fernandes | delirium and pain in critically ill patients[END_REF]–[START_REF] Fagundes | CAM-ICU and ICDSC agreement in medical and surgical ICU patients is influenced by disease severity[END_REF]]. On the other hand, there are indications that delirium may even develop early during MV use [[START_REF] Ely | Delirium in mechanically ventilated patients: validity and reliability of the Confusion Assessment Method for the Intensive Care Unit (CAM-ICU)[END_REF]]. Establishing the development dynamics of delirium may, therefore, help clinicians identify early preventive strategies such as the minimisation of light and noise for patients still under sedation.
+
+This study aimed to compare the incidence of delirium before and after extubation in weaning patients and to identify the risk factors and possible predictors for the occurrence of delirium in this group of patients.
+
+
+2. Materials and Methods
+
+2.1. Study Design and Patients
+
+This was a prospective cohort study conducted in the adult ICU of a single 195-bed general state teaching hospital from August, 2011, to January, 2013. This general adult ICU has 14 beds and is a mixed unit (trauma, clinical, and postoperative, but not cardiology).
+
+The study inclusion criteria were age ≥18 years, admission to the ICU, use of MV for >24 hours, and being in the process of weaning from MV. Exclusion criteria included the following: degenerative neurological disease or prior known psychiatric conditions; recent psychiatric events including suicide attempts; history of drug addiction or alcoholism; compromised level of consciousness (defined as Glasgow Coma Score [GCS] ≤8 or Richmond Agitation Sedation Scale [RASS] <−3) at the beginning of the study; and the presence of a tracheostomy. The study was approved by the Research Ethics Committee of the Western Paraná State University and an informed consent form was signed by the family members of each patient.
+
+
+2.2. Data Collection
+
+Clinical and epidemiological data were collected from the patients' medical records and from files compiled specifically for use in the study and were listed in an Excel spread sheet.
+
+
+2.3. Assessment of Delirium Occurrence
+
+The assessment of delirium was performed after sedation withdrawal (as soon as GCS was ≥8 or RASS ≥−3), by using the confusion assessment method for the ICU (CAM-ICU) [[START_REF] Ely | Delirium in mechanically ventilated patients: validity and reliability of the Confusion Assessment Method for the Intensive Care Unit (CAM-ICU)[END_REF]]. The CAM-ICU was conducted twice per day, in the morning and in the afternoon, 7 days a week, until ICU discharge. This assessment was performed by resident physiotherapists who received prior instructions and training for this study. The patients were classified as having delirium once they presented with at least 1 positive assessment.
+
+In the evaluation of intensity of drowsiness/agitation (RASS), it was defined as “worst RASS” as the most distant from zero (positive or negative) and, in case of two similar values (positive and negative), the most frequent.
+
+
+2.4. Sedation, Weaning, and Clinical Management
+
+Patient sedation was performed in accordance with the established unit protocol for continuous sedation in which the majority of patients are treated with midazolam in combination with low doses of fentanyl. The process of weaning from ventilation and clinical management were also conducted in accordance with routine protocols and were not modified for the purpose of this study.
+
+
+2.5. Statistical Analysis
+
+The occurrence of delirium and other baseline characteristics were expressed as frequency, mean, and standard deviation. The possible influence of patient characteristics on the occurrence of delirium was assessed by canonical discriminant analysis (CDA). Aimed at achieving data normality and reducing the effect of multicollinearity, the square root of the values of the total midazolam dosing, MV days, weaning length in days, and ICU length of stay (in days) was taken; hence, the same factors were summarised using principal component analysis (PCA). This procedure was necessary due to elevated positive asymmetry and high levels of bivariate correlation. The first main component of this analysis was, therefore, used to infer the joint influence of these variables on delirium. For CDA, the backward stepwise method was employed for variable selection with F input at 6 and F output at 5 (P ≈ 0.05). The individual influence of each variable on the canonical root of differentiation between groups with and without delirium was inferred by using the standardized coefficient. The analyses of baseline and epidemiological data and the outcome of patients with and without delirium were conducted using Student's t-test. All analyses were performed using Statistical Software package 10 (Stat Soft, Tulsa, OK, USA).
+
+
+
+3. Results
+
+3.1. Demographic and Epidemiological Data and the Occurrence of Delirium 
+
+During the study period, 649 patients were admitted to the unit and 64 were ultimately included (Figure 1). The incidence of delirium amongst these patients was 53.1% (n = 34). The baseline characteristics of patients with and without delirium are presented in Table 1.
+
+Among the patients presenting with delirium, it developed for the first time during weaning from MV (preextubation) in 7 (20.6%) of the patients; it was first observed in 22 patients (64.7%) on the day of extubation, and only 5 (14.7%) presented with the first symptoms ≥24 hours after extubation (P < 0.001) (Figure 2). The outcomes of patients with and without delirium are presented in Table 2.
+
+Assessment using the Richmond Agitation Sedation Scale (RASS) showed that the majority of patients presenting with delirium tended to be sedated rather than agitated (Figure 3). 
+
+
+3.2. Delirium Predictors
+
+Age, SOFA, and APACHE II scores at the time of admission and a neurological cause of admission were significant predictor factors of the occurrence of delirium (Table 3, Figure 4).
+
+
+
+4. Discussion
+
+Patients with traumatic brain injury (TBI) generally have different demographical characteristics from those included in other studies and are, for the most part, elderly and clinical patients.
+
+In this study, we included patients with trauma and TBI (victims of road accidents and urban violence), predominantly young individuals (mean age, 37 years); there were no trauma patients aged ≥60 years, in contrast with 28.6% of patients without trauma. However, even with a predominantly young population, age was still a determining factor for the incidence of delirium. Branco et al. [[START_REF] Branco | delirium in trauma patients: the impact of ethanol use and lack of insurance[END_REF]] found similar results in trauma patients, suggesting that chronic use of alcohol could be responsible by the delirium in older patients. In our study, previous users of drugs or alcohol were excluded. However, it cannot be discarded that, because of the nature of our population, some patients were previous chronic alcohol users (not diagnosed).
+
+A striking characteristic of our study was the importance of neurological etiology in the occurrence of delirium. Delirium occurs in 13–28% of patients with ischaemic cerebrovascular events, accidents, and subarachnoid haemorrhage and is the most common condition after intracerebral haemorrhage [[START_REF] Caeiro | Delirium in the first days of acute stroke[END_REF], [START_REF] McManus | delirium in acute stroke[END_REF]]. In this study, the majority of patients presented with cerebral edema, haemorrhage, and pneumocephalus secondary to TBI. In this case, when surgical intervention with hematoencephalic barrier fenestration is provided, a disturbance in the permeability of the neurotransmitters, an increase in stress response, and, consequently, a rise in cortisol and catecholamine circulation occur [[START_REF] Field | Delirium: past, present, and future[END_REF]]. Another important factor is that polytraumatised patients with TBI have a systemic inflammatory response, which results in the excessive generation of proinflammatory mediators entering the brain and may cause cerebral damage.
+
+It was recently found that a low plasma concentration of matrix metalloproteinase-9 (MMP-9) is associated with the occurrence of delirium [[START_REF] Girard | delirium during critical illness[END_REF]], and these proteins have been suggested to be involved in the pathophysiology of brain trauma, leading to an increase in hematoencephalic barrier permeability with exacerbation of posttraumatic edema [[START_REF] Vilalta | Moderate and severe traumatic brain injury induce early overexpression of systemic and brain gelatinases[END_REF]]. Hence, chemical changes caused by a cerebral lesion would lead to functional changes, which manifest as an acute organic cerebral dysfunction with delirium.
+
+A high incidence of delirium has been found [[START_REF] Pandharipande | delirium in surgical and trauma intensive care unit patients[END_REF]] in young polytraumatised patients, which increasingly indicates the importance of this group for more accurate assessments of the occurrence of delirium. One important additional complication of this group is diagnosis, since, despite its high incidence and prevalence, the presence of delirium can be missed by multidisciplinary teams. This difficulty is due to the higher incidence of hypoactive delirium (Figure 3), which is characterised by negative symptoms such as lethargy and a lack of attention. This contrasts with recognisable hyperactive delirium symptoms, including agitation and combativeness with risk of catheter withdrawal and autoextubation [[START_REF] Soja | Implementation, reliability testing, and compliance monitoring of the Confusion Assessment Method for the Intensive Care Unit in trauma patients[END_REF]].
+
+It was found [[START_REF] Peterson | Delirium and its motoric subtypes: a study of 614 critically ill patients[END_REF]] that hypoactive delirium is most common in elderly and medical patients as well as in those receiving MV. Nevertheless, this study confirms [[START_REF] Pandharipande | delirium in mechanically ventilated surgical and trauma intensive care unit patients[END_REF]] that the youngest, adult, critically ill patients with neurological trauma who are in the process of being weaned from MV are more inclined to present with hypoactive delirium. These patients might not receive appropriate treatment because hyperactive delirium tends to receive more attention from the intensivist. Therefore, these results show the need for better diagnosis and management of hypoactive delirium, which is associated with a worse prognosis [[START_REF] Peterson | Delirium and its motoric subtypes: a study of 614 critically ill patients[END_REF]].
+
+ Delirium is associated with a greater period of MV and an increase in the ICU length of stay [[START_REF] Salluh | Delirium epidemiology in critical care (DECCA): an international study[END_REF]–[START_REF] Tsuruta | delirium in critically ill patients at a Japanese intensive care unit[END_REF]]. There are divergences, however, between delirium occurrence and total sedation use or cumulative doses of midazolam [[START_REF] Ouimet | delirium [END_REF], [START_REF] Riker | Dexmedetomidine vs midazolam for sedation of critically Ill patients A randomized trial[END_REF], [START_REF] Skrobik | delirium: fentanyl and midazolam exposure; CYP3A5, ABCB1, and ABCG2 genetic polymorphisms; and inflammatory factors[END_REF]]. In this study, doses of midazolam (the only continuous sedative used in all patients) did not influence the occurrence of delirium. This may be due to the high dose of sedatives and analgesics in most of the patients, as both groups presented with a high incidence of trauma.
+
+The incidence of delirium in patients who are not receiving MV is lower than that in patients who are receiving MV [[START_REF] Tsuruta | delirium in critically ill patients at a Japanese intensive care unit[END_REF], [START_REF] van Rompaey | delirium assessment: an observational study in non-intubated patients[END_REF]–[START_REF] Serafim | Delirium in postoperative nonventilated intensive care patients: risk factors and outcomes[END_REF]]. However, the development of delirium in MV patients has been poorly elucidated. In several studies, the assessment was made only after extubation. Furthermore, in most studies, the evaluation was performed once or a few times, which may not have detected the exact moment of the onset of the process. This study only included patients who were receiving MV, and delirium predominantly first occurred during weaning and not after extubation. For this reason, in accordance with our results, delirium can be detected even during the process of weaning, and hence prevention strategies should begin as early as possible. The incidence of delirium occurring immediately after extubation also draws attention and could be involved in genesis of extubation failure in these patients.
+
+Our data show that 20.6% of the new diagnosis of delirium was made before extubation day and only 14.7% was made after extubation. No one patient developed new delirium after >2 days after extubation. Most importantly, the duration of delirium was longer in patients who were diagnosed before extubation. So, delirium that begins after extubation is possibly milder. It must be considered that in our service CAM-ICU was performed twice a day, 7 days a week. By using this strategy, it could be possible to detect delirium earlier.
+
+Before considering prevention, one must firstly consider whether delirium occurring in the ICU can be avoided. Many prevention strategies have been studied, including sedation protocols (such as alternative sedatives) and nonpharmacological management such as creating an ICU environment with less noise and more natural light, the use of strategies to improve the sleep/wake cycle (e.g., eye masks and earplugs at night), and early mobilization [[START_REF] Riker | Dexmedetomidine vs midazolam for sedation of critically Ill patients A randomized trial[END_REF], [START_REF] Girard | Efficacy and safety of a paired sedation and ventilator weaning protocol for mechanically ventilated patients in intensive care (Awakening and Breathing Controlled trial): a randomised controlled trial[END_REF]–[START_REF] Mirski | Cognitive improvement during continuous sedation in critically ill, awake and responsive patients: the Acute Neurological ICU Sedation Trial (ANIST)[END_REF]]. This study suggests that, in a predominantly young population receiving MV that has a high incidence of neurological disturbances, the incidence of delirium is high and early. For this reason, delirium prevention in ICU patients must be initiated at the earliest stage possible, whether in orotracheal intubation or even upon ICU admission.
+
+4.1. Limitations of This Study
+
+The nature of this study (cohort study in a single centre) and its sample size may be important limiting factors of its results. Neurocritical (mainly TBI) patients show greater difficulty in diagnosing delirium because of underlying neurological disorder, frequent medical conditions (such as nonconvulsive epileptic status), and the effect of drugs [[START_REF] Bigatello | delirium in a surgical/trauma intensive care unit[END_REF]]. So, evaluation of such patients using CAM-ICU could have overestimated delirium incidence. However, CAM-ICU seems to be the most accurate method to diagnose delirium in ICU patients, despite these limitations [[START_REF] Gusmao-Flores | delirium: a systematic review and meta-analysis of clinical studies[END_REF]]. Due to the study design, patients were only monitored until ICU discharge. For this reason, the occurrence of delirium following ICU discharge or other late complications (such as depression and PTSD) could not be correlated.
+
+
+
+5. Conclusion
+
+Acute (traumatic or medical) neurological injuries were an important risk factor in the development of delirium. We identified that delirium begins predominantly before or on the same day of extubation, during the process of weaning from MV. Hence, in the search for earlier prevention strategies, attention must be focused on neurological patients receiving MV and, possibly, even on patients who are still under sedation.
+
+
+Figure 1
+
+Eligible patients included and excluded from the study. MV: mechanical ventilation; GCS: Glasgow Coma Scale.
+
+Figure 2
+
+(a) Incidence of new-diagnosed delirium according to extubation day (D 0); (b) cumulative delirium incidence.
+
+Figure 3
+
+Worst agitation-drowsiness (RASS) values during CAM-ICU assessment (n = 64). Richmond Agitation Sedation Scale (RASS) value ≤1 indicates deepest drowsiness, while value ≥1 indicates psychomotor agitation. CAM-ICU: confusion assessment method for the ICU.
+
+Figure 4
+
+Multivariable analysis of delirium predictors. (a) Values of canonical root by linear combination of age, SOFA score, and APACHE II score according to the level obtained by each patient and categorised in accordance with the occurrence or absence of delirium. (b) Mean values ±95% confidence interval for the canonical root of each speciality category. SOFA: sequential organ failure assessment; APACHE II: acute physiology and chronic health evaluation.
+
+
+Table: Table 1
+
+
+Table: Characteristics of the patients included in the study.
+
+	Variables(n	 = 64) Delirium (n	(53.1%)No delirium(n	(46.9%) P	 
+	Age (years), mean ± SD	37.0 ± 17.7	40.8 ± 16.8	34.4 ± 17.1	Ns
+	SOFA score (admission), mean ± SD	10.3 ± 2.2	10.5 ± 2.2	10.2 ± 2.2	Ns
+	APACHE II score (admission), mean ± SD	24.7 ± 6.4	23.4 ± 6.2	26.0 ± 6.4	Ns
+Male, n	 (%)	44 (68.8%)	25 (73.5%)	19 (63.3%)	Ns
+	Sedation (days), mean ± SD	4.1 ± 3.5	4.6 ± 3.9	3.6 ± 3.0	Ns
+	Midazolam, total cumulative dose (mg), mean ± SD	2155 ± 2344	2434 ± 2436	1839 ± 2192	Ns
+	Length of MV until 1st assessment (days), mean ± SD	6.0 ± 4.1	6.0 ± 3.7	5.0 ± 4.5	Ns
+	Time between sedation withdrawal and 1st assessment (h), mean ± SD	39 ± 50	39 ± 37	40 ± 62	Ns
+	Length of stay in ICU until 1st assessment (days), mean ± SD	8.5 ± 6.6	8.6 ± 6.9	8.4 ± 6.2	Ns
+Cause of hospital admission, n	 (%)	 	 	 	 
+	 Neurological (including trauma)	24 (37.5%)	18 (52.9%)	6 (20.0%)	0.014
+	 TBI	16 (25%)	13 (38.3%)	3 (10%)	 
+	 SCI	1 (1.6%)	0	1 (3.4%)	 
+	 Meningitis	2 (3.1%)	2 (5.9%)	—	 
+	 Stroke	2 (3.1%)	1 (2.9%)	1 (3.3%)	 
+	 Convulsive status	2 (3.1%)	1 (2.9%)	1 (3.3%)	 
+	 Cerebral tumour	1 (1.6%)	1 (2.9%)	—	 
+	 Medical	21 (52.7%)	9 (26.5%)	12 (40%)	Ns
+	 ARF	14 (21.9%)	5 (14.7%)	9 (30.0%)	 
+	 Exacerbated COPD	6 (9.4%)	4 (11.8%)	2 (6.7%)	 
+	 Others	1 (1.6%)	—	1 (3.3%)	 
+	 Surgical/nonneurological trauma	19 (29.7%)	7 (20.6%)	12 (40%)	ns
+	 Firearm injury	7 (10.9%)	4 (11.8%)	3 (10%)	 
+	 Penetrating stab injury	1 (1.6%)	1 (3.0%)	—	 
+	 Thoracoabdominal trauma	4 (6.3%)	1 (2.9%)	3 (10%)	 
+	 Postoperative	7 (10.9%)	1 (2.9%)	6 (20%)	 
+Ns: not significant; SD: standard deviation; SOFA: sequential organ failure assessment; APACHE: acute physiology and chronic health evaluation; MV: mechanical ventilation; ICU: intensive care unit, TBI: traumatic brain injury; SCI: spinal cord injury; ARF: acute respiratory failure; COPD: chronic obstructive pulmonary disease.
+
+
+
+Table: Table 2
+
+Outcomes of patients with and without delirium
+Table:  before and after extubation.
+
+	Variables(n	 = 64)No delirium(n	 = 30) Delirium(n	 = 34) P	 Preext. delirium (n	 = 27)Postext. delirium(n	 = 7) P	 
+	Worst GCS prior to extubation, mean ± SD	8.1 ± 2.2	8.6 ± 2.2	7.6 ± 2.0	0.07	7.6 ± 2.1	7.6 ± 2.0	ns
+	Total MV (days), mean ± SD	6.4 ± 4.3	5.8 ± 4.1	6.9 ± 4.5	Ns	7.0 ± 4.8	6.3 ± 2.9	ns
+	Weaning (days), mean ± SD	2.2 ± 2.0	2.2 ± 2.2	2.3 ± 1.9	Ns	2.3 ± 2.0	2.3 ± 1.3	ns
+ Delirium	 in ICU (days), mean ± SD	—	—	2.9 ± 1.6	—	2.8 ± 1.6	 3.1 ± .1.6	ns
+	Length of stay in ICU (days), mean ± SD	9.6 ± 5.4	9.7 ± 5.4	9.4 ± 5.5	Ns	9.5 ± 6.0	9.1 ± 2.6	ns
+Extubation failure, n	 (%)	0	0	0	Ns	0	0	ns
+	Length of stay in hospital (days), mean ± SD	25.0 ± 15.0	24.7 ± 15.4	25.0 ± 15.0	Ns	26.4 ± 16.4	19.1 ± 3.6	ns
+ICU mortality, n	 (%)	1 (1.7%)	0	1 (3%)	Ns	1 (3.7%)	0	ns
+Hospital mortality, n	 (%)	4 (4.7%)	1 (3.3%)	3 (5.9%)	Ns	2 (7.4%)	2 (28.6%)	ns
+Ns: not significant; SD: standard deviation; Preext.: preextubation; Postext.: postextubation; GCS: Glasgow Coma Scale; MV: mechanical ventilation; ICU: intensive care unit. OBS: the preextubation delirium group includes patients extubated at the same day of extubation.
+
+
+
+Table: Table 3
+
+Results of multivariated analysis using canonical discriminant analysis (CDA) for the occurrence of delirium. The variables maintained in the model (P
+Table:  < 0.05) and used to generate the canonical root are shown in bold.
+
+	Variation sourceWilk λ	 Partial λ	  F	  P	 
+	Age	0.83	0.89	7.03 0.01	 
+	SOFA score	0.81	0.92	5.25 0.03	 
+	APACHE II score	0.85	0.88	7.94 0.01	 
+	Neurological cause	0.84	0.89	7.13 0.01	 
+	Sex	0.75	1.00	0.01	0.93
+	PC1*	0.73	0.98	1.41	0.24
+*PC1 with an eigenvalue of 2.95 is the first in the analysis of principal components, which summarises that 74% of variability is contained in the variables: total midazolam (r = −0.80), MV (r = −0.98), weaning time (r = −0.69), and time in ICU (r = −0.93). SOFA: sequential organ failure assessment; APACHE II: acute physiology and chronic health evaluation.
+
+
+
+Conflict of Interests
+
+The authors declare that there is no conflict of interests regarding the publication of this paper.
+
+
+References
+
+Incidence, risk factors and consequences of ICU delirium. . Ouimet S, Kavanagh BP, Gottfried SB, Skrobik Y,  other: 2-s2.0-33846296223.  pmid: 17102966. Intensive Care Medicine. . 2007. 33, 66, 73, 
+The use of continuous intravenous sedation is associated with prolongation of mechanical ventilation. Levy N, Kollef MH, Ahrens TS, Schaiff R, Prentice D, Sherman G,  other: 2-s2.0-33750230687.  pmid: 9726743. Chest. . 1998. 114, 541, 548, 
+ Delirium. in the intensive care unit. Girard TD, Pandharipande PP, Wesley EW,  other: 2-s2.0-45949102378. Critical Care. . 2008. 12, 
+ Delirium., neurotransmission, and network connectivity: the search for a comprehensive pathogenic framework. Sanders RD,  other: 2-s2.0-84874648273.  pmid: 23263017. Anesthesiology. . 2013. 118, 494, 496, 
+ Delirium. duration and mortality in lightly sedated, mechanically ventilated intensive care patients. Shehabi Y, Riker RR, Bokesch PM, Wisemandle W, Shintani A, Ely EW,  other: 2-s2.0-78650305502.  pmid: 20838332. Critical Care Medicine. . 2010. 38, 2311, 2318, 
+Diagnosis of delirium. in the critical ill. Herrejón EP,  other: 2-s2.0-72549108747.  pmid: 19969391. Medicina Intensiva. . 2010. 34, 1, 3, 
+The impact of delirium. in the intensive care unit on hospital length of stay. Ely E, Gautam S, Margolin R, ,  other: 2-s2.0-0035210918.  pmid: 11797025. Intensive Care Medicine. . 2001. 27, 1892, 1900, 
+Precipitants of post-traumatic stress disorder following intensive care: a hypothesis generating study of diversity in care. Jones C, Bäckman C, Capuzzo M, Flaatten H, Rylander C, Griffiths RD,  other: 2-s2.0-34247149131.  pmid: 17384929. Intensive Care Medicine. . 2007. 33, 978, 985, 
+The systemic assessment of delirium. and pain in critically ill patients. Fernandes CR, Gomes JMA, Moraes RP, Marinho DS, Holanda MA, Oliveira FRA, Revista DOR. . 2009. 10, 158, 168, 
+ Delirium. in mechanically ventilated patients: validity and reliability of the Confusion Assessment Method for the Intensive Care Unit (CAM-ICU). Ely EW, Inouye SK, Bernard GR, ,  other: 2-s2.0-0035814368.  pmid: 11730446. Journal of the American Medical Association. . 2001. 286, 2703, 2710, 
+CAM-ICU and ICDSC agreement in medical and surgical ICU patients is influenced by disease severity. Fagundes JADO, Tomasi CD, Giombelli VR, ,  other: 2-s2.0-84870654433.  publisher-id: e51010. PLoS ONE. . 2012. 7, 7 pages, 
+Risk factors for delirium. in trauma patients: the impact of ethanol use and lack of insurance. Branco BC, Inaba K, Bukur M, ,  other: 2-s2.0-79958092054.  pmid: 21679598. American Surgeon. . 2011. 77, 621, 626, 
+ Delirium. in the first days of acute stroke. Caeiro L, Ferro JM, Albuquerque R, Figueira ML,  other: 2-s2.0-1242337430.  pmid: 14991351. Journal of Neurology. . 2004. 251, 171, 178, 
+The course of delirium. in acute stroke. McManus J, Pathansali R, Hassan H, ,  other: 2-s2.0-67649425782.  pmid: 19383773. Age and Ageing. . 2009. 38, 385, 389, 
+ Delirium. : past, present, and future. Field RR, Wall MH,  pmid: 23416712. Seminars in Cardiothoracic and Vascular Anesthesia. . 2013. 17, 170, 179, 
+Associations of markers of inflammation and coagulation with delirium. during critical illness. Girard TD, Ware LB, Bernard GR, ,  other: 2-s2.0-84872072002.  pmid: 22903241. Intensive Care Medicine. . 2012. 38, 1965, 1973, 
+Moderate and severe traumatic brain injury induce early overexpression of systemic and brain gelatinases. Vilalta A, Sahuquillo J, Rosell A, Poca MA, Riveiro M, Montaner J,  other: 2-s2.0-48149099095.  pmid: 18350273. Intensive Care Medicine. . 2008. 34, 1384, 1392, 
+Prevalence and risk factors for development of delirium. in surgical and trauma intensive care unit patients. Pandharipande P, Cotton BA, Shintani A, ,  other: 2-s2.0-48049106683.  pmid: 18580517. The Journal of Trauma. . 2008. 65, 34, 41, 
+Implementation, reliability testing, and compliance monitoring of the Confusion Assessment Method for the Intensive Care Unit in trauma patients. Soja SL, Pandharipande PP, Fleming SB, ,  other: 2-s2.0-46149103432.  pmid: 18297270. Intensive Care Medicine. . 2008. 34, 1263, 1268, 
+ Delirium. and its motoric subtypes: a study of 614 critically ill patients. Peterson JF, Pun BT, Dittus RS, ,  other: 2-s2.0-33644652127.  pmid: 16551316. Journal of the American Geriatrics Society. . 2006. 54, 479, 484, 
+Motoric subtypes of delirium. in mechanically ventilated surgical and trauma intensive care unit patients. Pandharipande P, Cotton BA, Shintani A, ,  other: 2-s2.0-34748892931.  pmid: 17549455. Intensive Care Medicine. . 2007. 33, 1726, 1731, 
+ Delirium. epidemiology in critical care (DECCA): an international study. Salluh JI, Soares M, Teles JM, ,  other: 2-s2.0-78549262132. Critical Care. . 2010. 14, 
+Diurnal sedative changes during intensive care: impact on liberation from mechanical ventilation and delirium. . Seymour CW, Pandharipande PP, Koestner T, ,  other: 2-s2.0-84866531697.  pmid: 22824928. Critical Care Medicine. . 2012. 40, 2788, 2796, 
+Prevalence and associated factors for delirium. in critically ill patients at a Japanese intensive care unit. Tsuruta R, Nakahara T, Miyauchi T, ,  other: 2-s2.0-78649517990.  pmid: 21112452. General Hospital Psychiatry. . 2010. 32, 607, 611, 
+Dexmedetomidine vs midazolam for sedation of critically Ill patients A randomized trial. Riker RR, Shehabi Y, Bokesch PM, ,  other: 2-s2.0-59649127447.  pmid: 19188334. Journal of the American Medical Association. . 2009. 301, 489, 499, 
+Factors predisposing to coma and delirium. : fentanyl and midazolam exposure; CYP3A5, ABCB1, and ABCG2 genetic polymorphisms; and inflammatory factors. Skrobik Y, Leger C, Cossette M, Michaud V, Turgeon J,  other: 2-s2.0-84875790477.  pmid: 23385102. Critical Care Medicine. . 2013. 41, 999, 1008, 
+A comparison of the CAM-ICU and the NEECHAM confusion scale in intensive care delirium. assessment: an observational study in non-intubated patients. van Rompaey B, Schuurmans MJ, Shortridge-Baggett LM, Truijen S, Elseviers M, Bossaert L,  other: 2-s2.0-40449091334. Critical Care. . 2008. 12, 
+Intensive care unit delirium. is an independent predictor of longer hospital stay: a prospective analysis of 261 non-ventilated patients. Thomason JWW, Shintani A, Peterson JF, Pun BT, Jackson JC, Ely EW,  other: 2-s2.0-23744460868.  pmid: 16137350. Critical Care. . 2005. 9, R375, 381, 
+ Delirium. in postoperative nonventilated intensive care patients: risk factors and outcomes. Serafim RB, Dutra MF, Saddy F, ,  other: 2-s2.0-84875315421.  pmid: 22356683. Annals of Intensive Care. . 2012. 2, 6 pages, 
+Efficacy and safety of a paired sedation and ventilator weaning protocol for mechanically ventilated patients in intensive care (Awakening and Breathing Controlled trial): a randomised controlled trial. Girard TD, Kress JP, Fuchs BD, ,  other: 2-s2.0-38049017332. The Lancet. . 2008. 371, 126, 134, 
+Effect of sedation with dexmedetomidine vs lorazepam on acute brain dysfunction in mechanically ventilated patients: the MENDS randomized controlled trial. Pandharipande PP, Pun BT, Herr DL, ,  other: 2-s2.0-37149040245.  pmid: 18073360. Journal of the American Medical Association. . 2007. 298, 2644, 2653, 
+Sedation, delirium. and mechanical ventilation: the “ABCDE” approach. Morandi A, Brummel NE, Ely EW,  other: 2-s2.0-78651466172.  pmid: 21169829. Current Opinion in Critical Care. . 2011. 17, 43, 49, 
+Intensive care unit environment may affect the course of delirium. . Zaal IJ, Spruyt CF, Peelen LM, ,  other: 2-s2.0-84875427813.  pmid: 23093246. Intensive Care Medicine. . 2013. 39, 481, 488, 
+Eye masks and earplugs improve patient’s perception of sleep. Jones C, Dawson D,  other: 2-s2.0-84865303684.  pmid: 22897811. Nursing in Critical Care. . 2012. 17, 247, 254, 
+Early physical and occupational therapy in mechanically ventilated, critically ill patients: a randomised controlled trial. Schweickert WD, Pohlman MC, Pohlman AS, ,  other: 2-s2.0-65849187703. The Lancet. . 2009. 373, 1874, 1882, 
+Cognitive improvement during continuous sedation in critically ill, awake and responsive patients: the Acute Neurological ICU Sedation Trial (ANIST). Mirski MA, Lewin JJ, Ledroux S, ,  other: 2-s2.0-77955926191.  pmid: 20376430. Intensive Care Medicine. . 2010. 36, 1505, 1513, 
+Effects of routine monitoring of delirium. in a surgical/trauma intensive care unit. Bigatello LM, Amirfarzan H, Haghighi AK, ,  other: 2-s2.0-84874895934. Journal of Trauma and Acute Care Surgery. . 2012. 74, 876, 883, 
+The confusion assessment method for the intensive care unit (CAM-ICU) and intensive care  screening checklist (ICDSC) for the diagnosis of delirium. delirium. : a systematic review and meta-analysis of clinical studies. Gusmao-Flores D, Figueira Salluh JI, Chalhub RT, Quarantini LC,  other: 2-s2.0-84863224781. Critical Care. . 2012. 16, 
+

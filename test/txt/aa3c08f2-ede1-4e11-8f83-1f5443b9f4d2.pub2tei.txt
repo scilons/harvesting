@@ -1,0 +1,278 @@
+Echinococcus granulosus Protoscoleces upon Induction of Strobilation
+
+Egranulosus
+
+Debarba João Antonio 
+
+Monteiro Karina Mariante 
+
+Moura Hercules 
+
+Barr John R. 
+
+Ferreira Henrique Bunselmeyer 
+
+Zaha Arnaldo 
+email: zaha@cbiot.ufrgs.br
+
+Zhang Wenbao 
+Editor Journal: PLOS Neglected Tropical Diseases
+
+
+Background
+
+Echinococcus granulosusEgranulosus protoscoleces (PSCs) upon the induction of strobilar development.
+
+
+Methodology/Principal Findings
+
+in vitro incorporation of AHA with different tags into newly synthesized proteins (NSPs) by PSCs was analyzed using SDS-PAGE and confocal microscopy. The LC-MS/MS analysis of AHA-labeled NSPs by PSCs undergoing strobilation allowed for the identification of 365 proteins, of which 75 were differentially expressed in comparison between the presence or absence of strobilation stimuli and 51 were expressed exclusively in either condition. These proteins were mainly involved in metabolic, regulatory and signaling processes.
+
+
+Conclusions/Significance
+
+After the controlled-labeling of proteins during the induction of strobilar development, we identified modifications in protein expression. The changes in the metabolism and the activation of control and signaling pathways may be important for the correct parasite development and be target for further studies.
+
+
+ 
+
+
+Author Summary
+
+Echinococcus granulosus, hydatid cysts produce the pre-adult form, which has the ability to either differentiate into an adult worm (strobilation) or dedifferentiate into a secondary hydatid cyst. We used different protein tags that allowed for the visualization and purification of proteins produced specifically after the induction of strobilar development to identify proteins that might be involved in this process (temporally controlled and context-dependent). As a result, we found proteins that are involved in important processes during development, such as energy metabolism, control pathways and cellular communication. We believe that these results will be useful for the development of scientific approaches to controlling and preventing cystic hydatid disease.
+
+Keywords: Research Article
+Introduction
+
+The parasite Echinococcus granulosus is a cestode tapeworm that acts as the causative agent of cystic echinococcosis (cystic hydatid disease), one of the 17 neglected tropical diseases to be recently prioritized by the World Health Organization [1]. During its life cycle, the E. granulosus adult worm resides in the intestine of the definitive host (e.g., dogs), releasing their eggs with the host feces. Following ingestion by the intermediate host (e.g., domestic ungulates), the eggs release oncospheres that penetrate the intestinal wall and then migrate to various organs of the host. At the organ site, the oncosphere develops in the larval stage of the parasite, the hydatid cyst (metacestode). The pre-adult forms (protoscolex, PSC) are asexually formed in the cyst germinal cellular layer and liberated into the lumen of hydatid cysts [[START_REF] P | Echinococcosis: a review[END_REF]–[START_REF] M | Regionalization of DNA and protein synthesis in developing stages of the parasitic platyhelminth Echinococcus granulosus[END_REF]]. In the cyst cavity, PSCs may remain in an inactive state for years until the structural integrity of the cyst is lost and they exhibit a dual developmental capacity. When ingested by a definitive host, PSCs sexually differentiate into fully developed, segmented adult worms in a process called strobilation. Alternately, upon hydatid cyst rupture and the release of its contents into the peritoneal cavity of an intermediate host, PSCs can dedifferentiate into secondary hydatid cysts [[START_REF] WB | Echinococcus granulosus: pre-culture of protoscoleces in vitro significantly increases development and viability of secondary hydatid cysts in mice[END_REF]].
+
+This dual developmental capacity of the parasite and its requirement for more than one host to complete its life cycle are associated with its ability to readily respond to host environmental changes and regulate its gene expression and protein synthesis [[START_REF] HC | Development-specific differences in the proteomics of Angiostrongylus cantonensis[END_REF]–[START_REF] DC | Labeling, detection and identification of newly synthesized proteomes with bioorthogonal non-canonical amino-acid tagging[END_REF]]. Transcriptional and proteomic studies have identified differentially expressed genes and proteins between the different life stages and cyst components of E. granulosus [[START_REF] H | The genome of the hydatid tapeworm Echinococcus granulosus[END_REF], [START_REF] SJ | Proteomic characterization of larval and adult developmental stages in Echinococcus granulosus reveals novel insight into host-parasite interactions[END_REF]–[START_REF] J | A transcriptomic analysis of Echinococcus granulosus larval stages: implications for parasite biology and host adaptation[END_REF]]. However, the identities of the proteins responsible for key molecular events that lead to structural changes of the parasite and its transition between different developmental stages remain essentially unknown. One possible reason for this is the difficulty of indirectly associating changes in gene expression to the response from a particular stimulus. Consequently, the direct visualization and identification of newly synthesized proteins (NSPs) is useful for revealing the spatiotemporal characteristics of proteomes during development [[START_REF] L | Vibrational imaging of newly synthesized proteins in live cells by stimulated Raman scattering microscopy[END_REF]].
+
+Recently, the application of bioorthogonal non-canonical amino acid tagging (BONCAT) and fluorescent non-canonical amino acid tagging (FUNCAT) have been described for the non-radioactive labeling, visualization, purification and identification of NSPs [[START_REF] DC | Labeling, detection and identification of newly synthesized proteomes with bioorthogonal non-canonical amino-acid tagging[END_REF], [START_REF] DC | Selective identification of newly synthesized proteins in mammalian cells using bioorthogonal noncanonical amino acid tagging (BONCAT)[END_REF], [START_REF] DC | In situ visualization and dynamics of newly synthesized proteins in rat hippocampal neurons[END_REF]]. In BONCAT, newly synthesized proteins containing non-canonical amino acids containing either azide or alkyne moieties, such as the methionine (Met) analogue azidohomoalanine (AHA), are chemically combined with affinity tags. The alkyne or azide functional groups used in BONCAT require further purification steps, whereas FUNCAT uses fluorescent tags for in situ visualization. BONCAT has been used for labeling NSPs in response to different stimulus in mammalian [[START_REF] DC | Selective identification of newly synthesized proteins in mammalian cells using bioorthogonal noncanonical amino acid tagging (BONCAT)[END_REF], [START_REF] DC | In situ visualization and dynamics of newly synthesized proteins in rat hippocampal neurons[END_REF]] and bacterial [[START_REF] G | Identification and quantitation of newly synthesized proteins in Escherichia coli by enrichment of azidohomoalanine-labeled peptides with diagonal chromatography[END_REF]] cells. Moreover, BONCAT has been used in combination with FUNCAT to show NSPs in zebrafish [[START_REF] FI | Non-canonical amino acid labeling in vivo to visualize and affinity purify newly synthesized proteins in larval zebrafish[END_REF]]. Further adaptations have allowed the application of these methods to identifying NSPs in model organisms such as Caenorhabditis elegans, fruit fly and mouse [[START_REF] F | Teaching old NCATs new tricks: using non-canonical amino acid tagging to study neuronal plasticity[END_REF]].
+
+Here, we report the application of FUNCAT and BONCAT followed by confocal, SDS-PAGE and MS analyses to study E. granulosus NSPs and to identify 365 AHA-labeled NSPs during the E. granulosus strobilar development in vitro. Some of the identified proteins have important functions in key processes for the survival and development of the parasite, such as metabolic reactions and processes involved in host/parasite relationships. The further applicability of these methods for developmental studies in parasitic flatworms is also discussed.
+
+
+Methods
+
+PSC collection
+
+Hydatid cysts from E. granulosus (G1 genotype) were obtained from the naturally infected livers and lungs of cattle routinely slaughtered in a local abattoir (São Leopoldo, RS, Brazil). Finding hydatid cysts during mandatory animal inspection renders contaminated viscera unfit for human consumption, and E. granulosus contaminated livers and lungs were donated by the abattoir for use in this work. PSCs were collected by aspiration, decanted by gravity and washed several times with PBS, pH 7.4 [[START_REF] KM | Proteomic analysis of the Echinococcus granulosus metacestode during infection of its intermediate host[END_REF]]. The viability of PSCs was determined using the trypan blue exclusion test [[START_REF] J | In vitro protoscolicidal effects of high-intensity focused ultrasound enhanced by a superabsorbent polymer[END_REF]] and the motility was evaluated visually using an inverted light microscope. Only PSCs with viability greater than 90% were used for further analysis. The PSCs were genotyped by one-step PCR [[START_REF] H | Echinococcus ortleppi (G5) and Echinococcus granulosus sensu stricto (G1) loads in cattle from Southern Brazil[END_REF]].
+
+
+Cultivation of PSCs and the metabolic incorporation of AHA
+
+PSCs were cultured in vitro as previously described [23], with minor modifications. Briefly, PSCs were incubated at 37°C and 5% CO2 for 15 min with pepsin (2 mg/mL, Sigma, St. Louis, MO, USA) in Hanks’ Balanced Salt Solution (HBSS), pH 2.0. The PSCs were then washed three times with PBS containing antibiotics (100 IU/mL penicillin and 100 mg/mL streptomycin, Sigma, St. Louis, MO, USA) before being incubated with the appropriate medium. To stimulate the PSCs to undergo strobilar development (SSD), the PSC suspension was transferred to a biphasic medium. Approximately 500 PSCs were used per mL of liquid medium over the solid base. The biphasic medium contained coagulated newborn calf serum (Gibco, Auckland, NZ) as the solid phase, which was obtained by heating the serum at 76°C in a water bath for 10 to 30 min. Each 100 mL of the liquid phase consisted of 83.5 mL RPMI without Met (Gibco, Grand Island, NY, USA), 15 mL fetal bovine serum (Vitrocell, Campinas, SP, BR), 1.15 mL glucose (Merck, Loughborough, UK) 30% in 18 megaOhm water, 0.35 mL taurocholate 0.2% (Sigma, St. Louis, MO, USA) in HBSS, 100 IU/mL penicillin/streptomycin and AHA (Invitrogen, Eugene, OR, USA) in a final concentration of 50 μM. The control without stimuli for strobilar development (NSD) consisted of PSCs maintained in a monophasic medium containing RPMI without Met, 15% of fetal bovine serum and AHA (50 μM). The negative control (NC) for AHA incorporation consisted of the NSD condition without AHA. The cultures were maintained at 37°C and 5% CO2 for 24 h for the proteome analysis or 72 h for the other experiments.
+
+
+Detection of newly synthesized proteins
+
+SDS-PAGE
+
+Cell lysis and protein extraction were performed using the Click-It Metabolic Labeling Reagents for Proteins kit (Invitrogen, Eugene, OR, USA) according to manufacturer’s instructions, with modifications. Briefly, the PSCs were transferred from the culture medium to a 1.5 mL tube and washed three times with PBS. Then, 200 μL of lysis buffer (1% SDS in 50 mM Tris-HCl, pH 8.0) were added per 1500 PSCs. After 15 min of incubation on ice, the PSCs were gently homogenized using a needle and a syringe. The lysate was sonicated for 3 x 30 sec with a 60 sec interval between pulses, vortexed for 5 min and centrifuged at 13,000×g at 4°C for 5 min. The protein concentration was determined by fluorometry using the Qubit Protein Assay Kit (Invitrogen, Carlsbad, CA, USA), followed by precipitation with methanol/chloroform.
+
+The proteins were solubilized in lysis buffer and 200 μg were labeled using the Click-iT Tetramethylrhodamine (TAMRA) alkyne Protein Analysis Detection Kit (Invitrogen, Eugene, OR, USA) according to the manufacturer's instructions. After labeling, the proteins were precipitated with methanol/chloroform, resuspended in Thiourea/Urea buffer (7 M urea, 2 M thiourea, 4% CHAPS) and separated in 12% SDS-PAGE. The TAMRA-labeled proteins were visualized under 300 nm ultraviolet (UV) light.
+
+
+Confocal microscopy
+
+To visualize the spatial distribution of AHA-labeled NSPs, whole mount PSCs were fixed at room temperature with 4% paraformaldehyde (in PBS) for 30 min. The PSCs were permeabilized with proteinase K (20 μg/mL) for 20 min, followed by two 5-min washes in PBS/0.1 M glycine, two 15-min washes in PBS/0.1% Triton X-100 and a final 10-min wash in PBS/1% BSA before conjugation with Alexa Fluor 488 Alkyne using the Click-iT Cell Reaction Buffer Kit (Invitrogen, Eugene, OR, USA). Subsequently, the DNA was stained with 50 mM 4',6-diamidino-2-phenylindole (DAPI) in PBS-Tween 0.05% containing 1% BSA for 20 min. Fluoromount (Sigma, St. Louis, MO, USA) and coverslips were used to preserve the PSCs. Images were obtained using an Olympus FluoView 1000 confocal microscope and the post-acquisition processing and analysis were performed using ImageJ (NCBI, NIH). One-Way Anova statistical analysis was performed, assuming p<0.05 as significant.
+
+
+
+Identification of newly synthesized proteins
+
+Sample preparation and mass spectrometry
+
+The PSC protein extraction was performed according to the Click-iT Protein Enrichment Kit (Invitrogen, Eugene, OR, USA) manufacturer’s instructions. Briefly, the PSCs were incubated in urea lysis buffer (8 M urea, 200 mM Tris pH 8.0, 4% CHAPS, 1 M NaCl) supplemented with protease inhibitors (Sigma, St. Louis, MO, USA) on ice for 10 min. Then, the lysate was sonicated for 3 x 30 sec with a 60 sec interval between pulses, vortexed for 5 min and centrifuged at 10,000×g at 4°C for 5 min. An 800 μL aliquot of supernatant was used for click chemistry reactions with alkyne agarose resin. Protein reduction with DTT at 70°C and alkylation with iodoacetamide at room temperature were performed before the resin was washed with 5 x 2 mL SDS Wash Buffer, 10 x 2 mL 8 M urea and 10 x 2 mL 20% acetonitrile for the stringent removal of non-specifically bound proteins. The resin-bound proteins were transferred to a clean tube and digested with trypsin (10 μL of 0.1 μg/μL, Promega, Madison, WI, USA) in approximately 200 μL of digestion buffer (100 mM Tris, 2 mM CaCl2, 10% acetonitrile). After a 5-min centrifugation at 1,000×g, the supernatant was treated with 2% acetonitrile, acidified with trifluoroacetic acid and desalted in HLB cartridges (Waters, Milford, MA, USA). The peptides were then eluted with 50% acetonitrile/0.1% TFA, quantified using a NanoDrop (Thermo Fisher Scientific, Waltham, MA, USA) at 205 nm and lyophilized in a SpeedVac concentrator.
+
+The peptides were reconstituted using 0.1% formic acid (Thermo Scientific, Rockford, IL) in water (Burdick and Jackson, Muskegon, MI), loaded onto a nanoAcquity UPLC system (Waters Corporation, Milford, MA) and separated using a gradient elution. The mobile phase solvents consisted of (solvent A) 0.1% formic acid in water and (solvent B) 0.1% formic acid in acetonitrile (Burdick and Jackson). The gradient flow was set at 300 nl/min. The profile consisted of a hold at 5% B for 5 min, followed by a ramp up to 35% B over 25 min, then a ramp up to 95% B in 5 min, a hold at 95% for 5 min before returning to 5% B in 5 min and re-equilibration at 5% B for 20 min. After chromatography, the peptides were introduced into an Orbitrap Elite tandem mass spectrometer (Thermo Scientific, San Jose, CA). A 2.0 kV voltage was applied to the nano-LC column. The mass spectrometer was programmed to perform data-dependent acquisition by scanning the mass range from mass-to-charge (m/z) 400 to 1600 at a nominal resolution setting of 60,000 for parent ion acquisition in the Orbitrap. For the MS/MS analysis, the mass spectrometer was programmed to select the top 15 most intense ions with two or more charges. The experiment was performed in two biological and two technical replicates. Each biological sample was composed of PSCs collected from one hydatid cyst.
+
+
+Data analysis
+
+The MS/MS raw data were processed using msConvert (ProteoWizard, version 3) [[START_REF] MC | A cross-platform toolkit for mass spectrometry and proteomics[END_REF]], and the peak lists were exported in the Mascot Generic Format (.mgf). The MS/MS data were analyzed using Mascot Search Engine (Matrix Science, version 2.3.02) against a local E. granulosus database (21764 sequences) containing the deduced amino acid sequences from the genome annotation available on GeneDB [[START_REF] IJ | The genomes of four tapeworm species reveal adaptations to parasitism[END_REF]] and the Chinese National Human Genome Center at Shanghai (CHGCS) [[START_REF] H | The genome of the hydatid tapeworm Echinococcus granulosus[END_REF]]. The search parameters included a fragment ion mass tolerance of 1 Da and a peptide ion tolerance of 10 ppm. Carbamidomethylation was specified as a fixed modification, whereas the oxidation of methionine was specified as a variable modification.
+
+Scaffold (Proteome Software Inc., version 4.4.1) was used to validate the peptide and protein identifications. The peptide identifications were accepted if they could be established at greater than 95.0% probability as assigned by the Peptide Prophet algorithm [[START_REF] A | Empirical statistical model to estimate the accuracy of peptide identifications made by MS/MS and database search[END_REF]]. The protein identifications were accepted if they could be established at greater than 99% probability as assigned by the Protein Prophet algorithm [[START_REF] AI | A statistical model for identifying proteins by tandem mass spectrometry[END_REF]] and contained at least 2 identified peptides. The false discovery rate, FDR (Decoy), was 0.0% for proteins and peptides. The normalized spectral abundance factor (NSAF) [[START_REF] B | Statistical analysis of membrane proteome expression changes in Saccharomyces cerevisiae[END_REF]] was calculated for each protein, and the quantitative differences were statistically analyzed using Student’s t-test in Scaffold. The differences with p-values lower than 0.05 were considered statistically significant. Proteins with p-value < 0.05 were selected for the hierarchical clustering analysis. A heat map graphical representation was performed in Perseus software (MaxQuant, version 1.5.1.6.) [[START_REF] J | MaxQuant enables high peptide identification rates, individualized p.p.b.-range mass accuracies and proteome-wide protein quantification[END_REF]]. Protein NSAFs were normalized by their Z-scores and clustered using the Euclidean distance method with average linkages.
+
+The eggNOG database (version 4.1, http://eggnogdb.embl.de/#/app/home) [[START_REF] S | eggNOG v4.0: nested orthology inference across 3686 organisms[END_REF]] was used to acquire the functional annotation for the identified proteins.
+
+
+
+
+Results
+
+We have established an in vitro model of E. granulosus PSC strobilar development under low potential sources of Met and conditions that promote the efficient incorporation of AHA. This treatment has kept the characteristic morphological changes of strobilar development without affecting viability (S1 and S2 Figs; S1 Text). In addition, we analyzed the genomic data for E. granulosus to confirm the feasibility of AHA labeling because proteins with non-terminal Met residues are required for this purpose (S1 Text).
+
+Detection of newly synthesized proteins detection
+
+The proteins synthesized by E. granulosus PSCs after 72 h of cultivation in the presence of AHA (SSD) were labeled with TAMRA and visualized under UV to verify their electrophoretic profiles. The pattern of bands in the total extract of PSCs was assessed by inspection of the gels stained with coomassie blue (Fig 1A). The NSPs of the PSCs could be visualized by UV in the same gel. The analysis of the NSPs revealed a complex but lower number of distinct banding patterns that ranged from 10 to 225 kDa (Fig 1B). In the negative control condition without AHA, the total proteins were visualized with coomassie blue (Fig 1C), but no band corresponding to NSPs was visualized under UV (Fig 1D) except for a non-incorporated TAMRA residual band, indicating the high specificity of the reaction.
+
+Fig 1
+
+Detection of NSPs from in vitro cultured E. granulosus PSCs.
+
+The coomassie-stained proteins and UV detected TAMRA-labeled NSPs from the PSCs incubated for 72 h in the presence (A and B) or absence (C and D) of AHA, respectively.
+
+To evaluate whether the AHA-labeling methodology could be applied to identifying NSPs from in toto PSCs and to verify whether the labeled proteins were associated with a particular site or structure in PSCs undergoing strobilation (SSD), Alexa Fluor 488-labeled AHA-containing NSPs were analyzed in whole mount PSCs by confocal microscopy after 72 h of in vitro culture (Fig 2). The fluorescence signal corresponding to the labeled NSPs was widely distributed and could be detected all over the PSCs (Fig 2A), though there was a possible correlation between the NSPs and the suckers. In contrast, no NSP-associated fluorescence could be detected in the control experiments. The levels of DAPI fluorescence remained stable under the different conditions (Fig 2B–2D). The estimated fluorescence for the NSP-Alexa Fluor and DAPI are shown in Fig 1E.
+
+Fig 2
+
+In toto visualization of proteins synthesized by E. granulosus PSCs induced to strobilar development.
+
+(A) NSPs were specifically visualized in the presence of AHA and Alexa Fluor 488 Alkyne. The other images represent the DAPI nuclei staining, the bright field merges of DAPI and Alexa Fluor 488 antibody staining and the bright field images. (B) AHA+/Alexa-, (C) AHA-/Alexa+ and (D) AHA-/Alexa- did not show significant fluorescence or autofluorescence (400x). (E) The quantification of NSP (Alexa Fluor 488) and nucleic acid regions (DAPI) fluorescence. a.u., arbitrary units.
+
+
+Identification of newly synthesized proteins
+
+We next explored the identities of the NSPs expressed in PSCs undergoing strobilation over a 24-h time window. As we searched for proteins involved in the strobilation process, we chose a shorter culture time because longer times may dilute the importance of these molecules. Scaffold was used to validate 365 non-redundant proteins in the AHA samples (Fig 3). In the non-AHA samples, we found 14 proteins that were excluded from subsequent analyzes. The purified NSPs from PSCs either with strobilation stimuli (SSD) or without strobilation stimuli (NSD) were identified by LC-MS/MS, which allowed for the identification of 248 and 275 proteins, respectively. A list of the newly synthesized proteins identified in both samples is provided in S1 Table.
+
+Fig 3
+
+Proteins identified in E. granulosus PSCs after the induction of strobilar development.
+
+Venn diagram showing the identified proteins in the AHA and control samples. (A) Exclusive proteins identified in SSD and CSD. (B) Differentially expressed proteins.
+
+We found 51 proteins (23 SSD and 28 NSD) in only one of the conditions studied in at least two replicates. We normalized the other 233 identified proteins by NSAF and applied Student’s t-test to find the differentially expressed proteins. 75 proteins were considered to be differentially expressed, with 34 considered to be more highly expressed in SSD and 41 more highly expressed in NSD (Table 1).
+
+
+Table: Table 1
+
+
+Table: Differentially expressed proteins.
+
+The proteins that were identified as exclusive in at least two replicates or the proteins that were differentially expressed with significant T-Test values (p≤0.05) are presented.
+
+aFunctional classification determined by eggNOG.
+
+bProtein accession numbers according to GeneDB (www.genedb.org/).
+
+cProtein accession numbers according to NCBI (www.ncbi.nlm.nih.gov/).
+
+dAverage NSAF for SSD replicates.
+
+eAverage NSAF for NSD replicates.
+
+
+In SSD, several proteins are involved in metabolic reactions (Fig 4) and may indicate how the parasite obtains energy during its development into the adult worm. A feasible metabolic pathway for E. granulosus involves phosphoenolpyruvate, which is carboxylated to give oxaloacetate. Oxaloacetate is reduced to malate, which is then either oxidatively decarboxylated to pyruvate or reduced to succinate. Moreover, pyruvate can be converted into acetyl-CoA, which can participate in the tricarboxylic acid cycle or be converted into acetate.
+
+Fig 4
+
+Metabolism in E. granulosus PSCs after induction of the strobilar stage.
+
+A representative schematic of the metabolic pathways that may be active during the strobilar development of PSCs. These reactions comprise the degradation of carbohydrates to phosphoenolpyruvate and the production of pyruvate and succinate.1) Phosphoenolpyruvate carboxykinase; 2) NADP-dependent malic enzyme; 3) Pyruvate dehydrogenase; 4) 2 amino 3 ketobutyrate coenzyme A ligase; 5) Citrate synthase; 6) Aconitate hydratase mitochondrial; and 7) Succinate dehydrogenase ubiquinone.
+
+A functional annotation of the NSPs is presented in Table 1 (data summarized in Fig 5A). The most representative terms in the SSD were related to post-translational modification, protein turnover, and chaperones (O, 30%), energy production and conversion (C, 19%), cytoskeleton (Z, 11%), intracellular trafficking, secretion, and vesicular transport (U, 9%) and transcription (K, 7%). In the NSD condition, the most representative functions were cytoskeleton (Z, 20%), signal transduction mechanisms (T, 17%), post-translational modification, protein turnover, and chaperones (O, 15%) and RNA processing and modification (A, 10%). A hierarchical clustering of the up-regulated proteins listed in Table 1 was performed using the Z-score calculation on NSAF, and the results were represented as a heat map (Fig 5B). Two main clusters of the NSPs during the strobilar stimuli showing high (red) or low (green) expression.
+
+Fig 5
+
+Comparative analysis of NSPs from E. granulosus PSCs after the induction of strobilar development.
+
+(A) Functional categories of total identified NSPs. Percentages of identified proteins in each functional category are indicated. (O) Post-translational modification, protein turnover, and chaperones; (C) Energy production and conversion; (Z) Cytoskeleton; (U) Intracellular trafficking, secretion, and vesicular transport; (S) Function unknown; (K) Transcription; (J) Translation, ribosomal structure and biogenesis; (A) RNA processing and modification; (F) Nucleotide transport and metabolism; (E) Amino acid transport and metabolism; (T) Signal transduction mechanisms; (D) Cell cycle control, cell division, chromosome partitioning; (G) Carbohydrate transport and metabolism; (Q) Secondary metabolites biosynthesis, transport, and catabolism; (L) Replication, recombination and repair; (P) Inorganic ion transport and metabolism; (M) Cell wall/membrane/envelope biogenesis. The distribution of level 3 biological processes for SSD and NSD-exclusive and up-regulated proteins. (B) A heat map from NSPs with high (red) or low (green) expression levels between the SSD and NSD groups.
+
+
+
+Discussion
+
+Techniques that allow for the selective labeling of molecular targets are powerful tools for understanding the molecular pathways involved in the strobilation process and the identification of key proteins that are activated in response to specific stimuli. The high specificity of AHA-labeling has been proven to be non-toxic as it does not alter the global protein synthesis rates or cause significant protein misfolding or degradation [[START_REF] DC | Selective identification of newly synthesized proteins in mammalian cells using bioorthogonal noncanonical amino acid tagging (BONCAT)[END_REF], [START_REF] FI | Non-canonical amino acid labeling in vivo to visualize and affinity purify newly synthesized proteins in larval zebrafish[END_REF], [START_REF] F | Teaching old NCATs new tricks: using non-canonical amino acid tagging to study neuronal plasticity[END_REF], [START_REF] PS | Unnatural amino acid incorporation onto adenoviral (Ad) coat proteins facilitates chemoselective modification and retargeting of Ad type 5 vectors[END_REF]]. Furthermore, AHA is incorporated exclusively into NSPs without interfering with preexisting proteins.
+
+Ethical and practical difficulties in undertaking in vivo studies bring up the necessity to develop in vitro systems. Thus, we have successfully obtained an in vitro model of E. granulosus PSCs undergoing strobilar development under low potential sources of Met and conditions that facilitate the efficient incorporation of AHA. The genomic data for E. granulosus were also analyzed and confirm the feasibility of AHA labeling because proteins with non-terminal Met residues are required for this purpose (S1 Text). Another factor contributing to the success of AHA-labeling is that the genome of this parasite showed no machinery for the endogenous synthesis of Met [[START_REF] H | The genome of the hydatid tapeworm Echinococcus granulosus[END_REF]].
+
+SDS-PAGE and confocal microscopy were useful in detecting the incorporation of AHA. The confocal microscopy showed a possible correlation between the NSPs and PSCs suckers. In Mesocestoides corti, the apical massif is a polynucleated cell mass that differentiates into several cell types [[START_REF] E | Ultrastructural study of the tetrathyridium of Mesocestoides corti Hoeppli, 1925: tegument and parenchyma[END_REF]]. This structure is a part of the tegmental syncytium and is located at the top of the scolex, next to the suckers. Although studies using DNA labeling in E. granulosus have not demonstrated the existence of a proliferation site in this region [[START_REF] C | Cellular organization and appearance of differentiated structures in developing stages of the parasitic platyhelminth Echinococcus granulosus[END_REF]], the possible correlation between the NSPs and the suckers may correspond to an increased protein synthesis site.
+
+The expression pattern identified by proteomic analysis of NSPs from PSC without stimuli for strobilar development revealed proteins involved in basic cellular functions, such as metabolic processes, regulation of biological processes and cellular component organization. In this sample, we have identified proteins related to transcription, translation and cytoskeletal.
+
+In contrast, proteomic analysis of NSPs from SSD samples indicated changes in parasite metabolism and this has been reported with development [[START_REF] J | Forty years of helminth biochemistry[END_REF]–[START_REF] CC | Factors influencing the development and carbohydrate metabolism of Echinococcus granulosus in dogs[END_REF]] In more advanced stages of worm development, there is a shift from cytosolic to mitochondrial metabolism, which tends to produce more acetate and succinate, two end products with a higher energy yield than lactate [[START_REF] CC | Factors influencing the development and carbohydrate metabolism of Echinococcus granulosus in dogs[END_REF]–[START_REF] Y | The threonine degradation pathway of the Trypanosoma brucei procyclic form: the main carbon source for lipid biosynthesis is under metabolic control[END_REF]]. Thereby, changes in energy-producing pathways associated with maturation may be essential for both the correct progression of parasite life cycle as well as survival.
+
+We found a SNW domain-containing protein that is a member of the SNW gene family. Human SNW encodes a transcription coactivator that can interact with vitamin D receptor (VDR) and retinoid X receptor (RXR) [[START_REF] P | Transcriptional coregulator SNW/SKIP: the concealed tie of dissimilar pathways[END_REF]]. It is believed that VDR and RXR may play key roles in stimulating PSCs to develop into adult worms [[START_REF] H | The genome of the hydatid tapeworm Echinococcus granulosus[END_REF], [START_REF] Y | Genome-wide sequencing of small RNAs reveals a tissue-specific loss of conserved microRNA families in Echinococcus granulosus[END_REF]]. The binding and activation of these receptors by bile acid salts regulates the expression of genes involved in differentiation, development, homeostasis and metabolism. Therefore, finding an SNW protein may indicate the presence of an active state of VDR/RXR in SSD, which is plausible given these findings.
+
+We also found three charged multivesicular body proteins that are components of the endosomal sorting complex required for transport III (ESCRT-III) [[START_REF] PG | Multivesicular bodies: co-ordinated progression to maturity[END_REF]–[START_REF] H | The role of charged multivesicular body protein 5 in programmed cell death in leukemic cells[END_REF]]. ESCRT-III participates in the degradation of the surface receptor proteins, the formation of endocytic multivesicular bodies and the down-regulation of several signaling pathways. We also identified a clathrin light chain, a subunit of clathrin that participates in several membrane traffic pathways [[START_REF] HT | COP and clathrin-coated vesicle budding: different pathways, common approaches[END_REF]–[START_REF] FM | Diversity of clathrin function: new tricks for an old protein[END_REF]]. Extracellular vesicles are derived from the multivesicular body and act in host/parasite relationships and cell–cell signaling [[START_REF] AH | Exosomes secreted by nematode parasites transfer small RNAs to mammalian cells and modulate innate immunity[END_REF], [START_REF] O | Parasite extracellular vesicles: mediators of intercellular communication[END_REF]]. Although this is a preliminary result for E. granulosus, it is encouraging to find proteins related to these functions. This cell-cell communication via exosome-like vesicles has been related to sexual differentiation, survival and population density [[START_REF] N | Cell-cell communication between malaria-infected red blood cells via exosome-like vesicles[END_REF]].
+
+Interestingly, a comparison of the SSD up-regulated proteins showed no apparent correlation with the previously published RNAseq data [[START_REF] H | The genome of the hydatid tapeworm Echinococcus granulosus[END_REF]]. However, RNAseq data includes only expression profiles from either pepsin-activated PSCs or adult worms collected from dogs, with no data available for the transition between these two stages. Therefore, we believe that this only reinforces the importance of our experimental approach in the attempt to identify early molecular events that are triggered by a developmental stimulus.
+
+This is the first report of an efficient labeling and identification of NSPs with AHA in flatworms, which provides an interesting tool for use in the search for regulatory molecules in E. granulosus and other parasitic organisms. The temporally controlled and context-dependent labelling of synthesized proteins allow the association between molecular changes and the processes occurring during induction of strobilation. Whereas the steps of induction between different stages play a central role to the correct development of the parasite, the knowledge of such processes can have great value to the improvement of new disease control strategies. Although there is vaccine for the intermediate host [[START_REF] MW | Vaccination against hydatid disease[END_REF]], the WHO recommends that other stages should also be targeted for intervention [1], which would make more efficient control. Still, considering that regulatory processes may be conserved among different helminths, the results obtained here can serve as a starting point for control studies of other parasites.
+
+
+Supporting Information
+
+ In vitro induction of strobilar development in E. granulosus PSCs.
+
+PSCs after pepsin treatment (A) and after 3 days in culture without stimuli for strobilar development (B). After one week, NSD worms present a small number of calcareous corpuscles (C). PCSs after 3 days in complete biphasic medium (D). After 5 days, calcareous corpuscles are much reduced and excretory canals (e) become evident (E) and, after one week, posterior excretory bladder (bl) is also visible (F) Magnification, 100x (A, B and D) and 200x (C, E and F).
+
+(TIF)
+
+   AHA is incorporated in proteins synthesized by E. granulosus PSCs.
+
+After incubation with 0–100 μM AHA for 12−72 h, the biotin-labeled AHA-containing NSPs were detected by immunoblot (A) and quantified (B) by comparing the intensities of the sample dots and the biotinylated Bovine Serum Albumin standard dots.
+
+(TIF)
+
+   NSPs identified in the E. granulosus PSCs.
+
+The complete list of peptides and proteins normalized by NSAF is shown. The qualitative profiles for Excl SSD or Excl NSD (protein exclusive to SSD or NSD, respectively), SSD-1R or NSD-1R (proteins identified in just one replicate of SSD or NSD, respectively), or NC-excluded (proteins identified in the negative control and excluded from analysis) or the quantitative profiles for SSD (SSD high, NSD low) or NSD (SSD low, NSD high) with their respective T-Test values are also shown.aProtein accession numbers according to GeneDB (www.genedb.org/).bProtein accession numbers according to NCBI (www.ncbi.nlm.nih.gov/).
+
+(XLSX)
+
+   Supplemental experiments.
+
+Additional methods and results used in genomic data analysis, PCS cultivation and dot blot assays.
+
+(DOCX)
+
+  
+We acknowledge the Centro de Microscopia Eletrônica at UFRGS for technical support with the confocal microscopy and the Mass Spectrometry Laboratory at the Brazilian Biosciences National Laboratory (LNBio), CNPEM, Campinas, Brazil for their support with the mass spectrometry analyses (MAS—16502).
+
+
+References
+
+WHO. Neglected tropical diseases [cited 2015 04: 08]. Available from: http://www.who.int/neglected_diseases/diseases/en/.
+Echinococcosis: a review. Moro P, Schantz PM, Int J Infect Dis. 2009. 13, 125, 33, 
+Recent advances in the immunology and diagnosis of echinococcosis. Zhang W, McManus DP, FEMS Immunol Med Microbiol. 2006. 47, 24, 41, 
+IgG4 detection of Echinococcus granulosus paramyosin: a useful diagnostic test for human hydatidosis. Kazemi Moghadam Kakhki Z, Ghaffarifar F, Khalilpour A, Abdul Aziz F, Saadatnia G, Noordin R, Clin Vaccine Immunol. 2013. 
+Echinococcus: biology and strain variation. Thompson RC, Lymbery AJ, Int J Parasitol. 1990. 20, 457, 70, 
+The genome of the hydatid tapeworm Echinococcus granulosus. Zheng H, Zhang W, Zhang L, Zhang Z, Li J, Lu G, Nat Genet. 2013. 
+Regionalization of DNA and protein synthesis in developing stages of the parasitic platyhelminth Echinococcus granulosus. Galindo M, Paredes R, Marchant C, Miño V, Galanti N, J Cell Biochem. 2003. 90, 294, 303, 
+Echinococcus granulosus: pre-culture of protoscoleces in vitro significantly increases development and viability of secondary hydatid cysts in mice. Zhang WB, Jones MK, Li J, McManus DP, Exp Parasitol. 2005. 110, 88, 90, 
+Development-specific differences in the proteomics of Angiostrongylus cantonensis. Huang HC, Yao LL, Song ZM, Li XP, Hua QQ, Li Q, PLoS One. 2013. 8, e76982, 
+Identification and quantification of newly synthesized proteins translationally regulated by YB-1 using a novel Click-SILAC approach. Somasekharan SP, Stoynov N, Rotblat B, Leprivier G, Galpin JD, Ahern CA, J Proteomics. 2012. 77, e1, 10, 
+Labeling, detection and identification of newly synthesized proteomes with bioorthogonal non-canonical amino-acid tagging. Dieterich DC, Lee JJ, Link AJ, Graumann J, Tirrell DA, Schuman EM, Nat Protoc. 2007. 2, 532, 40, 
+Proteomic characterization of larval and adult developmental stages in Echinococcus granulosus reveals novel insight into host-parasite interactions. Cui SJ, Xu LL, Zhang T, Xu M, Yao J, Fang CY, J Proteomics. 2013. 
+Proteomic analysis of the Echinococcus granulosus metacestode during infection of its intermediate host. Monteiro KM, de Carvalho MO, Zaha A, Ferreira HB, Proteomics. 2010. 10, 1985, 99, 
+A transcriptomic analysis of Echinococcus granulosus larval stages: implications for parasite biology and host adaptation. Parkinson J, Wasmuth JD, Salinas G, Bizarro CV, Sanford C, Berriman M, PLoS Negl Trop Dis. 2012. 6, e1897, 
+Vibrational imaging of newly synthesized proteins in live cells by stimulated Raman scattering microscopy. Wei L, Yu Y, Shen Y, Wang MC, Min W, Proc Natl Acad Sci U S A. 2013. 110, 11226, 31, 
+Selective identification of newly synthesized proteins in mammalian cells using bioorthogonal noncanonical amino acid tagging (BONCAT). Dieterich DC, Link AJ, Graumann J, Tirrell DA, Schuman EM, Proc Natl Acad Sci U S A. 2006. 103, 9482, 7, 
+In situ visualization and dynamics of newly synthesized proteins in rat hippocampal neurons. Dieterich DC, Hodas JJ, Gouzer G, Shadrin IY, Ngo JT, Triller A, Nat Neurosci. 2010. 13, 897, 905, 
+Identification and quantitation of newly synthesized proteins in Escherichia coli by enrichment of azidohomoalanine-labeled peptides with diagonal chromatography. Kramer G, Sprenger RR, Back J, Dekker HL, Nessen MA, van Maarseveen JH, Mol Cell Proteomics. 2009. 8, 1599, 611, 
+Non-canonical amino acid labeling in vivo to visualize and affinity purify newly synthesized proteins in larval zebrafish. Hinz FI, Dieterich DC, Tirrell DA, Schuman EM, ACS Chem Neurosci. 2012. 3, 40, 9, 
+Teaching old NCATs new tricks: using non-canonical amino acid tagging to study neuronal plasticity. Hinz F, Dieterich D, Schuman E, Curr Opin Chem Biol. 2013. 
+In vitro protoscolicidal effects of high-intensity focused ultrasound enhanced by a superabsorbent polymer. Zhang J, Ye B, Kong J, Cai H, Zhao Y, Han X, Parasitol Res. 2013. 112, 385, 91, 
+Echinococcus ortleppi (G5) and Echinococcus granulosus sensu stricto (G1) loads in cattle from Southern Brazil. Balbinotti H, Santos GB, Badaraco J, Arend AC, Graichen D, Haag KL, Vet Parasitol. 2012. 188, 255, 60, 
+Smyth J, Smyth J, In vitro Cultivation of Parasitic Helminthes. 1990. 123, 37, 
+A cross-platform toolkit for mass spectrometry and proteomics. Chambers MC, Maclean B, Burke R, Amodei D, Ruderman DL, Neumann S, Nat Biotechnol. 2012. 30, 918, 20, 
+The genomes of four tapeworm species reveal adaptations to parasitism. Tsai IJ, Zarowiecki M, Holroyd N, Garciarrubio A, Sanchez-Flores A, Brooks KL, Nature. 2013. 496, 57, 63, 
+Empirical statistical model to estimate the accuracy of peptide identifications made by MS/MS and database search. Keller A, Nesvizhskii AI, Kolker E, Aebersold R, Anal Chem. 2002. 74, 5383, 92, 
+A statistical model for identifying proteins by tandem mass spectrometry. Nesvizhskii AI, Keller A, Kolker E, Aebersold R, Anal Chem. 2003. 75, 4646, 58, 
+Statistical analysis of membrane proteome expression changes in Saccharomyces cerevisiae. Zybailov B, Mosley AL, Sardiu ME, Coleman MK, Florens L, Washburn MP, J Proteome Res. 2006. 5, 2339, 47, 
+MaxQuant enables high peptide identification rates, individualized p.p.b.-range mass accuracies and proteome-wide protein quantification. Cox J, Mann M, Nat Biotechnol. 2008. 26, 1367, 72, 
+eggNOG v4.0: nested orthology inference across 3686 organisms. Powell S, Forslund K, Szklarczyk D, Trachana K, Roth A, Huerta-Cepas J, Nucleic Acids Res. 2014. 42, D231, 9, 
+Unnatural amino acid incorporation onto adenoviral (Ad) coat proteins facilitates chemoselective modification and retargeting of Ad type 5 vectors. Banerjee PS, Ostapchuk P, Hearing P, Carrico IS, J Virol. 2011. 85, 7546, 54, 
+Ultrastructural study of the tetrathyridium of Mesocestoides corti Hoeppli, 1925: tegument and parenchyma. Hess E, Z Parasitenkd. 1980. 61, 135, 59, 
+Cellular organization and appearance of differentiated structures in developing stages of the parasitic platyhelminth Echinococcus granulosus. Martínez C, Paredes R, Stock RP, Saralegui A, Andreu M, Cabezón C, J Cell Biochem. 2005. 94, 327, 35, 
+Forty years of helminth biochemistry. Barrett J, Parasitology. 2009. 136, 1633, 42, 
+Reflections on the biochemistry of Echinococcus: past, present and future. McManus DP, Parasitology. 2009. 136, 1643, 52, 
+Factors influencing the development and carbohydrate metabolism of Echinococcus granulosus in dogs. Constantine CC, Bennet-Jenkins EM, Lymbery AJ, Jenkins DJ, Behm CA, Thompson RC, J Parasitol. 1998. 84, 873, 81, 
+Cytochromes in the respiratory chain of helminth mitochondria. Kita K, Hirawake H, Takamiya S, Int J Parasitol. 1997. 27, 617, 30, 
+The threonine degradation pathway of the Trypanosoma brucei procyclic form: the main carbon source for lipid biosynthesis is under metabolic control. Millerioux Y, Ebikeme C, Biran M, Morand P, Bouyssou G, Vincent IM, Mol Microbiol. 2013. 90, 114, 29, 
+Transcriptional coregulator SNW/SKIP: the concealed tie of dissimilar pathways. Folk P, Půta F, Skruzný M, Cell Mol Life Sci. 2004. 61, 629, 40, 
+Genome-wide sequencing of small RNAs reveals a tissue-specific loss of conserved microRNA families in Echinococcus granulosus. Bai Y, Zhang Z, Jin L, Kang H, Zhu Y, Zhang L, BMC Genomics. 2014. 15, 736, 
+Multivesicular bodies: co-ordinated progression to maturity. Woodman PG, Futter CE, Curr Opin Cell Biol. 2008. 20, 408, 14, 
+Molecular mechanism of multivesicular body biogenesis by ESCRT complexes. Wollert T, Hurley JH, Nature. 2010. 464, 864, 9, 
+The role of charged multivesicular body protein 5 in programmed cell death in leukemic cells. Wang H, Liu J, Wang F, Chen M, Xiao Z, Ouyang R, Acta Biochim Biophys Sin (Shanghai). 2013. 45, 383, 90, 
+COP and clathrin-coated vesicle budding: different pathways, common approaches. McMahon HT, Mills IG, Curr Opin Cell Biol. 2004. 16, 379, 91, 
+Clathrin light chains are required for the gyrating-clathrin recycling pathway and thereby promote cell migration. Majeed SR, Vasudevan L, Chen CY, Luo Y, Torres JA, Evans TM, Nat Commun. 2014. 5, 3891, 
+Diversity of clathrin function: new tricks for an old protein. Brodsky FM, Annu Rev Cell Dev Biol. 2012. 28, 309, 36, 
+Exosomes secreted by nematode parasites transfer small RNAs to mammalian cells and modulate innate immunity. Buck AH, Coakley G, Simbari F, McSorley HJ, Quintana JF, Le Bihan T, Nat Commun. 2014. 5, 5488, 
+Parasite extracellular vesicles: mediators of intercellular communication. Twu O, Johnson PJ, PLoS Pathog. 2014. 10, e1004289, 
+Cell-cell communication between malaria-infected red blood cells via exosome-like vesicles. Regev-Rudzki N, Wilson DW, Carvalho TG, Sisquella X, Coleman BM, Rug M, Cell. 2013. 153, 1120, 33, 
+Vaccination against hydatid disease. Lightowlers MW, Dev Biol (Basel). 2002. 110, 81, 7, 
+

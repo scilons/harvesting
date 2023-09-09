@@ -1,0 +1,1182 @@
+1
+
+Nonconvex Sparse Regularization for Deep Neural Networks and its Optimality
+
+Ilsang Ohn11Department of Applied and Computational Mathematics and Statistics, University of Notre Dame, Notre Dame, IN 46556, USA  Yongdai Kim22Department of Statistics, Seoul National University, Seoul 08826, Republic of Korea
+
+  Abstract  
+
+Recent theoretical studies proved that deep neural network (DNN) estimators obtained by minimizing empirical risk with a certain sparsity constraint can attain optimal convergence rates for regression and classification problems. However, the sparsity constraint requires to know certain properties of the true model, which are not available in practice. Moreover, computation is difficult due to the discrete nature of the sparsity constraint. In this paper, we propose a novel penalized estimation method for sparse DNNs, which resolves the aforementioned problems existing in the sparsity constraint. We establish an oracle inequality for the excess risk of the proposed sparse-penalized DNN estimator and derive convergence rates for several learning tasks. In particular, we prove that the sparse-penalized estimator can adaptively attain minimax convergence rates for various nonparametric regression problems. For computation, we develop an efficient gradient-based optimization algorithm that guarantees the monotonic reduction of the objective function.
+
+Keywords: Deep neural network, Adaptiveness, Penalization, Minimax optimality, Sparsity
+
+Introduction
+
+Sparse learning of deep neural networks (DNN) has received much attention in artificial intelligence and statistics. In artificial intelligence, there are a lot of evidences (Han et al., 2015; Frankle and Carbin, 2018; Louizos et al., 2018) to support that sparse DNN can reduce the complexity of a leaned DNN significantly (in terms of the number of parameters as well as the numbers of hidden layers and hidden nodes) without hampering prediction accuracy much. By doing so, we can reduce memory and energy consumption at the prediction phase.
+
+In statistics, recent studies about DNNs for nonparametric regression and classification (Schmidt-Hieber, 2020; Imaizumi and Fukumizu, 2019; Suzuki, 2019; Bauer and Kohler, 2019; Kim et al., 2021) proved that a DNN estimator minimizing an empirical risk with a certain sparsity constraint achieves the minimax optimality for a wide class of functions including smooth functions, piecewise smooth functions and smooth decision boundaries. However, there are still two unanswered questions. The first question is how to choose a suitable level of sparsity, which depends on the unknown smoothness and/or the unknown intrinsic dimensionality of the true function. The second question is computation. Learning a deep architecture with a given sparsity constraint is computationally intractable since we need to explore a large number of possible configurations of sparsity pattern in the network parameter.
+
+More recently, Kohler and Langer (2021) showed that the empirical risk minimizer over fully connected (i.e., non-sparse) DNNs can have minimax optimality also. Although removing the sparse constraint circumvents the related computation issue, their result is still nonadaptive because the appropriate number of hidden nodes should depend on the unknown smoothness of the true regression function.
+
+In this paper, we propose a novel learning method of sparse DNNs for nonparametric regression and classification, which answers the aforementioned two questions in the sparsity-constrained empirical risk minimization (ERM) method. The proposed learning algorithm is to learn a DNN by minimizing the penalized empirical risk, which is the sum of the empirical risk and the clipped L1 penalty (Zhang, 2010b). By choosing the position of the clipping in the clipped L1 penalty carefully, we establish an oracle inequality for the excess risk of the proposed sparse DNN estimator and derive convergence rates for several learning tasks. In particular, it will be shown that the proposed DNN estimator can adaptively attain minimax convergence rates for various nonparametric regression problems.
+
+Although nonconvex penalties such as the clipped L1 penalty are popular for high-dimensional linear regressions (Fan and Li, 2001; Zhang, 2010a), they are not popularly used for DNN. Instead, L1 norm-based penalties such as Lasso and Group Lasso are popular (Liu et al., 2015; Wen et al., 2016). This would be partly because of the convexity of the L1 penalty. For computation with the clipped L1 penalty, we develop an mini-batch optimization algorithm by combining the proximal gradient descent algorithm (Parikh et al., 2014) and the concave-convex procedure (CCCP) (Yuille and Rangarajan, 2003). The CCCP is a procedure to replace the clipped L1 penalty by its tight convex upper bound to make the optimization problem be L1 penalized, and the proximal gradient descent algorithm is a mini-batch optimization algorithm for L1 penalized optimization problems.
+
+Notation
+
+We denote by 𝟙⁢(⋅) the indicator function. Let ℝ be the set of real numbers and ℕ be the set of natural numbers. Let ℕ0:=ℕ∪{0}. Let [m]:={1,2,…,m} for m∈ℕ. For two real numbers a and b, we write a∨b:=max⁡{a,b} and a∧b:=min⁡{a,b}. For a real valued vector 𝐱≡(x1,…,xd)∈ℝd, we let \norm⁢𝐱0:=∑j=1d𝟙⁢(xj≠0), \norm⁢𝐱p:=\del⁢∑j=1d|xj|p1/p for p∈[1,∞) and \norm⁢𝐱∞:=max1≤j≤d⁡|xj|. For a real-valued function f:𝒳↦ℝ, we let \norm⁢f∞,𝒳:=sup𝐱∈𝒳|f⁢(𝐱)|. If the domain of the function f is clear in the context, we omit the subscript 𝒳 to write \norm⁢f∞:=\norm⁢f∞,𝒳. For p∈[1,∞) and a distribution 𝖰 on 𝒳, let ‖f‖p,Q:=\del⁢∫|f⁢(𝐱)|p⁢d𝖰⁢(𝐱)1/p. For two positive sequences {an}n∈ℕ and {bn}n∈ℕ, we write an≲bn or bn≳an if there exists a positive constant C>0 such that an≤C⁢bn for any n∈ℕ. We also write an≍bn if an≲bn and an≳bn.
+
+
+Deep neural networks
+
+A DNN with L∈ℕ layers, Nl∈ℕ many nodes at the l-th hidden layer for l=[L], input of dimension N0, output of dimension NL+1 and nonlinear activation function ρ:ℝ↦ℝ is expressed as
+
+f⁢(𝐱)=AL+1∘ρL∘AL∘⋯∘ρ1∘A1⁢(𝐱),
+  
+
+where Al:ℝNl−1↦ℝNl is an affine linear map defined by Al⁢(𝐱)=𝐖l⁢𝐱+𝐛l for given Nl×Nl−1 dimensional weight matrix 𝐖l and Nl dimensional bias vector 𝐛l, and ρl:ℝNl↦ℝNl is an element-wise nonlinear activation map defined as ρl⁢(𝐳):=(ρ⁢(z1),…,ρ⁢(zNl))⊤. We let 𝛉⁢(f) denote a parameter, which is a concatenation of all the weight matrices and the bias vectors, of the DNN f. That is,
+
+𝛉⁢(f):=\del⁢[0]⁢vec⁢(𝐖1)⊤,𝐛1⊤,…,vec⁢(𝐖L+1)⊤,𝐛L+1⊤⊤,
+  
+
+where vec⁢(𝐖) transforms the matrix 𝐖 into the corresponding vector by concatenating the column vectors.
+
+We let ℱρ,d,odnn be the class of DNNs which take d-dimensional input (i.e., N0=d) to produce o-dimensional output (i.e., NL+1=o) and use the activation function ρ:ℝ↦ℝ. In this paper, we focus on real-valued DNNs, i.e., o=1, but the results in this paper can be extended easily for the case of o≥2.
+
+For a given DNN f, we let 𝖽𝖾𝗉𝗍𝗁⁢(f) denote the depth (i.e., the number of hidden layers) and 𝗐𝗂𝖽𝗍𝗁⁢(f) denote the width (i.e., the maximum of the numbers of hidden nodes at each layer) of the DNN f. Throughout this paper, we consider a class of DNNs with some constraints on the architecture, parameter and output value of a DNN such that
+
+ℱρdnn(L,N,B,F):={f∈ℱρ,d,1dnn:𝖽𝖾𝗉𝗍𝗁(f)≤L,𝗐𝗂𝖽𝗍𝗁(f)≤N,
+∥𝛉(f)∥∞≤B,∥f∥∞≤F}
+  
+
+for positive constants L, N, B and F. We consider C-Lipschitz ρ for some C>0. That is, there exists C>0 such that |ρ⁢(z1)−ρ⁢(z2)|≤C⁢|z1−z2| for any z1,z2∈ℝ. The ReLU activation function x↦max⁡{0,x} and the sigmoid activation function x↦1/(1+e−x), which are the two most popularly used activation functions, are both C-Lipschitz. Various C-Lipschitz activation functions are listed in Section B.1.
+
+
+Empirical risk minimization algorithm with sparsity constraint and its nonadaptiveness
+
+Most studies about DNNs for nonparametric regression (Bauer and Kohler, 2019; Suzuki, 2019; Imaizumi and Fukumizu, 2019, 2020; Schmidt-Hieber, 2020; Tsuji and Suzuki, 2021) consider the ERM method with a certain sparsity constraint which can be summarized as follows. Let (𝐗1,Y1),…,(𝐗n,Yn) be n many input-output pairs which are assumed to be independent random vectors identically distributed according to 𝖯 on 𝒳×𝒴, where 𝒳 is a compact subset of ℝd and 𝒴 is a subset of ℝ. First, a class of sparsity constrained DNNs with sparsity level S>0 is defined as
+
+ℱρdnn⁢(L,N,B,F,S):={f∈ℱρdnn⁢(L,N,B,F):‖𝛉⁢(f)‖0≤S}.
+  
+
+Then for a given loss ℓ:𝒴×ℝ→ℝ+, the sparsity-constrained ERM estimator is defined as
+
+f^nerm∈arg⁡minf∈ℱρdnn⁢(Ln,Nn,Bn,Fn,Sn)⁡1n⁢∑i=1nℓ⁢(Yi,f⁢(𝐗i))
+  
+
+with suitably chosen architecture parameters Ln,Nn,Bn,Fn and sparsity Sn.
+
+It has been proven that the estimator f^nerm attains minimax optimality in various supervised learning tasks, but most results are nonadaptive (Bauer and Kohler, 2019; Suzuki, 2019; Imaizumi and Fukumizu, 2019, 2020; Schmidt-Hieber, 2020; Tsuji and Suzuki, 2021; Kim et al., 2021). To be more specific, let fℓ⋆:=arg⁡minf∈ℱ⁡𝖤⁢ℓ⁢(Y,f⁢(𝐗)), where ℱ is a set of all real-valued measurable function on 𝒳. Define the excess risk of a function f as
+
+ℰ𝖯⁢(f):=𝖤⁢ℓ⁢(Y,f⁢(𝐗))−𝖤⁢ℓ⁢(Y,fℓ⋆⁢(𝐗)).
+  
+
+If ℓ is the square loss, the activation function is the ReLU and fℓ⋆ belongs to the class of Hölder functions of smootheness α>0 with radius R (see 14 in Section 3 for the definition of Hölder functions), Schmidt-Hieber (2020) proves that the convergence rate of the excess risk ℰ𝖯⁢(f^nerm) is O⁢(n−2⁢α2⁢α+d⁢log3⁡n), which is is minimax optimal up to a logarithmic factor, provided that Ln≲log⁡n, Nn≲nν1,Bn≲nν2 and Sn≍nd2⁢α+d⁢log⁡n for some positive constants ν1 and ν2. That is, the sparsity level Sn for attaining the minimax optimality depends on the smoothness α of the true function fℓ⋆ which is unknown. This nonadaptiveness still exists for classification. For details, see Kim et al. (2021).
+
+
+Outline
+
+The rest of the paper is organized as follows. In Section 2, we propose a sparse penalized learning method for DNNs. In Section 3, we provide the oracle inequalities for the proposed sparse DNN estimator. Based on these oracle inequalities, we derive the convergence rates of our estimator for several supervised learning problems. In Section 4, we develop a computational algorithm. In Section 5, we conduct numerical study to assess the finite-sample performance of our estimator. Concluding remarks follow in Section 6, and the proofs are gathered in Appendix A. Approximation properties of DNNs with various activation functions are provided in Appendix B.
+
+
+
+Learning sparse deep neural networks with the clipped L1 penalty
+
+In this paper, we consider the penalized empirical risk minimizer over DNNs, which is defined as
+
+f^n∈arg⁡minf∈ℱndnn⁡\sbr⁢1n⁢∑i=1nℓ⁢(Yi,f⁢(𝐗i))+Jn⁢(f),
+  
+
+where ℱndnn is a certain class of DNNs and Jn⁢(f) a sparse penalty function. We call f^n the sparse-penalized DNN estimator. For the sparse penalty Jn⁢(f), we propose to use the clipped L1 penalty given by
+
+Jn⁢(f):=Jλn,τn⁢(f):=λn⁢\norm⁢𝛉⁢(f)𝖼𝗅𝗂𝗉,τn,
+  
+
+for tuning parameters λn>0 and τn>0, where ∥⋅∥𝖼𝗅𝗂𝗉,τ denotes the clipped L1 norm with a clipping threshold τ>0(Zhang, 2010b) defined as
+
+‖𝛉‖𝖼𝗅𝗂𝗉,τ:=∑j=1p(|θj|τ∧1)
+  
+
+for a p-dimensional vector 𝛉≡(θj)j∈[p].
+
+The clipped L1 norm can be viewed as a continuous relaxation of the L0 norm ‖𝛉‖0. Figure 1 compares the L0 and the clipped L1 norms. The continuity of the clipped L1 norm makes the optimization 5 much easier than that with the L0 norm, which will be discussed in Section 4.
+
+The clipped L1 norm has been used for sparse high dimensional linear regression by Zhang (2010b) which yields an estimator having the oracle property. The main results of this paper is that with suitable choices for λn and τn, which do depend on neither training data nor the true distribution, the sparse-penalized DNN estimator 5 with the clipped L1 penalty can adaptively attain minimax optimality.
+
+The clipped L1 and L0 penalties
+
+
+Main results
+
+In this section, we provide theoretical justifications of the sparse-penalized DNN estimator (5) in both regression and binary classification tasks. We prove that minimax optimal convergence rates of the excess risk can be obtained adaptively for various nonparametric regression and classification tasks.
+
+Nonparametric regression
+
+We first consider a nonparametric regression task, where the response Y∈ℝ and input 𝐗∈[0,1]d are generated from the model
+
+Y=f⋆⁢(𝐗)+ϵ,𝐗∼𝖯𝐗,
+  
+
+where f⋆:[0,1]d↦ℝ is the unknown true regression function, 𝖯𝐗 is a distribution on [0,1]d and ϵ is an error variable independent to the input variable 𝐗. For technical simplicity, we focus on the sub-Gaussian error such that
+
+𝖤⁢(et⁢ϵ)≤et2⁢σ2/2
+  
+
+for any t∈ℝ for some σ>0. We denote by 𝒫σ,F⋆ the set of distributions (𝐗,Y) satisfying the model 8:
+
+  8𝒫σ,F⋆:=\cbr⁢Model   :𝖤⁢(et⁢ϵ)≤et2⁢σ2/2,∀t∈ℝ,‖f⋆‖∞≤F⋆.
+  
+
+The problem is to estimate the unknown true regression function f⋆ based on given training data {(𝐗1,Yi)}i∈[n]∼𝖯n where 𝖯∈𝒫a,F⋆. We evaluate the performance of an estimator f^ by the expected L2⁢(𝖯𝐗) error
+
+𝖤⁢\sbr⁢‖f^−f⋆‖2,𝖯𝐗2,
+  
+
+where the expectation is taken over the training data and
+
+‖f^−f⋆‖2,𝖯𝐗2:=∫|f^⁢(𝐱)−f⋆⁢(𝐱)|2⁢d𝖯𝐗⁢(𝐱).
+  
+
+The following theorem provides an oracle inequality for the expected L2⁢(𝖯𝐗) error of the sparse-penalized DNN estimator.
+
+  .  Assume that the true generative model 𝖯 is in 𝒫σ,F⋆. Let F>0 and let {Ln}n∈ℕ, {Nn}n∈ℕ and {Bn}n∈ℕ be positive sequences such that Ln≲log⁡n, Nn≲nν1, 1≤Bn≲nν2 for some ν1,ν2>0. Then the sparse-penalized DNN estimator defined by  
+
+f^n∈arg⁡minf∈ℱndnn⁡\sbr⁢1n⁢∑i=1n(Yi−f⁢(𝐗i))2+λn⁢\norm⁢𝛉⁢(f)𝖼𝗅𝗂𝗉,τn,
+  
+
+  with ℱndnn=ℱρdnn⁢(Ln,Nn,Bn,F), λn≍log5⁡n/n and −log⁡τn≥A⁢log2⁡n for sufficiently large A>0, satisfies  
+
+𝖤⁢\sbr⁢\norm⁢[0]⁢f^n−f⋆2,𝖯𝐗2≤2⁢inff∈ℱndnn\cbr⁢\norm⁢f−f⋆2,𝖯𝐗2+λn⁢\norm⁢𝛉⁢(f)𝖼𝗅𝗂𝗉,τn∨Cσ,F⋆⁢log2⁡nn
+  
+
+  for some constant Cσ,F⋆>0 depending only on σ and F⋆, where the expectation is taken over the training data.  
+
+The following theorem, which is a corollary of Theorem 1, provides a useful tool to derive convergence rates of the sparse-penalized DNN estimator for various classes of functions to which the true regression function f⋆ belongs.
+
+  .  Let {Ln}n∈ℕ, {Nn}n∈ℕ, {Bn}n∈ℕ and F>0 be as in Theorem 1. Moreover, let F⋆>0 and let ℱ⋆ be a set of some real-valued functions on [0,1]d. Assume that there are constants κ>0, r>0, ϵ0>0 and C>0 such that  
+
+supf⋄∈ℱ⋆:‖f⋄‖∞≤F⋆inff∈ℱρdnn⁢(Ln,Nn,Bn,F,Sn,ϵ)‖f−f⋄‖2,𝖯𝐗≤ϵ
+  
+
+  with Sn,ϵ:=C⁢ϵ−κ⁢logr⁡n for any ϵ∈(0,ϵ0) and n∈ℕ. Then the sparse-penalized DNN estimator defined by 10 with ℱndnn=ℱρdnn⁢(Ln,Nn,Bn,F) satisfies  
+
+sup𝖯∈𝒫σ,F⋆:f⋆∈ℱ⋆𝖤⁢\sbr⁢\norm⁢[0]⁢f^n−f⋆2,𝖯𝐗2≲n−2κ+2⁢log5+r⁡n.
+  
+
+If there exist positive constants ν1 and ν2 in Theorem 1 with which the condition 12 holds for wide classes of ℱ⋆, then the convergence rate of the sparse-penalized estimator can be adaptive to the choice of ℱ⋆. In the followings, we list up several examples where the sparse-penalized estimator is adaptively minimax optimal (up to a logarithmic factor). Before this, we consider the two types of activation functions given below because the constant ν2 differs for these two types of activation functions.
+
+  .  A function ρ:ℝ→ℝ is continuous piecewise linear if it is continuous and there exist a finite number of break points a1≤a2≤⋯≤aK∈ℝ with K∈ℕ such that ρ′⁢(ak−)≠ρ′⁢(ak+) for every k∈[K] and ρ⁢(x) is linear on (−∞,a1], [a1,a2], …, [aK−1,aK], [aK,∞).  
+
+  .  A function ρ:ℝ→ℝ is locally quadratic if there exits an open interval (a,b)⊂ℝ on which ρ is three times continuously differentiable with bounded derivatives and there exists t∈(a,b) such that ρ′⁢(t)≠0 and ρ′′⁢(t)≠0.  
+
+Examples of continuous piecewise linear and locally quadratic activation functions are ReLU and sigmoid functions, respectively. Other activation functions are listed in Section B.1.
+
+Hölder functions
+
+The Hölder space of smoothness α>0 with radius R>0 is defined as
+
+ℋα,R⁢(𝒳):={f:𝒳↦ℝ:‖f‖ℋα⁢(𝒳)≤R},
+  
+
+where ‖f‖ℋα⁢(𝒳) denotes the Hölder norm defined by
+
+‖f‖ℋα⁢(𝒳):=∑𝐦∈ℕ0d:‖𝐦‖1≤⌊α⌋‖∂𝐦f‖∞
++∑𝐦∈ℕ0d:‖𝐦‖1=⌊α⌋sup𝐱1,𝐱2∈𝒳,𝐱1≠𝐱2|∂𝐦f⁢(𝐱1)−∂𝐦f⁢(𝐱2)||𝐱1−𝐱2|α−⌊α⌋.
+  
+
+Here, ∂𝐦f denotes the partial derivative of f of order 𝐦.
+
+Yarotsky (2017) and Schmidt-Hieber (2020) proved that for ℋα,R⁢([0,1]d), the class of DNNs ℱρdnn⁢(Ln,Nn,Bn,F,S) with the ReLU activation ρ and
+
+Ln≍log⁡n,Nn≳nd2⁢α+d,Bn=1,F>F⋆
+  
+
+satisfies the condition 12 with κ=d/α and r=1 for all α>0. Hence, for Ln≍log⁡n, Nn≍n, Bn=B≥1, F>F⋆ and the ReLU activation function ρ, Theorem 2 implies that the convergence rate of the sparse-penalized DNN estimator defined by 10 with ℱndnn=ℱρdnn⁢(Ln,Nn,Bn,F) is given by
+
+n−2⁢α2⁢α+d⁢log6⁡n,
+  
+
+which is the minimax optimal (up to a logarithmic factor). That is, the sparse-penalized DNN estimator is minimax-optimal adaptively to the smootheness α.
+
+Also Theorem 1 of Ohn and Kim (2019) (which is presented in Theorem 12 in Appendix B for reader’s convenience) shows that similar approximation results hold for piecewise linear activation function with Bn≍1 and locally quadratic activation functions with Bn≍n4.
+
+
+Composition structured functions
+
+The curse of dimensionality can be avoided by certain structural assumptions on the regression function. Schmidt-Hieber (2020) considered so-called composition structured regression functions which include a single-index model (Gaiffas and Lecué, 2007), an additive model (Stone, 1985; Buja et al., 1989) and a generalized additive model with an unknown link function (Horowitz et al., 2007) as special cases. This class is specified as follows. Let q∈ℕ, 𝐝:=(d1,…,dq+1)∈ℕq+1 with d1:=d and dq+1=1, 𝐭:=(t⁢†1,…,tq+1)∈∏j=1q+1[dj], and 𝜶:=(α1,…,αq)∈ℝq. We denote by 𝒢comp⁢(q,𝜶,𝐝,𝐭,R) a set of composition structured function given by
+
+𝒢comp⁢(q,𝜶,𝐝,𝐭,R)
+:={f=gq∘⋯∘g1:gj=(gj,k)k∈[dj+1]:[aj,bj]dj↦[aj+1,bj+1]dj+1,
+gj,k∈ℋαj,R([aj,bj]tj) for some |aj|∨|bj|≤R}.
+  
+
+Letting αj*:=αj⁢∏h=j+1q(αh∧1) for each j∈[q−1] and αq*:=αq, Schmidt-Hieber (2020) showed that for the function class 𝒢comp⁢(q,𝜶,𝐝,𝐭,R) in 16, the class of DNNs ℱρdnn⁢(Ln,Nn,Bn,F,S) with the ReLU activation ρ and
+
+Ln≍log⁡n,Nn≳maxj∈[q]⁡ntj2⁢αj*+tj,Bn=1,F>F⋆
+  
+
+satisfies the condition 12 with
+
+κ=maxj∈[q]⁡tjαj*
+  
+
+and r=1. Thus for Ln≍log⁡n, Nn≍n, Bn=B≥1, F>F⋆ and the ReLU activation function ρ, the sparse-penalized DNN estimator defined by 10 with ℱndnn=ℱρdnn⁢(Ln,Nn,Bn,F) attains the rate
+
+maxj∈[q]⁡n−2⁢αj*2⁢αj*+tj⁢log6⁡n,
+  
+
+which is minimax optimal up to a logarithmic factor. Theorem 15 in Appendix B shows that a similar approximation result holds for the piecewise linear activation functions with Bn≍1 and hence the corresponding sparse-penalized DNN estimator is minimax optimal adaptively to (αj:j∈[q]).
+
+For locally quadratic activation functions, a situation is tricky. In Appendix B, we succeeded in proving only that there exists ν2>0 satisfies Theorem 2 only when there exists ξ>0 such that minj∈[q]⁡αj>ξ. That is, the sparse-penalized DNN estimator is adaptively minimax optimal only for sufficiently smooth functions. However, we think that this minor incompleteness would be mainly due to technical limitations.
+
+
+Piecewise smooth functions
+
+Petersen and Voigtlaender (2018) and Imaizumi and Fukumizu (2019) introduced a notion of piecewise smooth functions, which have a support divided into several pieces with smooth boundaries and are smooth only within each of the pieces. Let M∈ℕ, K∈ℕ, α>0, β>0 and R>0. Formally, the class of piecewise smooth functions is defined as
+
+𝒢piece(α,β,M,K,R):={f:f(𝐱)=∑m=1Mgm(𝐱)∏k∈[K]𝟙\delxjm,k≥hm,k(𝐱−jm,k),
+gm∈ℋα,R([0,1]d),hm,k∈ℋβ,R([0,1]d−1),jm,k∈[d]}.
+  
+
+Petersen and Voigtlaender (2018) and Imaizumi and Fukumizu (2019) showed that for the function class 𝒢piece⁢(α,β,M,K,R) in 18, the class of DNNs ℱρdnn⁢(Ln,Nn,Bn,F,S) with the ReLU activation function and
+
+Ln≍log⁡n,Nn≳nd2⁢α+d∨nd−1β+d−1,Bn≳nα2⁢α+d∨nβ2⁢(β+d−1),F>F⋆
+  
+
+satisfies the condition 12 with
+
+κ=dα∨2⁢(d−1)β
+  
+
+and r=1, provided that the marginal distribution 𝖯𝐗 of the input variable admits a density d⁢𝖯𝐗d⁢μ with respect to the Lebesgue measure μ and sup𝐱∈[0,1]dd⁢𝖯𝐗d⁢μ⁢(𝐱)≤C for some C>0. Hence for Ln≍log⁡n, Nn≍n, Bn≍n, F>F⋆ and the ReLU activation function ρ, the sparse-penalized DNN estimator defined by 10 with ℱndnn=ℱρdnn⁢(Ln,Nn,Bn,F) attains the rate
+
+\cbr⁢n−2⁢α2⁢α+d∨n−ββ+d−1⁢log6⁡n,
+  
+
+which is minimax optimal up to a logarithmic factor.
+
+Theorem 17 in Appendix B shows that a similar DNN approximation result holds for piecewise linear activation functions with Bn≍n and locally quadratic activation functions with Bn≍n4. Hence the sparse-penalized DNN estimator with the activation function being either piecewise linear or locally quadratic is also minimax optimal adaptively to α and β.
+
+
+Besov and mixed smooth Besov functions
+
+Suzuki (2019) proved the minimax optimality of the ERM estimator with a certain sparsity constraint for the estimation of a regression function in the Besov space or the mixed smooth Besov space. Similarly to the other function spaces, we can prove that the sparse-penalized DNN estimator is minimax optimal adaptively for the Besov space or the mixed smooth Besov space using Theorem 2 along with Proposition 1 and Theorem 1 of Suzuki (2019), respectively. We omit the details due to the limitation of spaces.
+
+
+Summary of the network architecture
+
+In Table 1, we summarize the minimal values of the network architecture parameters ν1 and ν2 that attain the adaptive optimality according to the type of activation function and the class of true regression functions. Note that any values of the architecture parameters larger than the corresponding minimal values in the table also lead to the adaptive optimality. Thus, users can select ν1 and ν2 based on the prior information about the true regression function and the results in the table without resorting to a tuning procedure. The choice ν1=1 is allowed regardless of the true regression function and the choice of the activation function. Any ν1 larger than 1 can be used but additional computation is needed since more hidden nodes are used. For ν2, we may need a very large value, in particular, when we use the locally quadratic activation function and the true regression function is of composition structured. But since the boundness restriction of the parameter does not affect its computational complexity and thus we recommend to use a sufficiently large ν2.
+
+Summary of the minimal values of the network architecture parameters ν1 and ν2 that attain the adaptive optimality according to the activation function and the class of true regression functions. Here, ξ denotes the lower bound of the smoothness (αj:j∈[q]).
+Table: 
+
+	True regression function	Activation function  ν1	    ν2	  
+	Hölder smooth	Piecewise linear	1	0
+	Locally quadratic	1	4
+	Composition structured	Piecewise linear	1	0
+	Locally quadratic	1  4+12⁢max⁡{0,ξ−q+1−4}	  
+	Piecewise smooth	Piecewise linear	1	1
+	Locally quadratic	1	4
+
+
+
+Classification with strictly convex losses
+
+In this section, we consider a binary classification problem. The goal of classification is to find a real-valued function f (called a decision function) such that f⁢(𝐱) is a good prediction of the label y∈{−1,1} for a new sample (𝐱,y). In practice, the margin-based loss function, which evaluates the quality of the prediction by f for a sample (𝐱,y) based on its margin y⁢f⁢(𝐱), is popularly used. Examples of the margin based loss functions are the 0-1 loss 𝟙⁢(y⁢f⁢(𝐱)<0), hinge loss (1−y⁢f⁢(𝐱))∨0, exponential loss exp⁡(−y⁢f⁢(𝐱)) and logistic loss log⁡(1+exp⁡(−y⁢f⁢(𝐱))). Here we focus on strictly convex losses which include the exponential and the logistic losses. Note that the logistic loss is popularly used for learning a DNN classifier in practice under the name of cross-entropy.
+
+We assume that the label Y∈{−1,1} and input 𝐗∈[0,1]d are generated from the model
+
+Y|𝐗=𝐱∼2⁢𝖡𝖾𝗋𝗇𝗈𝗎𝗅𝗅𝗂⁢(η⁢(𝐱))−1,𝐗∼𝖯𝐗,
+  
+
+where η⁢(𝐱) is called a conditional class probability and 𝖯𝐗 is a distribution on [0,1]d. The aim is to find a real-valued function f so that the excess risk of f given by:
+
+ℰ𝖯⁢(f):=𝖤⁢(ℓ⁢(Y⁢f⁢(𝐗)))−𝖤⁢(ℓ⁢(Y⁢fℓ⋆⁢(𝐗)))
+  
+
+close to zero as possible, where ℓ is a given margin-based loss function, fℓ⋆=arg⁡minf∈ℱ⁡𝖤⁢(ℓ⁢(Y⁢f⁢(𝐗))) is the optimal decision function and ℱ is a set of all real-valued measurable functions on [0,1]d. We assume that ‖fℓ⋆‖∞≤F⋆ for some F⋆>0. This assumption is satisfied if the conditional class probability η⁢(𝐱) satisfies inf𝐱∈[0,1]dη⁢(𝐱)∧(1−η⁢(𝐱))≥η0 for some η0>0, i.e., η is bounded away from 0 and 1, for the exponential and logistic losses. This is because fℓ⋆⁢(𝐱)=log⁡(η⁢(𝐱)/(1−η⁢(𝐱))). We denote by 𝒬F⋆ the set of distributions satisfying the above assumption, that is,
+
+  20𝒬F⋆=\cbr⁢Model   :‖fℓ⋆‖∞≤F⋆.
+  
+
+The following theorem states the oracle inequality for the excess risk of the sparse-penalized DNN estimator based on a strictly convex margin-based loss function.
+
+  .  Let ℓ be a strictly convex margin-based loss function with continuous first and second derivatives. Assume that the true generative model 𝖯 is in 𝒬F⋆. Let F>0 and let {Ln}n∈ℕ, {Nn}n∈ℕ and {Bn}n∈ℕ be positive sequences such that Ln≲log⁡n, Nn≲nν1, 1≤Bn≲nν2 for some ν1,ν2>0. Then the sparse-penalized DNN estimator defined by  
+
+f^n∈arg⁡minf∈ℱndnn⁡\sbr⁢1n⁢∑i=1nℓ⁢(Yi⁢f⁢(𝐗i))+λn⁢\norm⁢𝛉⁢(f)𝖼𝗅𝗂𝗉,τn
+  
+
+  with ℱndnn=ℱρdnn⁢(Ln,Nn,Bn,F), λn≍log3⁡n/n and −log⁡τn≥A⁢log2⁡n for sufficiently large A>0, satisfies  
+
+𝖤⁢\sbr⁢ℰ𝖯⁢(f^n)≤2⁢inff∈ℱndnn\cbr⁢ℰ𝖯⁢(f)+λn⁢\norm⁢𝛉⁢(f)𝖼𝗅𝗂𝗉,τn∨C⁢log⁡nn,
+  
+
+  for some universal constant C>0, where the expectation is taken over the training data.  
+
+The following theorem, which is a corollary of Theorem 5, is an extension of Theorem 2 for strictly convex margin-based loss functions.
+
+  .  Let {Ln}n∈ℕ, {Nn}n∈ℕ and {Bn}n∈ℕ and F>0 be as in Theorem 5. Moreover, let F⋆>0 and let ℱ⋆ be a set of some real-valued functions on [0,1]d. Assume that there are constants κ>0, r>0, ϵ0>0 and C>0 such that  
+
+supf⋄∈ℱ⋆:‖f⋄‖∞≤F⋆inff∈ℱρdnn⁢(Ln,Nn,Bn,F,Sn,ϵ)‖f−f⋄‖2,𝖯𝐗≤ϵ,
+  
+
+  with Sn,ϵ:=C⁢ϵ−κ⁢logr⁡n for any ϵ∈(0,ϵ0) and n∈ℕ. Then the sparse-penalized DNN estimator defined by 21 with ℱndnn=ℱρdnn⁢(Ln,Nn,Bn,F) satisfies  
+
+sup𝖯∈𝒬F⋆:fℓ⋆∈ℱ⋆𝖤⁢\sbr⁢ℰ𝖯⁢(f^n)≲n−2κ+2⁢log3+r⁡n.
+  
+
+As is done in Section 3.1, we can obtain the convergence rate of the excess risk using Theorem 6 when the optimal decision function fℓ⋆ belongs to one of the function classes considered in Section 3.1. For example, if the optimal decision function fℓ⋆ is in Hölder space with smoothness α>0, the the excess risk of the sparse-penalized DNN estimator defined by 21 with a piecewise linear activation function and ν2=0 converges to zero at a rate n−2⁢α2⁢α+d⁢log4⁡n.
+
+
+
+Computation
+
+In this section, we propose a scalable optimization algorithm to solve the problem 5. Due to the nonlinearity of DNNs, finding the global optimum of 5 is almost impossible. There are various gradient based optimization algorithms which effectively reduce the empirical risk ℒn⁢(𝛉):=n−1⁢∑i=1nℓ⁢(Yi,f⁢(𝐗i|𝛉))(Duchi et al., 2011; Kingma and Ba, 2014; Luo et al., 2019; Liu et al., 2019), where f(⋅|𝛉) denotes the DNN with parameter 𝛉. These algorithms, however, would not work well since not only the empirical risk but also the penalty are nonconvex. To make the problem simpler, we propose to replace the clipped L1 penalty by its convex tight upper bound. The idea of using the convex upper bound is proposed under the name of the CCCP (Yuille and Rangarajan, 2003), the difference of convex functions (DC) programming (Tao and An, 1997) and the majorize-minimization (MM) algorithm (Lange, 2013).
+
+Note that the clipped L1 penalty is decomposed as the sum of the convex and concave parts as
+
+‖𝛉‖𝖼𝗅𝗂𝗉,τ:=∑j=1p(|θj|τ∧1)=1τ⁢∑j=1p|θj|−1τ⁢∑j=1p(|θj|−τ)⁢𝟙⁢(|θj|≥τ),
+  
+
+where p denotes the dimension of 𝛉 and the first term of the right-hand side is convex while the second term is concave in 𝛉. For given current solution 𝛉^(t), the tight convex upper bound of the second term −1τ⁢∑j=1p(|θj|−τ)⁢𝟙⁢(|θj|≥τ) at the current solution θ^j(t) is given as
+
+−1τ⁢∑j=1psign    ⁢θ^j(t)⁢\del⁢θj−τ⁢𝟙⁢\del⁢|θ^j(t)|>τ.
+  
+
+By replacing −1τ⁢∑j=1p(|θj|−τ)⁢𝟙⁢(|θj|≥τ) with the tight convex upper bound 26, the objective function becomes
+
+Q*⁢(𝛉|𝛉^(t)):=ℒn⁢(𝛉)−⟨λτ⁢𝐡τ(t),𝛉−τ⁢𝟏⟩+λτ⁢‖𝛉‖1,
+  
+
+where
+
+𝐡τ(t):=\del⁢[1]⁢sign⁢(𝛉^j(t))⁢𝟙⁢\del⁢[0]⁢|𝛉^j(t)|>τj∈[p].
+  
+
+The following proposition justifies the use of 27.
+
+  .  For any parameter 𝛉~ satisfying Q*⁢(𝛉~|𝛉^(t))≤Q*⁢(𝛉^(t)|𝛉^(t)), we have Q⁢(𝛉~)≤Q⁢(𝛉^(t)), where  
+
+Q⁢(𝛉):=ℒn⁢(𝛉)+λ⁢‖𝛉‖𝖼𝗅𝗂𝗉,τ.
+  
+
+By definition of Q*(⋅|𝛉^(t)), Q*⁢(𝛉^(t)|𝛉^(t))=Q⁢(𝛉^(t)) and Q⁢(𝛉~)≤Q*⁢(𝛉~|𝛉^(t)), which lead to the desired result. ∎
+
+We apply the proximal gradient descent algorithm (Parikh et al., 2014) to minimize Q*⁢(𝛉|𝛉^(t)). That is, we iteratively update the solution as
+
+𝛉^(t,k+1)=arg⁡min𝛉⁡\sbr⁢λτ⁢‖𝛉‖1+⟨∇ℒn⁢(𝛉^(t,k))−λτ⁢𝐡τ(t),𝛉⟩+12⁢ηt⁢\norm⁢𝛉−𝛉^(t,k)22
+  
+
+for k∈ℕ0 with 𝛉^(t,0):=𝛉^(t), where ∇ℒn⁢(𝛉^(t,k)) is the gradient of ℒn⁢(𝛉) at 𝛉=𝛉^(t,k) and ηt is a pre-specified learning rate. Then, we let 𝛉^(t+1)=𝛉^(t,kt*+1), where
+
+kt*:=inf\cbr⁢k∈ℕ0:Q*⁢\del⁢[1]⁢𝛉^(t,k+1)|𝛉^(t)≤Q*⁢\del⁢[1]⁢𝛉^(t)|𝛉^(t)∧k¯,
+  
+
+and k¯ is the pre-specified maximum number of iterations. The proximal gradient algorithm is known to reduce Q*⁢(𝛉|𝛉^(t)) well and thus the proposed algorithm which combines the CCCP and proximal gradient descent algorithm is expected to decrease the objective function Q⁢(𝛉) monotonically by Proposition 7. As an empirical evidence, Figure 2 draws the curve of the objective function value versus iteration number for a simulated data, which amply shows the monotonicity of our algorithm.
+
+The objective function value versus iteration
+
+Note that 28 has the closed form solution given as
+
+θ^j(t,k+1)=\del⁢uτ,λ,j(t,k)−sign⁢(uτ,λ,j(t,k))⁢ηt⁢λτ⁢𝟙⁢\del⁢\abs⁢uτ,λ,j(t,k)≥ηt⁢λτ,
+  
+
+where
+
+uτ,λ,j(t,k):=θ^j(t,k)−ηt⁢\del⁢∇ℒn⁢(𝛉^(t,k))j−λτ⁢hτ,j(t)
+  
+
+for j∈[p]. The solution 29 is a soft-thresholded version of uτ,λ,j(t,k), which is sparse. Thus we can obtain a sparse estimate of the DNN parameter during the training procedure without any post-training pruning algorithm such as Han et al. (2015); Li et al. (2016).
+
+
+Numerical studies
+
+Regression with simulated data
+
+In this section, we carry out simulation studies to illustrate the finite-sample performance of the sparse-penalized DNN estimator (SDNN). We compare the sparse-penalized DNN estimator with other popularly used regression estimators: kernel ridge regression (KRR), k-nearest neighbors (kNN), random forest (RF), and non-sparse DNN (NSDNN).
+
+For kernel ridge regression we used a radial basis function (RBF) kernel. For both the non-sparse and sparse DNN estimators, we used a network architecture of 5 hidden layers with the numbers of hidden nodes (100,100,100,100,100). The non-sparse DNN is learned with popularly used optimizing algorithm Adam (Kingma and Ba, 2014) with learning rate 10−3.
+
+We select tuning parameters associated with each estimator by optimizing the performance on a held-out validation data set whose size is one fifth of the size of the training data. The tuning parameters include the scale parameter of the RBF kernel, a degree of regularization for kernel ridge regression, the number of neighbors for k-nearest neighbors, the depth of the trees for the random forest and the two tuning parameters λ and τ in the clipped L1 penalty.
+
+We first generate 10-dimensional input 𝐱 from the uniform distribution on [0,1]10, and generate the corresponding response Y from Y=f⋆⁢(𝐱)+ϵ for some function f⋆, where ϵ is a standard normal error. The functions used for f⋆ are as listed below:
+
+f1⋆⁢(𝐱)=c1⁢∑j=110(−1)j⁢j−1⁢xj
+f2⋆⁢(𝐱)=c2⁢sin⁡(‖𝐱‖1)
+f3⋆⁢(𝐱)=c3⁢\sbr⁢x1⁢x22−x3+log⁡\del⁢x4+4⁢x5+exp⁡(x6⁢x7−5⁢x5)+tan⁡(x8+0.1)
+f4⋆⁢(𝐱)=c4⁢\sbr⁢exp⁡\del⁢3⁢x1+x22−x3+5+0.01⁢cot⁡\del⁢10.01+|x4−2⁢x5+x6|
+f5⋆⁢(𝐱)=c5⁢\sbr⁢3⁢exp⁡(‖𝐱‖2)⁢𝟙⁢\del⁢x2≥x32+x3x4−x5⁢x6⁢x74
+f6⋆⁢(𝐱)=c6⁢[4⁢x1⁢x2⁢x3⁢x4⁢𝟙⁢\del⁢x3+x4≥1,x5≥x6+tan⁡(‖𝐱‖1)⁢𝟙⁢\del⁢x12⁢x7⁢x8≥x9⁢x103].
+  
+
+The functions f1⋆ and f2⋆ are globally smooth functions, f3⋆ and f4⋆ are composition structured functions and f5⋆ and f6⋆ are piecewise smooth functions. The constants c1,…,c6 are chosen so that the error variance becomes 5% of the variance of the response.
+
+The performance of each estimator is measured by the empirical L2 error computed based on newly generated 105 simulated data. Figure 3 draws the boxplots of the empirical L2 errors of the 5 estimators over 50 simulation replicates for the six true functions. We see that the sparse-penalized DNN estimator outperforms the other competing estimators for the all 6 true functions, even though it is less stable compared to the other stable estimators (KRR, KNN and RF).
+
+Simulation results for the true functions f1⋆,…,f6⋆, respectively. We draw the boxplots of the empirical L2 errors of the 5 estimators from 50 simulation replicates.
+
+  f1⋆  
+
+  f2⋆  
+
+  f3⋆  
+
+  f4⋆  
+
+  f5⋆  
+
+  f6⋆  
+
+Table 2 presents the sparsity, which is defined as the percentage of non-zero parameters, of the sparse-penalized DNN estimate for each simulation setup. The sparsity ranges from 20% for estimating the simple linear function f1⋆ to 68% for estimating the more complex piecewise smooth function f5⋆. This result indicates that the sparse-penalized DNN estimator can improve the prediction accuracy compared to the non-sparse DNN by removing redundant parameters adaptively to the “complexity” of the true function, as our theory suggests.
+
+
+Table: The averaged sparsity (the percentage of non-zero parameters) and standard deviation in the paranthesis over 50 simulation replicates.
+
+	True function	Sample size
+  n=100	    n=200	  
+  f1⋆	  	22.87% (4.21%)	20.5% (3.4%)
+  f2⋆	  	52.96% (8.67%)	58.27% (8.69%)
+  f3⋆	  	45.23% (7.88%)	47.16% (5.24%)
+  f4⋆	  	37.38% (6.95%)	39.29% (6.93%)
+  f5⋆	  	65.94% (9.12%)	67.43% (8.65%)
+  f6⋆	  	61.56% (10.64%)	67.0% (8.46%)
+
+
+Classification with real data sets
+
+We compare the sparse-penalized DNN estimator with other competing estimators by analyzing the following four data sets from the UCI repository:
+
+  • Haberman: Haberman’s survival data set contains 306 patients who had undergone surgery for breast cancer at the University of Chicago’s Billings Hospital. The task is to predict whether each patient survives after 5 years after the surgery or not.
+
+  
+  • Retinopathy: This data set contains features extracted from 1,151 eye’s images. The task is to predict whether an eye’s image contains signs of diabetic retinopathy or not based on the other features.
+
+  
+  • Tic-tac-toe: This data set contains all the 957 possible board configurations at the end of tic-tac-toe games which are encoded to 27 input variables. The task it to predict the winner of the game.
+
+  
+  • Promoter: This data set consists of A, C, G, T nucleotides at 57 positions for 106 gene sequences, and each nucleotide is encoded to a 3-dimensional one-hot vector. The task is to predict whether a gene is promoters or non-promoter.
+
+  
+  
+
+For competing estimators, we considered a support vector machine (SVN), k-nearest neighbors (kNN), random forest (RF), and non-sparse DNN (NSDNN). For the support vector machine, we used the RBF kernel. The tuning parameters in each methods are selected by evaluation on a validation data set whose size is one fifth of the size of whole training data.
+
+We splits the whole data into training and test data sets with the ratio 7:3, then evaluate the classification accuracy of each learned estimator on the test data set. We repeat this splits 50 times. Table 3 presents the averaged classification accuracy over 50 training-test splits. The proposed sparse-penalized DNN estimator is the best for Tic-tac-toe and Promoter data sets, and the second best for the other two data sets. Moreover, the sparse-penalized DNN estimator is similarly stable to the other competitors.
+
+
+Table: The averaged classification accuracies and standard errors in the paranthesis over 50 training-test splits of the four UCI data sets.
+
+	Data	Haberman	Retinopathy	Tic-tac-toe	Promoter
+  (n,d)	  	(214, 3)	(805, 19)	(669, 27)	(74, 171)
+	SVM	0.7298 (0.0367)	0.5737 (0.0282)	0.8467 (0.0243)	0.7887 (0.1041)
+	kNN  0.7587 (0.0366)	  	0.6436 (0.0263)	0.9714 (0.0102)	0.8012 (0.0649)
+	RF	0.7365 (0.0377)	0.665 (0.0263)	0.9777 (0.0103)	0.8725 (0.0582)
+	NSDNN	0.7328 (0.0464)  0.7158 (0.0293)	  	0.9735 (0.0107)	0.8594 (0.062)
+	SDNN	0.752 (0.0382)	0.6987 (0.0375)  0.98 (0.0085)	    0.8769 (0.0474)	  
+
+To understand the suboptimal accuracy of the sparse-penalized DNN estimator for the two data sets Haberman and Retinopathy, which are of relatively low input dimensional, we conduct an additional toy experiment that examines an effect of the input dimension. We consider the following probability model for generating simulated data. For a given input dimension d∈ℕ, let 𝐗 be a random vector following the uniform distribution on [0,1]d. Then for a given 𝐗=𝐱, the random variable Y∈{−1,1} has the probability mass 𝖯⁢(Y=1|𝐗=𝐱)=(1+exp⁡(−g⋆⁢(𝐱)))−1, where g⋆ is a function given by
+
+g⋆⁢(𝐱)=∑j=1⌊d/2⌋xj2−μ
+  
+
+for a constant μ∈ℝ. We choose μ so that 𝖤⁢g⋆⁢(𝐗)=0. For each input dimension d∈{5,20,35,50}, we generate 50 training data sets with size n=100 from the above probability model. Then we apply the five estimators considered in this section to the simulated data sets and obtain classification accuracies computed on the test data set independently generated from the same probability model.
+
+The result is presented in Figure 4, where the averaged classification accuracies over 50 simulation replicates for each estimators are reported. For the smallest d, the non-DNN estimators perform better than both the non-sparse and sparse-penalized DNN estimators. However, as the input dimension increases, the performance of the sparse-penalized DNN estimator is improved quickly and it becomes superior to the other competitors. This result explains partly why the sparse-penalized DNN estimator does not perform best for the two low dimensional data sets Haberman (d=3) and Retinopathy (d=19).
+
+The averaged classification accuracies over 50 simulation replicates with varying input dimensions. 
+
+
+
+Conclusion
+
+In this paper, we proposed a sparse-penalized DNN estimator leaned with the clipped L1 penalty and proved the theoretical optimiality. An interesting conclusion is that the sparse-penalized DNN estimator is extremely flexible so that it achieves the optimal minimax convergence rate (up to a logarithmic factor) without using any information about the true function for various situations. Moreover, we proposed an efficient and scalable optimization algorithm so that the sparse-penalized DNN estimator can be used in practice without much difficulty.
+
+There are several possible future works. For binary classification, we only consider the strictly convex losses which are popular in learning DNNs. We have not considered convex but not strictly convex losses such as the hinge loss. We expect that the sparse-penalized DNN estimator learned with the hinge loss and the clipped L1 penalty can attain the minimax optimal convergence rates for estimation of a decision boundary.
+
+In this paper, we only considered a fully connected DNN. We may use a more structured architecture such as the convolutional neural network when the information of the structure of the true function is available. It would be interesting to investigating how much structured neural networks are helpful compared to simple fully connected neural networks.
+
+Theoretical properties of generative models such as generative adversarial networks (Goodfellow et al., 2014) and variational autoencoders (Kingma and Welling, 2013) have not been fully studied even though some results are available (Liang, 2018; Briol et al., 2019; Uppal et al., 2019). A difficulty in generative models would be that we have to work with functions where the dimension of the range is larger than the dimension of the domain.
+
+
+1 Introduction
+
+References
+
+Bauer and Kohler. On deep learning as a remedy for the curse of dimensionality in nonparametric regression. .Cited by: §1.3, §1.3, §1.
+Bergstra et al.. Quadratic polynomials learn better image features. Quadratic polynomials learn better image features.Technical report, Technical Report 1337, Département d’Informatique et de Recherche Operationnelle.Cited by: 9th item.
+Briol et al.. Statistical inference for generative models with maximum mean discrepancy. Statistical inference for generative models with maximum mean discrepancy.arXiv preprint arXiv:1906.05944.Cited by: §6.
+Buja et al.. Linear smoothers and additive models. .Cited by: §3.1.
+Carlile et al.. Improving deep learning by inverse square root linear units (ISRLUs). Improving deep learning by inverse square root linear units (ISRLUs).arXiv preprint arXiv:1710.09967.Cited by: 3rd item, 8th item.
+Clevert et al.. Fast and accurate deep network learning by exponential linear units (ELUs). Fast and accurate deep network learning by exponential linear units (ELUs).arXiv preprint arXiv:1511.07289.Cited by: 7th item.
+Duchi et al.. Adaptive subgradient methods for online learning and stochastic optimization. .Cited by: §4.
+Fan and Li. Variable selection via nonconcave penalized likelihood and its oracle properties. .Cited by: §1.
+Frankle and Carbin. The lottery ticket hypothesis: finding sparse, trainable neural networks. The lottery ticket hypothesis: finding sparse, trainable neural networks.arXiv preprint arXiv:1803.03635.Cited by: §1.
+Gaiffas and Lecué. Optimal rates and adaptation in the single-index model using aggregation. .Cited by: §3.1.
+Glorot et al.. Deep sparse rectifier neural networks. .Cited by: 5th item.
+Goodfellow et al.. Generative adversarial nets. .Cited by: §6.
+Györfi et al.. A distribution-free theory of nonparametric regression. A distribution-free theory of nonparametric regression.Springer Science & Business Media.Cited by: §A.2, Lemma 11.
+Han et al.. Learning both weights and connections for efficient neural network. .Cited by: §1, §4.
+Horowitz et al.. Rate-optimal estimation for a general class of nonparametric regression models with unknown link functions. .Cited by: §3.1.
+Imaizumi and Fukumizu. Deep neural networks learn non-smooth functions effectively. Deep neural networks learn non-smooth functions effectively.In International Conference on Artificial Intelligence and Statistics,Cited by: §B.4, §1.3, §1.3, §1, §3.1, §3.1.
+Imaizumi and Fukumizu. Advantage of deep neural networks for estimating functions with singularity on curves. Advantage of deep neural networks for estimating functions with singularity on curves.arXiv preprint arXiv:2011.02256.Cited by: §1.3, §1.3.
+Kim et al.. Fast convergence rates of deep neural networks for classification. .Cited by: §1.3, §1.
+Kingma and Ba. Adam: a method for stochastic optimization. Adam: a method for stochastic optimization.arXiv preprint arXiv:1412.6980.Cited by: §4, §5.1.
+Kingma and Welling. Auto-encoding variational Bayes. Auto-encoding variational Bayes.arXiv preprint arXiv:1312.6114.Cited by: §6.
+Klimek and Perelstein. Neural network-based approach to phase space integration. Neural network-based approach to phase space integration.arXiv preprint arXiv:1810.11509.Cited by: 4th item.
+Kohler and Langer. On the rate of convergence of fully connected deep neural network regression estimates. .Cited by: §1.
+Lange. The MM algorithm. .Cited by: §4.
+Li et al.. Pruning filters for efficient convnets. Pruning filters for efficient convnets.arXiv preprint arXiv:1608.08710.Cited by: §4.
+Liang. On how well generative adversarial networks learn densities: nonparametric and parametric results. On how well generative adversarial networks learn densities: nonparametric and parametric results.arXiv preprint arXiv:1811.03179.Cited by: §6.
+Liu et al.. Sparse convolutional neural networks. .Cited by: §1.
+Liu et al.. On the variance of the adaptive learning rate and beyond. On the variance of the adaptive learning rate and beyond.arXiv preprint arXiv:1908.03265.Cited by: §4.
+Louizos et al.. Learning sparse neural networks through L0 regularization. Learning sparse neural networks through L0 regularization.In International Conference on Learning Representations,Cited by: §1.
+Luo et al.. Adaptive gradient methods with dynamic bound of learning rate. Adaptive gradient methods with dynamic bound of learning rate.arXiv preprint arXiv:1902.09843.Cited by: §4.
+Ohn and Kim. Smooth function approximation by deep neural networks with general activation functions. .Cited by: §B.2, §B.3, §B.4, §B.4, §B.4, §3.1, Proposition 8.
+Parikh et al.. Proximal algorithms. .Cited by: §1, §4.
+Park. Convergence rates of generalization errors for margin-based classification. .Cited by: §A.2.
+Petersen and Voigtlaender. Optimal approximation of piecewise smooth functions using deep ReLU neural networks. .Cited by: §3.1, §3.1.
+Ramachandran et al.. Searching for activation functions. Searching for activation functions.arXiv preprint arXiv:1710.05941.Cited by: 6th item.
+Schmidt-Hieber. Nonparametric regression using deep neural networks with ReLU activation function. .Cited by: §B.3, §1.3, §1.3, §1, §3.1, §3.1, §3.1, Lemma 13.
+Stone. Additive regression and other nonparametric models. .Cited by: §3.1.
+Suzuki. Adaptivity of deep ReLU network for learning in Besov and mixed smooth Besov spaces: optimal rate and curse of dimensionality. Adaptivity of deep ReLU network for learning in Besov and mixed smooth Besov spaces: optimal rate and curse of dimensionality.In International Conference on Learning Representations,Cited by: §1.3, §1.3, §1, §3.1.
+Tao and An. Convex analysis approach to DC programming: theory, algorithms and applications. .Cited by: §4.
+Tsuji and Suzuki. Estimation error analysis of deep learning on the regression problem on the variable exponent besov space. .Cited by: §1.3, §1.3.
+Uppal et al.. Nonparametric density estimation & convergence rates for GANs under Besov IPM losses. .Cited by: §6.
+Wainwright. High-dimensional statistics: a non-asymptotic viewpoint. , Cambridge University Press.Cited by: §A.2.
+Wen et al.. Learning structured sparsity in deep neural networks. .Cited by: §1.
+Yarotsky. Error bounds for approximations with deep relu networks. .Cited by: §3.1.
+Yuille and Rangarajan. The concave-convex procedure. .Cited by: §1, §4.
+Zhang. Nearly unbiased variable selection under minimax concave penalty. .Cited by: §1.
+Zhang. Analysis of multi-stage convex relaxation for sparse regularization. .Cited by: §1, §2, §2.
+
+Proofs
+
+For notational simplicity, we only consider a 1-Lipschitz activation function ρ with ρ⁢(0)=0. Extensions of the proofs for general C-Lipschitz activation functions with arbitrary value of ρ⁢(0) can be done easily.
+
+Covering numbers of the DNN classes
+
+We provide a covering number bound for a class of DNNs with a certain sparsity constraint. Let ℱ be a given class of real-valued functions defined on 𝒳. Let δ>0. A collection {fi:i∈[N]} is called a δ-covering set of ℱ with respect to the norm ∥⋅∥ if, for all f∈ℱ, there exists fi in the collection such that ‖f−fi‖≤δ. The cardinality of the minimal δ-covering set is called the δ-covering number of ℱ with respect to the norm ∥⋅∥ , and is denoted by 𝒩(δ,ℱ,∥⋅∥). The following proposition gives the covering number bound of the class of DNNs with the L0 sparsity constraint.
+
+(Proposition 1 of Ohn and Kim (2019)).  Let L∈ℕ, N∈ℕ, B≥1, F>0 and S>0. Then for any δ>0,  
+
+log𝒩\delδ,ℱρdnn(L,N,B,F,S),∥⋅∥∞≤2S(L+1)log\del(L+1)⁢(N+1)⁢Bδ.
+  
+
+The following lemma is a technical one.
+
+  .  Let L∈ℕ, N∈ℕ and B≥1. For any two DNNs f1,f2∈ℱρ⁢(L,N,B,∞), we have  
+
+‖f1−f2‖∞,[0,1]d≤(L+1)⁢(B⁢(N+1))L+1⁢\norm⁢𝛉⁢(f1)−𝛉⁢(f2)∞
+  
+
+For f∈ℱρ⁢(L,N,B,∞) expressed as
+
+f⁢(𝐱)=AL+1∘ρL∘AL∘⋯∘ρ1∘A1⁢(𝐱),
+  
+
+we define [f]l−:[0,1]d↦ℝN−1 and [f]l+:ℝN−1↦ℝ for l∈{2,…,L} by
+
+[f]l−⁢(⋅):=ρl−1∘Al−1∘⋯∘ρ1∘A1⁢(⋅),
+[f]l+⁢(⋅):=AL+1∘ρL∘AL∘⋯⁢ρl∘𝖠l∘ρl−1⁢(⋅).
+  
+
+Corresponding to the last and first layer, we define f1−⁢(𝐱)=𝐱 and fL+2+⁢(𝐱)=𝐱. Note that f=[f]l+1+∘Al∘[f]l−.
+
+Let 𝐖l and 𝐛l be the weight matrix and bias vector at the l-th hidden layer of f. Note that both the numbers of rows and columns of 𝐖l are less than N−1. Thus for any 𝐱∈[0,1]d
+
+\norm⁢[f]l−⁢(𝐱)∞≤\norm⁢𝐖l−1⁢[f]l−1−⁢(𝐱)+𝐛l−1∞
+≤(N+1)⁢B⁢\norm⁢[0]⁢[f]l−1−⁢(𝐱)∞+B
+≤(N+1)⁢B⁢\del⁢\norm⁢[0]⁢[f]l−1−⁢(𝐱)∞∨1
+≤(N+1)⁢B⁢\del⁢((N+1)⁢B⁢\norm⁢[0]⁢[f]l−2−⁢(𝐱)∞∨1)∨1
+≤((N+1)⁢B)2⁢\del⁢\norm⁢[0]⁢[f]l−2−⁢(𝐱)∞∨1
+≤((N+1)⁢B)l−1⁢\del⁢\norm⁢[0]⁢𝐱∞∨1
+=((N+1)⁢B)l−1,
+  
+
+where the fifth inequality follows from the assumption that (N+1)⁢B≥1. Similarly, we can show that for any 𝐳1,𝐳2∈ℝN,
+
+\abs⁢[f]l+1+⁢(𝐳1)−[f]l+1+⁢(𝐳2)≤((N+1)⁢B)L+1−l⁢‖𝐳1−𝐳2‖∞.
+  
+
+For f1,f2∈ℱρ⁢(L,N,B,∞), letting Aj,l be the affine transform at the l-th hidden layer of fj for j=1,2, we have for any 𝐱∈[0,1]d,
+
+|f1⁢(𝐱)−f2⁢(𝐱)|≤\abs⁢∑l=1L+1\sbr⁢[f1]l+1+∘A1,l∘[f2]l−⁢(𝐱)−[f1]l+1+∘A2,l∘[f2]l−⁢(𝐱)
+≤∑l=1L+1((N+1)⁢B)L+1−l⁢\norm⁢(A1,l−A2,l)∘[f2]l−⁢(𝐱)∞
+≤∑l=1L+1((N+1)⁢B)L+1−l⁢‖𝛉⁢(f1)−𝛉⁢(f2)‖∞⁢\cbr⁢N⁢\norm⁢[f2]l−⁢(𝐱)∞+1
+≤∑l=1L+1((N+1)⁢B)L+1−l⁢‖𝛉⁢(f1)−𝛉⁢(f2)‖∞⁢\cbr⁢N⁢((N+1)⁢B)l−1+1
+≤(L+1)⁢((N+1)⁢B)L+1⁢‖𝛉⁢(f1)−𝛉⁢(f2)‖∞,
+  
+
+which completes the proof. ∎
+
+Using Proposition 8 and Lemma 9 we can compute an upper bound of the δ-covering number of a class of DNNs with a restriction on the clipped L1 norm when δ is not too small, which is stated in the following proposition.
+
+  .  Let L∈ℕ, N∈ℕ, B≥1, F>0 and τ>0. Let  
+
+ℱˇρ,τdnn⁢(L,N,B,F,S):=\cbr⁢f∈ℱρdnn⁢(L,N,B,F):‖𝛉⁢(f)‖𝖼𝗅𝗂𝗉,τ≤S.
+  
+
+  Then we have that for any δ>τ⁢(L+1)⁢((N+1)⁢B)L+1,  
+
+log𝒩\delδ,ℱˇρ,τdnn(L,N,B,F,S),∥⋅∥∞
+≤log𝒩\delδ−τ(L+1)((N+1)B)L+1,ℱρdnn(L,N,B,F,S),∥⋅∥∞
+≤2⁢S⁢(L+1)⁢log⁡\del⁢(L+1)⁢(N+1)⁢Bδ−τ⁢(L+1)⁢((N+1)⁢B)L+1.
+  
+
+For a DNN f with parameter 𝛉⁢(f), we let f(τ) be the DNN constructed by the parameter which is the hard thresholding of 𝛉⁢(f) with the threshold τ, that is, 𝛉⁢(f(τ))=𝛉⁢(f)⁢𝟙⁢(|𝛉⁢(f)|>τ). Then by Lemma 9,
+
+\norm⁢[0]⁢f−f(τ)∞≤(L+1)⁢((N+1)⁢B)L+1⁢\norm⁢[0]⁢𝛉⁢(f)−𝛉⁢(f(τ))∞
+≤τ⁢(L+1)⁢((N+1)⁢B)L+1.
+  
+
+Given δ>(L+1)⁢((N+1)⁢B)L+1, let δ*:=δ−(L+1)⁢((N+1)⁢B)L+1>0 and let {fj0:j∈[Nδ*]} be the minimal δ*-covering set of ℱρdnn⁢(L,N,B,F,S) with respect to the norm ∥⋅∥∞, where
+
+Nδ*:=𝒩(δ*,ℱρdnn(L,N,B,F,S),∥⋅∥∞).
+  
+
+Since ‖𝛉⁢(f(τ))‖0=‖𝛉⁢(f(τ))‖𝖼𝗅𝗂𝗉,τ≤‖𝛉⁢(f)‖𝖼𝗅𝗂𝗉,τ≤S, it follows that f(τ)∈ℱρdnn⁢(L,N,B,F,S) for any f∈ℱˇρ,τdnn⁢(L,N,B,F,S). Hence for any f∈ℱˇρ,τdnn⁢(L,N,B,F,S), there is j∈[Nδ*] such that \norm⁢[0]⁢f(τ)−fj0∞≤δ* and so
+
+\norm⁢[0]⁢f−fj0∞≤\norm⁢[0]⁢f−f(τ)∞+\norm⁢[0]⁢f(τ)−fj0∞
+≤τ⁢(L+1)⁢((N+1)⁢B)L+1+δ*=δ,
+  
+
+which implies that {fj0:j∈[Nδ*]} is also a δ-covering set of ℱˇρ,τdnn⁢(L,N,B,F,S). By Proposition 8, the proof is done. ∎
+
+
+Proofs of Theorem 1 and Theorem 5
+
+Let 𝖯n be the empirical distribution based on the data (𝐗1,Y1),…,(𝐗n,Yn). We use the abbreviation 𝖰⁢f:=∫f⁢d𝖰 for a measurable function f and measure 𝖰. Throughout this section, ℱndnn:=ℱρdnn⁢(Ln,Nn,Bn,F) and Jλn,τn⁢(⋅):=λn⁢‖𝛉⁢(⋅)‖𝖼𝗅𝗂𝗉,τn.
+
+For the proofs of Theorem 1 and Theorem 5, we need the following large deviation bound for empirical processes. This is a slight modification of Theorem 19.3 of Györfi et al. (2006) that states the result with the covering number with respect to the empirical L2 norm. Since the empirical L2 norm is always less than the L∞ norm, the following lemma is a direct consequence of Theorem 19.3 of Györfi et al. (2006).
+
+(Theorem 19.3 of Györfi et al. (2006)).  Let K1≥1 and K2≥1. Let 𝐙1,…,𝐙n be independent and identically distributed random variables with values in 𝒵 and let 𝒢 be a class of functions g:𝒵↦ℝ with the properties ‖g‖∞≤K1 and 𝖤⁢g⁢(𝐙)2≤K2⁢𝖤⁢g⁢(𝐙). Let ω∈(0,1) and t*>0. Assume that  
+
+n⁢ω⁢1−ω⁢t*≥288⁢max⁡{2⁢K1,2⁢K2}
+  
+
+  and that any δ≥t*/8,  
+
+n⁢ω⁢(1−ω)⁢δ96⁢2⁢max⁡{K1,2⁢K2}≥∫ω⁢(1−ω)⁢δ16⁢max⁡{K1,2⁢K2}δlog𝒩\delu,𝒢,∥⋅∥∞⁢du.
+  
+
+  Then  
+
+𝖯⁢\del⁢supg∈𝒢\abs⁢(𝖯−𝖯n)⁢gt*+𝖯⁢g≥ω≤60⁢exp⁡\del−n⁢t*⁢ω2⁢(1−ω)128⋅2304⁢max⁡{K12,K2}.
+  
+
+Proof of Theorem 1Throughout the proof, when comparing two positive sequences {an}n∈ℕ and {bn}n∈ℕ, we write an≲σ,F⋆bn if there is a constant Cσ,F⋆>0 depending only on σ and F⋆ such that an≤Cσ,F⋆⁢bn for any n∈ℕ.
+
+Let Kn:=(32⁢σ2⁢log1/2⁡n)∨F. Let Y†:=sign⁢(Y)⁢(|Y|∧Kn), which is a truncated version of Y and f† be the regression function of Y†, that is,
+
+f†⁢(𝐱):=𝖤⁢(Y†|𝐗=𝐱).
+  
+
+We suppress the dependency on n in the notation Y† and f† for notational convenience. We start with the decomposition
+
+\norm⁢[0]⁢f^n−f*2,𝖯𝐗2=𝖯⁢(Y−f^n⁢(𝐗))2−𝖯⁢(Y−f⋆⁢(𝐗))2=∑i=14Ai,n,
+  
+
+where
+
+A1,n:=\sbr⁢𝖯⁢(Y−f^n⁢(𝐗))2−𝖯⁢(Y−f⋆⁢(𝐗))2
+−\sbr⁢𝖯⁢(Y†−f^n⁢(𝐗))2−𝖯⁢(Y†−f†⁢(𝐗))2
+A2,n:=\sbr⁢𝖯⁢(Y†−f^n⁢(𝐗))2−𝖯⁢(Y†−f†⁢(𝐗))2
+−2⁢\sbr⁢𝖯n⁢(Y†−f^n⁢(𝐗))2−𝖯n⁢(Y†−f†⁢(𝐗))2−2⁢Jλn,τn⁢(f^n)
+A3,n:=2⁢\sbr⁢𝖯n⁢(Y†−f^⁢(𝐗))2−𝖯n⁢(Y†−f†⁢(𝐗))2
+−2⁢\sbr⁢𝖯n⁢(Y−f^⁢(𝐗))2−𝖯n⁢(Y−f⋆⁢(𝐗))2
+A4,n:=2⁢\sbr⁢𝖯n⁢(Y−f^⁢(𝐗))2−𝖯n⁢(Y−f⋆⁢(𝐗))2+2⁢Jλn,τn⁢(f^n).
+  
+
+To bound A1,n, we first recall that well-known properties of sub-Gaussian variables such that the condition 9 implies that 𝖯⁢ϵ=0 and 𝖤⁢eϵ2/(4⁢σ2)≤2, e.g., see Theorem 2.6 of Wainwright (2019). Let
+
+A1,1,n:=𝖯⁢\del⁢(Y†−Y)⁢(2⁢f^n⁢(𝐗)−Y−Y†),
+A1,2,n:=𝖯\cbr\delY†−f†(𝐗))−Y+f⋆(𝐗)\delY†−f†(𝐗)+Y−f⋆(𝐗)
+  
+
+so that A1,n=A1,1,n+A1,2,n. We use the Cauchy-Schwarz inequality to get
+
+|A1,1,n|≤𝖯⁢\del⁢Y†−Y2⁢𝖯⁢\del⁢2⁢f^n⁢(𝐗)−Y−Y†2.
+  
+
+Since 𝖤⁢eY2/(8⁢σ2)≤e(F⋆)2/(4⁢σ2)⁢𝖤⁢eϵ2/(4⁢σ2)≤2⁢e(F⋆)2/(4⁢σ2), we have that
+
+𝖯⁢\del⁢[0]⁢Y†−Y2=𝖯⁢[|Y|2⁢𝟙⁢(|Y|>Kn)]
+≤𝖯⁢[16⁢σ2⁢eY2/(16⁢σ2)⁢eY2/(16⁢σ2)−Kn2/(16⁢σ2)]
+≤16⁢2⁢σ2⁢e(F⋆)2/(4⁢σ2)⁢e−2⁢log⁡n=16⁢2⁢σ2⁢e(F⋆)2/(4⁢σ2)⁢n−2,
+  
+
+and that
+
+𝖯⁢\del⁢2⁢f^n⁢(𝐗)−Y−Y†2≤2⁢𝖯⁢(Y2)+2⁢𝖯⁢(2⁢f^n⁢(𝐗)−Y†)2
+≤16⁢σ2⁢𝖤⁢eY2/(8⁢σ2)+18⁢Kn2
+≲σ,F⋆log⁡n.
+  
+
+Thus |A1,1,n|≲σ,F⋆log⁡n/n. For A1,2,n, using the Cauchy-Schwarz inequality we have
+
+|A1,2,n|≤2⁢𝖯⁢(Y†−Y)2+2⁢𝖯⁢(f†⁢(𝐗)−f⋆⁢(𝐗))2
+×𝖯⁢(Y+Y†−f†⁢(𝐗)−f⋆⁢(𝐗))2.
+  
+
+Using the similar arguments as 36, we have 𝖯⁢(Y+Y†−f†⁢(𝐗)−f⋆⁢(𝐗))2≲σ,F⋆log⁡n. Since 𝖯⁢ϵ=0, by Jensen’s inequality,
+
+𝖯⁢(f†⁢(𝐗)−f⋆⁢(𝐗))2=𝖯⁢(𝖯⁢(Y†|𝐗)−𝖯⁢(Y|𝐗))2≤𝖯⁢(Y†−Y)2.
+  
+
+Thus the inequality 35 concludes that |A1,2,n|≲σ,F⋆log⁡n/n.
+
+The term 𝖤⁢(A3,n) can be shown to be bounded above by log⁡n/n up to a constant depending only on σ and F⋆ similarly to the derivations used for bounding A1,n.
+
+For A2,n, define Δ⁢(f)⁢(𝐙):=(Y†−f⁢(𝐗))2−(Y†−f†⁢(𝐗))2 with 𝐙:=(𝐗,Y) for f∈ℱ. For t>0, we can write
+
+𝖯⁢(A2,n>t)≤𝖯⁢\del⁢supf∈ℱndnn(𝖯−𝖯n)⁢Δ⁢(f)⁢(𝐙)t+2⁢Jλn,τn⁢(f)+𝖯⁢Δ⁢(f)⁢(𝐙)≥12
+≤∑j=0∞𝖯⁢\del⁢supf∈ℱn,j,t(𝖯−𝖯n)⁢Δ⁢(f)⁢(𝐙)2j⁢t+𝖯⁢Δ⁢(f)⁢(𝐙)≥12,
+  
+
+where we define
+
+ℱn,j,t:=\cbr⁢f∈ℱndnn:2j−1⁢𝟙⁢(j≠0)⁢t≤Jλn,τn⁢(f)≤2j⁢t.
+  
+
+We now apply Lemma 11 to the class of functions
+
+𝒢n,j,t:=\cbr⁢Δ⁢(f):[0,1]d×ℝ↦ℝ:f∈ℱn,j,t.
+  
+
+We will check the conditions of Lemma 11. First for sufficiently large n, we have that for every g∈𝒢n,j,t with \norm⁢g∞≤8⁢Kn2,
+
+𝖯⁢(g⁢(𝐙))2=𝖯⁢(Y†−f⁢(𝐗)−(Y†−f†⁢(𝐗)))2⁢(Y†−f⁢(𝐗)+(Y†−f†⁢(𝐗)))2
+≤4⁢(Kn+F)2⁢𝖯⁢(f⁢(𝐗)−f†⁢(𝐗))2
+≤16⁢Kn2⁢𝖯⁢g⁢(𝐙).
+  
+
+Thus, the condition 32 holds for any sufficiently large n if t≳log2⁡n/n. For the condition 33, we observe that
+
+\abs⁢(y†−f1⁢(𝐱))2−(y†−f†⁢(𝐱))2−\cbr⁢(y†−f2⁢(𝐱))2−(y†−f†⁢(𝐱))2
+≤|f1⁢(𝐱)−f2⁢(𝐱)|⁢|f1⁢(𝐱)+f2⁢(𝐱)−2⁢y†|
+≤4⁢Kn⁢|f1⁢(𝐱)−f2⁢(𝐱)|
+  
+
+for any f1,f2∈ℱn,j,t and (𝐱,y)∈[0,1]d×ℝ and so we have
+
+𝒩\delu,𝒢n,j,t,∥⋅∥∞≤𝒩\delu/(4Kn),ℱn,j,t,∥⋅∥∞.
+  
+
+Let ζn:=(Ln+1)⁢((Nn+1)⁢Bn)Ln+1. With ω=1/2, by Proposition 10 and the assumption that −log⁡τn≥A⁢log2⁡n for sufficiently large A>0 which implies τn⁢ζn≲n−1, we have that for any δ≥n−1⁢log2⁡n≳213⁢Kn3⁢τn⁢ζn,
+
+∫δ/(211⁢Kn2)δlog1/2𝒩\delu4⁢Kn,ℱn,j,t,∥⋅∥∞du
+≤δlog1/2𝒩\delδ213⁢Kn3,ℱn,j,t,∥⋅∥∞
+≤δlog1/2𝒩\delδ213⁢Kn3−τnζn,ℱρdnn(Ln,Nn,Bn,F,2jt/λn),∥⋅∥∞
+≤2⁢δ⁢(2j⁢t/λn)1/2⁢(Ln+1)1/2⁢log1/2⁡\del⁢(Ln+1)⁢(Nn+1)⁢Bnδ/(213⁢Kn3)−τn⁢ζn
+≤c1⁢δ⁢2j⁢t⁢nlog3/2⁡n
+  
+
+for any sufficiently large n for some constant c1>0. Note that the constant c1 does not depends on j. Then for any t≥tn:=8⁢log2⁡n/n and any δ≥2j⁢t/8≥log2⁡n/n, there exists an universal constant c2>0 such that
+
+δlog⁡n≥c2⁢δ⁢2j⁢tlog3/2⁡n,
+  
+
+for any j=0,1,…, and thus the condition 33 is met for any j=0,1,… and all sufficiently large n. Therefore we have
+
+𝖯⁢(A2,n>t)≲∑j=0∞exp⁡\del−c3⁢2j⁢n⁢tlog⁡n≲exp⁡\del−c3⁢n⁢tlog⁡n
+  
+
+for t≥tn, which implies
+
+𝖤⁢(A2,n)≤2⁢tn+∫2⁢tn∞𝖯⁢(A2,n>t)⁢dt
+≲log2⁡nn+log⁡nn⁢e−c4⁢log⁡n≲log2⁡nn
+  
+
+for some positive constants c3 and c4.
+
+For A4,n, we choose a neural network function fn∘∈ℱndnn such that
+
+\norm⁢fn∘−f⋆2,𝖯𝐗2+Jλn,τn⁢(fn∘)≤inff∈ℱndnn\sbr⁢\norm⁢f−f⋆2,𝖯𝐗2+Jλn,τn⁢(f)+n−1.
+  
+
+Then by the basic inequality 𝖯n⁢(Y−f^n)2+Jλn,τn⁢(f^n)≤𝖯n⁢(Y−f)2+Jλn,τn⁢(f) for any f∈ℱndnn, we have
+
+A4,n≤2⁢\sbr⁢𝖯n⁢(Y−f^n⁢(𝐗))2−𝖯n⁢(Y−fn∘⁢(𝐗))2+2⁢Jλn,τn⁢(f^n)
++2⁢\sbr⁢𝖯n⁢(Y−fn∘⁢(𝐗))2−𝖯n⁢(Y−f⋆⁢(𝐗))2
+≤2⁢Jλn,τn⁢(fn∘)+2⁢\sbr⁢𝖯n⁢(Y−fn∘⁢(𝐗))2−𝖯n⁢(Y−f⋆⁢(𝐗))2
+  
+
+and so
+
+𝖤⁢(A4,n)≤2⁢Jλn,τn⁢(fn∘)+2⁢\norm⁢fn∘−f⋆2,𝖯𝐗2
+≤2⁢inff∈ℱndnn\sbr⁢\norm⁢f−f⋆2,𝖯𝐗2+Jλn,τn⁢(f)+1n.
+  
+
+Combining all the bounds we have derived, we get the desired result. ∎
+
+Proof of Theorem 5Since ℓ is continuously differentiable, ℓ is Lipschitz on any closed interval. That is, there is a constant c1>0 such that
+
+|ℓ⁢(z1)−ℓ⁢(z2)|≤c1⁢|z1−z2|
+  
+
+for any z1,z2∈[−F,F]. On the other hand, since F≥F⋆, there is a constant c2>0 such that
+
+𝖤⁢{ℓ⁢(Y⁢f⁢(𝐗))−ℓ⁢(Y⁢fℓ⋆⁢(𝐗))}2≤c2⁢𝖤⁢{ℓ⁢(Y⁢f⁢(𝐗))−ℓ⁢(Y⁢fℓ⋆⁢(𝐗))}
+  
+
+for any f∈{f∈ℱ:‖f‖∞≤F}. This is a well known fact about the strictly convex losses and the proof can be found in Lemma 6.1 of Park (2009).
+
+We decompose ℰ𝖯⁢(f^n) as
+
+ℰ𝖯⁢(f^n)=𝖯⁢ℓ⁢(Y⁢f^n⁢(𝐗))−𝖯⁢ℓ⁢(Y⁢fℓ⋆⁢(𝐗))=B1,n+B2,n,
+  
+
+where
+
+B1,n:=\sbr⁢𝖯⁢ℓ⁢(Y⁢f^n⁢(𝐗))−𝖯⁢ℓ⁢(Y⁢f⋆⁢(𝐗))
+−2⁢\sbr⁢𝖯n⁢ℓ⁢(Y⁢f^n⁢(𝐗))−𝖯n⁢ℓ⁢(Y⁢f⋆⁢(𝐗))−2⁢Jλn,τn⁢(f^n)
+B2,n:=2⁢\sbr⁢𝖯n⁢ℓ⁢(Y⁢f^n⁢(𝐗))−𝖯n⁢ℓ⁢(Y⁢f⋆⁢(𝐗))+2⁢Jλn,τn⁢(f^n).
+  
+
+We bound B1,n by using a similar argument for bounding A2,n in the proof of Theorem 1. Let Δ⁢(f)⁢(𝐙):=ℓ⁢(Y⁢f⁢(𝐗))−ℓ⁢(Y⁢f⋆⁢(𝐗)) with 𝐙:=(𝐗,Y) and let
+
+ℱn,j,t:=\cbr⁢f∈ℱndnn:2j−1⁢𝟙⁢(j≠0)⁢t≤Jλn,τn⁢(f)≤2j⁢t.
+  
+
+Then for t>0, we can write
+
+𝖯⁢(B1,n>t)≤𝖯⁢\del⁢supf∈ℱndnn(𝖯−𝖯n)⁢Δ⁢(f)⁢(𝐙)t+2⁢Jλn,τn⁢(f)+𝖯⁢Δ⁢(f)⁢(𝐙)≥12
+≤∑j=0∞𝖯⁢\del⁢supf∈ℱn,j,t(𝖯−𝖯n)⁢Δ⁢(f)⁢(𝐙)2j⁢t+𝖯⁢Δ⁢(f)⁢(𝐙)≥12.
+  
+
+We now apply Lemma 11 to the class of functions
+
+𝒢n,j,t:=\cbr⁢Δ⁢(f):[0,1]d×{−1,1}↦ℝ:f∈ℱn,j,t,
+  
+
+By 39 and 40, we can set K1=2⁢c1⁢F and K2=c2 in Lemma 11. The condition 32 holds for any sufficiently large n if t≳log⁡n/n. For the condition 33, we let K′:=K1∨2⁢K2=(2⁢c1⁢F)∨2⁢c2 for notational simplicity. Further, let ζn:=(Ln+1)⁢((Nn+1)⁢Bn)Ln+1. Then since ℓ is locally Lipschitz, using a similar argument to that used for 37 in the proof of Theorem 1, we can show that, for any δ≥n−1⁢log⁡n≳4⁢c2⁢K′⁢τn⁢ζn,
+
+∫δ/(4⁢K′)δlog1/2𝒩\delu,𝒢n,j,t,∥⋅∥∞du
+≤∫δ/(4⁢K′)δlog1/2𝒩\delu/c2,𝒢n,j,t,∥⋅∥∞du
+≤δ⁢(2j⁢t/λn)1/2⁢Ln1/2⁢log1/2⁡\del⁢(Ln+1)⁢(Nn+1)⁢Bnδ/(4⁢c2⁢K′)−τn⁢ζn
+≤c3⁢δ⁢2j⁢t⁢nlog1/2⁡n
+  
+
+for all sufficiently large n for some constant c3>0. For any t≥tn:=8⁢n−1⁢log⁡n and any δ≥2j⁢t/8≥n−1⁢log⁡n, there exists a constant c4>0 such that δ≥c4⁢δ⁢2j⁢t/log1/2⁡n for any j=0,1,…,. Thus condition 33 is met and then we have
+
+𝖤⁢(B1,n)≤2⁢tn+∫2⁢tn∞𝖯⁢(B1,n>t)⁢dt
+≤2⁢tn+∫2⁢tn∞exp⁡(−c5⁢n⁢t)⁢dt
+≲log⁡nn+1n⁢e−c6⁢log⁡n
+≲log⁡nn
+  
+
+for some positive constants c5 and c6.
+
+For B2,n, we choose a neural network function fn∘∈ℱndnn such that
+
+ℰ𝖯⁢(fn∘)+Jλn,τn⁢(fn∘)≤inff∈ℱndnn\sbr⁢ℰ𝖯⁢(f)+Jλn,τn⁢(f)+n−1.
+  
+
+Then by the basic inequality 𝖯n⁢ℓ⁢(Y⁢f^n⁢(𝐗))+Jλn,τn⁢(f^n)≤𝖯n⁢ℓ⁢(Y⁢f⁢(𝐗))+Jλn,τn⁢(f) for any f∈ℱndnn, we have
+
+B2,n≤2⁢\sbr⁢𝖯n⁢ℓ⁢(Y⁢f^n⁢(𝐗))−𝖯n⁢ℓ⁢(Y⁢fn∘⁢(𝐗))+2⁢Jλn,τn⁢(f^n)
++2⁢\sbr⁢𝖯n⁢ℓ⁢(Y⁢fn∘⁢(𝐗))−𝖯n⁢ℓ⁢(Y⁢f⋆⁢(𝐗))
+≤2⁢Jλn,τn⁢(fn∘)+2⁢\sbr⁢𝖯n⁢ℓ⁢(Y⁢fn∘⁢(𝐗))−𝖯n⁢ℓ⁢(Y,f⋆⁢(𝐗))
+  
+
+and so
+
+𝖤⁢(B2,n)≤2⁢Jλn,τn⁢(fn∘)+2⁢ℰ𝖯⁢(fn∘)≤2⁢inff∈ℱndnn\sbr⁢ℰ𝖯⁢(f)+Jλn,τn⁢(f)+1n.
+  
+
+Combining all the bounds we have derived, we get the desired result. ∎
+
+
+Proofs of Theorem 2 and Theorem 6
+
+Proof of Theorem 2Let ϵn=n−1κ+2. By Theorem 1, the assumption 12, and the fact that ‖𝛉⁢(f)‖𝖼𝗅𝗂𝗉,τ≤‖𝛉⁢(f)‖0 for any τ>0, we have that for any f⋆∈ℱ⋆,
+
+𝖤⁢\sbr⁢\norm⁢[0]⁢f^n−f⋆2,𝖯𝐗2
+≲inff∈ℱρdnn⁢(Ln,Nn,Bn,F,C⁢ϵn−κ⁢logr⁡n)\cbr⁢\norm⁢f−f⋆2,𝖯𝐗2+λn⁢‖𝛉⁢(f)‖𝖼𝗅𝗂𝗉,τn∨log2⁡nn
+≲\sbr⁢inff∈ℱρdnn⁢(Ln,Nn,Bn,F,C⁢ϵn−κ⁢logr⁡n)\norm⁢f−f⋆2,𝖯𝐗2+λn⁢ϵn−κ⁢logr⁡n∨log2⁡nn
+≲\sbr⁢ϵn2+nκκ+2⁢log5+r⁡nn∨log2⁡nn
+≲n−2κ+2⁢log5+r⁡n
+  
+
+which concludes the desired result. ∎
+
+Proof of Theorem 6For 𝐱∈[0,1]d, define the function ψ𝐱:ℝ↦ℝ+ by ψ𝐱⁢(z):=η⁢(𝐱)⁢ℓ⁢(z)−(1−η⁢(𝐱))⁢ℓ⁢(−z). Note that z𝐱⋆:=fℓ⋆⁢(𝐱) is the minimizer of ψ𝐱⁢(z) and satisfies ψ𝐱′⁢(z𝐱⋆)=0𝖯𝐗-a.s.. Then by the Taylor expansion around z𝐱⋆:=fℓ⋆⁢(𝐱), we have
+
+ψ𝐱⁢(z)−ψ𝐱⁢(z𝐱⋆)=ψ′′⁢(z~)2⁢(z−z𝐱⋆)2
+  
+
+𝖯𝐗-a.s., where z~ lies between z and z𝐱⋆. Since ℓ has a continuous second derivative, we have ‖ψ′′‖∞,[−F,F]≤c1 for some c1>0, which implies that
+
+ℰ𝖯⁢(f)≤c1⁢‖f−fℓ⋆‖2,𝖯𝐗2.
+  
+
+Let ϵn=n−1κ+2. By Theorem 5, the condition 23, and the fact that ‖𝛉⁢(f)‖𝖼𝗅𝗂𝗉,τ≤‖𝛉⁢(f)‖0 for any τ>0, we have that for any fℓ⋆∈ℱ⋆,
+
+𝖤⁢\sbr⁢ℰ𝖯⁢(f^n)≲inff∈ℱρdnn⁢(Ln,Nn,Bn,F,C⁢ϵn−κ⁢logr⁡n)\cbr⁢ℰ𝖯⁢(f)+λn⁢‖𝛉⁢(f)‖𝖼𝗅𝗂𝗉,τn∨log2⁡nn
+≲\sbr⁢inff∈ℱρdnn⁢(Ln,Nn,Bn,F,C⁢ϵn−κ⁢logr⁡n)\norm⁢f−fℓ⋆2,𝖯𝐗2+λn⁢ϵn−κ⁢logr⁡n∨log2⁡nn
+≲n−2κ+2⁢log3+r⁡n
+  
+
+which concludes the desired result. ∎
+
+
+Function approximation by a DNN with general activation functions
+
+Examples of activation functions
+
+Examples of piecewise linear activation functions are
+
+  • ReLU z↦max⁡{z,0}
+
+  
+  • Leaky ReLU z↦max⁡{z,a⁢z} for a∈(0,1),
+
+  
+  
+
+and examples of locally quadratic activation functions are
+
+  • Sigmoid: z↦1/(1+e−z).
+
+  
+  • Tangent hyperbolic: z↦ez−e−zez+e−z.
+
+  
+  • Inverse square root unit (ISRU) (Carlile et al., 2017): z↦z1+a⁢z2 for a>0.
+
+  
+  • Soft clipping (Klimek and Perelstein, 2018): z↦1a⁢log⁡\del⁢1+ea⁢z1+ea⁢(z−1) for a>0.
+
+  
+  • SoftPlus (Glorot et al., 2011): z↦log⁡(1+ez).
+
+  
+  • Swish (Ramachandran et al., 2017): z↦z1+e−z.
+
+  
+  • Exponential linear unit (ELU) (Clevert et al., 2015): z↦a⁢(ez−1)⁢𝟙⁢(z≤0)+z⁢𝟙⁢(z>0) for a>0.
+
+  
+  • Inverse square root linear unit (ISRLU) (Carlile et al., 2017): z↦z1+a⁢z2⁢𝟙⁢(z≤0)+z⁢𝟙⁢(z>0) for a>0.
+
+  
+  • Softsign (Bergstra et al., 2009): z↦z1+|z|.
+
+  
+  
+
+
+Approximation of Hölder smooth functions
+
+The next theorem present the result about the approximation of Hölder smooth function by a DNN with the activation function being either piecewise linear or locally quadratic.
+
+  .  Let f⋆∈ℋα,R⁢([0,1]d). Then there exist positive constants L0, N0, S0, B0 and F0 depending only on d, α, R and ρ⁢(⋅) such that, for any ϵ>0, there is a neural network  
+
+f∈ℱρdnn⁢\del⁢L0⁢log⁡(1/ϵ),N0⁢ϵ−d/α,B0,F0,S0⁢ϵ−d/α⁢log⁡(1/ϵ)
+  
+
+  for a piecewsie linear ρ and  
+
+f∈ℱρdnn⁢\del⁢L0⁢log⁡(1/ϵ),N0⁢ϵ−d/α,B0⁢ϵ−4⁢(d/α+1),F0,S0⁢ϵ−d/α⁢log⁡(1/ϵ)
+  
+
+  for a locally quadratic ρ satisfying  
+
+‖f⋆−f‖∞≤ϵ.
+  
+
+See Theorem 1 of Ohn and Kim (2019). ∎
+
+
+Approximation of composition structured functions
+
+Recall the class of composition structure functions 𝒢comp⁢(q,𝜶,𝐝,𝐭,R) given in 16. For the proof of the approximation result of a composition structured function by a DNN with the activation function being either piecewise linear of locally quadratic, we need following lemma.
+
+(Lemma 3 of Schmidt-Hieber (2020)).  Let f⋆:=gq⋆∘⋯∘g1⋆∈𝒢comp⁢(q,𝛂,𝐝,𝐭,R). Then for any gj≡(gj⁢k)k∈[dj+1] with gj⁢k being a real-valued function for j∈[q], we have  
+
+\norm⁢gq⋆∘⋯∘g1⋆−gq∘⋯∘g1∞≤R⁢(2⁢R)∑j=1q−1αj+1⁢∑j=1qmax1≤k≤dj+1⁡\norm⁢gj⁢k⋆−gj⁢k∞∏h=j+1qαh∧1.
+  
+
+The following lemma is used to prove the approximation result with locally quadratic activation function.
+
+  .  Let the activation function ρ⁢(⋅) be locally quadratic. Let δ≥0. Then for any ϵ>0, there exists a DNN fid,δ∈ℱρdnn⁢(1,3,C1⁢(1+δ)2⁢ϵ−1,1+δ+ϵ) such that  
+
+sup𝐱∈[−δ,1+δ]|fid,δ⁢(𝐱)−𝐱|≤ϵ
+  
+
+  for some constants C1>0 depending only on ρ⁢(⋅)  
+
+Consider a DNN such that
+
+fid,δ⁢(x):=Kρ′⁢(t)⁢\sbr⁢ρ⁢\del⁢1K⁢x+t−ρ⁢(t)
+  
+
+for some K>0 that will be defined later. Then by Taylor expansion around t, we have
+
+fid,δ⁢(x)=Kρ′⁢(t)⁢\sbr⁢ρ′⁢(t)K⁢x+ρ′′⁢(x~)2⁢K2⁢x2=x+ρ′′⁢(x~)ρ′⁢(t)⁢K⁢x2
+  
+
+where x~ lies between t and x. Since the second derivative of ρ is bounded and ρ′⁢(t)>0, we have
+
+sup𝐱∈[−δ,1+δ]|fid,δ⁢(𝐱)−𝐱|≤C2⁢(1+δ)2/K.
+  
+
+for some constant C2>0 depending only on the activation function ρ⁢(⋅). Taking K=C1⁢(1+δ)2/ϵ, we have the desired result. ∎
+
+  .  Let ϵ0>0. Let f⋆:=gq⋆∘⋯∘g1⋆∈𝒢comp⁢(q,𝛂,𝐝,𝐭,R). Let αj*:=αj⁢∏h=j+1qαh∧1 for j∈[q] and αmin:=minj∈[q]⁡αj>0. Let κ:=maxj∈[q]⁡tj/αj*. Then there exist positive constants L0, N0, S0, B0 and F0 depending only on 𝛂, 𝐝, 𝐭, R, ϵ0 and ρ⁢(⋅) such that, for any ϵ∈(0,ϵ0), there is a DNN  
+
+f∈ℱρdnn⁢\del⁢L0⁢log⁡(1/ϵ),N0⁢ϵ−κ,B0,F0,S0⁢ϵ−κ⁢log⁡(1/ϵ)
+  
+
+  for a piecewise linear ρ and  
+
+f∈ℱρdnn⁢(L0⁢log⁡(1/ϵ),N0⁢ϵ−κ,B0⁢ϵ−4⁢κ−4−αmin−q+1,F0,S0⁢ϵ−κ⁢log⁡(1/ϵ))
+  
+
+  for a locally quadratic ρ satisfying  
+
+\norm⁢f⋆−f∞≤ϵ.
+  
+
+For a piecwise linear activation function, combining Lemma A1 of Ohn and Kim (2019), Theorem 5 and Lemma 3 of Schmidt-Hieber (2020), we obtain the desired result.
+
+For a locally quadratic activation function, without loss of generality, we assume that aj=0 and bj=1 for all j∈[q]. By Theorem 12, for each j∈[q], k∈[dj+1], and for any ϵ>0, there is a DNN
+
+g~j⁢k∈ℱρdnn⁢\del⁢L0,j⁢log⁡(1/ϵ),N0,j⁢ϵ−tj/αj*,B0,j⁢ϵ−4⁢(tj/αj*+1),F0,j,S0,j⁢ϵ−tj/αj*⁢log⁡(1/ϵ)
+  
+
+such that
+
+‖gj⁢k⋆−g~j⁢k‖∞≤ϵαj/αj*
+  
+
+for some positive constants L0,j,N0,j,B0,j,F0,j and S0,j. On the other hand, for every j∈[q], Lemma 14 implies that there is a DNN fid,j∈ℱρdnn⁢(1,3,C1⁢ϵ−αj/αj*,2) such that
+
+‖fid,j∘g~j⁢k−g~j⁢k‖∞≤ϵαj/αj*
+  
+
+for some constant C1>0 depending only on ρ⁢(⋅), ϵ0 and αmin, and thus ‖gj⁢k⋆−fid,j∘g~j⁢k‖∞≤2⁢ϵαj/αj*. For approximation of gj⁢k⋆, we consider the DNN gj⁢k:=fid,j∘g~j⁢k instead of g~j⁢k in order to control the sparsity of the composited DNNs. Note that
+
+‖𝛉⁢(gj∘gj−1)‖0≤∑k=1dj+1‖fid,j‖0⁢‖𝛉⁢(g~j⁢k)‖0+∑k=1dj‖fid,j‖0⁢‖𝛉⁢(g~(j−1)⁢k)‖0
+≲(ϵ−tj/αj*∨ϵ−tj−1/αj−1*)⁢log⁡(1/ϵ),
+  
+
+where gj:=(gj⁢k)k∈[dj+1] for j∈[q]. Let f:=gq∘⋯∘g1. Then we have ‖𝛉⁢(f)‖0≲maxj∈[q]⁡ϵ−tj/αj*⁢log⁡(1/ϵ),
+
+‖𝛉⁢(f)‖∞≤maxj∈[q]⁡\cbr⁢maxk∈[dj+1]⁡‖𝛉⁢(gj⁢k)‖0∨‖𝛉⁢(fid,j)‖0
+≲maxj∈[q]⁡ϵ−4⁢(tj/αj*+1)⁢ϵ−αj/αj⋆
+≤maxj∈[q]⁡ϵ−4⁢(tj/αj*+1)−αmin−q+1
+  
+
+and
+
+‖f⋆−f‖∞≤C2⁢∑j=1qmax1≤k≤dj+1⁡‖gj⁢k⋆−gj⁢k‖∞αj*/αj≤q⁢C2⁢ϵ
+  
+
+for some constant C2>0 by Lemma 13, which completes the proof. ∎
+
+
+Approximation of piecewise smooth functions
+
+In this section, we consider the approximation of piecewise smooth functions 𝒢piece⁢(α,β,M,K,R) given in 18 by a DNN with the activation function being either peicewise linear and locally quadratic. We need following lemma for the proof for locally quadratic activation functions.
+
+  .  Let the activation function ρ⁢(⋅) be locally quadratic. There is a DNN find∈ℱρ⁢(⌈C1⁢log⁡(1/ϵ)⌉,31,ϵ−8∨C2,2) such that  
+
+∫−11|find⁢(x)−𝟙⁢(x≥0)|2⁢dx≤ϵ
+  
+
+  for some constants C1>0 and C2>0 depending only on the activation function ρ⁢(⋅).  
+
+For simplicity, let ‖f‖2:=(∫−11|f⁢(x)|2⁢dx)1/2 and ‖f‖∞:=supx∈[−1,1]|f⁢(x)| for a real-valued function f. Let h⁢(x):=𝟙⁢(x≥0) and hK⁢(x):=12⁢\cbr⁢|K⁢x|−|K⁢x−1|+12. Then we have ‖hK−h‖2≤1/(3⁢K).
+
+We now approximate hK by a DNN. By Lemma A3 (e) of (Ohn and Kim, 2019), there is a DNN fabs∈ℱ⁢(⌈C3⁢log⁡K⌉,16,K8∨C4,2) for some constants C3>0 and C4>0 such that ‖fabs⁢(x)−|x|‖∞≤1/K2. Then the DNN find∈ℱ⁢(⌈C3⁢log⁡K⌉,31,K8∨C4,2) defined by
+
+find⁢(x):=12⁢\cbr⁢fabs⁢(K⁢x)−fabs⁢(K⁢x−1)−1
+  
+
+satisfies ‖find⁢(x)−hK⁢(x)‖∞≤1/K. Hence the desired result follows from the fact
+
+‖find−h‖2≤‖find−hK‖2+‖hK−h‖2
+≤‖find−hK‖∞+‖hK−h‖2≤4K
+  
+
+with K=4/ϵ. ∎
+
+  .  Let ϵ0>0. Let f⋆∈𝒢piece⁢(α,β,M,K,R). Let κ:=d/α∧2⁢(d−1)/β. Then there exist positive constants L0, N0, S0, B0, b0 and F0 depending only on α,β,M,K,R, ϵ0 and ρ⁢(⋅) such that, for any ϵ∈(0,ϵ0), there is a DNN  
+
+f∈ℱρdnn⁢\del⁢L0⁢log⁡(1/ϵ),N0⁢ϵ−κ,B0⁢ϵ−1,F0,S0⁢ϵ−κ⁢log⁡(1/ϵ)
+  
+
+  for a piecewise linear ρ and  
+
+f∈ℱρdnn⁢\del⁢L0⁢log⁡(1/ϵ),N0⁢ϵ−κ,B0⁢ϵ−4⁢(κ+2),F0,S0⁢ϵ−κ⁢log⁡(1/ϵ)
+  
+
+  for a locally quadratic ρ, which satisfies  
+
+\norm⁢f⋆⁢(𝐱)−f⁢(𝐱)2≤ϵ.
+  
+
+For a piecewise linear activation function, Lemma A1 of Ohn and Kim (2019) and Theorem 1 of Imaizumi and Fukumizu (2019) yield the desired result.
+
+We now focus on locally quadratic activation functions. Let
+
+f⋆⁢(𝐱)=∑m=1Mgm⋆⁢(𝐱)⁢∏k∈[K]𝟙⁢\del⁢xjm,k≥hm,k⋆⁢(𝐱−jm,k)∈𝒢piece⁢(α,β,M,K,R).
+  
+
+By Theorem 12, there are positive constants L0, N0, S0, B0 and F0 such that, for any gm⋆>0 and any ϵ>0 there is a neural network
+
+gm∈ℱρdnn⁢\del⁢L0⁢log⁡(1/ϵ),N0⁢ϵ−d/α,B0⁢ϵ−4⁢(d/α+1),F0,S0⁢ϵ−d/α⁢log⁡(1/ϵ)
+  
+
+such that ‖gm−gm⋆‖∞≤ϵ.
+
+For the approximation of 𝟙⁢\del⁢[0]⁢xjm,k≥hm,k⋆⁢(𝐱−jm,k), we combine the results of Theorem 12, Lemma 14 and Lemma 16. Let hm,k be a DNN with depth Lϵ*=O⁢(log⁡(1/ϵ)) and sparsity ‖𝛉⁢(hm,k)‖0=O⁢(ϵ−2⁢(d−1)/β) such that ‖hm,k⋆−hm,k‖∞≤ϵ2 for each m∈[M] and k∈[K]. For L∈ℕ, define fid(L):=fid,(L−1)⁢ϵ0∘fid,(L−2)⁢ϵ0∘⋯∘fid,ϵ0∘fid,0, where fid,δ is a DNN with 𝖽𝖾𝗉𝗍𝗁⁢(fid,δ)=L and ‖𝛉⁢(fid,δ)‖∞≤C1⁢(1+δ)2⁢L⁢ϵ−2 for some C1>0 satisfying supx∈[−δ,1+δ]|fid,δ⁢(x)−x|≤ϵ2/L. Then
+
+supx∈[0,1]\abs⁢fid(L)⁢(x)−x≤supx∈[0,1]\abs⁢fid(L)⁢(x)−fid(L−1)⁢(x)+supx∈[0,1]\abs⁢fid(L−1)⁢(x)−x
+≤supx∈[−(L−1)⁢ϵ0,1+(L−1)⁢ϵ0]\abs⁢fid,(L−1)⁢ϵ0⁢(x)−x+supx∈[0,1]|fid(L−1)⁢(x)−x|
+≤L⁢ϵ2/L=ϵ2.
+  
+
+Let A:=(1+R+2⁢ϵ02). Define um,k⋆ and um,k by um,k⋆⁢(𝐱):=A−1⁢(xjm,k−hm,k⋆⁢(𝐱−jm,k)) and um,k⁢(𝐱):=A−1⁢(fid(Lϵ*)⁢(xjm,k)−hm,k⁢(𝐱−jm,k)), respectively, so that ‖um,k⋆‖∞≤1, ‖um,k‖∞≤1 and 𝟙⁢\del⁢[0]⁢xjm,k≥hm,k⋆⁢(𝐱−jm,k)=𝟙⁢(um,k⋆⁢(𝐱)≥0). Note that um,k is the DNN with depth Lϵ* and find approximates the indicator function 𝟙⁢(x≥0) by error ϵ with respect to the L2-norm with ‖𝛉⁢(find)‖∞=O⁢(ϵ−8) by Lemma 16, Using these results, we construct the DNN approximating 𝟙⁢(um,k⋆≥0) by find∘um,k as follows. We start with
+
+\norm⁢find∘um,k−𝟙⁢(um,k⋆≥0)2
+≤\norm⁢find∘um,k−𝟙⁢(um,k≥0)2+\norm⁢𝟙⁢(um,k≥0)−𝟙⁢(um,k⋆≥0)2.
+  
+
+The first term of the right-hand side of the preceding display is bounded by ϵ. For the second term, we have
+
+\abs⁢𝟙⁢(um,k⁢(𝐱)≥0)−𝟙⁢(um,k⋆⁢(𝐱)≥0)
+=𝟙⁢(xjm,k≥hm,k⋆⁢(𝐱−jm,k),fid(Lϵ*)⁢(xjm,k)<hm,k⁢(𝐱−jm,k))
++𝟙⁢(xjm,k<hm,k⋆⁢(𝐱−jm,k),fid(Lϵ*)⁢(xjm,k)≥hm,k⁢(𝐱−jm,k))
+≤𝟙⁢(xjm,k≥hm,k⋆⁢(𝐱−jm,k),xjm,k−ϵ2<hm,k⁢(𝐱−jm,k))
++𝟙⁢(xjm,k<hm,k⋆⁢(𝐱−jm,k),xjm,k+ϵ2≥hm,k⁢(𝐱−jm,k)),
+  
+
+which implies
+
+∫01\abs⁢𝟙⁢(um,k⁢(𝐱)≥0)−𝟙⁢(um,k⋆⁢(𝐱)≥0)2⁢d⁢xjm,k
+≤max⁡\cbr⁢0,ϵ2+hm,k⁢(𝐱−jm,k)−hm,k⋆⁢(𝐱−jm,k)
++max⁡\cbr⁢0,hm,k⋆⁢(𝐱−jm,k)−hm,k⁢(𝐱−jm,k)+ϵ2
+≤4⁢ϵ2.
+  
+
+Therefore \norm⁢find∘um,k−𝟙⁢(um,k⋆≥0)2≤3⁢ϵ.
+
+The remaining part of the proof is to approximate the product map. For the map 𝐳≡(z1,…,zK)↦∏k=1Kzk, where zk∈[0,1], by Lemma A3 (c) of Ohn and Kim (2019), there is a DNN fprod∈ℱρdnn⁢(C2⁢log⁡(1/ϵ),C3,C4⁢ϵ−2,1+ϵ0) for some positive constants C2,C3 and C4 depending only on K and ρ⁢(⋅) such that sup𝐳∈[0,1]K|fprod⁢(𝐳)−∏k=1Kzk|≤ϵ. Define Im,k⋆ and Im,k by Im,k⋆⁢(𝐱):=𝟙⁢\del⁢[0]⁢xjm,k≥hm,k⋆⁢(𝐱−jm,k) and Im,k⁢(𝐱):=find∘um,k⁢(𝐱) and let
+
+𝝍m,k:=A−1⁢(gm,Im,1,Im,2,…,Im,K).
+  
+
+Define the DNN fm:=AK+1⁢fprod∘𝝍m,k. Then we have
+
+\norm⁢fm−gm⋆⁢∏k∈[K]Im,k⋆2=AK+1⁢\norm⁢fprod∘𝝍m,k−A−(K+1)⁢gm⋆⁢∏k∈[K]Im,k⋆2
+≤AK+1⁢\norm⁢fprod∘𝝍m,k−A−(K+1)⁢gm⁢∏k∈[K]Im,k2
++AK+1⁢\norm⁢(gm/A)⁢∏k∈[K](Im,k/A)−(gm⋆/A)⁢∏k∈[K](Im,k⋆/A)2
+≤AK+1⁢(ϵ+(K+1)⁢A−1⁢ϵ).
+  
+
+Since K and A are fixed constants, we get the desired result. ∎
+
+

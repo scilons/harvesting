@@ -1,0 +1,276 @@
+Preexisting Insulin Autoantibodies Predict Efficacy of Otelixizumab in Preserving Residual β-Cell Function in Recent-Onset Type 1 Diabetes
+
+Demeester Simke 
+
+Keymeulen Bart 
+
+Kaufman Leonard 
+
+Van Dalem Annelien 
+
+Balti Eric V. 
+
+Van de Velde Ursule 
+
+Goubert Patrick 
+
+Verhaeghen Katrijn 
+
+Davidson Howard W. 
+
+Wenzlau Janet M. 
+
+Weets Ilse 
+email: ilse.weets@uzbrussel.be
+
+Pipeleers Daniel G. 
+
+Gorus Frans K. 
+
+Journal: Diabetes Care
+
+
+OBJECTIVE
+
+Immune intervention trials in recent-onset type 1 diabetes would benefit from biomarkers associated with good therapeutic response. In the previously reported randomized placebo-controlled anti-CD3 study (otelixizumab; GlaxoSmithKline), we tested the hypothesis that specific diabetes autoantibodies might serve this purpose.
+
+
+RESEARCH DESIGN AND METHODS
+
+nn = 40 placebo), β-cell function was assessed as area under the curve (AUC) C-peptide release during a hyperglycemic glucose clamp at baseline (median duration of insulin treatment: 6 days) and every 6 months until 18 months after randomization. (Auto)antibodies against insulin (I[A]A), GAD (GADA), IA-2 (IA-2A), and ZnT8 (ZnT8A) were determined on stored sera by liquid-phase radiobinding assay.
+
+
+RESULTS
+
+PP+ participants with relatively preserved β-cell function [≥25% of healthy control subjects]) experienced a less pronounced insulin-induced rise in I(A)A and lower insulin needs. GADA, IA-2A, and ZnT8A levels were not influenced by anti-CD3 treatment, and their changes showed no relation to functional outcome.
+
+
+CONCLUSIONS
+
+There is important specificity of IAA among other diabetes autoantibodies to predict good therapeutic response of recent-onset type 1 diabetic patients to anti-CD3 treatment. If confirmed, future immune intervention trials in type 1 diabetes should consider both relatively preserved functional β-cell mass and presence of IAA as inclusion criteria.
+
+
+
+
+Keywords: Emerging Technologies and Therapeutics
+Introduction
+
+Type 1 diabetes is a chronic T cell–mediated autoimmune disease ultimately leading to a major loss of insulin-secreting β-cells, hyperglycemia due to insulinopenia, and—if not well controlled—life-threatening complications ([START_REF] Gorus | Predictors of progression to Type 1 diabetes: preparing for immune interventions in the preclinical disease phase[END_REF]). Humanized nonmitogenic Fc-mutated monoclonal anti-CD3 antibodies—hOKT3γ1(Ala-Ala) (teplizumab; Macrogenics) ([START_REF] Herold | Anti-CD3 monoclonal antibody in new-onset type 1 diabetes mellitus[END_REF],[START_REF] Sherry | Teplizumab for treatment of type 1 diabetes (Protégé study): 1-year results from a randomised, placebo-controlled trial[END_REF]) and ChAglyCD3 (otelixizumab) ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF],[START_REF] Keymeulen | Four-year metabolic outcome of a randomised controlled CD3-antibody trial in recent-onset type 1 diabetic patients depends on their age and baseline residual beta cell mass[END_REF])—could slow disease progression by targeting activated T lymphocytes in recent-onset type 1 diabetic patients, but preservation of functional β-cell mass was transient and largely confined to individuals with relatively intact C-peptide secretion and young age (<27 years) at diagnosis ([START_REF] Herold | Anti-CD3 monoclonal antibody in new-onset type 1 diabetes mellitus[END_REF]–[START_REF] Keymeulen | Four-year metabolic outcome of a randomised controlled CD3-antibody trial in recent-onset type 1 diabetic patients depends on their age and baseline residual beta cell mass[END_REF]). Likewise, the efficacy of several other immune interventions in recent-onset diabetes was highest in participants with younger age at inclusion, shorter disease duration, or higher residual insulin-producing capacity at the start of treatment ([START_REF] Gorus | Predictors of progression to Type 1 diabetes: preparing for immune interventions in the preclinical disease phase[END_REF],[START_REF] Skyler | Stopping type 1 diabetes: attempts to prevent or cure type 1 diabetes in man[END_REF]).
+
+Future trials, particularly if planned at the preclinical stage, would benefit from biomarkers that identify responders to a given intervention. This would avoid exposing nonresponders needlessly to immunomodulators with potentially harmful adverse effects ([START_REF] Gorus | Predictors of progression to Type 1 diabetes: preparing for immune interventions in the preclinical disease phase[END_REF],[START_REF] Ludvigsson | The role of immunomodulation therapy in autoimmune diabetes[END_REF],[START_REF] Herold | Teplizumab (anti-CD3 mAb) treatment preserves C-peptide responses in patients with new-onset type 1 diabetes in a randomized controlled trial: metabolic and immunologic features at baseline identify a subgroup of responders[END_REF]). Diabetes autoantibodies are obvious candidates in this respect because (changes in) antibody status or levels have been associated with clinical outcome in islet or pancreas transplantation protocols and in the oral arm of the DPT-1 trial ([START_REF] Piemonti | Alloantibody and autoantibody monitoring predicts islet transplantation outcome in human type 1 diabetes[END_REF],[START_REF] Vehik | Long-term outcome of individuals treated with oral insulin: diabetes prevention trial (DPT-1) oral insulin trial[END_REF]). Taking advantage of the data and sample base from the previously reported first randomized placebo-controlled anti-CD3 study originally designed to test the safety and β-cell preserving effects of otelixizumab in recent-onset type 1 diabetes ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]), we wanted to test the hypothesis that specific autoantibody profiles at diagnosis might predict the efficacy of a short course (6 days) of anti-CD3 treatment. In the original study, only the presence of islet cell antibodies (ICA) and/or GADA positivity were examined as potential predictive autoantibody markers ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). We therefore measured autoantibodies against insulin (IAA), GAD (GADA), insulinoma-associated protein-2 (IA-2A), and zinc transporter 8 (ZnT8A) at clinical onset in participants in this study ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). We investigated whether autoantibody levels could help identify individuals who benefited most from otelixizumab treatment in terms of preservation of functional β-cell mass, determined as area under the curve (AUC) of second-phase glucose-stimulated C-peptide release during a hyperglycemic clamp in addition to already established factors ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF],[START_REF] Keymeulen | Four-year metabolic outcome of a randomised controlled CD3-antibody trial in recent-onset type 1 diabetic patients depends on their age and baseline residual beta cell mass[END_REF]), and might thus serve as independent predictors of clinical outcome. In addition, we investigated whether treatment with anti-CD3 influenced the natural history of diabetes antibody patterns after diagnosis (i.e., the declining trend of GADA, IA-2A, and ZnT8A and the insulin treatment–induced rise in insulin antibodies [IA]) ([START_REF] Ludvigsson | Insulin autoantibodies are associated with islet cell antibodies; their relation to insulin antibodies and B-cell function in diabetic children[END_REF]–[START_REF] Wenzlau | Kinetics of the post-onset decline in zinc transporter 8 autoantibodies in type 1 diabetic human subjects[END_REF]).
+
+
+Research Design and Methods
+
+Patient Selection and Treatment
+
+Eighty recent-onset type 1 diabetic patients were included in a randomized phase 2 placebo-controlled trial ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]) (trial number NCT00627146) (Supplementary Fig 1). They were selected according to the following criteria: age 12–39 years, positivity for ICA and/or GADA, random plasma C-peptide level ≥0.2 nmol/L at a glycemia of 10.0–13.9 mmol/L, treatment with insulin for ≤4 weeks before enrollment, polyuria for <6 months, <10% weight loss during the previous 6 months, and positivity for Epstein-Barr virus IgG. Patients received an infusion of ChAglyCD3 (otelixizumab, n = 40) or placebo (n = 40), administered during 2–4 h on 6 consecutive days (64 mg cumulative dose in the first 4 patients; 48 mg cumulative dose in the following 36 patients). Treatment was randomized according to trial center (four in Belgium, one in Germany), age (<15 or ≥15 years) and presence or absence of ICA ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). The initial protocol was planned for an 18-month study. Efficacy and safety data were reported previously ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). Written informed consent was obtained from each patient.
+
+The primary end point was second-phase AUC C-peptide release (min 60–140) during the hyperglycemic clamp test ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). Because the number of participants who underwent hyperglycemic clamp testing during a 48-month follow-up was insufficient to use clamp-derived C-peptide release as a primary end point (n = 36) ([START_REF] Keymeulen | Four-year metabolic outcome of a randomised controlled CD3-antibody trial in recent-onset type 1 diabetic patients depends on their age and baseline residual beta cell mass[END_REF]), we limited the current study on autoantibody predictor ability to 18 months of follow-up. The anti-CD3–treated group and the placebo group did not differ statistically in clinical or laboratory characteristics (Table 1) or in the expression of susceptible or protective HLA haplotypes (data not shown) ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]).
+
+
+Table: Table 1
+
+
+Table: Characteristics of patients at screening and start of the treatment
+
+	VariablePlacebo group (n	 = 40)ChAglyCD3 (n	 = 40)P	
+	At screening			
+	 Men	26 (65)	25 (63)	0.816
+ Age (years)*		26 (7)	27 (7)	0.596
+	 Time of insulin treatment (days)	6 (2–12)	7 (3–14)	0.432
+ IAA+		15 (38)	10 (25)	0.228
+ GADA+		37 (93)	34 (85)	0.288
+ IA-2A+		21 (53)	23 (58)	0.653
+ ZnT8A+		19 (48)	20 (50)	0.823
+ ≥1 autoAb+		39 (98)	38 (95)	0.556
+ ≥2 autoAb+		28 (70)	27 (68)	0.809
+ IAA levels in IAA+	 patients (% tracer binding)	1.3 (0.7–1.9)	0.9 (0.7–1.3)	0.276
+ GADA levels in GADA+	 patients (WHO units/mL)	532 (267–3,551)	279 (110–1,585)	0.088
+ IA-2A levels in IA-2A+	 patients (WHO units/mL)	271 (93–1,407)	620 (95–1,852)	0.411
+ ZnT8A levels in ZnT8A+	 patients (index)	0.17 (0.08–0.38)	0.32 (0.10–0.54)	0.275
+	At start of treatment			
+	 Time since diagnosis (days)	25 (19–27)	21 (18–24)	0.113
+	 Time of insulin treatment (days)	20 (13–25)	20 (16–24)	0.769
+ Insulin dose (units ⋅ day−1 ⋅ kg−1)*		0.38 (0.20)	0.46 (0.27)	0.201
+ HbA1c (%)*		8.1 (1.5)	8.6 (1.5)	0.059
+ HbA1c (mmol/mol)*		65 (16)	71 (16)	
+ C-peptide release under glucose clamping (nmol ⋅ L−1 ⋅ min−1	)			
+ AUC min 60–140*		0.61 (0.29)	0.54 (0.30)	0.160
+Data are mean (SD)*, n (%), or median (IQR).
+
+
+
+Patient Follow-up
+
+Patients received intensive insulin therapy for the entire period, and at least once every 3 months, doses were adjusted according to metabolic needs. Outpatient study visits occurred every 3 months at the trial center or at the local hospital. The parameters recorded included type and dose of insulin, body weight, home blood glucose levels, concomitant medication, and adverse events ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). HbA1c levels were determined every 3 months, and if the patient agreed, a glucose clamp was performed at baseline and every 6 months thereafter ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). The C-peptide concentration was determined by time-resolved immunofluorescence assay before and at 60, 90, 120, and 140 min after the start of the hyperglycemic phase of the clamp. The induced C-peptide release was expressed as AUC per minute or in multivariate analysis as mean C-peptide (i.e., the average of the C-peptide concentrations at 60, 90, 120, and 140 min). In patients who were C-peptide negative at a previous visit, the clamp test was not done and a zero value was filled in for subsequent time points. C-peptide negativity was defined as AUC C-peptide ≤0.03 nmol ⋅ L−1 ⋅ min−1 during the hyperglycemic clamp ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]).
+
+
+Diabetes Autoantibodies
+
+Autoantibodies were determined at screening (i.e., after a median [interquartile range {IQR}] duration of insulin treatment of 6 [3–14] days) and at 6, 12, and 18 months after the start of the anti-CD3 treatment by liquid-phase radiobinding assays. IAA and IA were determined by a modification ([START_REF] Gorus | Detection of autoantibodies against islet amyloid polypeptide in human serum. Lack of association with type 1 (insulin-dependent) diabetes mellitus, or with conditions favouring amyloid deposition in islets. The Belgian Diabetes Registry[END_REF]) of the Palmer assay ([START_REF] Srikanta | Autoimmunity to insulin, beta cell dysfunction, and development of insulin-dependent diabetes mellitus[END_REF]) using acid charcoal extraction of serum to deplete IAA and IA from bound endogenous or exogenous insulin. Briefly, sera were incubated with acid charcoal to disrupt circulating complexes of antibodies with endogenous or exogenous insulin and to absorb unbound insulin. After neutralization and centrifugation, the insulin-free supernatants were incubated in duplicate with radioactive-labeled human recombinant insulin in the presence and absence of excess cold insulin (final concentration 1.76 × 10−6 mol/L). Next, the formed immune complexes were precipitated using polyethylene glycol. Unbound cold or labeled insulin was removed by a washing step, and the radioactivity of the polyethylene glycol precipitate was measured, averaged, and expressed as percentage added tracer bound (24,000 cpm/tube) after correction for displacement. The latter was considered complete if the counts could be lowered to the level of IAA-negative control samples (typically 200–250 cpm), and this was the case for all analyzed samples.
+
+Strongly IA-positive samples were diluted until their binding signal fell into the linear range of the assay, and the results were multiplied by the dilution factor. This explains why some sera had levels exceeding 100% tracer binding. This assay performed best in the Fourth Immunology of Diabetes Workshop on Insulin Autoantibodies ([START_REF] Greenbaum | Insulin autoantibodies measured by radioimmunoassay methodology are more related to insulin-dependent diabetes mellitus than those measured by enzyme-linked immunosorbent assay: results of the Fourth International Workshop on the Standardization of Insulin Autoantibody Measurement[END_REF]). Like all assays for IAA or IA, this method is unable to distinguish between antibodies against endogenous or exogenous insulin ([START_REF] Franke | Developments in the prediction of type 1 diabetes mellitus, with special reference to insulin autoantibodies[END_REF]). GADA, IA-2A, and ZnT8A levels were determined as described before ([START_REF] De Grijse | Predictive power of screening for antibodies against insulinoma-associated protein 2 beta (IA-2beta) and zinc transporter-8 to select first-degree relatives of type 1 diabetic patients with risk of rapid progression to clinical onset of the disease: implications for prevention trials[END_REF]) and expressed as World Health Organization (WHO) units/mL by comparison with the WHO standard serum (GADA, IA-2A) ([START_REF] Lernmark | Towards a World Health Organization (WHO) approved standard sample for islet cell antibodies, GAD65 and IA-2 autoantibodies[END_REF]) or as a relative index by comparison with an in-house positive standard serum (ZnT8A) ([START_REF] Wenzlau | The cation efflux transporter ZnT8 (Slc30A8) is a major autoantigen in human type 1 diabetes[END_REF]).
+
+In all but three samples at screening, IAA could also be measured by a modified microassay ([START_REF] Williams | Non-specific binding to protein A Sepharose and protein G Sepharose in insulin autoantibody assays may be reduced by pre-treatment with glycine or ethanolamine[END_REF]). Briefly, serum samples were incubated with 125I-labeled human insulin in the presence or absence of an excess unlabeled insulin (Actrapid; Novo Nordisk; final concentration: 2.24 × 10−5 mol/L), and immune complexes were precipitated with a mixture of 20% glycine pretreated protein A-Sepharose and 8% ethanolamine pretreated protein G-Sepharose. The differences in counts were expressed as arbitrary units (aU) by comparison with an in-house positive standard serum.
+
+cDNAs for the preparation of radioligands by in vitro transcription-translation encoded the intracellular portion of IA-2 (gift of M. Christie, King’s College School of Medicine and Dentistry, London, U.K.), full-length 65kDa GAD (gift of Ǻ. Lernmark when at the University of Washington, Seattle, WA), and the fused Arg325 and Trp325 carboxy-termini of ZnT8A (gift of J.C. Hutton, Barbara Davis Center for Childhood Diabetes, Aurora, CO). Cutoff values for antibody positivity were determined as the 99th percentile of autoantibody levels in >250 nondiabetic control subjects and amounted to ≥0.60% tracer binding for I(A)A, ≥23.0 WHO units/mL for GADA, ≥1.4 WHO units/mL for IA-2A, ≥0.039 index for ZnT8A, and ≥0.48 aU for the I(A)A microassay. The (auto)antibodies were determined by technicians blinded to the participants’ identification and treatment regimen.
+
+
+Statistical Analysis
+
+Data were stored at the Belgian Diabetes Registry. Statistical differences between groups were assessed by the Mann-Whitney U test (unpaired) and Wilcoxon test (paired) for continuous data and a χ2 test for categorical data. The change in mean clamp-derived C-peptide release versus baseline was selected as the end point ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). To evaluate the effect of potential prognostic factors on this end point, forward stepwise multiple regression analysis was used. In the original anti-CD3 protocol, the predefined prognostic factors were age, sex, body weight, BMI, duration of insulin therapy at screening, status of ICA and GADA (positive vs. negative), and HLA-DQ (protective vs. nonprotective) at screening, as well as HbA1c level and clamp-derived C-peptide release (above or below the median [P50] of all 80 included patients) at start of the treatment. In the present multivariate analysis, we included only the variables that were significant in previous analyses (i.e., initial clamp-derived C-peptide release, which was the only significant predictor of C-peptide preservation at month 18 in the original multivariate analysis) ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]) and age (predictor of insulin needs at month 48) ([START_REF] Keymeulen | Four-year metabolic outcome of a randomised controlled CD3-antibody trial in recent-onset type 1 diabetic patients depends on their age and baseline residual beta cell mass[END_REF]), together with the newly determined antigen-specific autoantibody levels at screening (IAA, GADA, IA-2A, and ZnT8A). Values below the limit of detection (0.3% tracer binding for IAA) were assigned a value of 0.2%. The parameters with a P value of ≤0.05 in univariate analysis were further tested in multiple linear regression analysis performed in a stepwise fashion. Statistical analysis was performed separately in the placebo-treated and the ChAglyCD3-treated group as well as in the entire study group. Statistical tests were performed two-sided at the 5% level of significance with SPSS 20.0 software (IBM SPSS Statistics, Armonk, NY) and the multivariate analyses with SAS 9.2 software (SAS Institute, Inc., Cary, NC), and the figures were generated with GraphPad Prism 5.00 software (GraphPad Software, Inc., San Diego, CA). No adjustments were made for multiplicity.
+
+
+
+Results
+
+Baseline Characteristics
+
+Otelixizumab-treated and placebo-treated new-onset patients had similar baseline characteristics. The groups did not differ in age and sex distribution, duration of insulin treatment, prevalence (alone or in combination) and levels (in case of positivity) of autoantibodies at screening, or in HbA1c level, C-peptide release during hyperglycemic clamp, time since diagnosis, or in duration and dosage of insulin therapy at the start of the trial (Table 1). The median (IQR) time since start insulin treatment of the entire group was 6 (3–14) days; hence, most samples were taken within 2 weeks of insulin treatment. Moreover, IAA levels at screening were not significantly different from the levels at the start of treatment within 4 weeks of diagnosis (P = 0.214 by Wilcoxon test) and can thus safely be assumed to represent true IAA ([START_REF] Gorus | Detection of autoantibodies against islet amyloid polypeptide in human serum. Lack of association with type 1 (insulin-dependent) diabetes mellitus, or with conditions favouring amyloid deposition in islets. The Belgian Diabetes Registry[END_REF]).
+
+
+IAA Levels at Diagnosis Predict a Better Response to Anti-CD3 Treatment
+
+We examined by multiple linear regression whether baseline IAA levels could serve as independent predictor(s) of the response to anti-CD3 therapy apart from residual β-cell function or age at diagnosis ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF],[START_REF] Keymeulen | Four-year metabolic outcome of a randomised controlled CD3-antibody trial in recent-onset type 1 diabetic patients depends on their age and baseline residual beta cell mass[END_REF]). Higher baseline IAA levels were thus found to independently predict better preservation of functional β-cell mass at month 18, expressed as a lesser change in clamp-derived C-peptide release from baseline and reflected by a negative standardized coefficient β (Table 2). In the placebo group, we confirmed ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]) that clamp-derived baseline C-peptide levels above the median independently predicted better outcome. In addition, higher IAA levels at screening came out as the strongest independent predictor, whereas none of the tested variables appeared predictive in the ChAglyCD3-treated group (Table 2). Similar results, albeit with slightly higher P values, were obtained when IAA levels were determined with an I(A)A microassay (not shown) ([START_REF] Williams | Non-specific binding to protein A Sepharose and protein G Sepharose in insulin autoantibody assays may be reduced by pre-treatment with glycine or ethanolamine[END_REF]). When all participants were considered together in multivariate analysis, IAA levels at screening remained the only independent predictor of better outcome, apart from anti-CD3 administration (model 1, Table 2). A significant interaction between higher IAA levels and C-peptide release was observed (model 2, Table 2). Age was not retained as an independent predictor of clinical outcome at 18 months, which agrees with our previous analysis at this time point ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). Results were similar when I(A)A levels at the start of the trial were used instead of IAA levels at screening (not shown).
+
+
+Table: Table 2
+
+
+Table: Forward multiple linear regression with the change in C-peptide concentration over 18 months as a dependent variable
+
+		
+		Multivariate	Multivariate
+		
+P	P		βP		β
+	Placebo-treated patients					
+ Age*		0.519	NM		NM	
+ C-peptide (P50)†	0.033	0.050		−0.354	NM	
+ GADA*		0.395	NM		NM	
+ ZnT8A*		0.988	NM		NM	
+ IA-2A*		0.586	NM		NM	
+ IAA*	0.024	0.024		−0.397	NM	
+ IAA × C-peptide (P50)†	0.016	—		0.016		−0.422
+	ChAglyCD3-treated patients					
+ Age*		0.383	NM		NM	
+ C-peptide (P50)†		0.830	NM		NM	
+ GADA*		0.807	NM		NM	
+ ZnT8A*		0.333	NM		NM	
+ IA-2A*		0.359	NM		NM	
+ IAA*		0.894	NM		NM	
+ IAA × C-peptide (P50)†		0.677	NM		NM	
+	All patients					
+ Age*		0.519	NM		NM	
+ C-peptide (P50)†	0.033		NM		NM	
+ GADA*		0.899	NM		NM	
+ ZnT8A*		0.710	NM		NM	
+ IA-2A*		0.207	NM		NM	
+ IAA*	0.009	0.022		−0.264	NM	
+ Treatment‡	0.005	0.020		0.2680.023		0.260
+ IAA × C-peptide (P50)†	0.004	—		0.013		−0.286
+β, standardized coefficient; NM, not selected for entry in the multivariate model. Boldface text indicates P < 0.05.
+
+*Variable at screening.
+
+†Variable at start of the treatment, AUC 60–140 min < P50 (0) or ≥P50 (1) of the entire group.
+
+‡Placebo-treated (0), ChAglyCD3-treated (1).
+
+
+Figure 1 illustrates that the results of the multivariate analysis should be interpreted in the sense that in the placebo-treated group, patients with higher IAA levels (above or equal to the P50 of the entire patient group, corresponding to ≥0.50% tracer binding) or with higher clamp-derived AUC C-peptide release at baseline (≥P50 of the whole group corresponding to ≥25% of healthy control subjects) ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]) experienced a rapid loss of functional β-cell mass versus baseline, which was preferentially slowed by anti-CD3 treatment to the same level as observed in the other subgroups. Figure 1A shows the significantly less rapid decline in AUC C-peptide release, and Fig. 1B shows the associated less rapid increase in insulin needs induced by anti-CD3 treatment in patients with IAA ≥P50 but not in patients with IAA <P50 (Fig. 1C and D). Likewise, anti-CD3 treatment preserved clamp-derived C-peptide release and the associated lower insulin needs, compared with the placebo group, in individuals with AUC C-peptide release at inclusion ≥P50 of the entire group (Fig. 1E and F) but not in those with initial values <P50 (Fig. 1G and H), as already shown in the original study report ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). The C-peptide–preserving effect of anti-CD3 treatment was largely confined to individuals with both AUC C-peptide and IAA levels ≥P50 of the whole patient group, hereby confirming the interaction observed in multivariate analysis (Fig. 2). IAA+ and IAA− anti-CD3–treated patients did not differ in the development or in the levels of anti-otelixizumab antibodies as determined by two different methods (not shown) ([START_REF] Hale | Pharmacokinetics and antibody responses to the CD3 antibody otelixizumab used in the treatment of type 1 diabetes[END_REF]).
+
+Figure 1
+
+Efficacy tests for AUC C-peptide release (panels A, C, E, and G) and insulin dose (panels B, D, F, and H) during 18-month follow-up in placebo-treated (●) and ChAglyCD3-treated (▲) patients stratified according to IAA levels at screening above (panels A and B) or below (panels C and D) the median of all 80 patients or for clamp-derived AUC C-peptide release above (panels E and F) or below (panels G and H) the median value of the entire group. Values represent means ± SE. The small numbers next to the whiskers indicate the number of observations at the respective times. Significant P values for differences in change in AUC C-peptide from baseline between anti-CD3 and placebo groups are shown in italic above the relevant times.
+
+Figure 2
+
+AUC C-peptide release during 18-month follow-up in placebo-treated (●) and ChAglyCD3-treated (▲) patients stratified according to clamp-derived C-peptide release and IAA levels at screening. Panel A: Patients with clamp-derived AUC C-peptide and IAA above the respective median value of the whole group. Panel B: Patients with clamp-derived C-peptide and/or IAA below the respective median values of the whole group. Values represent means ± SE. The small numbers next to the whiskers indicate the number of observations at the respective times. Significant P values for differences in change in AUC C-peptide from baseline between anti-CD3 and placebo groups are shown in italic above the relevant times.
+
+
+Influence of Anti-CD3 Treatment on Diabetes (Auto)Antibody Levels During Follow-up
+
+The natural history of GADA, IA-2A and ZnT8A autoantibody levels after diabetes onset was not meaningfully altered by otelixizumab treatment. The levels tended overall to progressively decrease with time after diagnosis, in line with previous observations ([START_REF] Gorus | Diabetes registries and early biological markers of insulin-dependent diabetes mellitus[END_REF],[START_REF] Wenzlau | Kinetics of the post-onset decline in zinc transporter 8 autoantibodies in type 1 diabetic human subjects[END_REF]), and this decline occurred at a similar rate in both treatment arms during the 18-month study period (Supplementary Fig. 2). Neither did both groups differ in autoantibody kinetics after screening when stratified according to baseline residual C-peptide release during hyperglycemic clamp or age (≥P50 or <P50 of entire group, not shown), parameters previously shown to predict clinical outcome ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF],[START_REF] Keymeulen | Four-year metabolic outcome of a randomised controlled CD3-antibody trial in recent-onset type 1 diabetic patients depends on their age and baseline residual beta cell mass[END_REF]). In contrast, the rise in insulin-induced IA was less pronounced under otelixizumab treatment during the 18-month study period, but only in initially IAA+ patients with relatively preserved functional β-cell mass at diagnosis (≥P50 AUC C-peptide release at baseline) (Supplementary Fig. 3). It was associated with less insulin use (not shown).
+
+
+
+Conclusions
+
+This study identified elevated IAA levels at screening of type 1 diabetes as an independent predictor of the efficacy of anti-CD3 (otelixizumab) treatment to preserve residual β-cell mass for 18 months. Its predictive value significantly interacts with a relatively preserved β-cell mass at baseline, previously recognized as a predictor of good functional outcome ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). IAA+ new-onset patients with relatively preserved β-cell function are therefore proposed as candidates of choice for future immune intervention trials in type 1 diabetes. If confirmed prospectively in sufficiently powered studies, specific cutoffs may be determined for IAA levels, similar to existing guidelines for C-peptide (maximally stimulated C-peptide ≥0.2 nmol/L during a mixed-meal tolerance test) ([START_REF] Palmer | C-peptide in the natural history of type 1 diabetes[END_REF]), above which good responders to anti-CD3 treatment might by identified and thereby further paving the way to personalized immune interventions. Anti-CD3 treatment did not influence the natural history of other autoantibodies after diagnosis but was associated with a lesser rise in I(A)A levels selectively in patients who responded well to anti-CD3 therapy and required less insulin.
+
+The strengths of the study include the randomized, placebo-controlled nature of the otelixizumab trial ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]) in new-onset diabetes with a very short duration of disease (<4 weeks insulin treatment) compared with other studies ([START_REF] Gorus | Predictors of progression to Type 1 diabetes: preparing for immune interventions in the preclinical disease phase[END_REF]–[START_REF] Ludvigsson | The role of immunomodulation therapy in autoimmune diabetes[END_REF]), the measurement of functional β-cell mass by hyperglycemic clamps—the gold standard ([START_REF] DeFronzo | Glucose clamp technique: a method for quantifying insulin secretion and resistance[END_REF])—to derive objective outcome measures and stratification criteria, the assessment of functional outcome as change versus baseline, as well as the use of the slightly adapted ([START_REF] Gorus | Detection of autoantibodies against islet amyloid polypeptide in human serum. Lack of association with type 1 (insulin-dependent) diabetes mellitus, or with conditions favouring amyloid deposition in islets. The Belgian Diabetes Registry[END_REF]) original Palmer I(A)A assay ([START_REF] Srikanta | Autoimmunity to insulin, beta cell dysfunction, and development of insulin-dependent diabetes mellitus[END_REF]) with acid charcoal extraction to strip IAA or IA from bound insulin before incubation with insulin tracer and with correction of each individual IAA result for nonspecific binding in the presence of an excess cold insulin. Because most participants were sampled for antibodies within 2 weeks from start of insulin treatment (median 6 days), the reported IAA levels represent true autoantibodies. The otelixizumab trial was originally powered to detect differences in C-peptide release but not to test the present hypothesis. This retrospective study is limited by the number of patients included in the trial (n = 80) and the IAA prevalence, leading to a relatively low number of participants in subgroups, particularly when stratifying for two variables in each treatment arm. Nevertheless, stratification according to initial IAA status and β-cell function allowed disclosing differences between subgroups, which were confirmed by multivariate analysis in the entire patient group.
+
+How might a better efficacy of anti-CD3 in IAA+ patients with relatively preserved AUC C-peptide tentatively be explained? First, individuals with relatively preserved β-cell mass at diagnosis, corresponding to ≥25% of healthy control subjects ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]), have of course the potential to lose more β-cells than those in whom most cells have already been destroyed at inclusion. Next, the presence of IAA is associated with younger age at diagnosis of type 1 diabetes, higher prevalence of multiple autoantibodies and HLA class II susceptibility genotypes, and more prominent insulitis ([START_REF] Gorus | Predictors of progression to Type 1 diabetes: preparing for immune interventions in the preclinical disease phase[END_REF],[START_REF] Gorus | Diabetes registries and early biological markers of insulin-dependent diabetes mellitus[END_REF],[START_REF] Jasinski | Insulin as a primary autoantigen for type 1A diabetes[END_REF],[START_REF] Pipeleers | Pancreatic beta cells in insulin-dependent diabetes[END_REF]). Likewise, younger age at first autoantibody appearance (in general IAA) and higher levels of IAA, but not of GADA or IA-2A, are associated with more rapid progression to diabetes in risk groups ([START_REF] Steck | Age of islet autoantibody appearance and mean levels of insulin, but not GAD or IA-2 autoantibodies, predict age of diagnosis of type 1 diabetes: diabetes autoimmunity study in the young[END_REF]). This suggests that in general, IAA+ individuals experience a more severe underlying autoimmune reactivity, with insulin autoimmunity playing a key role in the disease pathogenesis ([START_REF] Jasinski | Insulin as a primary autoantigen for type 1A diabetes[END_REF],[START_REF] Yu | Rituximab selectively suppresses specific islet antibodies[END_REF],[START_REF] Atkinson | The pathogenesis and natural history of type 1 diabetes[END_REF]). In support, almost half of the clonable T cells from pancreatic draining lymph nodes of individuals with type 1 diabetes recognized an insulin epitope in a DR4-restricted manner ([START_REF] Kent | Expanded T cells from pancreatic lymph nodes of type 1 diabetic subjects recognize an insulin epitope[END_REF]).
+
+Anti-CD3 treatment is believed to primarily target pathogenic T cells, considered to be the main effectors of β-cell destruction ([START_REF] Martin | Development of type 1 diabetes despite severe hereditary B-lymphocyte deficiency[END_REF]), in the context of a primed and ongoing immune response, while preserving regulatory T cells ([START_REF] Chatenoud | Clinical immunologic interventions for the treatment of type 1 diabetes[END_REF]). Conceivably, IAA+ patients in a more aggressive disease phase may benefit most from otelixizumab treatment as a result of diminished autoreactive T-cell activity and/or a relative predominance of regulatory T cells. Anti-CD3 treatment also caused a transient partial depletion in B lymphocytes ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]). As suggested in the rituximab trial ([START_REF] Pescovitz | Rituximab, B-lymphocyte depletion, and preservation of beta-cell function[END_REF]), B lymphocytes may contribute to the disease process by augmenting local immune response through cytokines and/or antigen presentation to T lymphocytes.
+
+Our results do not allow us to unambiguously identify the nature and extent of the mechanisms underlying our observations. They have, however, excluded that differences in the development of anti-otelixizumab antibodies could be responsible for the observed differences in outcome between IAA+ and IAA− patients, as was already previously shown not to be the case for differences between patients with initially high or low AUC C-peptide ([START_REF] Hale | Pharmacokinetics and antibody responses to the CD3 antibody otelixizumab used in the treatment of type 1 diabetes[END_REF]). Finally, we consider it unlikely that IAA levels represent a surrogate for younger age because they outperformed age for the prediction of functional outcome in multivariate analysis; moreover, in this study, IAA prevalence and levels did not differ according to age in either treatment arm (not shown). Our findings may thus help explain why age at diagnosis has been associated with better efficacy in several immune interventions in type 1 diabetes ([START_REF] Gorus | Predictors of progression to Type 1 diabetes: preparing for immune interventions in the preclinical disease phase[END_REF]–[START_REF] Ludvigsson | The role of immunomodulation therapy in autoimmune diabetes[END_REF]).
+
+In support of the ability of IAA, but not of the other autoantibodies, to predict better responsiveness to immune modulation, oral administration of insulin significantly delayed onset of type 1 diabetes in first-degree relatives with high IAA levels for as long as the treatment continued ([START_REF] Vehik | Long-term outcome of individuals treated with oral insulin: diabetes prevention trial (DPT-1) oral insulin trial[END_REF]). Likewise, preexisting IAA predicted efficacy of oral insulin in combination with anti-CD3 treatment to cure autoimmune diabetes in NOD mice ([START_REF] Mamchak | Preexisting autoantibodies predict efficacy of oral insulin to cure autoimmune diabetes in combination with anti-CD3[END_REF]). In contrast, a clinical trial with teplizumab, another humanized anti-CD3 monoclonal antibody similar to otelixizumab, failed to identify IAA at baseline (within 8 weeks after diagnosis) as a predictor of good clinical response ([START_REF] Herold | Teplizumab (anti-CD3 mAb) treatment preserves C-peptide responses in patients with new-onset type 1 diabetes in a randomized controlled trial: metabolic and immunologic features at baseline identify a subgroup of responders[END_REF]). The reasons for the discrepant results may relate to the lower numbers of participants (22 responders vs. 27 nonresponders) than in the current study. Moreover, our observations may have benefitted from the better reproducibility and accuracy of hyperglycemic clamp–derived measures of functional β-cell mass compared with parameters derived from other stimulation tests, as reflected by their superior predictive value for clinical outcome in pretype 1 diabetes and their close correlation with implanted β-cell mass in islet transplantation or histopathological findings at clinical disease onset ([START_REF] Pipeleers | Pancreatic beta cells in insulin-dependent diabetes[END_REF],[START_REF] Balti | Hyperglycemic clamp and oral glucose tolerance test for 3-year prediction of clinical onset in persistently autoantibody-positive offspring and siblings of type 1 diabetic patients[END_REF]–[START_REF] Keymeulen | Correlation between beta cell mass and glycemic control in type 1 diabetic recipients of islet cell graft[END_REF]).
+
+We have shown that anti-CD3 treatment did not alter the natural history of progressively declining GADA, IA-2A, and ZnT8A levels during an 18-month period after diagnosis, whereas it selectively suppressed the insulin-induced rise in I(A)A in the subgroup of initially IAA+ patients with relatively preserved C-peptide at diagnosis and better clinical outcome. Current I(A)A assays do not allow us to establish to what extent this lesser IA rise is due to a suppression of insulin (auto)immunity, possibly via the mechanisms discussed above, or just the consequence of a lower cumulative insulin dose ([START_REF] Franke | Developments in the prediction of type 1 diabetes mellitus, with special reference to insulin autoantibodies[END_REF]). Nevertheless, our follow-up results are in line with observations in several other immune interventions that have been reported to selectively influence I(A)A levels in insulin-treated patients in association with better outcome. For example, this was the case for rituximab in recent-onset type 1 diabetes ([START_REF] Yu | Rituximab selectively suppresses specific islet antibodies[END_REF]) and for rapamycin in long-standing disease ([START_REF] Piemonti | Beta cell function during rapamycin monotherapy in long-term type 1 diabetes[END_REF]).
+
+In conclusion, our results have identified the presence of IAA shortly after diagnosis as a powerful predictor of good responsiveness to anti-CD3 treatment. This observation warrants the measurement of IAA in future trials before intervention in recent-onset type 1 diabetes. If confirmed, the added value of baseline IAA in combination with sufficient residual C-peptide at diagnosis ([START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]) can be specified with a higher power. It may also lead to the definition of cutoffs for IAA levels above which the prediction of a successful metabolic outcome can be improved, thereby paving the way to more personalized immune interventions. A meta-analysis of previously completed effective immune interventions with enrollment shortly after diagnosis may already indicate the potential of IAA levels.
+
+
+Supplementary Material
+
+ Supplementary Data
+
+    
+This article contains Supplementary Data online at http://care.diabetesjournals.org/lookup/suppl/doi:10.2337/dc14-1575/-/DC110.2337/dc14-1575/-/DC1.
+
+
+Article Information
+
+Acknowledgments. The authors gratefully acknowledge the several contributions to this work of their late mentor John C. Hutton, PhD, and gratefully acknowledge the expert technical assistance of coworkers at the central unit and the clinical biology reference laboratory of the Belgian Diabetes Registry (V. Baeten, T. De Mesmaeker, H. Dewinter, N. Diependaele, S. Exterbille, T. Glorieux, C. Groven, T. Haulet, A. Ivens, D. Kesler, F. Lebleu, M. Van Molle, S. Vanderstraeten, and A. Walgrave from the Department of Clinical Chemistry and Radio-immunology, University Hospital Brussels-UZ Brussel, Brussels, Belgium, and E. Quartier, G. Schoonjans from the Diabetes Research Center, Vrije Universiteit Brussel). The authors are grateful to Dr. G. Hale (when at Therapeutic Antibody Centre, Oxford, U.K.) for performing the analyses on prevalence and titers of anti-otelixizumab antibodies and for providing the results ([START_REF] Hale | Pharmacokinetics and antibody responses to the CD3 antibody otelixizumab used in the treatment of type 1 diabetes[END_REF]). The authors sincerely thank all participating patients and all health care workers who contributed to their recruitment and follow-up in the otelixizumab trial (list provided in Keymeulen et al. [[START_REF] Keymeulen | Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes[END_REF]]).
+
+Funding. The otelixizumab study was supported by the JDRF (grants 4-2001-434 and 4-2005-1327). The autoantibody measurements for the present report were performed in the context of the EU-FP7 project 241883 and project G.0868.11 of the Research Foundation Flanders (FWO-Vlaanderen, Belgium). B.K. and I.W. are Senior Clinical Investigators for the Research Foundation Flanders. K.V. is supported by EU-FP7 project 241883. H.W.D. and J.M.W. received funding from National Institutes of Health (R01-DK-052068, R56-AI-094389) and JDRF (4-2007-1056). The sponsor of the study had no role in study design, data collection, data analysis, data interpretation, or writing of the report.
+
+Duality of Interest. H.W.D. and J.M.W. are coinventors of U.S. patent No. 12/521,022 based on PCT/US2007/089125. No other potential conflicts of interest relevant to this article were reported.
+
+Author Contributions. S.D., B.K., D.G.P., and F.K.G. designed the study; searched the literature; collected, analyzed, and interpreted data; and wrote the manuscript. L.K. and I.W. analyzed and interpreted data and provided statistical and writing assistance. A.V.D., E.V.B., U.V.d.V., P.G., K.V., H.W.D., and J.M.W. participated in data collection and provided writing assistance. All authors approved the final version. F.K.G. is the guarantor of this work, and, as such, had full access to all the data in the study and takes responsibility for the integrity of the data and the accuracy of the data analysis.
+
+
+References
+
+Predictors of progression to Type 1 diabetes: preparing for immune interventions in the preclinical disease phase. Gorus FK, Keymeulen B, Veld PA, Pipeleers DG,  pmid: 24215407. Expert Rev Clin Immunol. 2013. 9, 1173, 1183, 
+Anti-CD3 monoclonal antibody in new-onset type 1 diabetes mellitus. Herold KC, Hagopian W, Auger JA, ,  pmid: 12037148. N Engl J Med. 2002. 346, 1692, 1698, 
+Teplizumab for treatment of type 1 diabetes (Protégé study): 1-year results from a randomised, placebo-controlled trial. Sherry N, Hagopian W, Ludvigsson J, ,,  pmid: 21719095. Lancet. 2011. 378, 487, 497, 
+Insulin needs after CD3-antibody therapy in new-onset type 1 diabetes. Keymeulen B, Vandemeulebroucke E, Ziegler AG, ,  pmid: 15972866. N Engl J Med. 2005. 352, 2598, 2608, 
+Four-year metabolic outcome of a randomised controlled CD3-antibody trial in recent-onset type 1 diabetic patients depends on their age and baseline residual beta cell mass. Keymeulen B, Walter M, Mathieu C, ,  pmid: 20225393. Diabetologia. 2010. 53, 614, 623, 
+Stopping type 1 diabetes: attempts to prevent or cure type 1 diabetes in man. Skyler JS, Ricordi C,  pmid: 21193733. Diabetes. 2011. 60, 1, 8, 
+The role of immunomodulation therapy in autoimmune diabetes. Ludvigsson J, ,  pmid: 20144363. J Diabetes Sci Tech. 2009. 3, 320, 330, 
+Teplizumab (anti-CD3 mAb) treatment preserves C-peptide responses in patients with new-onset type 1 diabetes in a randomized controlled trial: metabolic and immunologic features at baseline identify a subgroup of responders. Herold KC, Gitelman SE, Ehlers MR, ,,  pmid: 23835333. Diabetes. 2013. 62, 3766, 3774, 
+Alloantibody and autoantibody monitoring predicts islet transplantation outcome in human type 1 diabetes. Piemonti L, Everly MJ, Maffi P, ,  pmid: 23274902. Diabetes. 2013. 62, 1656, 1664, 
+Long-term outcome of individuals treated with oral insulin: diabetes prevention trial (DPT-1) oral insulin trial. Vehik K, Cuthbertson D, Ruhlig H, Schatz DA, Peakman M, Krischer JP, ,  pmid: 21610124. Diabetes Care. 2011. 34, 1585, 1590, 
+Insulin autoantibodies are associated with islet cell antibodies; their relation to insulin antibodies and B-cell function in diabetic children. Ludvigsson J, Binder C, Mandrup-Poulsen T,  pmid: 3069532. Diabetologia. 1988. 31, 647, 651, 
+Diabetes registries and early biological markers of insulin-dependent diabetes mellitus. Gorus FK,  pmid: 9509278. Diabetes Metab Rev. 1997. 13, 247, 274, 
+Kinetics of the post-onset decline in zinc transporter 8 autoantibodies in type 1 diabetic human subjects. Wenzlau JM, Walter M, Gardner TJ, ,  pmid: 20610599. J Clin Endocrinol Metab. 2010. 95, 4712, 4719, 
+Detection of autoantibodies against islet amyloid polypeptide in human serum. Lack of association with type 1 (insulin-dependent) diabetes mellitus, or with conditions favouring amyloid deposition in islets. The Belgian Diabetes Registry. Gorus FK, Sodoyez JC, Pipeleers DG, Keymeulen B, Foriers A, Van Schravendijk CF,  pmid: 1473619. Diabetologia. 1992. 35, 1080, 1086, 
+Autoimmunity to insulin, beta cell dysfunction, and development of insulin-dependent diabetes mellitus. Srikanta S, Ricker AT, McCulloch DK, Soeldner JS, Eisenbarth GS, Palmer JP,  pmid: 3510920. Diabetes. 1986. 35, 139, 142, 
+Insulin autoantibodies measured by radioimmunoassay methodology are more related to insulin-dependent diabetes mellitus than those measured by enzyme-linked immunosorbent assay: results of the Fourth International Workshop on the Standardization of Insulin Autoantibody Measurement. Greenbaum CJ, Palmer JP, Kuglin B, Kolb H,  pmid: 1569152. J Clin Endocrinol Metab. 1992. 74, 1040, 1044, 
+Developments in the prediction of type 1 diabetes mellitus, with special reference to insulin autoantibodies. Franke B, Galloway TS, Wilkin TJ,  pmid: 15895384. Diabetes Metab Res Rev. 2005. 21, 395, 415, 
+Predictive power of screening for antibodies against insulinoma-associated protein 2 beta (IA-2beta) and zinc transporter-8 to select first-degree relatives of type 1 diabetic patients with risk of rapid progression to clinical onset of the disease: implications for prevention trials. De Grijse J, Asanghanwa M, Nouthe B, ,,  pmid: 20091020. Diabetologia. 2010. 53, 517, 524, 
+Towards a World Health Organization (WHO) approved standard sample for islet cell antibodies, GAD65 and IA-2 autoantibodies. Lernmark A, Kolb H, Mire-Sluis T,  pmid: 10096794. Diabetologia. 1999. 42, 381, 382, 
+The cation efflux transporter ZnT8 (Slc30A8) is a major autoantigen in human type 1 diabetes. Wenzlau JM, Juhl K, Yu L, ,  pmid: 17942684. Proc Natl Acad Sci U S A. 2007. 104, 17040, 17045, 
+Non-specific binding to protein A Sepharose and protein G Sepharose in insulin autoantibody assays may be reduced by pre-treatment with glycine or ethanolamine. Williams AJ, Norcross AJ, Chandler KA, Bingley PJ,  pmid: 16843481. J Immunol Methods. 2006. 314, 170, 173, 
+Pharmacokinetics and antibody responses to the CD3 antibody otelixizumab used in the treatment of type 1 diabetes. Hale G, Rebello P, Al Bakir I, ,  pmid: 20147616. J Clin Pharmacol. 2010. 50, 1238, 1248, 
+C-peptide in the natural history of type 1 diabetes. Palmer JP,  pmid: 19267337. Diabetes Metab Res Rev. 2009. 25, 325, 328, 
+Glucose clamp technique: a method for quantifying insulin secretion and resistance. DeFronzo RA, Tobin JD, Andres R,  pmid: 382871. Am J Physiol. 1979. 237, E214, E223, 
+Insulin as a primary autoantigen for type 1A diabetes. Jasinski JM, Eisenbarth GS,  pmid: 16295523. Clin Dev Immunol. 2005. 12, 181, 186, 
+Pancreatic beta cells in insulin-dependent diabetes. Pipeleers D, Ling Z,  pmid: 1292912. Diabetes Metab Rev. 1992. 8, 209, 227, 
+Age of islet autoantibody appearance and mean levels of insulin, but not GAD or IA-2 autoantibodies, predict age of diagnosis of type 1 diabetes: diabetes autoimmunity study in the young. Steck AK, Johnson K, Barriga KJ, ,  pmid: 21562325. Diabetes Care. 2011. 34, 1397, 1399, 
+Rituximab selectively suppresses specific islet antibodies. Yu L, Herold K, Krause-Steinrauf H, ,,  pmid: 21831969. Diabetes. 2011. 60, 2560, 2565, 
+The pathogenesis and natural history of type 1 diabetes. Atkinson MA,  pmid: 23125199. Cold Spring Harb Perspect Med. 2012. 2, a007641, 
+Expanded T cells from pancreatic lymph nodes of type 1 diabetic subjects recognize an insulin epitope. Kent SC, Chen Y, Bregoli L, ,  pmid: 15889096. Nature. 2005. 435, 224, 228, 
+Development of type 1 diabetes despite severe hereditary B-lymphocyte deficiency. Martin S, Wolf-Eichbaum D, Duinkerken G, ,  pmid: 11586956. N Engl J Med. 2001. 345, 1036, 1040, 
+Clinical immunologic interventions for the treatment of type 1 diabetes. Chatenoud L, Warncke K, Ziegler AG,  pmid: 22908194. Cold Spring Harb Perspect Med. 2012. 2, a007716, 
+Rituximab, B-lymphocyte depletion, and preservation of beta-cell function. Pescovitz MD, Greenbaum CJ, Krause-Steinrauf H, ,,  pmid: 19940299. N Engl J Med. 2009. 361, 2143, 2152, 
+Preexisting autoantibodies predict efficacy of oral insulin to cure autoimmune diabetes in combination with anti-CD3. Mamchak AA, Manenkova Y, Leconet W, ,  pmid: 22362174. Diabetes. 2012. 61, 1490, 1499, 
+Hyperglycemic clamp and oral glucose tolerance test for 3-year prediction of clinical onset in persistently autoantibody-positive offspring and siblings of type 1 diabetic patients. Balti EV, Vandemeulebroucke E, Weets I, , J Clin Endocrinol Metab. 2014. 
+Hyperglycaemic clamp test for diabetes risk assessment in IA-2-antibody-positive relatives of type 1 diabetic patients. Vandemeulebroucke E, Keymeulen B, Decochez K, ,,  pmid: 19898832. Diabetologia. 2010. 53, 36, 44, 
+Correlation between beta cell mass and glycemic control in type 1 diabetic recipients of islet cell graft. Keymeulen B, Gillard P, Mathieu C, ,  pmid: 17090674. Proc Natl Acad Sci U S A. 2006. 103, 17444, 17449, 
+Beta cell function during rapamycin monotherapy in long-term type 1 diabetes. Piemonti L, Maffi P, Monti L, ,  pmid: 21046356. Diabetologia. 2011. 54, 433, 439, 
+

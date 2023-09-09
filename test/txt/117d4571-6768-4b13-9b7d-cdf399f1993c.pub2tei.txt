@@ -1,0 +1,199 @@
+TMPO rs17028450 (Arg690Cys) Variants Affects Neuromyelitis Optica Spectrum Disorder Susceptibility in an Admixed Mexican Population
+
+Rosas-Madrigal Sandra 
+
+Villarreal-Molina María Teresa 
+
+Flores-Rivera José 
+
+Rivas-Alonso Verónica 
+
+Macias-Kauffer Luis Rodrigo 
+
+Ordoñez Graciela 
+
+Chima-Galán María del Carmen 
+
+Acuña-Alonzo Víctor 
+
+Macín-Pérez Gastón 
+
+Barquera Rodrigo 
+
+Granados Julio 
+
+Valle-Rios Ricardo 
+
+Corona Teresa 
+
+Carnevale Alessandra 
+
+Romero-Hidalgo Sandra 
+email: sromero@inmegen.gob.mx
+
+Journal: Frontiers in Genetics
+
+
+TMPOTMPOORp–10ORppTMPO gene variation with an autoimmune disorder and the interaction of specific susceptibility gene variants, that may contribute to the genetic architecture of NMOSD in admixed Latin American populations.
+
+Keywords: Genetics
+Keywords: NMOSDTMPO, , HLA, genetic interaction, rs17028450, rs9272219
+Introduction
+
+As other autoimmune diseases, Neuromyelitis Optica Spectrum Disorder (NMOSD) is a multifactorial disorder that results from complex interactions between genetic and environmental factors. Its worldwide prevalence has been estimated to range between ∼0.5 and 4/100,000 and may be up to 10/100,000 depending on geographical location and ethnicity. It has been consistently suggested that NMOSD is more frequent in non-European populations. East Asians and populations with African ancestry have reported a higher prevalence of this disease ([START_REF] Hor | Epidemiology of neuromyelitis optica spectrum disorder and its prevalence and incidence worldwide.[END_REF]).
+
+In Latin America, admixed populations with lower proportions of European ancestry have higher relative frequencies of NMOSD ([START_REF] Alvarenga | Epidemiology of neuromyelitis optica in Latin America.[END_REF]). We recently proposed that Native American ancestry contributes to NMOSD susceptibility, as Mexican NMOSD patients showed significantly higher proportions of Native American ancestry than controls. In addition, we performed a genome-wide association study (GWAS) identifying a NMOSD risk genetic variant within HLA class II region (rs9272219) that is in linkage disequilibrium with HLA DRB1∗16:02, previously associated with NMOSD in Southern Han Chinese, Japanese and Brazilian populations ([START_REF] Wang | HLA-DPB1 0501 is associated with susceptibility to anti-aquaporin-4 antibodies positive neuromyelitis optica in southern Han Chinese.[END_REF]; [START_REF] Yoshimura | Distinct genetic and infectious profiles in Japanese neuromyelitis optica patients according to anti-aquaporin 4 antibody status.[END_REF]; [START_REF] Kay | HLA-alleles class I and II associated with genetic susceptibility to neuromyelitis optica in Brazilian patients.[END_REF]; [START_REF] Romero-Hidalgo | Native American ancestry significantly contributes to neuromyelitis optica susceptibility in the admixed Mexican population.[END_REF]). Other HLA class II risk alleles have been associated with NMOSD in different ethnic groups. A limited number of candidate gene association studies have also reported associations of NMOSD with individual polymorphisms in a few genes involved in immune function, including PD-1, IL-17, IL-7R, CD226, and CD58 ([START_REF] Asgari | HLA, PTPN22 and PD-1 associations as markers of autoimmunity in neuromyelitis optica.[END_REF]; [START_REF] Liu | CD226 Gly307Ser association with neuromyelitis optica in Southern Han Chinese.[END_REF]; [START_REF] Wang | Interleukin 17 gene polymorphism is associated with anti-aquaporin 4 antibody-positive neuromyelitis optica in the Southern Han Chinese–a case control study.[END_REF]; [START_REF] Kim | CD58 polymorphisms associated with the risk of neuromyelitis optica in a Korean population.[END_REF]; [START_REF] Zhuang | Variants of Interleukin-7/Interleukin-7 receptor alpha are associated with both neuromyelitis optica and multiple sclerosis among Chinese han population in Southeastern China.[END_REF]).
+
+Thymopoietin (TMPO) has not been previously explored as a candidate gene for NMSOD or other autoimmune disease. TMPO is located on chromosome 12q22, is highly expressed in immune cells (BioGP, 2020) and plays an important role in T cell differentiation ([START_REF] Basch | Induction of T-cell differentiation in vitro by thymin, a purified polypeptide hormone of the thymus.[END_REF]; [START_REF] Silva | Neuropeptides and thymic hormones in the Xenopus thymus.[END_REF]). It encodes thymopoietin or LAP2 known to be involved in nuclear architecture and chromatin organization by interacting with structural nuclear proteins such as lamins ([START_REF] Lunin | Precursors of thymic peptides as stress sensors.[END_REF]). LAP2 binds to lamin B ([START_REF] Foisner | Integral membrane proteins of the nuclear envelope interact with lamins and chromosomes, and binding is modulated by mitotic phosphorylation.[END_REF]) and regulates the correct distribution of lamin B in the nucleus through its carboxy-terminal domain ([START_REF] Brady | Lamins and lamin-associated proteins in gastrointestinal health and disease.[END_REF]). On the other hand, lamin B plays a role in maintaining cortical and medullar compartments of the thymus by inducing gene expression in Thymic Epithelial Cells (TECs) ([START_REF] Yue | Cell-type-specific role of lamin-B1 in thymus development and its inflammation-driven reduction in thymus aging.[END_REF]). Importantly, altered lamin B function may induce the generation of ectopic transcripts encoding Peripheral-Tissue Antigens (PTAs) by influencing the Autoimmune Regulator (AIRE), leading to autoimmunity ([START_REF] Abramson | Aire’s partners in the molecular control of immunological tolerance.[END_REF]). Thus, genetic variants affecting interaction of LAP2 and lamin B may indirectly affect the normal function of AIRE in the thymus.
+
+Rs17028450 is a missense polymorphism (Arg690Cys) in the TMPO gene, and the 690 Cys protein was found to decrease the interaction LAP2 and lamin A proteins in vitro ([START_REF] Taylor | Thymopoietin (lamina-associated polypeptide 2) gene mutation associated with dilated cardiomyopathy.[END_REF]). Interestingly, the derived allele is most frequent in Latin American populations (14%), and less common in Asians, Africans and Europeans (<2%). Thus, we aimed to evaluate whether the TMPO rs17028450 missense variant is associated with NMOSD, and whether this variant interacts with HLA class II variation affecting NMOSD susceptibility in the admixed Mexican population.
+
+
+Materials and Methods
+
+Study Population
+
+Microarray data of 119 previously described admixed Mexican NMOSD patients (79% female) and 1,208 controls (61% female) ([START_REF] Romero-Hidalgo | Native American ancestry significantly contributes to neuromyelitis optica susceptibility in the admixed Mexican population.[END_REF]) were used for the analyses. In addition, TMPO rs17028450 genotypes were determined using Taqman probes in 85 systemic lupus erythematosus (SLE) patients recruited from the Instituto Nacional de Ciencias Médicas y Nutrición “Salvador Zubirán,” and 104 multiple sclerosis (MS) patients recruited from the DNA bank of the Genomic Medicine Division at the Centro Médico Nacional 20 de Noviembre del Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado (ISSSTE). SLE patients were diagnosed according to the 1982 SLE classification criteria ([START_REF] Watanabe | [The 1982 revised criteria of American Rheumatism Association for the classification of systemic lupus erythematosus: a review of 126 patients].[END_REF]) and MS was diagnosed according to McDonald criteria ([START_REF] Sadaka | 2010 McDonald criteria for diagnosing pediatric multiple sclerosis.[END_REF]). In addition, TMPO genotypes from 3 different Native Mexican groups were analyzed: 53 previously described Nahuas and 19 Totonacs ([START_REF] Romero-Hidalgo | Demographic history and biologically relevant genetic variation of Native Mexicans inferred from whole-genome sequencing.[END_REF]) using Taqman probes, and 82 Mayans with type 2 diabetes recruited from rural health centers in the State of Yucatan with available exome data. Finally, allele frequencies of HLA rs9272219 were evaluated in 138 Nahuas, 24 Totonacs, 45 Zapotecs and 68 Mayas using available microarray data ([START_REF] Romero-Hidalgo | Demographic history and biologically relevant genetic variation of Native Mexicans inferred from whole-genome sequencing.[END_REF]). Protocols for each cohort were approved by their respective Institutional Ethics and Research Committees (No. 66/14, No. DIC/491/14).
+
+
+Genotyping
+
+Genomic DNA was extracted from blood samples with the QIAamp DNA Blood Midi/Maxi kit (Quiagen) according to the supplier’s instructions. DNA integrity, purity and concentrations were determined by NanoDrop® spectrophotometry (NanoDrop One/Onec Thermo scientific). The TMPO rs17028450 single nucleotide polymorphism (SNP) was genotyped by Taqman® assays (Life Technologies Company) using a viiaTM seven real-time PCR instrument. Genotype were assigned automatically by measuring allele specific fluorescence using TaqMan® GenotyperTM Software (Applied Biosystems). PCR mix included 15 ng of genomic DNA, 0.45 μM of oligonucleotide (VIC/FAM AGAAGTATGCAAAGTAATTAAAAAG[C/T]GTGGAAATAA ACACTAGTAAAATTA), 2.5 μl of TaqMan master mix (Applied Biosystems, Foster city, CA, United States) and ddH2O for a final volume of 5 μl per reaction. The amplification protocol was as follows: one cycle of 10 min at 95°C (denaturing), followed by 40 cycles of 15 s at 95°C (denaturing), and 1 min at 60°C (annealing) and 1 min at 72°C (extension). TMPO rs17028450 genotypes from a subset of 19 NMOSD samples were validated by Sanger sequencing according to the standard protocol used at the High Technology Core of National Institute of Genomic Medicine (HTC_INMEGEN). Primer sequences were: Forward 5′-tcagcagttggacttagcactc and Reverse 5′-tgtcctaggtataaaggaggatgc. No discordant genotypes were found.
+
+
+Statistical Analyses
+
+Logistic regression models were used to test associations of NMOSD with single SNPs under additive and dominant inheritance models, and to test gene-gene interactions adding a multiplicative interaction term in the corresponding logistic regression model. Finally, a genetic risk score (GRS) was tested by summing the “T” risk alleles of HLA rs9272219 and TMPO rs17028450 variants (0, 1, 2, 3, or 4 risk alleles). A weighted GRS was also calculated as the sum of the effect estimates from a logistic regression analysis with an additive inheritance model, multiplied by the number of risk alleles ([START_REF] Igo | Genetic risk scores.[END_REF]). All logistic regression models were adjusted for sex and two principal components as covariates. The principal component was obtained from [START_REF] Romero-Hidalgo | Native American ancestry significantly contributes to neuromyelitis optica susceptibility in the admixed Mexican population.[END_REF]. Because age was not available for all NMOSD cases, it was not included as covariate in the analyses. An independent t-test was used to compare mean GRS values between cases and controls. Statistical analyses were performed using R software environment (R-Software, 2021). The Geography of Genetic Variants (GGV) were used to map the geographic distribution of the genetic variants ([START_REF] Marcus | Visualizing the geography of genetic variants. Bioinformatics[END_REF]).
+
+
+
+Results
+
+Figure 1 shows the worldwide derived allele frequencies of HLA class II rs9272219 and TMPO rs17028450 based on populations included in 1,000 genomes project. Clearly, TMPO rs17028450 is an ancestry-specific polymorphism almost private to the Americas. The frequency of the derived “T” allele is lower than 2% in Asian, African and European populations, and 10.9 and 14.1% in Mexican American and Peruvian populations, respectively. In contrast, the HLA rs9272219 “T” allele is frequent in all populations, ranging from 13.4% in South and East Asian populations to 47% in Sierra Leone and Mexican Americans. In Native Mexican populations, the HLA “T” risk allele ranged from 20.6% in Mayans to 67.8% in the Zapotec population, whereas, the TMPO derived allele showed a more homogenous allele frequency among Native Mexican populations (11–18%).
+
+FIGURE 1
+
+HLA class II rs9272219 and TMPO rs17028450 allele frequencies in worldwide populations and in Native Mexican groups.
+
+For the case-control association study, a total of 119 NMOSD patients (79% female) and 1,208 apparently healthy controls (61% female) were included in the analysis. As shown in Table 1, HLA rs9272219 and TMPO rs17028450 risk allele frequencies were higher in NMOSD patients (67.2 and 23.5%, respectively) as compared to controls (41 and 13.5%, respectively). Additive and dominant inheritance models were evaluated for both genetic variants and all showed significant associations in the admixed Mexican population. The HLA “T” allele showed significant association with NMOSD risk (OR = 2.48; p = 8 × 10–10 and OR = 2.95; p = 0.0001, additive and dominant models, respectively). The TMPO “T” allele was also significantly associated with NMOSD risk (OR = 1.59; p = 0.0075 and OR = 1.88; p = 0.002, additive and dominant models, respectively).
+
+
+Table: TABLE 1
+
+Association of HLA rs9272219 and TMPO
+Table:  rs17028450 with NMOSD in the Mexican Population.
+
+	Chr	RA	RAF NMOSD (n = 119)	RAF Ctrl (n = 1208)	Inheritance model	OR (95% CI)	p	
+	rs9272219	6	T	67.2%	41.0%	Additive	2.48 (1.86–3.34)8 × 10–10	
+						Dominant	2.95 (1.75–5.29)	0.0001
+	rs17028450	12	T	23.5%	13.5%	Additive	1.59 (1.13–2.23)	0.0075
+						Dominant	1.88 (1.25–2.80)	0.002
+
+Because TMPO rs17028450 was found to be associated with NMOSD, we explored the allele frequencies of this variant in patients with other autoimmune diseases. The “T” allele frequency was 12.2% in a group of 104 MS patients, and 15.8% in a group of 85 SLE patients, however allele frequencies were not significantly different as compared to controls (13.5%).
+
+In order to assess a possible HLA-TMPO gene interaction we compared HLA risk variant frequencies in NMOSD cases and controls, stratified by the absence or presence of the TMPO risk allele (“CC” vs. “CT/TT” genotypes) (Figure 2A). Interestingly, the distribution of cases and controls across the three HLA genotypes (GG, GT, TT) differed according to the presence or absence of the TMPO risk allele. We observed a case-control ratio of 2.7 (0.48/0.18) in individuals with HLA “TT” genotype without considering TMPO genotypes. However, when stratified by the absence or presence of the TMPO risk allele, case control ratios in HLA “TT” genotypes were 1.8 (0.25/0.14) in the absence, and 4.6 (0.23/0.05) in the presence of the TMPO “T” risk allele. Similarly, the case-control ratio in individuals bearing the TMPO “T” risk allele is 1.8 (0.44/0.25). However, when stratified by the absence or presence of the HLA “T” risk allele case-control ratios were 0.4 (0.3/0.8) and 2.41 (0.41/0.17), respectively. According to the logistic regression model, the interaction was significant when both SNPs are considered dominant (p = 0.048) and only show a tendency for the HLA (additive)-TMPO (dominant) scenario (p = 0.148; Table 2).
+
+FIGURE 2
+
+Interaction and genetic risk score analyses. (A) Distribution of NMOSD cases and controls across genotypes for HLA rs9272219 and TMPO rs17028450 genetic variants. The TMPO variant was analyzed assuming a dominant inheritance model mainly because of the reduced number of TMPO “TT” homozygous individuals. (B) Distribution of cumulative risk alleles (HLA rs9272219 and TMPO rs17028450) in cases and controls.
+
+
+Table: TABLE 2
+
+HLA rs9272219 and TMPO
+Table:  rs17028450 in NMOSD, interactions and genetic risk score analyses.
+
+Model	Predictors	OR (95% CI)	p	
+	Interactionrs9272219add		2.10 (1.47–3.06)7.1 × 10–5	
+	rs17028450dom		1.07 (0.42–2.57)	0.879
+	rs9272219addrs17028450dom		1.56 (0.86–2.88)	0.148
+	Interactionrs9272219dom		1.95 (1.07–3.81)	0.037
+	rs17028450dom		0.57 (0.12–1.85)	0.398
+	rs9272219domrs17028450dom		3.90 (1.12–18.25)	0.048
+	Genetic risk score	0, 1, 2, ≥ 3 risk alleles	2.14 (1.71–2.71)8.8 × 10–11	
+
+We used a GRS to analyze the cumulative contribution of HLA and TMPO variants (Figure 2B). The mean GRS was significantly higher in cases (1.82 ± 0.97) than in controls (1.12 ± 0.86; p = 4.6 × 10–12) and showed a strong and significant association with NMOSD risk, for both the unweighted (OR = 2.14; p = 8.8 × 10–11) and weighted models (OR = 2.78; p = 2.5 × 10–11).
+
+
+Discussion
+
+As other autoimmune diseases, NMOSD is a multifactorial disorder that results from complex interactions between genetic and environmental factors. First considered a variation of MS, it was identified as a distinct autoimmune entity after the discovery of positive antiaquaporin-4 antibodies in 2004. Although significant progress has been made in the clinical and epidemiological characterization of NMOSD, genetic and environmental risk factors involved in this disorder are still unclear, in part because of its low worldwide prevalence ([START_REF] Lennon | IgG marker of optic-spinal multiple sclerosis binds to the aquaporin-4 water channel.[END_REF]; [START_REF] Paul | Neuromyelitis optica spectrum disorders.[END_REF]).
+
+Only four genome-wide association studies have been conducted in NMOSD, including a small number of cases per study (∼200). In spite of their low statistical power, three independent GWAS identified SNPs within the MHC region associated with NMOSD in individuals of European ancestry ([START_REF] Estrada | A whole-genome sequence study identifies genetic risk factors for neuromyelitis optica.[END_REF]), in Admixed Mexicans ([START_REF] Romero-Hidalgo | Native American ancestry significantly contributes to neuromyelitis optica susceptibility in the admixed Mexican population.[END_REF]) and in the Japanese population ([START_REF] Matsushita | Genetic factors for susceptibility to and manifestations of neuromyelitis optica.[END_REF]); while a GWAS in Koreans did not identify any variants associated with NMOSD susceptibility with genome-wide significance ([START_REF] Kim | Common CYP7A1 promoter polymorphism associated with risk of neuromyelitis optica.[END_REF]). The GWAS in the Mexican and Japanese populations reported similar results, as both identified a genome-wide significant association with rs1964995, although the lead SNP in the Mexican population was rs9272219 ([START_REF] Matsushita | Genetic factors for susceptibility to and manifestations of neuromyelitis optica.[END_REF]; [START_REF] Romero-Hidalgo | Native American ancestry significantly contributes to neuromyelitis optica susceptibility in the admixed Mexican population.[END_REF]). Moreover, both studies reported HLA DRB1∗16:02 and DRB1∗08:02 as NMOSD susceptibility alleles. It is noteworthy that rs9272219 risk allele frequencies in 3 of the Native Mexican populations (Nahuas, Totonacs, and Zapotecs) are among the highest reported worldwide. Interestingly, rs9272219 and rs1964995 have been associated with other autoimmune diseases such as rheumatoid arthritis and dermatomyositis in different populations ([START_REF] Eleftherohorinou | Pathway-driven gene stability selection of two rheumatoid arthritis GWAS identifies and validates new susceptibility genes in receptor mediated signalling pathways.[END_REF]; [START_REF] Hao | Association of HLA-DQA1 (rs9272219) with susceptibility to rheumatoid arthritis in a Han Chinese population.[END_REF]).
+
+Few non-HLA candidate gene studies have been conducted in NMOSD ([START_REF] Asgari | HLA, PTPN22 and PD-1 associations as markers of autoimmunity in neuromyelitis optica.[END_REF]; [START_REF] Liu | CD226 Gly307Ser association with neuromyelitis optica in Southern Han Chinese.[END_REF]; [START_REF] Wang | Interleukin 17 gene polymorphism is associated with anti-aquaporin 4 antibody-positive neuromyelitis optica in the Southern Han Chinese–a case control study.[END_REF]; [START_REF] Kim | CD58 polymorphisms associated with the risk of neuromyelitis optica in a Korean population.[END_REF]; [START_REF] Zhuang | Variants of Interleukin-7/Interleukin-7 receptor alpha are associated with both neuromyelitis optica and multiple sclerosis among Chinese han population in Southeastern China.[END_REF]), and as far as we know, TMPO has not been previously identified as a susceptibility gene in GWAS, nor has it has been studied as a candidate gene for any autoimmune disorder. Although experimental evidence on the role of TMPO and LAP2 in autoimmunity is limited, it has been demonstrated that LAP2 binds to lamin B1 in vitro ([START_REF] Foisner | Integral membrane proteins of the nuclear envelope interact with lamins and chromosomes, and binding is modulated by mitotic phosphorylation.[END_REF]). Furthermore, the carboxi-terminal domain of LAP2 is required to maintain the correct nuclear distribution of lamins A, B1 and B2 in cancer cells ([START_REF] Brady | Lamins and lamin-associated proteins in gastrointestinal health and disease.[END_REF]) suggesting that TMPO mutations may destabilize lamin distribution in certain cell types. This might be relevant since lamin B1 overexpression reduces the expression of the autoimmune regulator (AIRE), which in turn could inhibit the expression of a battery of peripheral-tissue self-antigens (PTAs), an essential for immunological tolerance by promoting the development of autoreactive T cells in thymic stromal cells ([START_REF] Abramson | Aire’s partners in the molecular control of immunological tolerance.[END_REF]).
+
+Notably, rs17028450 was first identified in a patient with dilated cardiomyopathy (DCM), and the LAP2 630Cys form of the protein was found to decrease the interaction of LAP2 with the lamin A terminus in vitro ([START_REF] Taylor | Thymopoietin (lamina-associated polypeptide 2) gene mutation associated with dilated cardiomyopathy.[END_REF]). However, it is unknown whether this amino acid substitution affects LAP2 interaction with lamin B1, has other functional consequences in other specific cell types, or is involved in susceptibility to autoimmunity. The rs17028450 minor “T” allele is frequent in Latin Americans but rare in other continental populations (<2%), with frequencies as high as 18% in Native Mexican groups including Nahuas, Totonacs, and Mayans. To our knowledge, this is the first report associating TMPO gene variation with an autoimmune disease (NMOSD) using a candidate gene approach, under both additive (OR = 1.59, p = 0.0075) and dominant (OR = 1.88, p = 0.002) models.
+
+Interaction effects are difficult to assess because the number of multilocus genotype combinations increases exponentially as additional SNPs are considered, and larger sample sizes are needed to estimate the corresponding effects. However, it is important to seek interactions since the effect of a genetic variant can be masked by the effect of other variants ([START_REF] VanderWeele | Epistatic interactions.[END_REF]). Because of this difficulty, and particularly for diseases of low prevalence, interactions have been sought using the candidate gene approach. Using this approach, we observed an interaction between HLA rs9272219 and TMPO rs17028450 with an estimated odds ratio of 3.9 for individuals bearing both risk alleles. To our knowledge, this is the first study reporting gene interactions affecting NMOSD risk. Epistatic interactions between HLA and non-HLA genetic variants have been previously reported for other autoimmune diseases including SLE, MS, rheumatoid arthritis, ankylosing spondylitis and psoriasis ([START_REF] Matzaraki | The MHC locus and genetic susceptibility to autoimmune and infectious diseases.[END_REF]; [START_REF] Diaz-Gallo | Systematic approach demonstrates enrichment of multiple interactions between non-HLA risk variants and HLA-DRB1 risk alleles in rheumatoid arthritis.[END_REF]; [START_REF] Hanson | Epistatic interactions between killer immunoglobulin-like receptors and human leukocyte antigen ligands are associated with ankylosing spondylitis.[END_REF]). In addition, a significant interaction between r9273363 (HLA DQB1) and SNPs rs9272219 (HLA DQA1) was reported in RA and type 1 diabetes, and this HLA region was identified as epigenetically active in B cells ([START_REF] Woo | Collective genetic interaction effects and the role of antigen-presenting cells in autoimmune diseases.[END_REF]). Since Lamin B1 and LAP2 are expressed in the thymus, the LAP2 690Cys variant may indirectly affect AIRE function in medullary TECs, perhaps altering the presentation of AQP4 or other antigens in the thymus, allowing autoreactive T cells that recognize these antigens to escape negative selection. If this occurs in epigenetically active B cells expressing the HLA DQA1 rs9272219 “T” allele, this may favor the production of anti-AQP4 or other autoantibodies.
+
+Some limitations of the study must be pointed out. Firstly, the association between TMPO rs17028450 with NMOSD requires confirmation in other populations, particularly in Latin Americans because of the higher frequency of this variant and the relatively higher prevalence of NMOSD. Secondly, although rs17028450 was not associated with MS or SLE (p > 0.26), it should be tested in larger cohorts of MS and SLE cases, and in other autoimmune diseases. Finally, further association and functional studies are required to confirm the interaction observed between HLA rs9272219 and TMPO rs17028450 and to elucidate how these variants may confer NMOSD susceptibility in combination. Although the sample size is small, our data support a model whereby the contribution of co-inherited risk alleles changes the individual’s predisposition to NMOSD, as probably occurs in many immune cell-mediated diseases.
+
+
+Data Availability Statement
+
+The raw data for the NMO patients analyzed in the current study are available from the corresponding author on reasonable request. Access to the control dataset used in this manuscript was obtained through a formal request to the Consortium for the Analysis of the Diversity and Evolution of Latin America steering committee.
+
+
+Ethics Statement
+
+The studies involving human participants were reviewed and approved by protocols for each cohort were approved by their respective Institutional Ethics Committees: Instituto Nacional de Medicina Gen mica, Instituto Nacional de Neurología y Neurocirugía “Manuel Velasco Suarez”, Instituto Nacional de Ciencias Medicas y Nutrición “Salvador Zubirán” and Centro Médico Nacional 20 de Noviembre del Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado. The patients/participants provided their written informed consent to participate in this study.
+
+
+Author Contributions
+
+SR-M performed the genotyping. SR-M, AC, and SR-H conceived and designed study. SR-H and LM-K performed data analysis. TC, JF-R, and VR-A were responsible for recruiting NMOSD patients. GO and MC-G were responsible for providing multiple sclerosis patients samples. JG was responsible for providing systemic lupus erythematosus patients samples. VA-A, GM-P, and RB were responsible for providing Native Mexicans samples. RV-R contributed to analysis and interpretation of results. SR-M, MV-M, and SR-H wrote the manuscript. All authors contributed to the article and approved the submitted version.
+
+
+Conflict of Interest
+
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+
+
+Funding. This work was supported by Consejo Nacional de Ciencia y Tecnología (CONACyT) (grant no. SALUD-2013-01-201206 to SR-H).
+
+
+We thank members of CANDELA Consortium Steering Committee (Maria-Cátira Bortolini, Carla Gallo, Gabriel Bedoya, Francisco Rothhammer, Rolando González-Jose, Samuel Canizales-Quinteros, and Andrés Ruiz-Linares) for sharing genomic data.
+
+
+References
+
+Aire’s partners in the molecular control of immunological tolerance. Abramson J., Giraud M., Benoist C., Mathis D.,  doi: 10.1016/j.cell.2009.12.030.  pmid: 20085707. Cell. . 2010. 140, 123, 135, 
+Epidemiology of neuromyelitis optica in Latin America. Alvarenga M. P., Schimidt S., Alvarenga R. P.,  doi: 10.1177/2055217317730098.  pmid: 28979797. Mult. Scler. J. Exp. Transl. Clin. . 2017. 3, 
+HLA, PTPN22 and PD-1 associations as markers of autoimmunity in neuromyelitis optica. Asgari N., Nielsen C., Stenager E., Kyvik K. O., Lillevang S. T.,  doi: 10.1177/1352458511417480.  pmid: 21908482. Mult. Scler. . 2012. 18, 23, 30, 
+Induction of T-cell differentiation in vitro by thymin, a purified polypeptide hormone of the thymus. Basch R. S., Goldstein G.,  doi: 10.1073/pnas.71.4.1474.  pmid: 4545430. Proc. Natl. Acad. Sci. U. S. A. . 1974. 71, 1474, 1478, 
+BioGPS [Online]. . 2020. 
+Lamins and lamin-associated proteins in gastrointestinal health and disease. Brady G. F., Kwan R., Bragazzi Cunha J., Elenbaas J. S., Omary M. B.,  doi: 10.1053/j.gastro.2018.03.026.  pmid: 29549040. Gastroenterology. . 2018. 154, 1602, 1619.e1, 
+Systematic approach demonstrates enrichment of multiple interactions between non-HLA risk variants and HLA-DRB1 risk alleles in rheumatoid arthritis. Diaz-Gallo L. M., Ramskold D., Shchetynsky K., Folkersen L., Chemin K., Brynedal B., ,  doi: 10.1136/annrheumdis-2018-213412.  pmid: 29967194. Ann. Rheum. Dis. . 2018. 77, 1454, 1462, 
+Pathway-driven gene stability selection of two rheumatoid arthritis GWAS identifies and validates new susceptibility genes in receptor mediated signalling pathways. Eleftherohorinou H., Hoggart C. J., Wright V. J., Levin M., Coin L. J.,  doi: 10.1093/hmg/ddr248.  pmid: 21653640. Hum. Mol. Genet. . 2011. 20, 3494, 3506, 
+A whole-genome sequence study identifies genetic risk factors for neuromyelitis optica. Estrada K., Whelan C. W., Zhao F., Bronson P., Handsaker R. E., Sun C., ,  doi: 10.1038/s41467-018-04332-3.  pmid: 29769526. Nat. Commun. . 2018. 9, 
+Integral membrane proteins of the nuclear envelope interact with lamins and chromosomes, and binding is modulated by mitotic phosphorylation. Foisner R., Gerace L.,  doi: 10.1016/0092-8674(93)90355-t.  pmid: 8324822. Cell. . 1993. 73, 1267, 1279, 
+Epistatic interactions between killer immunoglobulin-like receptors and human leukocyte antigen ligands are associated with ankylosing spondylitis. Hanson A. L., Vukcevic D., Leslie S., Harris J., Le Cao K. A., ,,  doi: 10.1371/journal.pgen.1008906.  pmid: 32804949. PLoS Genet. . 2020. 16, 
+Association of HLA-DQA1 (rs9272219) with susceptibility to rheumatoid arthritis in a Han Chinese population. Hao G. F., Li Y. S., Liu J. L., Wo M. Y.,  pmid: 25550865. Int. J. Clin. Exp. Pathol. . 2014. 7, 8155, 8158, 
+Epidemiology of neuromyelitis optica spectrum disorder and its prevalence and incidence worldwide. Hor J. Y., Asgari N., Nakashima I., Broadley S. A., Leite M. I., Kissani N., ,  doi: 10.3389/fneur.2020.00501.  pmid: 32670177. Front. Neurol. . 2020. 11, 
+Genetic risk scores. Igo R. P., Kinzy T. G., Cooke Bailey J. N.,  doi: 10.1002/cphg.95.  pmid: 31765077. Curr. Protoc. Hum. Genet. . 2019. 104, 
+HLA-alleles class I and II associated with genetic susceptibility to neuromyelitis optica in Brazilian patients. Kay C. S. K., Scola R. H., Arndt R. C., Lorenzoni P. J., Werneck L. C.,  doi: 10.1590/0004-282X20190031.  pmid: 31090804. Arq. Neuropsiquiatr. . 2019. 77, 239, 247, 
+Common CYP7A1 promoter polymorphism associated with risk of neuromyelitis optica. Kim H. J., Park H. Y., Kim E., Lee K. S., Kim K. K., Choi B. O., ,  doi: 10.1016/j.nbd.2009.10.013.  pmid: 19850125. Neurobiol. Dis. . 2010. 37, 349, 355, 
+CD58 polymorphisms associated with the risk of neuromyelitis optica in a Korean population. Kim J. Y., Bae J. S., Kim H. J., Shin H. D.,  doi: 10.1186/1471-2377-14-57.  pmid: 24655566. BMC Neurol. . 2014. 14, 
+IgG marker of optic-spinal multiple sclerosis binds to the aquaporin-4 water channel. Lennon V. A., Kryzer T. J., Pittock S. J., Verkman A. S., Hinson S. R.,  doi: 10.1084/jem.20050304.  pmid: 16087714. J. Exp. Med. . 2005. 202, 473, 477, 
+CD226 Gly307Ser association with neuromyelitis optica in Southern Han Chinese. Liu C., Wang G., Liu H., Li Y., Li J., Dai Y., ,  doi: 10.1017/s0317167100014001.  pmid: 22728856. Can. J. Neurol. Sci. . 2012. 39, 488, 490, 
+Precursors of thymic peptides as stress sensors. Lunin S., Khrenov M., Glushkova O., Parfenyuk S., Novoselova T., Novoselova E.,  doi: 10.1080/14712598.2020.1800636.  pmid: 32700610. Expert. Opin. Biol. Ther. . 2020. 20, 1461, 1475, 
+Visualizing the geography of genetic variants. Bioinformatics. Marcus J. H., November J.,  doi: 10.1093/bioinformatics/btw643.  pmid: 27742697. 2017. 33, 594, 595, 
+Genetic factors for susceptibility to and manifestations of neuromyelitis optica. Matsushita T., Masaki K., Isobe N., Sato S., Yamamoto K., Nakamura Y., ,  doi: 10.1002/acn3.51147.  pmid: 32979043. Ann. Clin. Transl. Neurol. . 2020. 7, 2082, 2093, 
+The MHC locus and genetic susceptibility to autoimmune and infectious diseases. Matzaraki V., Kumar V., Wijmenga C., Zhernakova A.,  doi: 10.1186/s13059-017-1207-1.  pmid: 28449694. Genome Biol. . 2017. 18, 
+Neuromyelitis optica spectrum disorders. Paul S., Mondal G. P., Bhattacharyya R., Ghosh K. C., Bhat I. A.,  doi: 10.1016/j.jns.2020.117225.  pmid: 33272591. J. Neurol. Sci. . 2020. 420, 
+Native American ancestry significantly contributes to neuromyelitis optica susceptibility in the admixed Mexican population. Romero-Hidalgo S., Flores-Rivera J., Rivas-Alonso V., Barquera R., Villarreal-Molina M. T., Antuna-Puente B., ,  doi: 10.1038/s41598-020-69224-3.  pmid: 32792643. Sci. Rep. . 2020. 10, 
+Demographic history and biologically relevant genetic variation of Native Mexicans inferred from whole-genome sequencing. Romero-Hidalgo S., Ochoa-Leyva A., Garciarrubio A., Acuna-Alonzo V., Antunez-Arguelles E., Balcazar-Quintero M., ,  doi: 10.1038/s41467-017-01194-z.  pmid: 29044207. Nat. Commun. . 2017. 8, 
+R Software Environment. . 2021. 
+2010 McDonald criteria for diagnosing pediatric multiple sclerosis. Sadaka Y., Verhey L. H., Shroff M. M., Branson H. M., Arnold D. L., Narayanan S., ,  doi: 10.1002/ana.23575.  pmid: 22926854. Ann. Neurol. . 2012. 72, 211, 223, 
+Neuropeptides and thymic hormones in the Xenopus thymus. Silva A. B., Aw D., Palmer D. B.,  doi: 10.2741/3358.  pmid: 19273180. Front. Biosci. (Landmark Ed.). . 2009. 14, 1990, 2003, 
+Thymopoietin (lamina-associated polypeptide 2) gene mutation associated with dilated cardiomyopathy. Taylor M. R., Slavov D., Gajewski A., Vlcek S., Ku L., Fain P. R., ,  doi: 10.1002/humu.20250.  pmid: 16247757. Hum. Mutat. . 2005. 26, 566, 574, 
+Epistatic interactions. VanderWeele T. J.,  doi: 10.2202/1544-6115.1517.  pmid: 20196744. Stat. Appl. Genet. Mol. Biol. . 2010. 9, 
+HLA-DPB1 0501 is associated with susceptibility to anti-aquaporin-4 antibodies positive neuromyelitis optica in southern Han Chinese. Wang H., Dai Y., Qiu W., Zhong X., Wu A., Wang Y., ,  doi: 10.1016/j.jneuroim.2010.11.004.  pmid: 21130504. J. Neuroimmunol. . 2011. 233, 181, 184, 
+Interleukin 17 gene polymorphism is associated with anti-aquaporin 4 antibody-positive neuromyelitis optica in the Southern Han Chinese–a case control study. Wang H., Zhong X., Wang K., Qiu W., Li J., Dai Y., ,  doi: 10.1016/j.jns.2011.11.005.  pmid: 22118860. J. Neurol. Sci. . 2012. 314, 26, 28, 
+[The 1982 revised criteria of American Rheumatism Association for the classification of systemic lupus erythematosus: a review of 126 patients]. Watanabe I., Sagawa A., Yasuda I., Tanimura K., Mukai M., Shimizu M., ,  pmid: 3831180. Nihon Naika Gakkai Zasshi. . 1985. 74, 1529, 1534, 
+Collective genetic interaction effects and the role of antigen-presenting cells in autoimmune diseases. Woo H. J., Yu C., Reifman J.,  doi: 10.1371/journal.pone.0169918.  pmid: 28081217. PLoS One. . 2017. 12, 
+Distinct genetic and infectious profiles in Japanese neuromyelitis optica patients according to anti-aquaporin 4 antibody status. Yoshimura S., Isobe N., Matsushita T., Yonekawa T., Masaki K., Sato S., ,  doi: 10.1136/jnnp-2012-302925.  pmid: 23038741. J. Neurol. Neurosurg. Psychiatry. . 2013. 84, 29, 34, 
+Cell-type-specific role of lamin-B1 in thymus development and its inflammation-driven reduction in thymus aging. Yue S., Zheng X., Zheng Y.,  doi: 10.1111/acel.12952.  pmid: 30968547. Aging Cell. . 2019. 18, 
+Variants of Interleukin-7/Interleukin-7 receptor alpha are associated with both neuromyelitis optica and multiple sclerosis among Chinese han population in Southeastern China. Zhuang J. C., Wu L., Qian M. Z., Cai P. P., Liu Q. B., Zhao G. X., ,  doi: 10.4103/0366-6999.169093.  pmid: 26608987. Chin. Med. J. (Engl.). . 2015. 128, 3062, 3068, 
+

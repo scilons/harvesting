@@ -1,0 +1,384 @@
+hep-th/0301109
+
+CERN-TH/2003-005
+
+SISSA 5/2003/EP
+
+
+
+
+
+  Semiclassical decay of strings with maximum angular momentum  
+
+
+
+Roberto Iengo a and Jorge G. Russob,c
+
+  a   International School for Advanced Studies (SISSA), Via Beirut 2-4,  
+
+  I-34013 Trieste, Italy  
+
+  INFN, Sezione di Trieste  
+
+  b   Theory Division, CERN, CH-1211 Geneva, Switzerland  
+
+  c   Departamento de Física, Universidad de Buenos Aires and Conicet,  
+
+  Ciudad Universitaria, Pab. I, 1428 Buenos Aires, Argentina  
+
+
+
+
+
+
+We study the classical breaking of a highly excited (closed or open) string state on the leading Regge trajectory, represented by a rotating soliton solution, and we find the resulting solutions for the outgoing two pieces, describing two specific excited string states. This classical picture reproduces very accurately the precise analytical relation of the masses M1 and M2 of the decay products found in a previous quantum computation. The decay rate is naturally described in terms of a semiclassical formula. We also point out some interesting features of the evolution after the splitting process.
+
+
+
+  Contents  
+
+  1. Introduction  
+
+  2. Splitting of a rotating string  
+
+2.1 Fourier analysis
+
+2.2 Closed formulas for the outgoing string solutions
+
+  3. Comparison with the superstring quantum calculation  
+
+  4. Decay rate and description of the motion –  
+
+  Figures for the string splitting and evolution   
+
+Introduction
+
+The study of the decay properties of massive string states, and, in particular, the attempt to determine their lifetime, was initiated long ago, with various kinds of results [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] sometimes finding a long lifetime (see e.g. [1, 6]). The main difficulty is represented by the high degeneracy of the decay products, even for the splitting into two bodies, which can be viewed as the first step of the decay process.
+
+Here we present a simple classical computation, which is applicable for large quantum numbers, describing the splitting into two pieces of a very massive closed string in the state of maximal, and thus very large, angular momentum (a study of classical splitting of a different circular pulsating string is in [12]). This computation will prescribe a definite relation between the masses of the decay products and will also give information about their angular momentum. Moreover, the semiclassical argument indicates that the lifetime for the splitting of such highly excited states will grow proportional to its mass.
+
+We will also compare the results of this semiclassical picture with the detailed quantum computation that we recently performed on the decay of a massive state with maximal angular momentum in closed superstring theory [11]. The quantum computation was based on evaluating the imaginary part of the one-loop self-energy of that state. The self-energy is expressed as an integral of a certain combination of theta functions, and we developed a very efficient algorithm to derive the contribution of the intermediate states of definite mass, which included the sum over their degeneracies.
+
+The comparison will show a surprisingly good agreement between the semiclasssical and quantum calculation, despite the fact they involve completely different computations.
+
+
+Splitting of a rotating string 
+
+The rotating closed string solution is given by:
+
+X=L⁢cos⁡(2⁢σ)⁢cos⁡(2⁢τ),Y=L⁢cos⁡(2⁢σ)⁢sin⁡(2⁢τ),X0=2⁢L⁢τ,
+  
+
+where σ∈[0,π). This represents a spinning folded closed string with maximum angular momentum. The coefficient 2⁢L in X0 is fixed by the constraint X˙⋅X˙+X′⋅X′=0 (the other constraint X˙⋅X′=0 is also satisfied). The string has energy and angular momentum given by
+
+E=M=Lα′,J=L22⁢α′,
+  
+
+so that one has the usual Regge relation α′⁢M2=2⁢J.
+
+The closed string (2.1) contains two segments, the “upper” segment described by 0<σ<π2 and the “lower” segment described by π2<σ<π. The full length of the string is 4⁢L. We assume that at τ=0 the string splits into two pieces of lengths 4⁢LI and 4⁢LII, Xμ⁢(σ)→{XIμ⁢(σ),XIIμ⁢(σ)}, with LI+LII=L. The initial conditions for the strings I and II are given by the string (2.1) at τ=0. The splitting occurs at σ=a⁢π2 for the upper segment, with a defined as
+
+cos⁡a⁢π≡−LI−LIIL, 0<a<1.
+  
+
+For the lower segment, the splitting is at σ=π−a⁢π2. Thus the initial conditions are:
+
+XIμ⁢(σ,0)=Xμ⁢(σ,0),X˙Iμ⁢(σ,0)=X˙μ⁢(σ,0),
+  
+
+for 0<σ<a⁢π2 (upper segment) and for π>σ>π−a⁢π2 (lower segment), while for the string II we have
+
+XIIμ⁢(σ,0)=Xμ⁢(σ,0),X˙IIμ⁢(σ,0)=X˙μ⁢(σ,0),
+  
+
+for a⁢π2<σ<π2 (upper segment) and for π2<σ<π−a⁢π2 (lower segment). These boundary conditions uniquely determine the solution describing the two closed string final states.
+
+We shall determine the solution describing the two outgoing solutions in two different ways:
+
+a) By explicitly finding the Fourier modes. This will show, in particular, that the outgoing strings are in a highly excited state which is not of maximum angular momentum.
+
+b) By a direct matching with the original solution and imposing the new periodicity. By construction, the resulting solutions coincide with the explicit calculation of a), and thus this method provides a simple closed analytic formula for the resummation of the Fourier expansion. This form of the solution also exhibits the nature of the motion of the outgoing strings I and II.
+
+Fourier analysis
+
+Let us consider the string I. To find the explicit solution, we start with the general solution to the string equations for the closed string. The condition (2.4) can be equivalently imposed in the interval −a⁢π2>σ>a⁢π2, since the original solution is periodic in σ with period π. The most general closed string solution satisfying the periodicity condition XIμ⁢(σ+π⁢a)=XIμ⁢(σ) is given by
+
+XI⁢(σ,τ)=x0⁢I+2⁢α′⁢pIx⁢τa+i⁢∑n≠0(xn⁢e−2⁢i⁢na⁢(τ−σ)+x~n⁢e−2⁢i⁢na⁢(τ+σ)),
+  
+
+YI⁢(σ,τ)=y0⁢I+2⁢α′⁢pIy⁢τa+i⁢∑n≠0(yn⁢e−2⁢i⁢na⁢(τ−σ)+y~n⁢e−2⁢i⁢na⁢(τ+σ)).
+  
+
+Note that the constraints
+
+X˙⋅X′=0,X˙⋅X˙+X′⋅X′=0,
+  
+
+are satisfied automatically once we impose the initial conditions. Indeed, they are satisfied at τ=0, because there the solutions XIμ,XI⁢Iμ and their first derivatives coincide with the original solution Xμ, which already satisfies the constraints. Since they are a constant of motion, then they are satisfied for all τ (using the fact that T++=T++⁢(σ+),T−−=T−−⁢(σ−), one sees that the condition T++=T−−=0 at τ=0 implies that they vanish for any τ).
+
+Let us first determine the conserved quantum numbers, energy, linear momentum and angular momentum of each string. Since they are conserved quantities, they can be found at τ=0, where the solution is given by eq. (2.4), (2.5). The energy and linear momentum components are given by
+
+EI=22⁢π⁢α′⁢∫0π⁢a2𝑑σ⁢X˙I0=L⁢aα′,
+pIx=0,
+pIy=22⁢π⁢α′⁢∫0π⁢a2𝑑σ⁢Y˙I=4⁢L2⁢π⁢α′⁢∫0π⁢a2𝑑σ⁢cos⁡(2⁢σ)=L⁢sin⁡(π⁢a)π⁢α′.
+  
+
+There is an extra factor of two in the above expressions, which takes into account that there are two segments of string giving the same contribution. The angular momentum is
+
+JI=22⁢π⁢α′⁢∫0π⁢a2(XI⁢Y˙I−X˙I⁢YI)=L2⁢a2⁢α′⁢(1+sin⁡(2⁢π⁢a)2⁢π⁢a).
+  
+
+This has an orbital component lI and spin component SI. Since pIx=0, the orbital component is just lI=x0⁢I⁢pIy, where x0⁢I is the center of mass coordinate of the string I,
+
+x0⁢I=2π⁢a⁢∫0π⁢a2𝑑σ⁢XI=L⁢sin⁡(π⁢a)π⁢a=α′a⁢pIy.
+  
+
+Therefore JI=lI+SI with
+
+lI=L2⁢aα′⁢sin2⁡(π⁢a)(π⁢a)2,SI=L2⁢a2⁢α′⁢(1−2⁢sin2⁡(π⁢a)(π⁢a)2+sin⁡(2⁢π⁢a)2⁢π⁢a).
+  
+
+The mass of the string I is thus given by
+
+MI2=EI2−pI2=L2α′2⁢(a2−sin2⁡(π⁢a)π2).
+  
+
+Let us now determine the oscillator modes. From the conditions X˙I⁢(σ,0)=X˙⁢(σ,0)=0, YI⁢(σ,0)=Y⁢(σ,0)=0, it follows that
+
+xn=x~−n,yn=−y~−n.
+  
+
+To find xn, yn, we multiply the two remaining boundary conditions XI⁢(σ,0)=X⁢(σ,0), Y˙I⁢(σ,0)=Y˙⁢(σ,0)=0 by e−2⁢i⁢na⁢σ and perform the integral over σ from −a⁢π2 to a⁢π2 , using the expansions (2.6), (2.7) and the solution (2.1). We find
+
+XI=L⁢sin⁡(π⁢a)π⁢a⁢(1+2⁢∑n=1∞(−1)n1−n2a2⁢cos⁡(2⁢n⁢τa)⁢cos⁡(2⁢n⁢σa)),
+  
+
+YI=L⁢sin⁡(π⁢a)π⁢a⁢(2⁢τ+2⁢a⁢∑n=1∞(−1)nn⁢(1−n2a2)⁢sin⁡(2⁢n⁢τa)⁢cos⁡(2⁢n⁢σa)),
+  
+
+where −π⁢a2<σ<π⁢a2 (note that the factor (−1)n can be removed byshifting σ so that 0<σ<π⁢a). Finally, we have XI0=2⁢L⁢τ.
+
+Let us now consider the string II. The solution is readily found by noting that the Fourier analysis become the same in terms of a′=1−a and σ′=σ−π2. We have to take into account that the shift in σ produces a change of sign in the solution (2.1). We get
+
+XII=−L⁢sin⁡(π⁢a)π⁢(1−a)⁢(1+2⁢∑n=1∞(−1)n1−n2(1−a)2⁢cos⁡(2⁢n⁢τ(1−a))⁢cos⁡(2⁢n⁢σ(1−a)))
+  
+
+YII=−L⁢sin⁡(π⁢a)π⁢(1−a)⁢(2⁢τ+2⁢(1−a)⁢∑n=1∞(−1)nn⁢(1−n2(1−a)2)⁢sin⁡(2⁢n⁢τ(1−a))⁢cos⁡(2⁢n⁢σ(1−a)))
+  
+
+with −π⁢(1−a)2<σ<π⁢(1−a)2, and XII0=2⁢L⁢τ.
+
+The conserved quantities for the string II are
+
+EII=L⁢(1−a)α′,pIIy=−L⁢sin⁡(π⁢a)π⁢α′,
+  
+
+JII=lII+SII,lII=L2⁢(1−a)α′⁢sin2⁡(π⁢a)(π⁢(1−a))2,
+  
+
+SII=L2⁢(1−a)2⁢α′⁢(1−2⁢sin2⁡(π⁢a)(π⁢(1−a))2−sin⁡(2⁢π⁢a)2⁢π⁢(1−a)),
+  
+
+MII2=EII2−pII2=L2α′2⁢((1−a)2−sin2⁡(π⁢a)π2).
+  
+
+One easily checks that energy, linear momentum and angular momentum are conserved in the process of splitting,
+
+EI+EII=Lα′=E,pIy+pIIy=0,JI+JII=L22⁢α′=J.
+  
+
+We stress that the outgoing strings represent excited string states which do not have maximum angular momentum.
+
+For completeness, we also give the results in the case of open strings. The solutions are simply obtained by the formal substitution 2⁢σ→σ, 2⁢τ→τ in eqs. (2.1), (2.16) – (2.19), with the new σ defined in the intervals 0<σ<π⁢a and 0<σ<π⁢(1−a), respectively. The expressions for EI,pIy,JI,lI,SI are the same as above with an extra factor 1/2, and similarly for the string II.
+
+
+Closed formulas for the outgoing string solutions
+
+We can describe the classical closed-string dynamics by means of left and right motion, in terms of the coordinates σ±=σ±τ:
+
+Xμ⁢(σ,τ)=X+μ⁢(σ+)+X−μ⁢(σ−).
+  
+
+The constraint is ημ⁢ν⁢∂±X±μ⁢∂±X±ν=0.
+
+The initial string (2.1) is described by:
+
+X±⁢(σ±)=L2⁢cos⁡(2⁢σ±),Y±⁢(σ±)=±L2⁢sin⁡(2⁢σ±),X±0⁢(σ±)=±L⁢σ±.
+  
+
+As before, σ∈[0,π).
+
+At τ=0 the string splits into two pieces: X±μ⁢(σ±)→{XI±μ⁢(σ±),XII±μ⁢(σ±)}. The two pieces are folded like the initial string and the splitting occurs at σ=a⁢π2 in the upper segment and at σ=π−a⁢π2 in the lower segment, with 0<a<1. The two resulting strings are determined as in the previous subsection by requiring continuity of the string coordinates and their first derivatives in τ at τ=0, and by requiring periodicity in σ: XIμ with period Δ⁢σ=a⁢π and XIIμ with period Δ⁢σ=(1−a)⁢π.
+
+In the interval of σ corresponding to string I (see eq. (2.4) ), the initial conditions at τ=0 imply that ∂σX⁢(σ,0)=X+′⁢(σ)+X−′⁢(σ)=XI+′⁢(σ)+XI−′⁢(σ) and ∂τX⁢(σ,0)=X+′⁢(σ)+X−′⁢(σ)=X+′⁢(σ)−X−′⁢(σ), which in turn imply that XI+⁢(σ)=X+⁢(σ) and XI−⁢(σ)=X−⁢(σ) in this interval, and outside of the interval they are defined by the new periodic boundary condition σ→σ+a⁢π. This determines XI⁢(σ,τ)=XI+⁢(σ+)+XI−⁢(σ−) in closed form. Similarly for the coordinate Y, and for the string II.
+
+The resulting expressions for YI,II are the sum of two terms. One term corresponds to the momentum carried by the string: ±L⁢2⁢sin⁡(a⁢π)π⁢τ. The other term is periodic in σ and its derivative in σ has zero average.
+
+It is convenient to rescale the world-sheet parameters of the resulting strings σ±→a⁢σ± for the string I, and σ±→(1−a)⁢σ± for the string II, in such a way that the period is Δ⁢σ=π for both.
+
+We get for the string I:
+
+XI±0⁢(σ±)=±L⁢a⁢σ±,
+XI±⁢(σ±)=L2⁢CI⁢(σ±),YI±⁢(σ±)=±L2⁢[2⁢sin⁡(a⁢π)π⁢σ±+SI⁢(σ±)]
+  
+
+where
+
+CI⁢(σ)=cos⁡(2⁢a⁢σ),SI⁢(σ)=sin⁡(2⁢a⁢σ)−2⁢sin⁡(a⁢π)π⁢σ⁢for⁢ 0≤σ<π2,CI⁢(σ)=cos⁡(2⁢a⁢σ−a⁢2⁢π),SI⁢(σ)=sin⁡(2⁢a⁢σ−a⁢2⁢π)−2⁢sin⁡(a⁢π)π⁢(σ−π)⁢for⁢π2≤σ<π.
+  
+
+Similarly for the string II we get:
+
+XII±0⁢(σ±)=±L⁢(1−a)⁢σ±,
+XII±⁢(σ±)=L2⁢CII⁢(σ±),
+YII±⁢(σ±)=±L2⁢[−2⁢sin⁡(a⁢π)π⁢σ±+SII⁢(σ±)]
+  
+
+where
+
+CII⁢(σ)=cos⁡(2⁢(1−a)⁢σ+a⁢π),
+SII⁢(σ)=sin⁡(2⁢(1−a)⁢σ+a⁢π)+2⁢sin⁡(a⁢π)π⁢σ
+for⁢ 0≤σ<π.
+  
+
+These definitions are extended to any σ by declaring that
+
+CI,II⁢(σ+π)=CI,II⁢(σ),SI,II⁢(σ+π)=SI,II⁢(σ).
+  
+
+They solutions are equivalent to the solutions given by the Fourier expansion in the previous section.
+
+The derivative in σ of both XI,YI and XII,YII has a discontinuity at σ±=π/2 and σ±=0 respectively. This discontinuity will appear as an angular bending in the (folded) shape of the strings I and II. Since σ±=σ±τ, this angular bending will move along the string, as a function of τ. We will return to this point in the last section.
+
+
+
+Comparison with the superstring quantum calculation
+
+The decay process described above by semiclassical splitting predicts that masses will be related by the following formulas:
+
+MI=MI⁢(a)=Lα′⁢a2−sin2⁡(π⁢a)π2,
+  
+
+MII=MII⁢(a)=Lα′⁢(1−a)2−sin2⁡(π⁢a)π2.
+  
+
+These relations define a function MI=MI⁢(MII).
+
+In ref. [11], the full quantum calculation of the decay was done in the ten dimensional type II superstring theory. The decay rate is obtained by extracting the imaginary part of the genus one self-energy of the massive particle: Γ=Im⁢Δ⁢M22⁢M.
+
+This calculation is complicated: it combines expansions of theta functions and resummations, saddle-point evaluation of some integrals. Nevertheless, it is an exact genus one result in the large M limit, since the only approximation involved are saddle-point approximations, which become exact as α′⁢M2≫1.
+
+Here we explain briefly the idea of the method and the result. We compute the contribution to Im⁢(Δ⁢M2) of the decay channel corresponding to the states with masses M1,M2: let us call d2⁢Im⁢(Δ⁢M2)d⁢M12⁢d⁢M22 that contribution per unit d⁢M12⁢d⁢M22. The one-loop self-energy, derived first in [9], is represented as an integral of some combination of theta functions, the integration being over the torus complex modulus and over a complex (vertex position) coordinate on the torus surface. The integration is formally divergent, and it is computed by a standard analytic continuation.
+
+A key point is to write the integrand as a sum of holomorphically factorized quantities. The selection of a particular decay channel corresponds to a particular term in the Taylor expansion of the holomorphic factors, as it is recognized by comparison with field theory Feynman diagrams. Cauchy contour integrals and saddle point techniques are used for getting the holomorphic expansion, similarly to the well known procedure for computing the entropy of a state in string theory. In this way we obtained:
+
+d2⁢Im⁢(Δ⁢M2)d⁢M12⁢d⁢M22∼gs2⁢M−3⁢exp⁡[2⁢M2⁢S0⁢(M1/M,M2/M)],
+  
+
+with S0≤0 (given in fig. 1 of [11]).
+
+Therefore in the large mass limit the dominant decay channel corresponds to values of M1,2 for which S0=0, i.e. the masses of the decay products are correlated, modulo processes which are exponentially suppressed. This effect may come as a surprise, since one might have expected a sizable string vertex coupling three string states of arbitrary masses M,M1,M2.
+
+Figure 1 shows the relation MI=MIquantum⁢(MII), corresponding to S0=0, found numerically in [11] (and shown there in fig. 3). . In the same figure, we have superposed the analytic function MI=MI⁢(MII) defined by (3.1), (3.2). We see that they coincide, the analytic semiclassical curve fully matches the curve of [11] obtained by a one-loop calculation.
+
+The curve MI=MI⁢(MII) defined by eqs. (3.1), (3.2). It is superposed with the similar curve obtained in [11] from the direct quantum one-loop calculation.
+
+  
+
+This precise match is also surprising. Although one expects that for a large mass the initial highly excited quantum string state is well described by a classical solution, it is not a priori obvious that the precise relation between masses should be implied by a classical spontaneous splitting process. Moreover, the decay products are not states of maximum angular momentum and it is not obvious that a semiclassical description would be applicable for them. The accurate coincidence of the two curves in figure 1 also confirms the results of [11].
+
+Further, in the calculation of [11], it is also possible to isolate the contribution of a given orbital angular momentum l0. In fact, by comparison with the field theory expressions for one-loop Feynman diagrams, one learns that the sum over the possible l0 contributions corresponds to the sum over the holomorphically factorized terms (in eq. (5.4) of [11], a term with given l0 has l0=2⁢N−(m1+m2)−2=fixed,N=J/2).
+
+However, l0 is not a quantum number of the final states, and in fact the quantum computation of Im⁢(Δ⁢M2) is expressed as the modulus square of a sum over amplitudes which are alternating in sign. Therefore, the classical value of l0 does not correspond to a well defined mean value. In order to compare the quantum computation with the classical configuration of outgoing states M1,M2 with given l0, we have taken as quantum value of l0 the one for which the amplitude is maximal in absolute value. That maximal amplitude corresponds to a value of l0 which depends on M1,M2. We take the relevant values for M1,2 to be those along the curve of Figure 1, and then compare this result to lI⁢(a)+lII⁢(a) computed semiclassically (see eqs. (2.13), (2.21) ). This comparison is shown in Figure 2.
+
+Plot of the classical (dashed line) and quantum (solid line) value for (1−l0/J) (l0 = orbital angular momentum) as a function of the parameter a (which defines the breaking point of the string). 
+
+  
+
+We see that the two curves are quite close. We think that the small discrepancy is due to the fact that there is not a well defined quantum value of l0. It is still remarkable that the semiclassical and quantum calculation give so close results, with the correct normalization which comes automatically without any tuning.
+
+
+Decay rate and description of the motion
+
+For quantum states with large occupation numbers admitting a semiclassical description, one expects for the lifetime an expression of the form
+
+𝒯=Γ−1=const.1gs2⁢𝒯0⁢exp⁡[−2⁢L2α′⁢S0M⁢a⁢x].
+  
+
+This is precisely the form of the result (3.3) that arises from the explicit quantum calculation. We have seen that in general S0≤0 and that the maximum of S0 corresponds to the classical solution for which S0M⁢a⁢x=0. The total contribution to Γ is obtained by performing the integral over d⁢M12,d⁢M22 of (3.3) [11]. Only a small neighborhood around the curve of fig. 1 contributes, since other regions are suppressed exponentially. Using the semiclassical form (3.3) of S0 and expanding in the vicinity of the curve, one is left with a Gaussian integral in the orthogonal direction of the curve which produces an additional factor of 1/N. This procedure gives (4.1) with 𝒯0≅L, i.e. 𝒯=Γ−1=const.α′gs2⁢M, which was the result reported in [11]. However, while the saddle point approximation gives an accurate formula for the exponential part of the decay rate, obtaining the power behavior is subtle in the present case, due to the vanishing of some determinants in the vicinity of the curve of fig. 1. The correct power behavior is being considered in a work in progress.
+
+Having the exact solutions for the outgoing strings I and II, it is interesting to describe the main features of their motion. Figures 3 and 4 are plots of a sequence of pictures of the string I and II after the splitting, for different breaking points: a=0.4, a=0.15 respectively. We see that the outgoing closed string remain folded, exhibiting a rotating motion. The figures 3 and 4 were made using the Fourier series formulas of section 2.1. One can check that the same plot is obtained using the formulas of section 2.2. Figures 5,6,7 are a plot of the world-sheet for the breaking point at a=0.4.
+
+The most salient feature that can be observed from the figure is that the breaking of the strings creates an angular bending, or kink, which then travels back and forth all along each string. Remarkably, each string is straight except at the bending point. One might wonder whether this feature is generic, at least for the breaking of an open string: the kink is produced by the jump of the first derivative at the splitting point; it is locally created, thus its occurrence should not depend on whether the string has maximum angular momentum (i.e. whether it is straight or curved).
+
+Another important feature is that the angles of the bendings of the strings I and II sum up 180o, and they are given by
+
+θI=a⁢π,θII=(1−a)⁢π.
+  
+
+Note that they are in relation with the energies of the strings. When a=1/2 both angles are π/2.
+
+The formulas (4.2) can be proved by using the solutions of section 2.2. Consider the string I at a given instant τ. The derivative d⁢YId⁢XI has the same discontinuity in both upper and lower segments of the closed string. In one segment the discontinuity originates from the discontinuity in ∂σXI+ at σ1=π2−τ. In the other segment, it originates from the discontinuity of ∂σXI− at σ2=π2+τ.
+
+For a<1/2, the bending angle θI of the string I is an acute angle. It can be computed in particular at σ1, where it is given by
+
+θI=arctan⁡d⁢YId⁢XI|σ1−ϵ−arctan⁡d⁢YId⁢XI|σ1+ϵ.
+  
+
+Using the explicit form of the solutions, we obtain
+
+d⁢YId⁢XI|σ1−ϵ=∂σY∂σX|σ1−ϵ=tan⁡(2⁢a⁢τ),
+  
+
+d⁢YId⁢XI|σ1+ϵ=tan⁡(2⁢a⁢τ−a⁢π).
+  
+
+Thus
+
+θI=2⁢a⁢τ−(2⁢a⁢τ−a⁢π)=a⁢π.
+  
+
+Similarly, one finds θII as in (4.2).
+
+  Acknowledgements:  
+
+We thank J. Maldacena for suggesting the basic idea that led to this investigation, namely that the relation between the masses M1,M2 of the decay products found in [11] could be explained in terms of spontaneous splitting of the rotating string solution. R.I. acknowledges partial support by the EEC grant HPRN-CT-2000-00131.
+
+
+1 Introduction
+
+References
+
+ M. B. Green and G. Veneziano, Phys. Lett. B 36, 477 (1971). 
+ D. Mitchell, N. Turok, R. Wilkinson and P. Jetzer, Nucl. Phys. B 315, 1 (1989) [Erratum-ibid. B 322, 628 (1989)]. 
+ J. Dai and J. Polchinski, Phys. Lett. B 220, 387 (1989). 
+ H. Okada and A. Tsuchiya, Phys. Lett. B 232, 91 (1989). 
+ B. Sundborg, Nucl. Phys. B 319, 415 (1989). 
+ R. B. Wilkinson, N. Turok and D. Mitchell, Nucl. Phys. B 332, 131 (1990). 
+ D. Mitchell, B. Sundborg and N. Turok, Nucl. Phys. B 335, 621 (1990). 
+ D. Amati and J. G. Russo, Phys. Lett. B 454, 207 (1999) [arXiv:hep-th/9901092]. 
+ R. Iengo and J. Kalkkinen, JHEP 0011, 025 (2000) [arXiv:hep-th/0008060]. 
+ J. L. Manes, Nucl. Phys. B 621, 37 (2002) [arXiv:hep-th/0109196]. 
+ R. Iengo and J. G. Russo, JHEP 0211, 045 (2002) [arXiv:hep-th/0210245]. 
+ H. J. de Vega, J. Ramirez Mittelbrunn, M. Ramon Medrano and N. Sanchez, Phys. Rev. D 52, 4609 (1995) [arXiv:hep-th/9502049]. 
+Sequences of pictures of the closed string after the splitting for a=0.4. 
+
+  
+
+Sequences of pictures of the closed string after the splitting for a=0.15. One can see the slow translational motion of the large string, which is a small deformation of the original rotating string solution, with a bending angle 0.85⁢π. The small string moves very fast and the bending angle is acute, equal to 0.15⁢π.
+
+  
+
+Surface swept by the strings during the splitting process (lateral view) . 
+
+  
+
+Surface swept by the strings during the splitting process (view from the top, larger time interval) . 
+
+  
+
+Surface swept by the strings during the splitting process (lateral view, even larger time interval) . 
+
+  
+
+

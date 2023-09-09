@@ -75,9 +75,9 @@ def _get_token(config=None):
 
     # check config
     if config != None:
-        if "token" in config:
-            if config["token"] != None and len(config["token"]) > 1:
-                the_token = config["token"]
+        if "hf_token" in config:
+            if config["hf_token"] != None and len(config["hf_token"]) > 1:
+                the_token = config["hf_token"]
 
     # check environment variable
     if the_token == None:
