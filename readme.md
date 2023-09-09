@@ -1,6 +1,6 @@
-Collection of parsers for scientific data for the SciLonS project.
+## Collection of parsers for scientific data for the SciLonS project
 
-## Standard harvesters for full texts
+### Standard harvesters for full texts
 
 The following tools have been developed for harvesting/managing/storing full texts at scale. They are reused for the SciLonS project.
 
@@ -20,11 +20,10 @@ The following tools are used to "ingest" the harvested content, transforming PDF
 
 We assume than the harvesting and the ingestion have been realized, and we have as strating point for these parsers a collection of documents formatted into the uniform TEI XML schema. 
 
-## Requirements
+
+### Install
 
 This has been tested with Python 3.8-3.9. 
-
-## Install
 
 ```console
 > git clone https://github.com/scilons/harvesting.git
@@ -50,7 +49,7 @@ Finally install the project in editable state
 > python3 -m pip install -e .
 ```
 
-## TEI2text for parsing structured full text
+### TEI2text for parsing structured full text
 
 This is the parser for the TEI XML documents, to be used and extended as needed. 
 
@@ -58,7 +57,7 @@ _Convert the rich, unambiguous, standard, generic, extendable TEI XML format of 
 
 This script supports reading from the Zip files produced by the full text harvester, without decompressing either the zip files are specified with `--input-file` or if they are located under `--input-corpus` specified directory path. 
 
-We can configure the serialization with the `config.yml` file: 
+We can configure the serialization with the `config.yml` file (see also PR [#4](https://github.com/scilons/harvesting/pull/4)): 
 
 ```yaml
 # configuration for the transformation of full text TEI XML into txt
@@ -97,11 +96,11 @@ optional arguments:
                         text file, default is the same directory as the input file
 ```
 
-## Other unused stuff
+### Other unused stuff
 
 You can reasonably stop reading at this point. 
 
-### Create archives 
+#### Create archives 
 
 For reference only, because this is already done by [biblio_glutton_harvester](https://github.com/kermitt2/biblio_glutton_harvester).
 
@@ -134,25 +133,15 @@ jats.tar.gz  metadata.tar.gz  pdf.tar.gz  tei.tar.gz
 
 Note: Archive files are overwritten ! Be sure to write the archives in a proper location and move/upload them before reusing the output path. Be sure  process are not writing archives concurrently.
 
-### Upload existing archives
+#### Upload existing archives
 
 For reference only, a script to load files on HuggingFace dataset. Given the size of our corpus, we do not use HuggingFace dataset but cloud object storage and HPC volume.
 
-## Authenticate
+**Authenticate**
 
 Three options: login to your HuggingFace account with command line or add your secret token in the config file or add the secret token as environment variable. 
 
 `HUGGINGFACE_TOKEN` is available on your HuggingFace account settings (Access Tokens).
-
-### Login with command line
-
-Assuming `huggingface-cli` is installed, login to your HuggingFace account
-
-```console
-huggingface-cli login
-```
-
-### Config file
 
 Enter your HuggingFace repo token in the config file `config.yml`:
 
@@ -160,14 +149,22 @@ Enter your HuggingFace repo token in the config file `config.yml`:
 token: ~
 ```
 
-### Environment variable
+Or add it as environment variable:
 
 ```console
 export HUGGINGFACE_TOKEN="HERE_THE_SECRET_TOKEN_FROM_HF"
 echo $HUGGINGFACE_TOKEN
 ```
 
-### Usage
+**Login with command line**
+
+Assuming `huggingface-cli` is installed, login to your HuggingFace account
+
+```console
+huggingface-cli login
+```
+
+**Usage**
 
 ```
 usage: upload.py [-h] [--input INPUT] [--repo-id REPO_ID] [--config CONFIG]
