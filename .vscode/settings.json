@@ -1,0 +1,16 @@
+{
+    "python.analysis.extraPaths": [
+        "/netscratch/mostendorff/experiments/lm-datasets/src"
+    ],
+    "python.defaultInterpreterPath": "/usr/bin/python",
+    // "python.analysis.exclude": {
+    //     "${workspaceFolder}/data/**": true,
+    // },
+    "search.exclude": {
+        // "${workspaceFolder}/data/**": true,
+        "data/scilons/**": true,
+    },
+    "files.exclude": {
+        "data/scilons/**": true,
+    },
+}
