@@ -43,6 +43,31 @@
                 // "${workspaceFolder}/lm_datasets_configs/euro_dataset.yml",
                 "/netscratch/mostendorff/experiments/eulm/lm_datasets_configs/pegasus.yml",
             ]
+        },
+        {
+            "name": "lm_datasets compose dataset",
+            "type": "python",
+            "request": "launch",
+            "module": "lm_datasets.compose_dataset",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "/netscratch/mostendorff/experiments/lm-datasets/src",
+            },
+            "args": [
+                "--split=train",
+                "--shuffled_output_dir=${workspaceFolder}/data/scilons/texts_shuffled/",
+                "--composed_dataset_dir=${workspaceFolder}/data/scilons/composed/",
+                "--extra_dataset_registries=internal_lm_datasets.dataset_registry",
+                "--configs",
+                // "${workspaceFolder}/lm_datasets_configs/tiny_euro_dataset.yml",
+                "${workspaceFolder}/lm_datasets_configs/euro_dataset.yml",
+                "${workspaceFolder}/lm_datasets_configs/pegasus.yml",
+                "--save_dataset_ids",
+                "--limit=1000",
+                // "--verbose",
+                "--log_file=${workspaceFolder}/logs/launch_compose_dataset.log",
+            ]
         }
     ]
 }
