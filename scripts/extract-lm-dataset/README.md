@@ -12,22 +12,27 @@ python parsers/TEI2text.py --input-corpus /netscratch/mostendorff/datasets/scilo
 ## Slurm script
 
 ```bash
+# manually set evnrionment vars
 export BASE_DIR="/netscratch/mostendorff/experiments/scilons-harvesting"
 export ENROOT_IMAGE_DIR=/netscratch/mostendorff/enroot/
 export IMAGE=$ENROOT_IMAGE_DIR/malteos_eulm_podman.sqsh  
 export PYTHONPATH="/netscratch/mostendorff/experiments/lm-datasets/src"
 
+# or source them from the config
+. config.sh
+
 # single thread => 10,000 docs = 20min
 # rm  /netscratch/mostendorff/experiments/scilons-harvesting/data/scilons/texts/scilons_unpaywall.part-0001.parquet
-$SRUN_CPU python -m lm_datasets.extract_plaintext scilons_unpaywall \
+$SRUN_CPU python -m lm_datasets.commands.lm_datasets_cli extract_text \
+    scilons_unpaywall \
     $BASE_DIR/data/scilons/texts/ \
-    --workers=24 \
+    --workers=12 \
     --output_format=parquet --output_compression zstd \
     --log_file=$BASE_DIR/data/logs/extract_scilons_unpaywall.log \
     --extra_dataset_registries=scilons_lm_datasets.dataset_registry \
-    --configs $BASE_DIR/configs/lm_datasets_configs/pegasus.yml $BASE_DIR/configs/lm_datasets_configs/scilons_dataset.yml 
+    --configs $BASE_DIR/configs/lm_datasets_configs/pegasus.yml $BASE_DIR/configs/lm_datasets_configs/scilons_bert_dataset.yml 
 
-# killed after 9,080,000 rows ... 
+# killed after 9,080,000 rows ... (due to time limit)
 # see https://github.com/scilons/harvesting/issues/5
 
 # backup corupted file
@@ -40,7 +45,7 @@ do
 done
 
 # shuffle
-DS="scilons_unpaywall"  && $SRUN_CPU python -u -m lm_datasets.shuffle $DS \
+DS="scilons_unpaywall"  && $SRUN_CPU python -u -m lm_datasets.commands.lm_datasets_cli shuffle $DS \
     --output_dir ${OUTPUT_DIR} \
     --shuffled_output_dir ${SHUFFLED_OUTPUT_DIR} \
     --output_format parquet \
@@ -66,4 +71,11 @@ $SRUN_CPU python -m lm_datasets.compose_dataset \
     --configs $BASE_DIR/configs/lm_datasets_configs/pegasus.yml $BASE_DIR/configs/lm_datasets_configs/scilons_dataset.yml \
     --save_dataset_ids --output_batch_size 10000 --input_batch_size 100
 
+$SRUN_CPU python -m lm_datasets.compose_dataset \
+    --split=validation \
+    --shuffled_output_dir=$SHUFFLED_OUTPUT_DIR \
+    --composed_dataset_dir=$COMPOSED_DATASET_DIR \
+    --extra_dataset_registries=scilons_lm_datasets.dataset_registry \
+    --configs $BASE_DIR/configs/lm_datasets_configs/pegasus.yml $BASE_DIR/configs/lm_datasets_configs/scilons_dataset.yml \
+    --save_dataset_ids --output_batch_size 10000 --input_batch_size 100
 ```

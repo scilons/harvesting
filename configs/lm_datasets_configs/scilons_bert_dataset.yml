@@ -18,3 +18,11 @@ selected_dataset_ids:
  - math_amps
  - colossal_oscar_2023-23_en
  - wiki_en
+
+extra_dataset_kwargs:
+  scilons_unpaywall: 
+    table: "text"  #  table formatting, one of "text" or "markdown" (not implemented yet)
+    reference_markers: "original" # serialization of reference markers ("original" or "author_title")
+    bibliographical_section: false  # bibliographical reference section, if true it will be serialized too
+    formula: "semantics"
+    

@@ -1,4 +1,5 @@
 from multiprocessing import Pool
+from typing import Literal
 from lm_datasets.datasets.base import BaseDataset, Availability, Genre
 from pathlib import Path
 import zipfile
@@ -23,9 +24,35 @@ class ScilonsUnpaywallDataset(BaseDataset):
     GENRE = Genre.SCIENCE
     AVAILIBILITY = Availability.PRIVATE
 
+    table: Literal[
+        "text", "markdown"
+    ] = "text"  # table formatting, one of "text" or "markdown" (not implemented yet)
+
+    # serialization of reference markers, one of "original" for original callout or "author_title" for replacing reference
+    # markers by these two metadata (like Galactic)
+    reference_markers: Literal["original", "author_title"] = "original"
+
+    # bibliographical reference section, if true it will be serialized too
+    bibliographical_section: bool = True
+
+    # formula serialization, one of "tex" (original latex formula) or "semantics" (series of symbols rendered in the
+    # right encoding, e.g. n−∑j=β)
+    formula: Literal["tex", "semantics"] = "semantics"
+
+    hf_token: str = "~"  # HuggingFace account token to upload stuff on HuggingFace dataset storage, however not used in this project
+
     def get_texts_from_file(self, input_file_path):
+        """
+        Extract texts from ZIP file (GROBID output).
+        """
         texts = []
-        the_config = self.the_config
+        the_config = {
+            "table": self.table,
+            "reference_markers": self.reference_markers,
+            "bibliographical_section": self.bibliographical_section,
+            "formula": self.formula,
+            "hf_token": self.hf_token,
+        }
 
         # output_zip_file_name = Path(input_file_path).name
         # output_zip_file_name = output_zip_file_name.replace("tei", "txt")
@@ -78,10 +105,13 @@ class ScilonsUnpaywallDataset(BaseDataset):
         return texts
 
     def get_input_file_paths(self):
+        """
+        Find .zip files in raw dataset directory
+        """
         data_dir = self.get_local_dataset_dir()
         data_dir_path = Path(data_dir)
 
-        for i, file_path in enumerate(data_dir_path.rglob("*.zip")):
+        for i, file_path in enumerate(sorted(data_dir_path.rglob("*.zip"))):
             yield file_path
 
             if self.limit > 0 and i >= self.limit:
@@ -89,21 +119,22 @@ class ScilonsUnpaywallDataset(BaseDataset):
                 break
 
     def get_texts_with_single_thread(self):
-        # single thread
+        """
+        Extract text from ZIP files with a single thread
+        """
         for file_path in self.get_input_file_paths():
             yield from self.get_texts_from_file(file_path)
 
     def get_texts_with_threads(self):
+        """
+        Extract text from ZIP files with threads
+        """
         with Pool(processes=self.workers) as pool:
-            for texts in pool.imap_unordered(
+            for texts in pool.imap(
                 self.get_texts_from_file, self.get_input_file_paths()
             ):
                 for text in texts:
                     yield text
 
     def get_texts(self):
-        self.the_config = _load_config(
-            "/netscratch/mostendorff/experiments/scilons-harvesting/config.yml"
-        )
-
         return self.get_texts_with_threads()

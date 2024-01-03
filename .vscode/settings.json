@@ -11,6 +11,6 @@
         "data/scilons/**": true,
     },
     "files.exclude": {
-        "data/scilons/**": true,
+        //"data/scilons/**": true,
     },
 }
