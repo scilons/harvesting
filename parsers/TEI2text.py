@@ -105,6 +105,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
     config = None
 
+    # ISO language code of the main language of the article
+    language = None
+
     def __init__(self, config=None):
         xml.sax.ContentHandler.__init__(self)
         self.config = config
@@ -224,6 +227,19 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
         elif name == "table":
             self.in_table = True
+
+        elif name == "text":
+            if attrs.getLength() != 0:
+                if "xml:lang" in attrs:
+                    self.language = attrs.getValue("xml:lang")
+
+        elif name == "language":
+            if attrs.getLength() != 0:
+                if "ident" in attrs:
+                    # "zxx" is unknown value via Pub2TEI, it was removed in latest Pub2TEI version, but still 
+                    # present on the Jetstream 2 document for example
+                    if attrs.getValue("ident") != "zxx":
+                        self.language = attrs.getValue("ident")
 
         elif name == "ref" and not self.in_header:
             self.ref_marker_produced = False
@@ -486,6 +502,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
             return None
         return self.document.getvalue()
 
+    def getMainLanguage(self):
+        return self.language
+
     def clear(self):  # clear the accumulator for re-use
         if self.accumulated != None:
             self.accumulated.close()
@@ -669,7 +688,7 @@ def convert_tei_string(stringXml, config=None):
     except Exception as e:
         print(e)
         return None
-    return handler.getDocument()
+    return handler.getDocument(), handler.getMainLanguage()
 
 
 def create_reference_map(tei_file, config=None):
@@ -700,14 +719,20 @@ def convert_tei_file(tei_file, config=None, reference_map=None):
     except Exception as e:
         print(e)
         return None
-    return handler.getDocument()
+    return handler.getDocument(), handler.getMainLanguage()
 
 
-def get_output_filename(input_file, output_path):
+def get_output_filename(input_file, output_path, language=None):
     if output_path is None:
-        output_file = input_file.replace(".tei.xml", ".txt")
+        if language is None:
+            output_file = input_file.replace(".tei.xml", ".txt")
+        else:
+            output_file = input_file.replace(".tei.xml", "."+language+".txt")
     else:
-        output_file = os.path.join(output_path, ntpath.basename(input_file).replace(".tei.xml", ".txt"))
+        if language is None:
+            output_file = os.path.join(output_path, ntpath.basename(input_file).replace(".tei.xml", ".txt"))
+        else:
+            output_file = os.path.join(output_path, ntpath.basename(input_file).replace(".tei.xml", "."+language+".txt"))
 
     return output_file
 
@@ -722,7 +747,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None):
                 map_reference = None
                 if config["reference_markers"] != "original":
                     map_reference = create_reference_map(input_file_path, config=config)
-                txt_content = convert_tei_file(input_file_path, config=config, reference_map=map_reference)
+                txt_content, main_language = convert_tei_file(input_file_path, config=config, reference_map=map_reference)
                 if txt_content is None:
                     continue
                 if output_path is not None:
@@ -732,7 +757,9 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None):
                     os.makedirs(output_path_file, exist_ok=True)
                 else:
                     output_path_file = root
-                output_file = os.path.join(output_path_file, filename.replace(".tei.xml", ".txt"))
+                #output_file = os.path.join(output_path_file, filename.replace(".tei.xml", ".txt"))
+                output_file = get_output_filename(filename, output_path_file, main_language)
+
                 print("Output:", output_file)
                 with open(output_file, 'w') as outfile:
                     outfile.write(txt_content)
@@ -760,21 +787,25 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None):
                                     map_reference = create_reference_map(tei_content_in_zip, config=the_config)
 
                             with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
-                                txt_content = convert_tei_file(tei_content_in_zip, config=the_config, reference_map=map_reference)
+                                txt_content, main_language = convert_tei_file(tei_content_in_zip, config=the_config, reference_map=map_reference)
                                 if txt_content == None:
                                     continue
-                                output_file = get_output_file_zip(tei_file_in_zip, input_file, output_path)
+                                output_file = get_output_file_zip(tei_file_in_zip, input_file, output_path, main_language)
                                 zip_output.writestr(output_file, txt_content)
 
 
-def get_output_file_zip(filename_in_zip, input_zip_file, output_path):
+def get_output_file_zip(filename_in_zip, input_zip_file, output_path, main_language=None):
     if output_path is None:
         output_path = Path(input_zip_file).parent
     #output_dir = os.path.join(output_path, Path(filename_in_zip).parent)
     output_dir = Path(filename_in_zip).parent
     #os.makedirs(output_dir, exist_ok=True)
     output_file_name = Path(filename_in_zip).name
-    output_file = os.path.join(output_dir, output_file_name.replace(".tei.xml", ".txt"))
+    #output_file = os.path.join(output_dir, output_file_name.replace(".tei.xml", ".txt"))
+    if main_language == None:
+        output_file = get_output_filename(output_file_name, output_dir)
+    else:
+        output_file = get_output_filename(output_file_name, output_dir, main_language)
 
     return output_file
 
@@ -829,9 +860,9 @@ if __name__ == "__main__":
                 map_reference = None
                 if the_config["reference_markers"] != "original":
                     map_reference = create_reference_map(input_file, config=the_config)
-                txt_content = convert_tei_file(input_file, config=the_config, reference_map=map_reference)
+                txt_content, main_language = convert_tei_file(input_file, config=the_config, reference_map=map_reference)
                 if txt_content != None:
-                    output_file = get_output_filename(input_file, output_path)
+                    output_file = get_output_filename(input_file, output_path, main_language)
                     with open(output_file, 'w') as outfile:
                         outfile.write(txt_content)
             elif input_file.endswith(".zip") or zipfile.is_zipfile(input_file):
@@ -858,7 +889,7 @@ if __name__ == "__main__":
                                     map_reference = create_reference_map(tei_content_in_zip, config=the_config)
 
                             with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
-                                txt_content = convert_tei_file(tei_content_in_zip, config=the_config, reference_map=map_reference)
+                                txt_content, main_language = convert_tei_file(tei_content_in_zip, config=the_config, reference_map=map_reference)
                                 if txt_content == None:
                                     continue
                                 output_file = get_output_file_zip(tei_file_in_zip, input_file, output_path)

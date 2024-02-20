@@ -96,6 +96,15 @@ optional arguments:
                         text file, default is the same directory as the input file
 ```
 
+Example:
+
+> python3 parsers/TEI2text.py --input-corpus test/ --output test/tmp/
+
+The TEI files in a zip file present under the path specified by `--input-corpus` (for example `test.zip`) will be converted in a ZIP archive containing the text files in a ZIP with `_txt.zip` extension (for example `test_txt.zip`) in the specified output. TEI files present under the path specified by `--input-corpus` (not in an archive) will also be converted. `.tei.xml` extension is replaced in the text converted files by a `*.txt` extension if main language of the article is unknown or `*.lang.txt` if the main language of the article is known (ISO 2 char language code, e.g. `*.en.txt`).
+
+Path of files within a zip archive: The path to a TEI file present in a zip archive is replicated in the produced zip archives with the converted text files.
+
+
 ### Other unused stuff
 
 You can reasonably stop reading at this point. 
