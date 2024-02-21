@@ -26,12 +26,16 @@ except ImportError:
     from io import StringIO
     from io import BytesIO
 
+
 class TEIContentHandler(xml.sax.ContentHandler):
     """
-    TEI XML SAX handler for reading sections/paragraph with mixed content within xml text tags. 
+    TEI XML SAX handler for reading sections/paragraph with mixed content within xml text tags.
     As the XML content is read, we write the serialized text
     """
-    LATEXML_FAILURE_MSG = "An error in the conversion from LaTeX to XML has occurred here."
+
+    LATEXML_FAILURE_MSG = (
+        "An error in the conversion from LaTeX to XML has occurred here."
+    )
 
     inline_elements = ["ref", "hi", "label", "rs"]
 
@@ -113,7 +117,11 @@ class TEIContentHandler(xml.sax.ContentHandler):
         self.config = config
 
     def startElement(self, name, attrs):
-        if _is_not_empty_stream(self.accumulated) and name in self.inline_elements and not self.in_header:
+        if (
+            _is_not_empty_stream(self.accumulated)
+            and name in self.inline_elements
+            and not self.in_header
+        ):
             self.document.write(self.accumulated.getvalue())
 
         # formula can be inline or not
@@ -131,15 +139,22 @@ class TEIContentHandler(xml.sax.ContentHandler):
             if "alttext" in attrs and self.config["formula"] == "tex":
                 self.formula_string = "$" + attrs.getValue("alttext") + "$"
 
-        if name == "m:mi" or name == "m:mo" or name == "m:mn" or name == "m:ms" or name == "m:mtext" or name == "m:mspace":
+        if (
+            name == "m:mi"
+            or name == "m:mo"
+            or name == "m:mn"
+            or name == "m:ms"
+            or name == "m:mtext"
+            or name == "m:mspace"
+        ):
             if self.config["formula"] == "semantics":
                 if self.formula_string == None:
-                    self.formula_string = "";
+                    self.formula_string = ""
 
         # reset read text in XML
         self.clear()
 
-        if name == 'TEI' or name == 'tei':
+        if name == "TEI" or name == "tei":
             # beginning of a document, so reinit everything
             if self.document != None:
                 self.document.close()
@@ -185,7 +200,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 if "place" in attrs and attrs.getValue("place") == "foot":
                     # this is a foot note that can usually be serialized
                     self.is_footnote = True
-                if "type" in attrs and (attrs.getValue("type") == "raw_affiliation" or attrs.getValue("type") == "raw_reference"):
+                if "type" in attrs and (
+                    attrs.getValue("type") == "raw_affiliation"
+                    or attrs.getValue("type") == "raw_reference"
+                ):
                     # this is note element for the raw text content of affiliation or references
                     self.is_raw = True
 
@@ -236,7 +254,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "language":
             if attrs.getLength() != 0:
                 if "ident" in attrs:
-                    # "zxx" is unknown value via Pub2TEI, it was removed in latest Pub2TEI version, but still 
+                    # "zxx" is unknown value via Pub2TEI, it was removed in latest Pub2TEI version, but still
                     # present on the Jetstream 2 document for example
                     if attrs.getValue("ident") != "zxx":
                         self.language = attrs.getValue("ident")
@@ -273,11 +291,14 @@ class TEIContentHandler(xml.sax.ContentHandler):
                                 reference_struct = self.reference_map[current_ref]
                                 # serialize the reference as indicated in the config
                                 if self.config["reference_markers"] == "author_title":
-                                    ref_string = _serialize_author_title(reference_struct)
+                                    ref_string = _serialize_author_title(
+                                        reference_struct
+                                    )
                                     if ref_string != None:
-                                        self.document.write("[START_REF]" + ref_string + "[END_REF]")
+                                        self.document.write(
+                                            "[START_REF]" + ref_string + "[END_REF]"
+                                        )
                                         self.ref_marker_produced = True
-
 
     def endElement(self, name):
         if name == "head":
@@ -349,7 +370,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "rs":
             self.document.write(self.accumulated.getvalue())
 
-        elif name == "p" or name == 'figDesc' or (name == 'note' and self.is_footnote):
+        elif name == "p" or name == "figDesc" or (name == "note" and self.is_footnote):
             # end of paragraph
             if not self.in_header or self.in_abstract:
                 self.document.write(self.accumulated.getvalue())
@@ -357,19 +378,22 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 if not self.has_s_element:
                     self.document.write(os.linesep)
 
-            if name == 'note' and self.is_footnote:
+            if name == "note" and self.is_footnote:
                 self.is_footnote = False
 
         elif name == "s":
             self.document.write(self.accumulated.getvalue())
-            #self.document.write(os.linesep)
+            # self.document.write(os.linesep)
             self.document.write(" ")
 
         elif name == "abstract":
             self.in_abstract = False
 
         elif name == "ref" and not self.in_header:
-            if self.config["reference_markers"] == "original" or not self.ref_marker_produced:
+            if (
+                self.config["reference_markers"] == "original"
+                or not self.ref_marker_produced
+            ):
                 self.document.write(self.accumulated.getvalue())
 
         elif name == "item" and not self.in_header:
@@ -390,7 +414,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write(" ")
                 self.label_out = True
             else:
-                # the general case, where the label can be defined inline in a formula, table or figure    
+                # the general case, where the label can be defined inline in a formula, table or figure
                 self.document.write(" ")
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(" ")
@@ -427,7 +451,11 @@ class TEIContentHandler(xml.sax.ContentHandler):
             elif self.in_references and self.reference_string != None:
                 self.reference_string += self.accumulated.getvalue() + " "
 
-        elif (name == "date" or name == "year") and self.in_references and self.reference_string != None:
+        elif (
+            (name == "date" or name == "year")
+            and self.in_references
+            and self.reference_string != None
+        ):
             self.reference_string += self.accumulated.getvalue() + ". "
 
         elif name == "email" and self.in_sourceDesc:
@@ -441,7 +469,11 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "listBibl":
             self.in_references = False
 
-        elif name == "biblStruct" and self.in_references and self.reference_string != None:
+        elif (
+            name == "biblStruct"
+            and self.in_references
+            and self.reference_string != None
+        ):
             self.reference_string = self.reference_string.replace(" , ", ", ")
             if self.config["bibliographical_section"]:
                 self.document.write(self.reference_string)
@@ -461,7 +493,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.reference_string += self.accumulated.getvalue() + ". "
             self.idno_type = None
 
-        elif name == "biblScope" and self.in_references and self.reference_string != None:
+        elif (
+            name == "biblScope" and self.in_references and self.reference_string != None
+        ):
             self.reference_string += self.accumulated.getvalue() + ", "
 
         elif name == "table":
@@ -477,20 +511,26 @@ class TEIContentHandler(xml.sax.ContentHandler):
             if self.config["table"] == "text":
                 self.document.write("\t" + self.accumulated.getvalue())
 
-        if name == "m:mi" or name == "m:mo" or name == "m:mn" or name == "m:ms" or name == "m:mtext":
+        if (
+            name == "m:mi"
+            or name == "m:mo"
+            or name == "m:mn"
+            or name == "m:ms"
+            or name == "m:mtext"
+        ):
             if self.config["formula"] == "semantics":
-                self.formula_string += self.accumulated.getvalue();
+                self.formula_string += self.accumulated.getvalue()
 
         if name == "m:mspace":
             if self.config["formula"] == "semantics":
-                self.formula_string += " ";
+                self.formula_string += " "
 
         self.clear()
 
     def characters(self, content):
         content = content.replace("\n", " ")
         # replace non-breakable space by normal space
-        #content = content.replace("\xa0", " ")
+        # content = content.replace("\xa0", " ")
         content = re.sub(r"\s", " ", content)
 
         content = content.replace(self.LATEXML_FAILURE_MSG, " ")
@@ -512,11 +552,11 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
 
 class TEIReferenceMapHandler(xml.sax.ContentHandler):
-    '''
+    """
     This simpler XML handler creates a map of bibliographical references for injecting alternative
-    reference markers based on the cited reference. 
-    All other elements outside the bibliographical reference block are ignored. 
-    '''
+    reference markers based on the cited reference.
+    All other elements outside the bibliographical reference block are ignored.
+    """
 
     # stringIO for current text read in the XML before the parsing event
     accumulated = None
@@ -541,7 +581,7 @@ class TEIReferenceMapHandler(xml.sax.ContentHandler):
         # reset read text in XML
         self.clear()
 
-        if name == 'TEI' or name == 'tei':
+        if name == "TEI" or name == "tei":
             self.accumulated = StringIO()
 
         if name == "listBibl":
@@ -576,7 +616,11 @@ class TEIReferenceMapHandler(xml.sax.ContentHandler):
                     self.idno_type = attrs.getValue("type")
 
     def endElement(self, name):
-        if (name == "biblStruct" or name == "bibl") and self.in_references and self.current_ref_index != None:
+        if (
+            (name == "biblStruct" or name == "bibl")
+            and self.in_references
+            and self.current_ref_index != None
+        ):
             self.reference_map[self.current_ref_index] = self.current_reference
 
         elif name == "title" and self.in_references:
@@ -584,7 +628,10 @@ class TEIReferenceMapHandler(xml.sax.ContentHandler):
                 self.current_reference["article_title"] = self.accumulated.getvalue()
             elif self.title_type == "journal":
                 self.current_reference["journal_title"] = self.accumulated.getvalue()
-            elif self.title_type == "journal_abbrev" and "journal_title" not in self.current_reference:
+            elif (
+                self.title_type == "journal_abbrev"
+                and "journal_title" not in self.current_reference
+            ):
                 self.current_reference["journal_title"] = self.accumulated.getvalue()
             elif self.title_type == "serials":
                 self.current_reference["serials_title"] = self.accumulated.getvalue()
@@ -616,10 +663,10 @@ class TEIReferenceMapHandler(xml.sax.ContentHandler):
     def characters(self, content):
         content = content.replace("\n", " ")
         # replace non-breakable space by normal space
-        #content = content.replace("\xa0", " ")
+        # content = content.replace("\xa0", " ")
         content = re.sub(r"\s", " ", content)
 
-        #content = content.replace(self.LATEXML_FAILURE_MSG, " ")
+        # content = content.replace(self.LATEXML_FAILURE_MSG, " ")
         content = re.sub("( )+", " ", content)
         self.accumulated.write(content)
 
@@ -644,14 +691,15 @@ def _is_not_empty_stream(string_stream):
     else:
         return False
 
+
 def _serialize_author_title(reference_struct):
-    '''
+    """
     Serialization of a reference marker based on the corresponding full bibliographical reference,
-    similar to the Galactica paper - change as needed 
-    '''
+    similar to the Galactica paper - change as needed
+    """
     first_author = None
     title = None
-    if "authors" in reference_struct and len(reference_struct["authors"])>0:
+    if "authors" in reference_struct and len(reference_struct["authors"]) > 0:
         first_author = reference_struct["authors"][0]
     if "article_title" in reference_struct:
         title = reference_struct["article_title"]
@@ -665,8 +713,9 @@ def _serialize_author_title(reference_struct):
     else:
         return " " + first_author + " | " + title
 
+
 def convert_tei_string(stringXml, config=None):
-    # de we need to create a reference map to serialize the reference marker ? 
+    # de we need to create a reference map to serialize the reference marker ?
     reference_map = None
     if config["reference_markers"] != "original":
         parser = make_parser()
@@ -692,7 +741,7 @@ def convert_tei_string(stringXml, config=None):
 
 
 def create_reference_map(tei_file, config=None):
-    # de we need to create a reference map to serialize the reference marker ? 
+    # de we need to create a reference map to serialize the reference marker ?
     reference_map = None
     if config["reference_markers"] != "original":
         parser = make_parser()
@@ -708,7 +757,7 @@ def create_reference_map(tei_file, config=None):
 
 
 def convert_tei_file(tei_file, config=None, reference_map=None):
-    print(tei_file)
+    # print(f"convert_tei_file: {tei_file}")
     # as we have XML mixed content, we need a real XML parser...
     parser = make_parser()
     handler = TEIContentHandler(config=config)
@@ -727,17 +776,24 @@ def get_output_filename(input_file, output_path, language=None):
         if language is None:
             output_file = input_file.replace(".tei.xml", ".txt")
         else:
-            output_file = input_file.replace(".tei.xml", "."+language+".txt")
+            output_file = input_file.replace(".tei.xml", "." + language + ".txt")
     else:
         if language is None:
-            output_file = os.path.join(output_path, ntpath.basename(input_file).replace(".tei.xml", ".txt"))
+            output_file = os.path.join(
+                output_path, ntpath.basename(input_file).replace(".tei.xml", ".txt")
+            )
         else:
-            output_file = os.path.join(output_path, ntpath.basename(input_file).replace(".tei.xml", "."+language+".txt"))
+            output_file = os.path.join(
+                output_path,
+                ntpath.basename(input_file).replace(
+                    ".tei.xml", "." + language + ".txt"
+                ),
+            )
 
     return output_file
 
 
-def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None):
+def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, limit=0):
     for root, directories, filenames in os.walk(path_to_tei_files, followlinks=False):
         for filename in filenames:
             if not (filename.endswith(".xml") or filename.endswith(".zip")):
@@ -747,61 +803,94 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None):
                 map_reference = None
                 if config["reference_markers"] != "original":
                     map_reference = create_reference_map(input_file_path, config=config)
-                txt_content, main_language = convert_tei_file(input_file_path, config=config, reference_map=map_reference)
+                txt_content, main_language = convert_tei_file(
+                    input_file_path, config=config, reference_map=map_reference
+                )
                 if txt_content is None:
                     continue
                 if output_path is not None:
                     only_suffix_path = input_file_path.replace(
-                        os.path.commonprefix([input_file_path, path_to_tei_files]), "")
-                    output_path_file = os.path.join(output_path, Path(only_suffix_path).parent)
+                        os.path.commonprefix([input_file_path, path_to_tei_files]), ""
+                    )
+                    output_path_file = os.path.join(
+                        output_path, Path(only_suffix_path).parent
+                    )
                     os.makedirs(output_path_file, exist_ok=True)
                 else:
                     output_path_file = root
-                #output_file = os.path.join(output_path_file, filename.replace(".tei.xml", ".txt"))
-                output_file = get_output_filename(filename, output_path_file, main_language)
+                # output_file = os.path.join(output_path_file, filename.replace(".tei.xml", ".txt"))
+                output_file = get_output_filename(
+                    filename, output_path_file, main_language
+                )
 
                 print("Output:", output_file)
-                with open(output_file, 'w') as outfile:
+                with open(output_file, "w") as outfile:
                     outfile.write(txt_content)
             elif filename.endswith(".zip"):
                 output_zip_file_name = Path(input_file_path).name
                 output_zip_file_name = output_zip_file_name.replace("tei", "txt")
                 if output_zip_file_name == Path(input_file_path).name:
-                    output_zip_file_name = output_zip_file_name.replace(".zip", "_txt.zip")
+                    output_zip_file_name = output_zip_file_name.replace(
+                        ".zip", "_txt.zip"
+                    )
                 input_file_dir = Path(input_file_path).parent
                 if output_path is None:
                     output_path = input_file_dir
                 output_zip_file = os.path.join(output_path, output_zip_file_name)
 
-                with zipfile.ZipFile(input_file_path, 'r') as archive:
-                    with zipfile.ZipFile(output_zip_file, 'w', zipfile.ZIP_DEFLATED) as zip_output:
-                        for info in archive.infolist():
+                with zipfile.ZipFile(input_file_path, "r") as archive:
+                    with zipfile.ZipFile(
+                        output_zip_file, "w", zipfile.ZIP_DEFLATED
+                    ) as zip_output:
+                        for i, info in enumerate(archive.infolist()):
                             tei_file_in_zip = info.filename
-                            if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
+                            if not tei_file_in_zip.endswith(
+                                ".tei.xml"
+                            ) or tei_file_in_zip.startswith("__"):
                                 continue
                             # note: we can't read multiple time a zip file from the archive, there is no seek(0)
-                             # method for instance to reset the stream, so we have to open two times the zipped file
+                            # method for instance to reset the stream, so we have to open two times the zipped file
                             map_reference = None
-                            with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
+                            with archive.open(
+                                tei_file_in_zip, mode="r"
+                            ) as tei_content_in_zip:
                                 if the_config["reference_markers"] != "original":
-                                    map_reference = create_reference_map(tei_content_in_zip, config=the_config)
+                                    map_reference = create_reference_map(
+                                        tei_content_in_zip, config=the_config
+                                    )
 
-                            with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
-                                txt_content, main_language = convert_tei_file(tei_content_in_zip, config=the_config, reference_map=map_reference)
+                            with archive.open(
+                                tei_file_in_zip, mode="r"
+                            ) as tei_content_in_zip:
+                                txt_content, main_language = convert_tei_file(
+                                    tei_content_in_zip,
+                                    config=the_config,
+                                    reference_map=map_reference,
+                                )
                                 if txt_content == None:
                                     continue
-                                output_file = get_output_file_zip(tei_file_in_zip, input_file, output_path, main_language)
+                                output_file = get_output_file_zip(
+                                    tei_file_in_zip,
+                                    input_file,
+                                    output_path,
+                                    main_language,
+                                )
                                 zip_output.writestr(output_file, txt_content)
+                            if limit > 0 and i >= limit:
+                                print("limit reached")
+                                break
 
 
-def get_output_file_zip(filename_in_zip, input_zip_file, output_path, main_language=None):
+def get_output_file_zip(
+    filename_in_zip, input_zip_file, output_path, main_language=None
+):
     if output_path is None:
         output_path = Path(input_zip_file).parent
-    #output_dir = os.path.join(output_path, Path(filename_in_zip).parent)
+    # output_dir = os.path.join(output_path, Path(filename_in_zip).parent)
     output_dir = Path(filename_in_zip).parent
-    #os.makedirs(output_dir, exist_ok=True)
+    # os.makedirs(output_dir, exist_ok=True)
     output_file_name = Path(filename_in_zip).name
-    #output_file = os.path.join(output_dir, output_file_name.replace(".tei.xml", ".txt"))
+    # output_file = os.path.join(output_dir, output_file_name.replace(".tei.xml", ".txt"))
     if main_language == None:
         output_file = get_output_filename(output_file_name, output_dir)
     else:
@@ -820,31 +909,56 @@ def _load_config(config_path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Convert TEI XML files into plain text format. Supports input as compressed Zip file.")
-    parser.add_argument("--input-file",
-                        type=str,
-                        help="path to a TEI XML file or a Zip file containing TEI XML files to convert")
-    parser.add_argument("--input-corpus",
-                        type=str,
-                        help="path to a directory containing XML or ZIP files.")
-    parser.add_argument("--output",
-                        type=str,
-                        help="path to an output directory where to write a zip file containing the converted text file, "
-                             "default is the same directory as the input file. "
-                             "If the output directory does not exists will be created. ")
-    parser.add_argument("--config", type=Path, required=False, help="configuration file to be used", default='./config.yml')
-
+        description="Convert TEI XML files into plain text format. Supports input as compressed Zip file."
+    )
+    parser.add_argument(
+        "--input-file",
+        type=str,
+        help="path to a TEI XML file or a Zip file containing TEI XML files to convert",
+    )
+    parser.add_argument(
+        "--input-corpus",
+        type=str,
+        help="path to a directory containing XML or ZIP files.",
+    )
+    parser.add_argument(
+        "--output",
+        type=str,
+        help="path to an output directory where to write a zip file containing the converted text file, "
+        "default is the same directory as the input file. "
+        "If the output directory does not exists will be created. ",
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        required=False,
+        help="configuration file to be used",
+        default="./config.yml",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        required=False,
+        help="limit the number of files to be parsed",
+    )
 
     args = parser.parse_args()
     input_file = args.input_file
     input_corpus_path = args.input_corpus
     output_path = args.output
     config_path = args.config
+    limit = args.limit
 
+    print(f"limit: {limit}")
     print("used configuration:", config_path)
 
     the_config = None
-    if config_path != None and os.path.exists(config_path) and os.path.isfile(config_path):
+    if (
+        config_path != None
+        and os.path.exists(config_path)
+        and os.path.isfile(config_path)
+    ):
         the_config = _load_config(config_path)
         print(the_config)
 
@@ -860,50 +974,84 @@ if __name__ == "__main__":
                 map_reference = None
                 if the_config["reference_markers"] != "original":
                     map_reference = create_reference_map(input_file, config=the_config)
-                txt_content, main_language = convert_tei_file(input_file, config=the_config, reference_map=map_reference)
+                txt_content, main_language = convert_tei_file(
+                    input_file, config=the_config, reference_map=map_reference
+                )
                 if txt_content != None:
-                    output_file = get_output_filename(input_file, output_path, main_language)
-                    with open(output_file, 'w') as outfile:
+                    output_file = get_output_filename(
+                        input_file, output_path, main_language
+                    )
+                    with open(output_file, "w") as outfile:
                         outfile.write(txt_content)
             elif input_file.endswith(".zip") or zipfile.is_zipfile(input_file):
                 output_zip_file_name = Path(input_file).name
                 output_zip_file_name = output_zip_file_name.replace("tei", "txt")
                 if output_zip_file_name == Path(input_file).name:
-                    output_zip_file_name = output_zip_file_name.replace(".zip", "_txt.zip")
+                    output_zip_file_name = output_zip_file_name.replace(
+                        ".zip", "_txt.zip"
+                    )
                 input_file_dir = Path(input_file).parent
                 if output_path is None:
                     output_path = input_file_dir
 
                 output_zip_file = os.path.join(output_path, output_zip_file_name)
-                with zipfile.ZipFile(input_file, 'r') as archive:
-                    with zipfile.ZipFile(output_zip_file, 'w', zipfile.ZIP_DEFLATED) as zip_output:
-                        for info in archive.infolist():
+                with zipfile.ZipFile(input_file, "r") as archive:
+                    with zipfile.ZipFile(
+                        output_zip_file, "w", zipfile.ZIP_DEFLATED
+                    ) as zip_output:
+                        for i, info in enumerate(archive.infolist()):
                             tei_file_in_zip = info.filename
-                            if not tei_file_in_zip.endswith(".tei.xml") or tei_file_in_zip.startswith("__"):
+                            if not tei_file_in_zip.endswith(
+                                ".tei.xml"
+                            ) or tei_file_in_zip.startswith("__"):
                                 continue
-                             # note: we can't read multiple time a zip file from the archive, there is no seek(0)
-                             # method for instance to reset the stream, so we have to open two times the zipped file
+                            # note: we can't read multiple time a zip file from the archive, there is no seek(0)
+                            # method for instance to reset the stream, so we have to open two times the zipped file
                             map_reference = None
-                            with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
+                            with archive.open(
+                                tei_file_in_zip, mode="r"
+                            ) as tei_content_in_zip:
                                 if the_config["reference_markers"] != "original":
-                                    map_reference = create_reference_map(tei_content_in_zip, config=the_config)
+                                    map_reference = create_reference_map(
+                                        tei_content_in_zip, config=the_config
+                                    )
 
-                            with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
-                                txt_content, main_language = convert_tei_file(tei_content_in_zip, config=the_config, reference_map=map_reference)
+                            with archive.open(
+                                tei_file_in_zip, mode="r"
+                            ) as tei_content_in_zip:
+                                txt_content, main_language = convert_tei_file(
+                                    tei_content_in_zip,
+                                    config=the_config,
+                                    reference_map=map_reference,
+                                )
                                 if txt_content == None:
                                     continue
-                                output_file = get_output_file_zip(tei_file_in_zip, input_file, output_path)
+                                output_file = get_output_file_zip(
+                                    tei_file_in_zip, input_file, output_path
+                                )
                                 zip_output.writestr(output_file, txt_content)
+
+                            if limit > 0 and i >= limit:
+                                print("Limit reached")
+                                break
 
             exit(1)
     elif input_corpus_path is not None:
         if not os.path.isdir(input_corpus_path):
-            print("The path to the directory of TEI files is not valid: ", input_corpus_path)
+            print(
+                "The path to the directory of TEI files is not valid: ",
+                input_corpus_path,
+            )
             exit(-1)
         else:
             if output_path != None and not os.path.exists(output_path):
                 os.makedirs(output_path, exist_ok=True)
-            convert_batch_tei_files(input_corpus_path, output_path=output_path, config=the_config)
+            convert_batch_tei_files(
+                input_corpus_path,
+                output_path=output_path,
+                config=the_config,
+                limit=limit,
+            )
             exit(1)
     else:
         print("The supplied arguments were not sufficient. ")

@@ -1,0 +1,28 @@
+
+# a fixed random seed for shuffling etc.
+seed: 0
+
+# data split settings
+validation_ratio: 0.05  # number of documents in the split: len(dataset) * ratio
+validation_min_total_docs: null  # to be used as validation set, the dataset must have at least n docs
+validation_max_split_docs: null  # number of documents in validation split are capped at this numbers
+validation_min_split_docs: null  # split must have at least this number of documents, otherwise it will be discarded
+tokenizer_train_ratio: 0.1 
+
+sampling_factor_by_dataset_id:
+  math_amps: 0.25
+  colossal_oscar_2023-23_en: 0.05
+
+selected_dataset_ids:
+ - scilons_unpaywall
+ - math_amps
+ - colossal_oscar_2023-23_en
+ - wiki_en
+
+extra_dataset_kwargs:
+  scilons_unpaywall: 
+    table: "text"  #  table formatting, one of "text" or "markdown" (not implemented yet)
+    reference_markers: "original" # serialization of reference markers ("original" or "author_title")
+    bibliographical_section: false  # bibliographical reference section, if true it will be serialized too
+    formula: "semantics"
+    

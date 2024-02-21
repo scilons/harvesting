@@ -1,0 +1,75 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "TEI2text",
+            "type": "python",
+            "request": "launch",
+            "program": "parsers/TEI2text.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "args": [
+                "--input-corpus=/netscratch/mostendorff/datasets/scilons/unpaywall/1630",
+                "--output=/netscratch/mostendorff/datasets/scilons/texts/",
+                "--limit=100",
+            ]
+        },
+        {
+            "name": "lm_datasets extract plaintext",
+            "type": "python",
+            "request": "launch",
+            "module": "lm_datasets.commands.lm_datasets_cli",
+            "console": "integratedTerminal",
+            // "cwd": "${workspaceFolder}/lm_datasets",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "/netscratch/mostendorff/experiments/lm-datasets/src",
+            },
+            "args": [
+                "extract_text",
+                "scilons_unpaywall",
+                "${workspaceFolder}/data/lm_datasets_test/",
+                "--workers=10",
+                "--limit=100",
+                "--raw_datasets_dir=${workspaceFolder}/data/raw/",
+                "--output_format=jsonl",
+                "--override",
+                // "--skip_items=130000",
+                "--log_file=${workspaceFolder}/data/logs/launch_extract.log",
+                "--extra_dataset_registries=scilons_lm_datasets.dataset_registry",
+                "--configs",
+                "${workspaceFolder}/configs/lm_datasets_configs/scilons_bert_dataset.yml",
+                "/netscratch/mostendorff/experiments/eulm/lm_datasets_configs/pegasus.yml",
+            ]
+        },
+        {
+            "name": "lm_datasets compose dataset",
+            "type": "python",
+            "request": "launch",
+            "module": "lm_datasets.commands.lm_datasets_cli",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "/netscratch/mostendorff/experiments/lm-datasets/src",
+            },
+            "args": [
+                "extract_text",
+                "--split=train",
+                "--shuffled_output_dir=${workspaceFolder}/data/scilons/texts_shuffled/",
+                "--composed_dataset_dir=${workspaceFolder}/data/scilons/composed/",
+                "--extra_dataset_registries=scilons_lm_datasets.dataset_registry",
+                "--configs",
+                // "${workspaceFolder}/lm_datasets_configs/tiny_euro_dataset.yml",
+                "${workspaceFolder}/configs/lm_datasets_configs/scilons_dataset.yml",
+                "${workspaceFolder}/configs/lm_datasets_configs/pegasus.yml",
+                "--save_dataset_ids",
+                "--limit=100000",
+                // "--verbose",
+                "--log_file=${workspaceFolder}/data/logs/launch_compose_dataset.log",
+            ]
+        }
+    ]
+}

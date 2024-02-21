@@ -203,3 +203,12 @@ python3 -m harvesting.upload --input ~/huggingface/test_dataset --config myconfi
 
 All the files with extensions `.tar.gz`, `.zip` and `.bz2` are considered as archives.
 
+## Preparing data for language model training
+
+This repository also contains the scripts for preparing the pretraining data of language models.
+We use the [lm-datasets framework](https://github.com/malteos/lm-datasets) for this. 
+The corresponding scripts and configs are organized as follows:
+
+- `scilons_lm_datasets`: A Python package that extends the lm-datasets framework and uses TEI2text parser.
+- `configs/lm_datasets_configs`: Configuration files are stored in this directory.
+- `scripts`: Bash/slurm scripts that execute the data preparation are stored and documented in this directory.
