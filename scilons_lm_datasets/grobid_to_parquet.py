@@ -12,6 +12,9 @@ TODO
 - compute tlsh hashes
 - extract more metadata (title, abstract, doi, ..., topics)
 
+
+---> multi thread implementation does not work!
+
 """
 
 import argparse
@@ -24,7 +27,7 @@ from typing import Any, Dict, Generator, Iterable
 from parsers.TEI2text import create_reference_map, convert_tei_file
 import zipfile
 
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 from queue import Queue
 from concurrent.futures import as_completed
 
@@ -160,7 +163,7 @@ def docs_to_parquet_consumer_threaded(
     with ParquetWriter(
         output_folder=str(lang_output_dir_path),
         output_filename=f"part.parquet",
-        compression=compression,
+        parquet_compression=compression,
         schema=get_document_pa_schema(),
         batch_size=batch_size,
         max_file_size=max_file_size,
@@ -300,7 +303,8 @@ if __name__ == "__main__":
     producer_futures = []
     consumer_futures = []
 
-    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+    with ProcessPoolExecutor(max_workers=max_workers) as executor:
+        # with ThreadPoolExecutor(max_workers=max_workers) as executor:
         # Producers
         for producer_idx, file_paths_per_producer in enumerate(
             file_paths_per_producers

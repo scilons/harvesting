@@ -1,5 +1,6 @@
 from collections import Counter, defaultdict
 import dataclasses
+import logging
 from typing import IO, Callable
 
 from datatrove.io import DataFolderLike
@@ -14,6 +15,8 @@ from datatrove.io import DataFolderLike, get_datafolder
 
 from scilons_lm_datasets.document import Document
 
+logger = logging.getLogger(__name__)
+
 
 class DiskWriter(object):
     """
@@ -22,7 +25,6 @@ class DiskWriter(object):
     Args:
         output_folder: a str, tuple or DataFolder where data should be saved
         output_filename: the filename to use when saving data, including extension. Can contain placeholders such as `${rank}` or metadata tags `${tag}`
-        compression: if any compression scheme should be used. By default, "infer" - will be guessed from the filename
         adapter: a custom function to "adapt" the Document format to the desired output format
     """
 
@@ -32,17 +34,17 @@ class DiskWriter(object):
         self,
         output_folder: DataFolderLike,
         output_filename: str = None,
-        compression: str | None = "infer",
+        # compression: str | None = "infer",
         mode: str = "wt",
         # expand_metadata: bool = False,
         max_file_size: int = -1,  # in bytes. -1 for unlimited
     ):
         super().__init__()
-        self.compression = compression
+        # self.compression = compression
         self.output_folder = get_datafolder(output_folder)
         output_filename = output_filename or self.default_output_filename
-        if self.compression == "gzip" and not output_filename.endswith(".gz"):
-            output_filename += ".gz"
+        # if self.compression == "gzip" and not output_filename.endswith(".gz"):
+        #     output_filename += ".gz"
         self.max_file_size = max_file_size
         self.file_id_counter = Counter()
         if self.max_file_size > 0 and mode != "wb":
@@ -51,7 +53,7 @@ class DiskWriter(object):
             )
         self.output_filename = Template(output_filename)
         self.output_mg = self.output_folder.get_output_file_manager(
-            mode=mode, compression=compression
+            mode=mode,  # compression=compression
         )
         # self.expand_metadata = expand_metadata
 
@@ -59,6 +61,7 @@ class DiskWriter(object):
         return self
 
     def close(self):
+        # logger.info("DiskWriter close")
         self.output_mg.close()
 
     def __exit__(self, exc_type, exc_val, exc_tb):
@@ -115,6 +118,7 @@ class DiskWriter(object):
             _new_filename: new full filename
 
         """
+        # logger.info("DiskWriter file switch")
         self.output_mg.pop(old_filename).close()
 
     def _get_filename_with_file_id(self, filename):
@@ -173,7 +177,7 @@ class ParquetWriter(DiskWriter):
         self,
         output_folder: DataFolderLike,
         output_filename: str = None,
-        compression: str | None = None,
+        parquet_compression: str | None = None,
         # adapter: Callable = None,
         batch_size: int = 1000,
         # expand_metadata: bool = False,
@@ -183,7 +187,7 @@ class ParquetWriter(DiskWriter):
         super().__init__(
             output_folder,
             output_filename,
-            compression,
+            # compression,
             # adapter,
             mode="wb",
             # expand_metadata=expand_metadata,
@@ -194,6 +198,7 @@ class ParquetWriter(DiskWriter):
         self._file_counter = Counter()
         self.batch_size = batch_size
         self.schema = schema
+        self.parquet_compression = parquet_compression
 
     def _on_file_switch(self, original_name, old_filename, new_filename):
         """
@@ -204,6 +209,12 @@ class ParquetWriter(DiskWriter):
             old_filename: old full filename
             new_filename: new full filename
         """
+        # logger.info(
+        #     "ParquetWriter _on_file_switch %s %s %s",
+        #     original_name,
+        #     old_filename,
+        #     new_filename,
+        # )
         self._writers.pop(original_name).close()
         super()._on_file_switch(original_name, old_filename, new_filename)
 
@@ -230,12 +241,15 @@ class ParquetWriter(DiskWriter):
         #     schema = self.schema
 
         if filename not in self._writers:
-            self._writers[filename] = pq.ParquetWriter(file_handler, schema=self.schema)
+            self._writers[filename] = pq.ParquetWriter(
+                file_handler, schema=self.schema, compression=self.parquet_compression
+            )
         self._batches[filename].append(document)
         if len(self._batches[filename]) == self.batch_size:
             self._write_batch(filename)
 
     def close(self):
+        # logger.info("ParquetWriter close")
         for filename in list(self._batches.keys()):
             self._write_batch(filename)
         for writer in self._writers.values():

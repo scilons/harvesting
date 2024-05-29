@@ -5,8 +5,18 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Python Debugger: Current File",
+            "type": "debugpy",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal"
+        },
+        {
             "name": "TEI2text",
-            "type": "python",
+            "type": "debugpy",
             "request": "launch",
             "program": "parsers/TEI2text.py",
             "console": "integratedTerminal",
@@ -19,7 +29,7 @@
         },
         {
             "name": "lm_datasets extract plaintext",
-            "type": "python",
+            "type": "debugpy",
             "request": "launch",
             "module": "lm_datasets.commands.lm_datasets_cli",
             "console": "integratedTerminal",
@@ -47,7 +57,7 @@
         },
         {
             "name": "lm_datasets compose dataset",
-            "type": "python",
+            "type": "debugpy",
             "request": "launch",
             "module": "lm_datasets.commands.lm_datasets_cli",
             "console": "integratedTerminal",
@@ -83,9 +93,11 @@
             },
             "args": [
                 "--input_dir=/netscratch/mostendorff/datasets/scilons/unpaywall",
-                "--output_dir=${workspaceFolder}/data/scilon_unpaywall_pq/",
+                "--output_dir=${workspaceFolder}/data/scilon_unpaywall_pq_test/",
                 "--max_input_files=10",
-                "--max_docs_per_input_file=100",
-            }
-        ]
-    }
+                "--max_docs_per_input_file=10_000",
+                "--workers=4",
+            ]
+        }
+    ]
+}
