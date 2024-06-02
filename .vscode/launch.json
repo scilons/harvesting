@@ -85,7 +85,7 @@
             "name": "grobit to parquet",
             "type": "debugpy",
             "request": "launch",
-            "module": "scilons_lm_datasets.grobid_to_parquet",
+            "module": "scilons_lm_datasets.grobid_to_parquet_with_processes",
             "console": "integratedTerminal",
             "justMyCode": false,
             "env": {
@@ -93,9 +93,9 @@
             },
             "args": [
                 "--input_dir=/netscratch/mostendorff/datasets/scilons/unpaywall",
-                "--output_dir=${workspaceFolder}/data/scilon_unpaywall_pq_test/",
-                "--max_input_files=10",
-                "--max_docs_per_input_file=10_000",
+                "--output_dir=${workspaceFolder}/data/scilon_unpaywall_pq_test_with_procs/",
+                "--max_input_files=20",
+                "--max_docs_per_input_file=1_000",
                 "--workers=4",
             ]
         }
