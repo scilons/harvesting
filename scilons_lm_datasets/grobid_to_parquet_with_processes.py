@@ -137,7 +137,7 @@ def generate_docs_from_file_path(
                         )
                         if tei_doc == None:
                             continue
-                        text, lang = tei_doc
+                        text, lang, biblio = tei_doc
 
                         if lang is None:
                             lang = "unknown"

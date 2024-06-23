@@ -13,6 +13,9 @@ import ntpath
 import os
 import sys
 import zipfile
+
+import dateparser
+import grobid_tei_xml
 import yaml
 from pathlib import Path
 import xml
@@ -765,10 +768,28 @@ def convert_tei_file(tei_file, config=None, reference_map=None):
     parser.setContentHandler(handler)
     try:
         parser.parse(tei_file)
+        biblio = get_biblio(tei_file)
     except Exception as e:
         print(e)
         return None
-    return handler.getDocument(), handler.getMainLanguage()
+    return handler.getDocument(), handler.getMainLanguage(), biblio
+
+
+def get_biblio(tei_file):
+    doc_biblio = grobid_tei_xml.parse_document_xml(tei_file)
+    biblio = {
+        "doi": doc_biblio.header.doi if doc_biblio.header.doi is not None else "",
+        "authors": ", ".join([author.full_name for author in doc_biblio.header.authors]),
+        "title": doc_biblio.header.title,
+        "hash": doc_biblio.pdf_md5
+    }
+    try:
+        year = dateparser.parse(doc_biblio.header.date).year
+        biblio["publication_year"] = year
+    except:
+        pass
+
+    return biblio
 
 
 def get_output_filename(input_file, output_path, language=None):
