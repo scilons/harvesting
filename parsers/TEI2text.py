@@ -159,7 +159,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
         if name == "TEI" or name == "tei":
             # beginning of a document, so reinit everything
-            if self.document != None:
+            if self.document is not None:
                 self.document.close()
             self.document = StringIO()
             self.accumulated = StringIO()
@@ -201,7 +201,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.is_footnote = False
             if attrs.getLength() != 0:
                 if "place" in attrs and attrs.getValue("place") == "foot":
-                    # this is a foot note that can usually be serialized
+                    # this is a footnote that can usually be serialized
                     self.is_footnote = True
                 if "type" in attrs and (
                     attrs.getValue("type") == "raw_affiliation"
@@ -336,12 +336,8 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(". ")
 
-        elif name == "author" and self.in_sourceDesc:
-            self.document.write(self.accumulated.getvalue())
-            self.document.write(os.linesep)
-
         elif name == "author" and self.in_references:
-            if self.reference_string != None:
+            if self.reference_string is not None:
                 self.reference_string += ", "
             elif self.in_bibl and self.config["bibliographical_section"]:
                 self.document.write(self.accumulated.getvalue())
@@ -448,10 +444,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.document.write(self.accumulated.getvalue())
 
         elif name == "surname" or name == "forename" or name == "roleName":
-            if self.in_sourceDesc:
-                self.document.write(self.accumulated.getvalue())
-                self.document.write(" ")
-            elif self.in_references and self.reference_string != None:
+            # if self.in_sourceDesc:
+            #     self.document.write(self.accumulated.getvalue())
+            #     self.document.write(" ")
+            if self.in_references and self.reference_string != None:
                 self.reference_string += self.accumulated.getvalue() + " "
 
         elif (
@@ -461,10 +457,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
         ):
             self.reference_string += self.accumulated.getvalue() + ". "
 
-        elif name == "email" and self.in_sourceDesc:
-            self.document.write("email: ")
-            self.document.write(self.accumulated.getvalue())
-            self.document.write(os.linesep)
+        # elif name == "email" and self.in_sourceDesc:
+        #     self.document.write("email: ")
+        #     self.document.write(self.accumulated.getvalue())
+        #     self.document.write(os.linesep)
 
         elif name == "persName" and self.in_sourceDesc:
             self.document.write(os.linesep)
@@ -541,9 +537,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
         self.accumulated.write(content)
 
     def getDocument(self):
-        if self.document == None:
+        if self.document is None:
             return None
-        return self.document.getvalue()
+        return self.document.getvalue().strip()
 
     def getMainLanguage(self):
         return self.language
