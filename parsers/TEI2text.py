@@ -759,24 +759,25 @@ def create_reference_map(tei_file, config=None):
     return reference_map
 
 
-def convert_tei_file(tei_file, config=None, reference_map=None):
+def convert_tei_file(tei_file, config, reference_map={}):
     # print(f"convert_tei_file: {tei_file}")
     # as we have XML mixed content, we need a real XML parser...
+    if config is None:
+        raise Exception("The configuration is mandatory.")
+
     parser = make_parser()
     handler = TEIContentHandler(config=config)
     handler.reference_map = reference_map
     parser.setContentHandler(handler)
-    try:
-        parser.parse(tei_file)
-        biblio = get_biblio(tei_file)
-    except Exception as e:
-        print(e)
-        return None
+    parser.parse(tei_file)
+    biblio = get_biblio(tei_file)
     return handler.getDocument(), handler.getMainLanguage(), biblio
 
 
 def get_biblio(tei_file):
-    doc_biblio = grobid_tei_xml.parse_document_xml(tei_file)
+    with open(tei_file, "r") as f:
+        tei_content = f.read()
+    doc_biblio = grobid_tei_xml.parse_document_xml(tei_content)
     biblio = {
         "doi": doc_biblio.header.doi if doc_biblio.header.doi is not None else "",
         "authors": ", ".join([author.full_name for author in doc_biblio.header.authors]),
