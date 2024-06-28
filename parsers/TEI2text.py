@@ -768,7 +768,7 @@ def convert_tei_file(tei_file, config, reference_map={}):
     parser.setContentHandler(handler)
     parser.parse(tei_file)
     biblio = get_biblio_and_language(tei_file)
-    return handler.getDocument(), handler.getMainLanguage(), biblio
+    return handler.getDocument(), biblio['language'], biblio
 
 
 def get_biblio_and_language(tei_file):
@@ -789,7 +789,7 @@ def get_biblio_and_language(tei_file):
 
     body = doc_biblio.body.replace("\n"," ")
     language = detect(text=body, low_memory=True)
-    biblio["languages"] = language
+    biblio["language"] = language['lang']
 
     return biblio
 
@@ -826,7 +826,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, li
                 map_reference = None
                 if config["reference_markers"] != "original":
                     map_reference = create_reference_map(input_file_path, config=config)
-                txt_content, main_language = convert_tei_file(
+                txt_content, main_language, biblio = convert_tei_file(
                     input_file_path, config=config, reference_map=map_reference
                 )
                 if txt_content is None:
@@ -885,7 +885,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, li
                             with archive.open(
                                 tei_file_in_zip, mode="r"
                             ) as tei_content_in_zip:
-                                txt_content, main_language = convert_tei_file(
+                                txt_content, main_language, biblio = convert_tei_file(
                                     tei_content_in_zip,
                                     config=the_config,
                                     reference_map=map_reference,
@@ -997,10 +997,10 @@ if __name__ == "__main__":
                 map_reference = None
                 if the_config["reference_markers"] != "original":
                     map_reference = create_reference_map(input_file, config=the_config)
-                txt_content, main_language = convert_tei_file(
+                txt_content, main_language, biblio = convert_tei_file(
                     input_file, config=the_config, reference_map=map_reference
                 )
-                if txt_content != None:
+                if txt_content is not None:
                     output_file = get_output_filename(
                         input_file, output_path, main_language
                     )
@@ -1042,7 +1042,7 @@ if __name__ == "__main__":
                             with archive.open(
                                 tei_file_in_zip, mode="r"
                             ) as tei_content_in_zip:
-                                txt_content, main_language = convert_tei_file(
+                                txt_content, main_language, biblio = convert_tei_file(
                                     tei_content_in_zip,
                                     config=the_config,
                                     reference_map=map_reference,
