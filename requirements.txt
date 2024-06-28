@@ -4,3 +4,4 @@ grobid_tei_xml
 datetime
 dateparser
 pytest
+fasttext

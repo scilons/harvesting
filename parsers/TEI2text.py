@@ -11,7 +11,6 @@
 import argparse
 import ntpath
 import os
-import sys
 import zipfile
 
 import dateparser
@@ -21,6 +20,8 @@ from pathlib import Path
 import xml
 from xml.sax import make_parser
 import re
+
+from ftlangdetect import detect
 
 try:
     import StringIO
@@ -785,6 +786,10 @@ def get_biblio(tei_file):
         biblio["publication_year"] = year
     except:
         pass
+
+    body = doc_biblio.body.replace("\n"," ")
+    language = detect(text=body, low_memory=True)
+    biblio["languages"] = language
 
     return biblio
 
