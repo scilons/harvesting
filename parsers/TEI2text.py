@@ -767,11 +767,11 @@ def convert_tei_file(tei_file, config, reference_map={}):
     handler.reference_map = reference_map
     parser.setContentHandler(handler)
     parser.parse(tei_file)
-    biblio = get_biblio(tei_file)
+    biblio = get_biblio_and_language(tei_file)
     return handler.getDocument(), handler.getMainLanguage(), biblio
 
 
-def get_biblio(tei_file):
+def get_biblio_and_language(tei_file):
     with open(tei_file, "r") as f:
         tei_content = f.read()
     doc_biblio = grobid_tei_xml.parse_document_xml(tei_content)
