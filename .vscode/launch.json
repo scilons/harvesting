@@ -7,6 +7,7 @@
         {
             "name": "Python Debugger: Current File",
             "type": "debugpy",
+            "justMyCode": false,
             "env": {
                 "PYTHONPATH": "${workspaceFolder}"
             },
@@ -85,9 +86,10 @@
             "name": "grobit to parquet",
             "type": "debugpy",
             "request": "launch",
-            "module": "scilons_lm_datasets.grobid_to_parquet_with_processes",
+            "module": "scilons_lm_datasets.grobid_to_parquet",
             "console": "integratedTerminal",
             "justMyCode": false,
+            // "stopOnEntry": true,
             "env": {
                 "PYTHONPATH": "/netscratch/mostendorff/experiments/lm-datasets/src",
             },
@@ -96,8 +98,30 @@
                 "--output_dir=${workspaceFolder}/data/scilon_unpaywall_pq_test_with_procs/",
                 "--max_input_files=20",
                 "--max_docs_per_input_file=1_000",
-                "--workers=4",
+                "--workers=1",
+                // "--workers=4",
             ]
-        }
-    ]
+        },
+        // {
+        //     "name": "grobit to parquet (2)",
+        //     "type": "debugpy",
+        //     "request": "launch",
+        //     "program": "scilons_lm_datasets/grobid_to_parquet_with_processes.py",
+        //     "console": "integratedTerminal",
+        //     // "justMyCode": false,
+        //     // "stopOnEntry": true,
+        //     "env": {
+        //         "PYTHONPATH": "/netscratch/mostendorff/experiments/lm-datasets/src:/netscratch/mostendorff/experiments/scilons-harvesting",
+        //     },
+        //     "args": [
+        //         "--input_dir=/netscratch/mostendorff/datasets/scilons/unpaywall",
+        //         "--output_dir=${workspaceFolder}/data/scilon_unpaywall_pq_test_with_procs/",
+        //         "--max_input_files=20",
+        //         "--max_docs_per_input_file=1_000",
+        //         "--workers=1",
+        //         // "--workers=4",
+        //         "--debug",
+        //     ]
+        // }
+    ],
 }

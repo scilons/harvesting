@@ -18,44 +18,30 @@ TODO
 """
 
 import argparse
-from collections import Counter
-import json
 import logging
 from pathlib import Path
-from typing import Any, Dict, Generator, Iterable, Tuple
+from typing import Generator, Iterable, Tuple
 from zipfile import BadZipFile, LargeZipFile
 import multiprocess
 
 from parsers.TEI2text import create_reference_map, convert_tei_file
 import zipfile
 
-from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
-from queue import Queue
-from concurrent.futures import as_completed
 
 import argparse
-from collections import Counter
-import datetime
 import json
 import logging
-import os
 from pathlib import Path
-import re
-import shutil
 from typing import Iterable
 import multiprocess
 import pyarrow as pa
 from pyarrow.dataset import write_dataset, ParquetFileFormat
 from pyarrow import RecordBatch
-from urllib.parse import urlparse
 from dataclasses import asdict
 
 from itertools import islice
-import zstandard as zstd
-import io
 
 from scilons_lm_datasets.flatmap import flatmap
-from scilons_lm_datasets.writers import ParquetWriter
 from scilons_lm_datasets.document import Document, get_document_pa_schema
 from scilons_lm_datasets.grobid_config import GrobidConfig
 
@@ -109,7 +95,7 @@ def generate_docs_from_file_path(
 
     logger.info("Reading from %s (%i/%i)", input_file_path, file_idx + 1, files_count)
     doc_counter = 0
-
+    # print("y")
     try:
         with zipfile.ZipFile(input_file_path, "r") as archive:
             for i, info in enumerate(archive.infolist()):
@@ -127,9 +113,10 @@ def generate_docs_from_file_path(
                             map_reference = create_reference_map(
                                 tei_content_in_zip, config=the_config
                             )
-
+                    # print("x")
                     with archive.open(tei_file_in_zip, mode="r") as tei_content_in_zip:
                         logger.debug("Converting TEI file %s", tei_file_in_zip)
+                        # pass
                         tei_doc = convert_tei_file(
                             tei_content_in_zip,
                             config=the_config,
@@ -137,14 +124,29 @@ def generate_docs_from_file_path(
                         )
                         if tei_doc == None:
                             continue
-                        text, lang, biblio = tei_doc
+
+                        text, metadata = tei_doc
+                        lang = metadata.get("language", None)
 
                         if lang is None:
                             lang = "unknown"
                         else:
                             lang = lang.lower()
 
-                        yield Document(text=text, language=lang)
+                            if "-" in lang:
+                                # lang code is a lang-country iso code -> take only lang
+                                lang = lang.split("-")[0]
+
+                        # for debugging -> save source file info
+                        source_file_path = "/".join(input_file_path.parts[-3:])
+                        source_zip_content_path = tei_file_in_zip
+
+                        yield Document(
+                            text=text,
+                            language=lang,
+                            source_file_path=source_file_path,
+                            source_zip_content_path=source_zip_content_path,
+                        )
 
                         doc_counter += 1
 
@@ -265,17 +267,28 @@ if __name__ == "__main__":
 
     # Document generator
     def document_generator():
-        with multiprocess.Pool(workers) as pool:
-            for doc in flatmap(
-                pool,
-                generate_docs_from_file_path,
-                [
-                    (i, len(input_file_paths), fp, grobid_config)
-                    for i, fp in enumerate(input_file_paths)
-                ],
-            ):
-                if doc:
-                    yield doc
+        worker_args = [
+            (i, len(input_file_paths), fp, grobid_config)
+            for i, fp in enumerate(input_file_paths)
+        ]
+
+        if workers == 1:
+            # single process
+            logger.warning("Using only a single process (for debugging)")
+
+            for current_worker_args in worker_args:
+                for doc in generate_docs_from_file_path(current_worker_args):
+                    if doc:
+                        yield doc
+        else:
+            with multiprocess.Pool(workers) as pool:
+                for doc in flatmap(
+                    pool,
+                    generate_docs_from_file_path,
+                    worker_args,
+                ):
+                    if doc:
+                        yield doc
 
     # Document writer
     schema = get_document_pa_schema()

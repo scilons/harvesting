@@ -1,6 +1,6 @@
 """Data classes for the datatrove package."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import datetime
 
 
@@ -27,7 +27,11 @@ class Document:
             perplexity of harmful content classifier
         warc_date: str
             date and time of warc file (crawling date)
-
+        source_file_path: str
+            relative path to ZIP file
+        source_zip_content_path: str
+            path within the ZIP file to the XML file
+        metadata: dict
     """
 
     text: str
@@ -40,6 +44,9 @@ class Document:
     # harmful_pp: float
     # warc_record_id: str
     # warc_date: str
+    source_file_path: str
+    source_zip_content_path: str
+    # metadata: dict[str, str | int | float | bool] = field(default_factory=dict)
 
 
 def get_document_pa_schema():
@@ -56,5 +63,7 @@ def get_document_pa_schema():
             # ("harmful_pp", pa.float32()),
             # ("warc_record_id", pa.string()),
             # ("warc_date", pa.string()),
+            ("source_file_path", pa.string()),
+            ("source_zip_content_path", pa.string()),
         ]
     )

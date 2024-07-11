@@ -11,6 +11,7 @@
 import argparse
 import ntpath
 import os
+from typing import IO, Dict, Tuple
 import zipfile
 
 import dateparser
@@ -19,6 +20,10 @@ import yaml
 from pathlib import Path
 import xml
 from xml.sax import make_parser
+from xml.sax import parseString
+from xml.sax.handler import ContentHandler
+
+import logging
 import re
 
 from ftlangdetect import detect
@@ -29,6 +34,9 @@ try:
 except ImportError:
     from io import StringIO
     from io import BytesIO
+
+
+logger = logging.getLogger(__name__)
 
 
 class TEIContentHandler(xml.sax.ContentHandler):
@@ -756,42 +764,59 @@ def create_reference_map(tei_file, config=None):
     return reference_map
 
 
-def convert_tei_file(tei_file, config, reference_map={}):
-    # print(f"convert_tei_file: {tei_file}")
-    # as we have XML mixed content, we need a real XML parser...
-    if config is None:
-        raise Exception("The configuration is mandatory.")
+def convert_tei_file(tei_file: IO, config: Dict, reference_map={}) -> Tuple[str, Dict]:
+    """
+    Extract plain text and metadata (title, doi, authors, ...) from TEI XML file object.
+    """
 
-    parser = make_parser()
+    # Init handler with config
     handler = TEIContentHandler(config=config)
     handler.reference_map = reference_map
-    parser.setContentHandler(handler)
-    parser.parse(tei_file)
-    biblio = get_biblio_and_language(tei_file)
-    return handler.getDocument(), biblio['language'], biblio
+
+    # XML parser from file
+    # parser = make_parser()
+    # parser.setContentHandler(handler)
+    # parser.parse(tei_file)
+
+    # XML parser from string
+    tei_content = tei_file.read()
+    parseString(tei_content, handler)
+
+    metadata = get_metadata_from_xml_string(tei_content)
+    text = handler.getDocument()
+
+    return text, metadata
 
 
-def get_biblio_and_language(tei_file):
-    with open(tei_file, "r") as f:
-        tei_content = f.read()
-    doc_biblio = grobid_tei_xml.parse_document_xml(tei_content)
-    biblio = {
-        "doi": doc_biblio.header.doi if doc_biblio.header.doi is not None else "",
-        "authors": ", ".join([author.full_name for author in doc_biblio.header.authors]),
-        "title": doc_biblio.header.title,
-        "hash": doc_biblio.pdf_md5
-    }
+def get_metadata_from_xml_string(tei_content: str | bytes) -> Dict:
+    # TODO this is probably inefficient since we parse the same XML twice!
     try:
-        year = dateparser.parse(doc_biblio.header.date).year
-        biblio["publication_year"] = year
-    except:
-        pass
+        doc_biblio = grobid_tei_xml.parse_document_xml(tei_content)
+        metadata = {
+            "doi": doc_biblio.header.doi if doc_biblio.header.doi is not None else "",
+            "authors": ", ".join(
+                [author.full_name for author in doc_biblio.header.authors]
+            ),
+            "title": doc_biblio.header.title,
+            "pdf_md5_hash": doc_biblio.pdf_md5,
+        }
+        try:
+            year = dateparser.parse(doc_biblio.header.date).year
+            metadata["publication_year"] = year
+        except:
+            pass
 
-    body = doc_biblio.body.replace("\n"," ")
-    language = detect(text=body, low_memory=True)
-    biblio["language"] = language['lang']
+        body = doc_biblio.body.replace("\n", " ")
+        language = detect(text=body, low_memory=True)
+        metadata["language"] = language["lang"]
 
-    return biblio
+
+        return metadata
+
+    except (ValueError, IndexError) as e:
+        logger.error("Error parsing metadata: %s", e)
+        return {}
+
 
 
 def get_output_filename(input_file, output_path, language=None):
