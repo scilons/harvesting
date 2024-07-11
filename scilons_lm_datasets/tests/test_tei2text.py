@@ -14,7 +14,7 @@ def test_extract_sample1():
     with open(os.path.join(TEST_DATA_PATH, "grobid.example.1.tei.xml")) as f:
         output = convert_tei_file(f, config=config)
 
-        assert len(output) == 3
+        assert len(output) == 2
         document, metadata = output
         assert metadata["language"] == "en"
 
