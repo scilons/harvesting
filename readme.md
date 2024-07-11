@@ -23,7 +23,7 @@ We assume than the harvesting and the ingestion have been realized, and we have 
 
 ### Install
 
-This has been tested with Python 3.8-3.9. 
+This has been tested with Python <strike>3.8-3.9.</strike> 3.10
 
 ```console
 > git clone https://github.com/scilons/harvesting.git

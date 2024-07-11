@@ -44,8 +44,8 @@ class Document:
     # harmful_pp: float
     # warc_record_id: str
     # warc_date: str
-    source_file_path: str
-    source_zip_content_path: str
+    source_file_path: str | None = field(default=None)
+    source_zip_content_path: str | None = field(default=None)
     # metadata: dict[str, str | int | float | bool] = field(default_factory=dict)
 
 
