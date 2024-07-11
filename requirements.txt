@@ -6,3 +6,6 @@ dateparser
 pytest
 fasttext
 fasttext-langdetect
+
+# fix pandas error: https://stackoverflow.com/questions/78634235/numpy-dtype-size-changed-may-indicate-binary-incompatibility-expected-96-from
+numpy==1.26.4

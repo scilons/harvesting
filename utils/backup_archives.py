@@ -1,14 +1,23 @@
 import os
-import shutil 
+import shutil
 import argparse
+import sys
 
 # the following type of archives will be copied, e.g. we exclude pdf for example
 archives_types = ["jats.zip", "map.jsonl.gz", "metadata.zip", "software.zip", "tei.zip"]
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Create archives of full text resources by file types")
-    parser.add_argument("--source", type=str, help="path to the root repository of archives, containing n partitions")
-    parser.add_argument("--destination", type=str, help="path where to write the backup archives")
+    parser = argparse.ArgumentParser(
+        description="Create archives of full text resources by file types"
+    )
+    parser.add_argument(
+        "--source",
+        type=str,
+        help="path to the root repository of archives, containing n partitions",
+    )
+    parser.add_argument(
+        "--destination", type=str, help="path where to write the backup archives"
+    )
 
     args = parser.parse_args()
     source = args.source
@@ -51,8 +60,10 @@ if __name__ == "__main__":
             for file in os.listdir(os.path.join(source, directory)):
                 if file in archives_types:
                     # copy TEI archive
-                    shutil.copyfile(os.path.join(source, directory, file), os.path.join(destination, directory, file))
+                    shutil.copyfile(
+                        os.path.join(source, directory, file),
+                        os.path.join(destination, directory, file),
+                    )
                     n += 1
 
-    print("backup done:", str(d), "directory copied" , str(n), "files copied")
-
+    print("backup done:", str(d), "directory copied", str(n), "files copied")
