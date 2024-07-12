@@ -237,4 +237,4 @@ make lint
 
 ## License
 
-N/A
+Apache 2.0

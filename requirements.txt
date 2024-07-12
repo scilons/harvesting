@@ -1,6 +1,5 @@
 huggingface_hub>=0.15.1
 tqdm>=4.65.0
-grobid_tei_xml
 datetime
 dateparser
 pytest

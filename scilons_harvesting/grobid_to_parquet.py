@@ -41,9 +41,9 @@ from dataclasses import asdict
 
 from itertools import islice
 
-from scilons_lm_datasets.flatmap import flatmap
-from scilons_lm_datasets.document import Document, get_document_pa_schema
-from scilons_lm_datasets.grobid_config import GrobidConfig
+from scilons_harvesting.llm_datasets.flatmap import flatmap
+from scilons_harvesting.llm_datasets.document import Document, get_document_pa_schema
+from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
 
 logger = logging.getLogger(__name__)
 
