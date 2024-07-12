@@ -20,7 +20,7 @@ lint-check:
 
 test:
 	@echo "--- 🧪 Running tests ---"
-	pytest ./tests/
+	pytest --durations=5 ./tests
 
 pr:
 	@echo "--- 🚀 Running requirements for a PR ---"

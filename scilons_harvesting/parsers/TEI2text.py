@@ -1,43 +1,37 @@
-"""
-    Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID, 
-    Pub2TEI and LaTeXML into simple serialized text.
+"""Convert the rich, unambiguous, standard, generic, extendable TEI XML format of GROBID,
+Pub2TEI and LaTeXML into simple serialized text.
 
-    The textual format can be used and adapted to training/fine tuning of LLM.
+The textual format can be used and adapted to training/fine tuning of LLM.
 
-    Derived from the TEI to JSON transformation originally here:
-    https://github.com/howisonlab/softcite-dataset/blob/master/code/corpus/TEI2LossyJSON.py
+Derived from the TEI to JSON transformation originally here:
+https://github.com/howisonlab/softcite-dataset/blob/master/code/corpus/TEI2LossyJSON.py
 """
 
 import argparse
+import logging
 import ntpath
 import os
-from typing import IO, Dict, Tuple
+import re
+import xml
 import zipfile
+from pathlib import Path
+from typing import IO, Dict, Tuple
+from xml.sax import make_parser
 
 import dateparser
 import yaml
-from pathlib import Path
-import xml
-from xml.sax import make_parser
-
-import logging
-import re
-
 from ftlangdetect import detect
 
 try:
     import StringIO
-    import BytesIO
 except ImportError:
     from io import StringIO
-    from io import BytesIO
 
 logger = logging.getLogger(__name__)
 
 
 class TEIContentHandler(xml.sax.ContentHandler):
-    """
-    TEI XML SAX handler for reading sections/paragraph with mixed content within xml text tags.
+    """TEI XML SAX handler for reading sections/paragraph with mixed content within xml text tags.
     As the XML content is read, we write the serialized text
     """
 
@@ -130,7 +124,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
         "publisher": None,
         "journal": None,
         "publication_year": None,
-        "language": None
+        "language": None,
     }
     current_author_str = None
 
@@ -145,9 +139,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
     def startElement(self, name, attrs):
         if (
-                _is_not_empty_stream(self.accumulated)
-                and name in self.inline_elements
-                and not self.in_header
+            _is_not_empty_stream(self.accumulated)
+            and name in self.inline_elements
+            and not self.in_header
         ):
             self.document.write(self.accumulated.getvalue())
 
@@ -167,15 +161,15 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.formula_string = "$" + attrs.getValue("alttext") + "$"
 
         if (
-                name == "m:mi"
-                or name == "m:mo"
-                or name == "m:mn"
-                or name == "m:ms"
-                or name == "m:mtext"
-                or name == "m:mspace"
+            name == "m:mi"
+            or name == "m:mo"
+            or name == "m:mn"
+            or name == "m:ms"
+            or name == "m:mtext"
+            or name == "m:mspace"
         ):
             if self.config["formula"] == "semantics":
-                if self.formula_string == None:
+                if self.formula_string is None:
                     self.formula_string = ""
 
         # reset read text in XML
@@ -195,7 +189,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 "journal": StringIO(),
                 "journal_abbrev": StringIO(),
                 "publication_year": StringIO(),
-                "language": StringIO()
+                "language": StringIO(),
             }
             self.accumulated = StringIO()
 
@@ -246,8 +240,8 @@ class TEIContentHandler(xml.sax.ContentHandler):
                     # this is a footnote that can usually be serialized
                     self.is_footnote = True
                 if "type" in attrs and (
-                        attrs.getValue("type") == "raw_affiliation"
-                        or attrs.getValue("type") == "raw_reference"
+                    attrs.getValue("type") == "raw_affiliation"
+                    or attrs.getValue("type") == "raw_reference"
                 ):
                     # this is note element for the raw text content of affiliation or references
                     self.is_raw = True
@@ -266,37 +260,36 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "biblStruct" and self.in_references:
             self.reference_string = ""
 
-
-        elif name =="publicationStmt":
+        elif name == "publicationStmt":
             self.in_publication_stmt = True
 
         elif name == "title" and self.in_header:
             if attrs.getLength() != 0:
                 if "level" in attrs and attrs.getValue("level") == "j":
                     if "type" in attrs and attrs.getValue("type") == "abbrev":
-                        self.metadata['journal_abbrev'] = StringIO()
+                        self.metadata["journal_abbrev"] = StringIO()
                         self.in_title_journal_abbrev = True
                     else:
-                        self.metadata['journal'] = StringIO()
+                        self.metadata["journal"] = StringIO()
                         self.in_title_journal = True
                 elif "level" in attrs and attrs.getValue("level") == "a":
                     if "type" in attrs and attrs.getValue("type") == "main":
                         self.in_main_title = True
 
         elif (
-                (name == "date" or name == "year")
-                and "type" in attrs
-                and attrs['type'] == "published"
-                and self.in_header
+            (name == "date" or name == "year")
+            and "type" in attrs
+            and attrs["type"] == "published"
+            and self.in_header
         ):
-            if 'when' in attrs:
+            if "when" in attrs:
                 # split = attrs['when'].split('-')
-                if len(self.metadata['publication_year'].getvalue().strip()) == 0:
-                    self.metadata["publication_year"].write(attrs['when'])
+                if len(self.metadata["publication_year"].getvalue().strip()) == 0:
+                    self.metadata["publication_year"].write(attrs["when"])
 
         elif name == "idno" and self.in_sourceDesc:
             if "type" in attrs:
-                if attrs.getValue("type") in ['DOI', 'MD5']:
+                if attrs.getValue("type") in ["DOI", "MD5"]:
                     self.idno_type = attrs.getValue("type")
 
         elif name == "idno" and self.in_references:
@@ -354,7 +347,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
                     if is_biblio_ref:
                         if "target" in attrs:
-                            if current_ref == None:
+                            if current_ref is None:
                                 current_ref = attrs.getValue("target")
                                 # remove starting "#" for the @target
                                 if current_ref.startswith("#"):
@@ -367,7 +360,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                                     ref_string = _serialize_author_title(
                                         reference_struct
                                     )
-                                    if ref_string != None:
+                                    if ref_string is not None:
                                         self.document.write(
                                             "[START_REF]" + ref_string + "[END_REF]"
                                         )
@@ -394,20 +387,20 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(os.linesep)
                 self.document.write(os.linesep)
-                self.metadata['title'].write(self.accumulated.getvalue())
+                self.metadata["title"].write(self.accumulated.getvalue())
                 self.in_main_title = False
 
         elif name == "title" and self.in_header:
             if self.in_title_journal_abbrev:
-                self.metadata['journal_abbrev'].write(self.accumulated.getvalue())
+                self.metadata["journal_abbrev"].write(self.accumulated.getvalue())
                 self.in_title_journal_abbrev = False
             elif self.in_title_journal:
-                self.metadata['journal'].write(self.accumulated.getvalue())
+                self.metadata["journal"].write(self.accumulated.getvalue())
                 self.in_title_journal = False
 
         elif name == "title" and self.in_references:
             local_string = self.accumulated.getvalue().strip()
-            if self.reference_string != None:
+            if self.reference_string is not None:
                 self.reference_string += local_string
                 if local_string.endswith("."):
                     self.reference_string += " "
@@ -418,7 +411,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write(". ")
 
         elif name == "author" and self.in_sourceDesc:
-            self.metadata['authors'].append(self.current_author_str.getvalue().strip())
+            self.metadata["authors"].append(self.current_author_str.getvalue().strip())
             self.current_author_str = StringIO()
 
         elif name == "author" and self.in_references:
@@ -437,18 +430,18 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.is_footnote = False
             self.is_raw = False
 
-        elif name =="publicationStmt":
+        elif name == "publicationStmt":
             self.in_publication_stmt = False
 
         elif name == "publisher" and self.in_publication_stmt:
-            self.metadata['publisher'].write(self.accumulated.getvalue())
+            self.metadata["publisher"].write(self.accumulated.getvalue())
 
         elif name == "hi":
             if not self.in_references:
                 self.document.write(self.accumulated.getvalue())
-            elif self.reference_string != None:
+            elif self.reference_string is not None:
                 local_string = self.accumulated.getvalue().strip()
-                if self.reference_string != None:
+                if self.reference_string is not None:
                     self.reference_string += local_string
                     if local_string.endswith("."):
                         self.reference_string += " "
@@ -481,8 +474,8 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
         elif name == "ref" and not self.in_header:
             if (
-                    self.config["reference_markers"] == "original"
-                    or not self.ref_marker_produced
+                self.config["reference_markers"] == "original"
+                or not self.ref_marker_produced
             ):
                 self.document.write(self.accumulated.getvalue())
 
@@ -510,7 +503,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write(" ")
 
         elif name == "formula":
-            if self.formula_string != None:
+            if self.formula_string is not None:
                 self.document.write(self.formula_string)
                 self.formula_string = None
             else:
@@ -545,9 +538,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.current_author_str.write(" ")
 
         elif (
-                (name == "date" or name == "year")
-                and self.in_references
-                and self.reference_string != None
+            (name == "date" or name == "year")
+            and self.in_references
+            and self.reference_string is not None
         ):
             self.reference_string += self.accumulated.getvalue() + ". "
 
@@ -563,9 +556,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.in_references = False
 
         elif (
-                name == "biblStruct"
-                and self.in_references
-                and self.reference_string != None
+            name == "biblStruct"
+            and self.in_references
+            and self.reference_string is not None
         ):
             self.reference_string = self.reference_string.replace(" , ", ", ")
             if self.config["bibliographical_section"]:
@@ -580,7 +573,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.reference_string = None
             self.in_bibl = False
 
-        elif name == "idno" and self.in_references and self.reference_string is not None:
+        elif (
+            name == "idno" and self.in_references and self.reference_string is not None
+        ):
             if self.idno_type is not None:
                 self.reference_string += " " + self.idno_type + ": "
             self.reference_string += self.accumulated.getvalue() + ". "
@@ -594,9 +589,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
                     self.metadata["doi"].write(self.accumulated.getvalue())
             self.idno_type = None
 
-
         elif (
-                name == "biblScope" and self.in_references and self.reference_string is not None
+            name == "biblScope"
+            and self.in_references
+            and self.reference_string is not None
         ):
             self.reference_string += self.accumulated.getvalue() + ", "
 
@@ -614,11 +610,11 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write("\t" + self.accumulated.getvalue())
 
         if (
-                name == "m:mi"
-                or name == "m:mo"
-                or name == "m:mn"
-                or name == "m:ms"
-                or name == "m:mtext"
+            name == "m:mi"
+            or name == "m:mo"
+            or name == "m:mn"
+            or name == "m:ms"
+            or name == "m:mtext"
         ):
             if self.config["formula"] == "semantics":
                 self.formula_string += self.accumulated.getvalue()
@@ -651,18 +647,26 @@ class TEIContentHandler(xml.sax.ContentHandler):
         language = detect(text=body, low_memory=True)
         self.metadata["language"].write(language["lang"])
 
-        metadata_string_io = {key: self.metadata[key].getvalue().strip() for key in
-                              filter(lambda k: type(self.metadata[k]) is StringIO, self.metadata.keys())}
-        metadata_list = {key: ", ".join(self.metadata[key]) for key in
-                         filter(lambda k: type(self.metadata[k]) is list, self.metadata.keys())}
+        metadata_string_io = {
+            key: self.metadata[key].getvalue().strip()
+            for key in filter(
+                lambda k: type(self.metadata[k]) is StringIO, self.metadata.keys()
+            )
+        }
+        metadata_list = {
+            key: ", ".join(self.metadata[key])
+            for key in filter(
+                lambda k: type(self.metadata[k]) is list, self.metadata.keys()
+            )
+        }
 
         self.metadata = {**metadata_string_io, **metadata_list}
 
-        if self.metadata['publication_year']:
+        if self.metadata["publication_year"]:
             try:
-                year = dateparser.parse(self.metadata['publication_year']).year
+                year = dateparser.parse(self.metadata["publication_year"]).year
                 self.metadata["publication_year"] = year
-            except:
+            except BaseException:
                 pass
 
         return self.metadata
@@ -677,8 +681,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
 
 class TEIReferenceMapHandler(xml.sax.ContentHandler):
-    """
-    This simpler XML handler creates a map of bibliographical references for injecting alternative
+    """This simpler XML handler creates a map of bibliographical references for injecting alternative
     reference markers based on the cited reference.
     All other elements outside the bibliographical reference block are ignored.
     """
@@ -742,9 +745,9 @@ class TEIReferenceMapHandler(xml.sax.ContentHandler):
 
     def endElement(self, name):
         if (
-                (name == "biblStruct" or name == "bibl")
-                and self.in_references
-                and self.current_ref_index != None
+            (name == "biblStruct" or name == "bibl")
+            and self.in_references
+            and self.current_ref_index is not None
         ):
             self.reference_map[self.current_ref_index] = self.current_reference
 
@@ -754,8 +757,8 @@ class TEIReferenceMapHandler(xml.sax.ContentHandler):
             elif self.title_type == "journal":
                 self.current_reference["journal_title"] = self.accumulated.getvalue()
             elif (
-                    self.title_type == "journal_abbrev"
-                    and "journal_title" not in self.current_reference
+                self.title_type == "journal_abbrev"
+                and "journal_title" not in self.current_reference
             ):
                 self.current_reference["journal_title"] = self.accumulated.getvalue()
             elif self.title_type == "serials":
@@ -768,7 +771,7 @@ class TEIReferenceMapHandler(xml.sax.ContentHandler):
                 self.current_reference["authors"] = []
             if self.in_bibl:
                 self.current_reference["authors"].append(self.accumulated.getvalue())
-            elif self.current_author_str != None:
+            elif self.current_author_str is not None:
                 self.current_reference["authors"].append(self.current_author_str)
                 self.current_author_str = None
 
@@ -796,7 +799,7 @@ class TEIReferenceMapHandler(xml.sax.ContentHandler):
         self.accumulated.write(content)
 
     def clear(self):  # clear the accumulator for re-use
-        if self.accumulated != None:
+        if self.accumulated is not None:
             self.accumulated.close()
         self.accumulated = StringIO()
 
@@ -805,7 +808,7 @@ class TEIReferenceMapHandler(xml.sax.ContentHandler):
 
 
 def _is_not_empty_stream(string_stream):
-    if string_stream == None:
+    if string_stream is None:
         return False
     pos = string_stream.tell()
     string_stream.seek(0, os.SEEK_END)
@@ -818,8 +821,7 @@ def _is_not_empty_stream(string_stream):
 
 
 def _serialize_author_title(reference_struct):
-    """
-    Serialization of a reference marker based on the corresponding full bibliographical reference,
+    """Serialization of a reference marker based on the corresponding full bibliographical reference,
     similar to the Galactica paper - change as needed
     """
     first_author = None
@@ -831,9 +833,9 @@ def _serialize_author_title(reference_struct):
     elif "monograph_title" in reference_struct:
         title = reference_struct["monograph_title"]
 
-    if title == None:
+    if title is None:
         return None
-    if first_author == None:
+    if first_author is None:
         return title
     else:
         return " " + first_author + " | " + title
@@ -882,10 +884,7 @@ def create_reference_map(tei_file, config=None):
 
 
 def convert_tei_file(tei_file: IO, config: Dict, reference_map={}) -> Tuple[str, Dict]:
-    """
-    Extract plain text and metadata (title, doi, authors, ...) from TEI XML file object.
-    """
-
+    """Extract plain text and metadata (title, doi, authors, ...) from TEI XML file object."""
     # Init handler with config
     handler = TEIContentHandler(config=config)
     handler.reference_map = reference_map
@@ -975,19 +974,19 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, li
 
                 with zipfile.ZipFile(input_file_path, "r") as archive:
                     with zipfile.ZipFile(
-                            output_zip_file, "w", zipfile.ZIP_DEFLATED
+                        output_zip_file, "w", zipfile.ZIP_DEFLATED
                     ) as zip_output:
                         for i, info in enumerate(archive.infolist()):
                             tei_file_in_zip = info.filename
                             if not tei_file_in_zip.endswith(
-                                    ".tei.xml"
+                                ".tei.xml"
                             ) or tei_file_in_zip.startswith("__"):
                                 continue
                             # note: we can't read multiple time a zip file from the archive, there is no seek(0)
                             # method for instance to reset the stream, so we have to open two times the zipped file
                             map_reference = None
                             with archive.open(
-                                    tei_file_in_zip, mode="r"
+                                tei_file_in_zip, mode="r"
                             ) as tei_content_in_zip:
                                 if the_config["reference_markers"] != "original":
                                     map_reference = create_reference_map(
@@ -995,14 +994,14 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, li
                                     )
 
                             with archive.open(
-                                    tei_file_in_zip, mode="r"
+                                tei_file_in_zip, mode="r"
                             ) as tei_content_in_zip:
                                 txt_content, main_language, biblio = convert_tei_file(
                                     tei_content_in_zip,
                                     config=the_config,
                                     reference_map=map_reference,
                                 )
-                                if txt_content == None:
+                                if txt_content is None:
                                     continue
                                 output_file = get_output_file_zip(
                                     tei_file_in_zip,
@@ -1017,7 +1016,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, li
 
 
 def get_output_file_zip(
-        filename_in_zip, input_zip_file, output_path, main_language=None
+    filename_in_zip, input_zip_file, output_path, main_language=None
 ):
     if output_path is None:
         output_path = Path(input_zip_file).parent
@@ -1026,7 +1025,7 @@ def get_output_file_zip(
     # os.makedirs(output_dir, exist_ok=True)
     output_file_name = Path(filename_in_zip).name
     # output_file = os.path.join(output_dir, output_file_name.replace(".tei.xml", ".txt"))
-    if main_language == None:
+    if main_language is None:
         output_file = get_output_filename(output_file_name, output_dir)
     else:
         output_file = get_output_filename(output_file_name, output_dir, main_language)
@@ -1060,8 +1059,8 @@ if __name__ == "__main__":
         "--output",
         type=str,
         help="path to an output directory where to write a zip file containing the converted text file, "
-             "default is the same directory as the input file. "
-             "If the output directory does not exists will be created. ",
+        "default is the same directory as the input file. "
+        "If the output directory does not exists will be created. ",
     )
     parser.add_argument(
         "--config",
@@ -1090,9 +1089,9 @@ if __name__ == "__main__":
 
     the_config = None
     if (
-            config_path != None
-            and os.path.exists(config_path)
-            and os.path.isfile(config_path)
+        config_path is not None
+        and os.path.exists(config_path)
+        and os.path.isfile(config_path)
     ):
         the_config = _load_config(config_path)
         print(the_config)
@@ -1103,7 +1102,7 @@ if __name__ == "__main__":
             print("the path to the TEI XML or Zip file is not valid: ", input_file)
             exit(-1)
         else:
-            if output_path != None and not os.path.exists(output_path):
+            if output_path is not None and not os.path.exists(output_path):
                 os.makedirs(output_path, exist_ok=True)
             if input_file.endswith(".xml"):
                 map_reference = None
@@ -1132,19 +1131,19 @@ if __name__ == "__main__":
                 output_zip_file = os.path.join(output_path, output_zip_file_name)
                 with zipfile.ZipFile(input_file, "r") as archive:
                     with zipfile.ZipFile(
-                            output_zip_file, "w", zipfile.ZIP_DEFLATED
+                        output_zip_file, "w", zipfile.ZIP_DEFLATED
                     ) as zip_output:
                         for i, info in enumerate(archive.infolist()):
                             tei_file_in_zip = info.filename
                             if not tei_file_in_zip.endswith(
-                                    ".tei.xml"
+                                ".tei.xml"
                             ) or tei_file_in_zip.startswith("__"):
                                 continue
                             # note: we can't read multiple time a zip file from the archive, there is no seek(0)
                             # method for instance to reset the stream, so we have to open two times the zipped file
                             map_reference = None
                             with archive.open(
-                                    tei_file_in_zip, mode="r"
+                                tei_file_in_zip, mode="r"
                             ) as tei_content_in_zip:
                                 if the_config["reference_markers"] != "original":
                                     map_reference = create_reference_map(
@@ -1152,14 +1151,14 @@ if __name__ == "__main__":
                                     )
 
                             with archive.open(
-                                    tei_file_in_zip, mode="r"
+                                tei_file_in_zip, mode="r"
                             ) as tei_content_in_zip:
                                 txt_content, main_language, biblio = convert_tei_file(
                                     tei_content_in_zip,
                                     config=the_config,
                                     reference_map=map_reference,
                                 )
-                                if txt_content == None:
+                                if txt_content is None:
                                     continue
                                 output_file = get_output_file_zip(
                                     tei_file_in_zip, input_file, output_path
@@ -1179,7 +1178,7 @@ if __name__ == "__main__":
             )
             exit(-1)
         else:
-            if output_path != None and not os.path.exists(output_path):
+            if output_path is not None and not os.path.exists(output_path):
                 os.makedirs(output_path, exist_ok=True)
             convert_batch_tei_files(
                 input_corpus_path,

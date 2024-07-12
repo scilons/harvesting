@@ -1,19 +1,21 @@
-from multiprocessing import Pool
-from typing import Literal
-from lm_datasets.datasets.base import BaseDataset, Availability, Genre
-from pathlib import Path
-import zipfile
-import os
 import logging
+import zipfile
+from multiprocessing import Pool
+from pathlib import Path
+from typing import Literal
 
-from parsers.TEI2text import create_reference_map, convert_tei_file, _load_config
+from llm_datasets.datasets.base import Availability, BaseDataset, Genre
+
+from scilons_harvesting.parsers.TEI2text import (
+    convert_tei_file,
+    create_reference_map,
+)
 
 logger = logging.getLogger(__name__)
 
 
 class ScilonsUnpaywallDataset(BaseDataset):
-    """
-    Scientific papers:
+    """Scientific papers:
 
     Archives are loaded automatically on Pegasus, 3.4TB right now, 2.5M processed articles. It will take likely 10 more weeks at least to reach the 50TB and 35M articles.
 
@@ -24,9 +26,9 @@ class ScilonsUnpaywallDataset(BaseDataset):
     GENRE = Genre.SCIENCE
     AVAILIBILITY = Availability.PRIVATE
 
-    table: Literal[
-        "text", "markdown"
-    ] = "text"  # table formatting, one of "text" or "markdown" (not implemented yet)
+    table: Literal["text", "markdown"] = (
+        "text"  # table formatting, one of "text" or "markdown" (not implemented yet)
+    )
 
     # serialization of reference markers, one of "original" for original callout or "author_title" for replacing reference
     # markers by these two metadata (like Galactic)
@@ -42,9 +44,7 @@ class ScilonsUnpaywallDataset(BaseDataset):
     hf_token: str = "~"  # HuggingFace account token to upload stuff on HuggingFace dataset storage, however not used in this project
 
     def get_texts_from_file(self, input_file_path):
-        """
-        Extract texts from ZIP file (GROBID output).
-        """
+        """Extract texts from ZIP file (GROBID output)."""
         texts = []
         the_config = {
             "table": self.table,
@@ -85,7 +85,7 @@ class ScilonsUnpaywallDataset(BaseDataset):
                             config=the_config,
                             reference_map=map_reference,
                         )
-                        if txt_content == None:
+                        if txt_content is None:
                             continue
                         # output_file = get_output_file_zip(
                         #     tei_file_in_zip, input_file, output_path
@@ -105,9 +105,7 @@ class ScilonsUnpaywallDataset(BaseDataset):
         return texts
 
     def get_input_file_paths(self):
-        """
-        Find .zip files in raw dataset directory
-        """
+        """Find .zip files in raw dataset directory"""
         data_dir = self.get_local_dataset_dir()
         data_dir_path = Path(data_dir)
 
@@ -119,16 +117,12 @@ class ScilonsUnpaywallDataset(BaseDataset):
                 break
 
     def get_texts_with_single_thread(self):
-        """
-        Extract text from ZIP files with a single thread
-        """
+        """Extract text from ZIP files with a single thread"""
         for file_path in self.get_input_file_paths():
             yield from self.get_texts_from_file(file_path)
 
     def get_texts_with_threads(self):
-        """
-        Extract text from ZIP files with threads
-        """
+        """Extract text from ZIP files with threads"""
         with Pool(processes=self.workers) as pool:
             for texts in pool.imap(
                 self.get_texts_from_file, self.get_input_file_paths()

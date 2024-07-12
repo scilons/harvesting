@@ -1,6 +1,5 @@
-'''
-Modest script to upload archives on HuggingFace dataset without git LFS
-'''
+"""Modest script to upload archives on HuggingFace dataset without git LFS"""
+
 import argparse
 import os
 import sys
@@ -32,7 +31,10 @@ def upload_dir(dir_path, repo_id=None, config=None):
                         print("New attempt...")
                         time.sleep(SLEEP_TIME_SECONDS)
                     else:
-                        print(str(MAX_ATTEMPTS), "failed attempts, move to the next archive...")
+                        print(
+                            str(MAX_ATTEMPTS),
+                            "failed attempts, move to the next archive...",
+                        )
     return nb_archives
 
 
@@ -55,7 +57,7 @@ def upload_file(file_path, repo_id="scilons/test_dataset", config=None):
             path_in_repo=file_name,
             repo_id=repo_id,
             repo_type="dataset",
-            token=token
+            token=token,
         )
 
 
@@ -79,7 +81,7 @@ def _get_token(config=None):
 
     # check environment variable
     if the_token is None:
-        the_token = os.getenv('HUGGINGFACE_TOKEN')
+        the_token = os.getenv("HUGGINGFACE_TOKEN")
 
     if the_token is None:
         print("Missing Token")
@@ -90,15 +92,28 @@ def _get_token(config=None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Upload archive(s) on HuggingFace Dataset Hub")
-    parser.add_argument("--input",
-                        type=str,
-                        help="path to either one archive file or a directory of archive files (will be all updloaded recursively)")
-    parser.add_argument("--repo-id", type=str,
-                        help="Huggingface repository ID, e.g. bao/miao", required=False, default=None)
-    parser.add_argument("--config", type=Path, required=False,
-                        help="Configuration file to be used",
-                        default='./config.yml')
+    parser = argparse.ArgumentParser(
+        description="Upload archive(s) on HuggingFace Dataset Hub"
+    )
+    parser.add_argument(
+        "--input",
+        type=str,
+        help="path to either one archive file or a directory of archive files (will be all updloaded recursively)",
+    )
+    parser.add_argument(
+        "--repo-id",
+        type=str,
+        help="Huggingface repository ID, e.g. bao/miao",
+        required=False,
+        default=None,
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        required=False,
+        help="Configuration file to be used",
+        default="./config.yml",
+    )
 
     args = parser.parse_args()
     input_raw = args.input

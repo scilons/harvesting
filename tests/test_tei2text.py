@@ -1,7 +1,8 @@
 import os
 
-from parsers.TEI2text import convert_tei_file
-from scilons_lm_datasets.tests.resources import TEST_DATA_PATH
+from scilons_harvesting.parsers.TEI2text import convert_tei_file
+
+from .resources import TEST_DATA_PATH
 
 
 def test_extract_sample1_with_references():
@@ -23,12 +24,12 @@ def test_extract_sample1_with_references():
         )
 
         assert (
-                metadata["title"]
-                == "MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury"
+            metadata["title"]
+            == "MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury"
         )
         assert (
-                metadata["authors"]
-                == "Mingming Cao, Wenjing Song, Runyu Liang, Lili Teng, Mei Zhang, Jiyao Zhang, Luwen Zhu"
+            metadata["authors"]
+            == "Mingming Cao, Wenjing Song, Runyu Liang, Lili Teng, Mei Zhang, Jiyao Zhang, Luwen Zhu"
         )
         assert metadata["pdf_md5_hash"] == "F1AD4364BDB49FD087000857310930FE"
         assert metadata["publication_year"] == 2021
@@ -56,12 +57,12 @@ def test_extract_sample1_without_references():
         )
 
         assert (
-                metadata["title"]
-                == "MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury"
+            metadata["title"]
+            == "MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury"
         )
         assert (
-                metadata["authors"]
-                == "Mingming Cao, Wenjing Song, Runyu Liang, Lili Teng, Mei Zhang, Jiyao Zhang, Luwen Zhu"
+            metadata["authors"]
+            == "Mingming Cao, Wenjing Song, Runyu Liang, Lili Teng, Mei Zhang, Jiyao Zhang, Luwen Zhu"
         )
         assert metadata["pdf_md5_hash"] == "F1AD4364BDB49FD087000857310930FE"
         assert metadata["publication_year"] == 2021
@@ -89,13 +90,10 @@ def test_extract_sample2_with_references():
         )
 
         assert (
-                metadata["title"]
-                == "Conditional validity of inductive conformal predictors"
+            metadata["title"]
+            == "Conditional validity of inductive conformal predictors"
         )
-        assert (
-                metadata["authors"]
-                == 'Vovk Vladimir'
-        )
+        assert metadata["authors"] == "Vovk Vladimir"
         assert metadata["pdf_md5_hash"] == ""
         assert metadata["publication_year"] == ""
         assert metadata["doi"] == ""
@@ -120,13 +118,10 @@ def test_extract_sample2_without_references():
         )
 
         assert (
-                metadata["title"]
-                == "Conditional validity of inductive conformal predictors"
+            metadata["title"]
+            == "Conditional validity of inductive conformal predictors"
         )
-        assert (
-                metadata["authors"]
-                == 'Vovk Vladimir'
-        )
+        assert metadata["authors"] == "Vovk Vladimir"
         assert metadata["pdf_md5_hash"] == ""
         assert metadata["publication_year"] == ""
         assert metadata["doi"] == ""

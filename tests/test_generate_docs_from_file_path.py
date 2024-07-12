@@ -1,10 +1,10 @@
 import logging
 from pathlib import Path
 
-from scilons_lm_datasets.grobid_config import GrobidConfig
-from scilons_lm_datasets.grobid_to_parquet import generate_docs_from_file_path
+from scilons_harvesting.grobid_to_parquet import generate_docs_from_file_path
+from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
 
-from scilons_lm_datasets.tests.resources import TEST_DATA_PATH
+from .resources import TEST_DATA_PATH
 
 logger = logging.getLogger(__name__)
 

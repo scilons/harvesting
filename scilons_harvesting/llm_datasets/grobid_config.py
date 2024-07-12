@@ -1,5 +1,5 @@
-from typing import Literal
 from dataclasses import dataclass
+from typing import Literal
 
 
 @dataclass
@@ -19,9 +19,7 @@ class GrobidConfig:
     # right encoding, e.g. n−∑j=β)
     formula: Literal["tex", "semantics"] = "semantics"
 
-    hf_token: str = (
-        "~"  # HuggingFace account token to upload stuff on HuggingFace dataset storage, however not used in this project
-    )
+    hf_token: str = "~"  # HuggingFace account token to upload stuff on HuggingFace dataset storage, however not used in this project
 
     max_docs_per_zip: int = 0
     default_language_code: str = "other"

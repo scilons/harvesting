@@ -1,7 +1,6 @@
 """Data classes for the datatrove package."""
 
 from dataclasses import dataclass, field
-import datetime
 
 
 @dataclass

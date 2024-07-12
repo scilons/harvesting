@@ -1,6 +1,6 @@
+import argparse
 import os
 import shutil
-import argparse
 import sys
 
 # the following type of archives will be copied, e.g. we exclude pdf for example
@@ -24,7 +24,7 @@ if __name__ == "__main__":
     destination = args.destination
 
     # check output path
-    if source == None:
+    if source is None:
         print("source path not specified")
         sys.exit(1)
     if not os.path.exists(source):
@@ -34,7 +34,7 @@ if __name__ == "__main__":
         print("source path is not a path to a directory:", source)
         sys.exit(1)
 
-    if destination == None:
+    if destination is None:
         print("destination path not specified")
         sys.exit(1)
     if not os.path.exists(destination):

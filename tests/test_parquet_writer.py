@@ -1,17 +1,15 @@
+import logging
+import tempfile
 from pathlib import Path
-from scilons_lm_datasets.document import get_document_pa_schema, Document
-from scilons_lm_datasets.writers import ParquetWriter
 
 from pyarrow import parquet as pq
 
-import tempfile
-import logging
+from scilons_harvesting.llm_datasets.document import Document, get_document_pa_schema
+from scilons_harvesting.llm_datasets.writers import ParquetWriter
 
 
 def test_parquet_writer():
-
     with tempfile.TemporaryDirectory() as output_dir:
-
         output_dir_path = Path(output_dir)
         n = 10_000
         texts = ["#".join([f"doc_{i}"] * 1000) for i in range(n)]
@@ -19,7 +17,7 @@ def test_parquet_writer():
         # write
         with ParquetWriter(
             output_folder=str(output_dir_path),
-            output_filename=f"part.parquet",
+            output_filename="part.parquet",
             parquet_compression="zstd",
             schema=get_document_pa_schema(),
             batch_size=10,

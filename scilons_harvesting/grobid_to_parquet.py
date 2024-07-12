@@ -1,5 +1,4 @@
-"""
-Convert Grobid TEI files into a text dataset in language-specific Parquet files.
+"""Convert Grobid TEI files into a text dataset in language-specific Parquet files.
 
 Usage:
 
@@ -8,7 +7,7 @@ python -m scilons_lm_datasets.grobid_to_parquet \
     --output_dir=/netscratch/mostendorff/datasets/scilons/unpaywall_texts_pq \
     --workers=12 --max_input_files=100
 
-TODO
+Todo:
 - compute tlsh hashes
 - extract more metadata (title, abstract, doi, ..., topics)
 
@@ -19,31 +18,22 @@ TODO
 
 import argparse
 import logging
+import zipfile
+from dataclasses import asdict
+from itertools import islice
 from pathlib import Path
 from typing import Generator, Iterable, Tuple
 from zipfile import BadZipFile, LargeZipFile
-import multiprocess
 
-from parsers.TEI2text import create_reference_map, convert_tei_file
-import zipfile
-
-
-import argparse
-import json
-import logging
-from pathlib import Path
-from typing import Iterable
 import multiprocess
 import pyarrow as pa
-from pyarrow.dataset import write_dataset, ParquetFileFormat
 from pyarrow import RecordBatch
-from dataclasses import asdict
+from pyarrow.dataset import ParquetFileFormat, write_dataset
 
-from itertools import islice
-
-from scilons_harvesting.llm_datasets.flatmap import flatmap
 from scilons_harvesting.llm_datasets.document import Document, get_document_pa_schema
+from scilons_harvesting.llm_datasets.flatmap import flatmap
 from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
+from scilons_harvesting.parsers.TEI2text import convert_tei_file, create_reference_map
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +46,7 @@ def split(a, n):
 
 
 def batched(iterable, n):
-    "Batch data into lists of length n. The last batch may be shorter."
+    """Batch data into lists of length n. The last batch may be shorter."""
     # batched('ABCDEFG', 3) --> ABC DEF G
     it = iter(iterable)
     while True:
@@ -71,20 +61,17 @@ def record_batch_generator(
     batch_size: int,
     schema,
 ) -> Iterable[RecordBatch]:
-
     for py_batch in batched(documents, batch_size):
         yield pa.RecordBatch.from_pylist([asdict(d) for d in py_batch], schema=schema)
 
 
 def generate_docs_from_file_path(
-    args: Tuple[int, int, Path, GrobidConfig]
+    args: Tuple[int, int, Path, GrobidConfig],
 ) -> Generator[Document, None, None]:
-    """
-    Extract texts from ZIP file (GROBID output).
-    """
+    """Extract texts from ZIP file (GROBID output)."""
     file_idx, files_count, input_file_path, config = args
 
-    texts = []
+    # texts = []
     the_config = {
         "table": config.table,
         "reference_markers": config.reference_markers,
@@ -122,7 +109,7 @@ def generate_docs_from_file_path(
                             config=the_config,
                             reference_map=map_reference,
                         )
-                        if tei_doc == None:
+                        if tei_doc is None:
                             continue
 
                         text, metadata = tei_doc

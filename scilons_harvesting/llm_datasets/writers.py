@@ -1,26 +1,20 @@
-from collections import Counter, defaultdict
 import dataclasses
 import logging
-from typing import IO, Callable
-
-from datatrove.io import DataFolderLike
 import os.path
 from abc import abstractmethod
-from collections import Counter
+from collections import Counter, defaultdict
 from string import Template
-from typing import IO, Callable
+from typing import IO
 
 from datatrove.io import DataFolderLike, get_datafolder
 
-
-from scilons_lm_datasets.document import Document
+from scilons_harvesting.llm_datasets.document import Document
 
 logger = logging.getLogger(__name__)
 
 
 class DiskWriter(object):
-    """
-        Base writer block to save data to disk.
+    """Base writer block to save data to disk.
 
     Args:
         output_folder: a str, tuple or DataFolder where data should be saved
@@ -70,8 +64,7 @@ class DiskWriter(object):
     def _get_output_filename(
         self, document: Document, rank: int | str = 0, **kwargs
     ) -> str:
-        """
-            Get the output path for a given document, based on any possible tag replacement.
+        """Get the output path for a given document, based on any possible tag replacement.
             Example filename with `rank` tag: "${rank}.jsonl.gz"
             Tags replaced:
             - `rank`: rank of the current worker. Important as to avoid multiple workers writing to the same file
@@ -97,8 +90,7 @@ class DiskWriter(object):
 
     @abstractmethod
     def _write(self, document: dict, file_handler: IO, filename: str):
-        """
-        Main method that subclasses should implement. Receives an adapted (after applying self.adapter) dictionary with data to save to `file_handler`
+        """Main method that subclasses should implement. Receives an adapted (after applying self.adapter) dictionary with data to save to `file_handler`
         Args:
             document: dictionary with the data to save
             file_handler: file_handler where it should be saved
@@ -109,9 +101,9 @@ class DiskWriter(object):
         raise NotImplementedError
 
     def _on_file_switch(self, _original_name, old_filename, _new_filename):
-        """
-            Called when we are switching file from "old_filename" to "new_filename" (original_name is the filename
+        """Called when we are switching file from "old_filename" to "new_filename" (original_name is the filename
             without 000_, 001_, etc)
+
         Args:
             _original_name: name without file counter
             old_filename: old full filename
@@ -122,8 +114,7 @@ class DiskWriter(object):
         self.output_mg.pop(old_filename).close()
 
     def _get_filename_with_file_id(self, filename):
-        """
-            Prepend a file id to the base filename for when we are splitting files at a given max size
+        """Prepend a file id to the base filename for when we are splitting files at a given max size
         Args:
             filename: filename without file id
 
@@ -133,14 +124,12 @@ class DiskWriter(object):
         return f"{os.path.dirname(filename)}/{self.file_id_counter[filename]:03d}_{os.path.basename(filename)}"
 
     def write(self, document: Document | dict, rank: int = 0, **kwargs):
-        """
-        Top level method to write a `Document` to disk. Will compute its output filename, adapt it to desired output format, write it and save stats.
-        Args:
-            document:
-            rank:
-            **kwargs: for the filename
+        """Top level method to write a `Document` to disk. Will compute its output filename, adapt it to desired output format, write it and save stats.
 
-        Returns:
+        Args:
+            document: document written to disk
+            rank: process rank to write
+            **kwargs: for the filename
 
         """
         original_name = output_filename = self._get_output_filename(
@@ -201,9 +190,9 @@ class ParquetWriter(DiskWriter):
         self.parquet_compression = parquet_compression
 
     def _on_file_switch(self, original_name, old_filename, new_filename):
-        """
-            Called when we are switching file from "old_filename" to "new_filename" (original_name is the filename
+        """Called when we are switching file from "old_filename" to "new_filename" (original_name is the filename
             without 000_, 001_, etc)
+
         Args:
             original_name: name without file counter
             old_filename: old full filename
@@ -231,7 +220,6 @@ class ParquetWriter(DiskWriter):
         self._writers[filename].write_batch(batch)
 
     def _write(self, document: dict, file_handler: IO, filename: str):
-        import pyarrow as pa
         import pyarrow.parquet as pq
 
         # if self.schema is None:

@@ -1,17 +1,15 @@
-"""
-Modest script to create archives of different type given a large hierarchy of full text resources
+"""Modest script to create archives of different type given a large hierarchy of full text resources
 following the description in https://github.com/scilons/documentation/blob/main/references/resource_file_organisation.md
 
 For under resources a path associated to the UUID of the resource such as PDF, TEI XML, JATS XML, JSON metadata, images assets, thumbnails, etc.
 different archives will be created just with PDF, TEI XML, etc.
 """
 
+import argparse
 import os
 import sys
-import time
 import tarfile
-import argparse
-import yaml
+import time
 from pathlib import Path
 
 from parsers.TEI2text import _load_config
@@ -113,7 +111,7 @@ if __name__ == "__main__":
         the_config = _load_config(config_path)
 
     # check output path
-    if output_raw == None:
+    if output_raw is None:
         print(
             "output path not specified, the current path will be used to write the archives"
         )
@@ -127,7 +125,7 @@ if __name__ == "__main__":
     start_time = time.time()
     nb_archive_files = 0
 
-    if input_raw == None:
+    if input_raw is None:
         print(
             "usage: python3 -m harvesting.create_archives --input [path to the directory of full text resources]"
         )
