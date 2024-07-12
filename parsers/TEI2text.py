@@ -15,13 +15,10 @@ from typing import IO, Dict, Tuple
 import zipfile
 
 import dateparser
-import grobid_tei_xml
 import yaml
 from pathlib import Path
 import xml
 from xml.sax import make_parser
-from xml.sax import parseString
-from xml.sax.handler import ContentHandler
 
 import logging
 import re
@@ -73,6 +70,14 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
     # true if we are in the header part
     in_header = False
+
+    # titles
+    in_main_title = False
+    in_title_journal = False
+    in_title_journal_abbrev = False
+
+    # true if in the publication statements
+    in_publication_stmt = False
 
     # true if we are in the bibliographical reference section
     in_references = False
@@ -188,13 +193,18 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 "pdf_md5_hash": StringIO(),
                 "publisher": StringIO(),
                 "journal": StringIO(),
+                "journal_abbrev": StringIO(),
                 "publication_year": StringIO(),
                 "language": StringIO()
             }
             self.accumulated = StringIO()
 
             self.in_main_title = False
+            self.in_title_journal = False
+            self.in_title_journal_abbrev = False
+            self.in_main_title = False
             self.in_abstract = False
+            self.in_publication_stmt = False
             self.is_footnote = False
             self.in_head_section = False
             self.in_sourceDesc = False
@@ -256,13 +266,19 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "biblStruct" and self.in_references:
             self.reference_string = ""
 
-        elif name == "title" and self.in_sourceDesc:
+
+        elif name =="publicationStmt":
+            self.in_publication_stmt = True
+
+        elif name == "title" and self.in_header:
             if attrs.getLength() != 0:
                 if "level" in attrs and attrs.getValue("level") == "j":
                     if "type" in attrs and attrs.getValue("type") == "abbrev":
-                        self.document.write("Journal abbrev.: ")
+                        self.metadata['journal_abbrev'] = StringIO()
+                        self.in_title_journal_abbrev = True
                     else:
-                        self.document.write("Journal: ")
+                        self.metadata['journal'] = StringIO()
+                        self.in_title_journal = True
                 elif "level" in attrs and attrs.getValue("level") == "a":
                     if "type" in attrs and attrs.getValue("type") == "main":
                         self.in_main_title = True
@@ -374,11 +390,20 @@ class TEIContentHandler(xml.sax.ContentHandler):
             self.document.write(os.linesep)
 
         elif name == "title" and self.in_sourceDesc:
-            self.document.write(self.accumulated.getvalue())
-            self.document.write(os.linesep)
-            self.document.write(os.linesep)
             if self.in_main_title:
+                self.document.write(self.accumulated.getvalue())
+                self.document.write(os.linesep)
+                self.document.write(os.linesep)
                 self.metadata['title'].write(self.accumulated.getvalue())
+                self.in_main_title = False
+
+        elif name == "title" and self.in_header:
+            if self.in_title_journal_abbrev:
+                self.metadata['journal_abbrev'].write(self.accumulated.getvalue())
+                self.in_title_journal_abbrev = False
+            elif self.in_title_journal:
+                self.metadata['journal'].write(self.accumulated.getvalue())
+                self.in_title_journal = False
 
         elif name == "title" and self.in_references:
             local_string = self.accumulated.getvalue().strip()
@@ -411,6 +436,12 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
             self.is_footnote = False
             self.is_raw = False
+
+        elif name =="publicationStmt":
+            self.in_publication_stmt = False
+
+        elif name == "publisher" and self.in_publication_stmt:
+            self.metadata['publisher'].write(self.accumulated.getvalue())
 
         elif name == "hi":
             if not self.in_references:
@@ -640,7 +671,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
         return self.language
 
     def clear(self):  # clear the accumulator for re-use
-        if self.accumulated != None:
+        if self.accumulated is not None:
             self.accumulated.close()
         self.accumulated = StringIO()
 
