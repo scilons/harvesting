@@ -113,7 +113,7 @@ def generate_docs_from_file_path(
                             continue
 
                         text, metadata = tei_doc
-                        lang = metadata.get("language", None)
+                        lang = metadata.pop("language", None)
 
                         if lang is None:
                             lang = "unknown"
@@ -133,6 +133,7 @@ def generate_docs_from_file_path(
                             language=lang,
                             source_file_path=source_file_path,
                             source_zip_content_path=source_zip_content_path,
+                            **metadata,
                         )
 
                         doc_counter += 1
@@ -296,7 +297,7 @@ if __name__ == "__main__":
         ),
         base_dir=str(output_dir_path),
         schema=schema,
-        partitioning=["language"],
+        partitioning=["language", "publication_year"],
         format="parquet",
         file_options=file_options,
         basename_template="part-{i}.parquet",

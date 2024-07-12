@@ -1,8 +1,7 @@
 import os
 
 from scilons_harvesting.parsers.TEI2text import convert_tei_file
-
-from .resources import TEST_DATA_PATH
+from tests.resources import TEST_DATA_PATH
 
 
 def test_extract_sample1_with_references():

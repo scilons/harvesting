@@ -3,8 +3,7 @@ from pathlib import Path
 
 from scilons_harvesting.grobid_to_parquet import generate_docs_from_file_path
 from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
-
-from .resources import TEST_DATA_PATH
+from tests.resources import TEST_DATA_PATH
 
 logger = logging.getLogger(__name__)
 

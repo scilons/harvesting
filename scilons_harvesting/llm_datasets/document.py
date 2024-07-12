@@ -47,6 +47,20 @@ class Document:
     source_zip_content_path: str | None = field(default=None)
     # metadata: dict[str, str | int | float | bool] = field(default_factory=dict)
 
+    # more metadata
+    doi: str | None = field(default=None)
+    authors: str | None = field(default=None)
+    title: str | None = field(default=None)
+    pdf_md5_hash: str | None = field(default=None)
+    publisher: str | None = field(default=None)
+    journal: str | None = field(default=None)
+    journal_abbrev: str | None = field(default=None)
+    publication_year: int = field(default=0)
+
+    def __post_init__(self):
+        if not isinstance(self.publication_year, int):
+            self.publication_year = 0
+
 
 def get_document_pa_schema():
     import pyarrow as pa
@@ -64,5 +78,13 @@ def get_document_pa_schema():
             # ("warc_date", pa.string()),
             ("source_file_path", pa.string()),
             ("source_zip_content_path", pa.string()),
+            ("doi", pa.string()),
+            ("authors", pa.string()),
+            ("title", pa.string()),
+            ("pdf_md5_hash", pa.string()),
+            ("publisher", pa.string()),
+            ("journal", pa.string()),
+            ("journal_abbrev", pa.string()),
+            ("publication_year", pa.uint32()),
         ]
     )
