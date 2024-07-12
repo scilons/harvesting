@@ -419,7 +419,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
         elif name == "author" and self.in_sourceDesc:
             self.metadata['authors'].append(self.current_author_str.getvalue().strip())
-            self.current_author_str = StringIO
+            self.current_author_str = StringIO()
 
         elif name == "author" and self.in_references:
             if self.reference_string is not None:
