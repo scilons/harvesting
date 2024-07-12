@@ -28,7 +28,7 @@ jobs:
           pip install --upgrade pip
           make install
           make install-for-tests
-      - name: Lint with flake8
+      - name: Lint with ruff
         run: |
           make lint
       - name: Test with pytest
