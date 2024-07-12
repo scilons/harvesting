@@ -1,21 +1,26 @@
 install:
 	@echo "--- 🚀 Installing project dependencies ---"
-	pip install requirements.txt
+	pip install -e ".[dev]"
 
 install-for-tests:
 	@echo "--- 🚀 Installing project dependencies for test ---"
-	pip install requirements.dev.txt
+	@echo "This ensures that the project is not installed in editable mode"
+	pip install ".[dev]"
 
 lint:
 	@echo "--- 🧹 Running linters ---"
-	# stop the build if there are Python syntax errors or undefined names
-	flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-	# exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
-	flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+	ruff format . 			# running ruff formatting
+	ruff check . --fix  	# running ruff linting
+
+lint-check:
+	@echo "--- 🧹 Check is project is linted ---"
+	# Required for CI to work, otherwise it will just pass
+	ruff format . --check						    # running ruff formatting
+	ruff check **/*.py 						        # running ruff linting
 
 test:
 	@echo "--- 🧪 Running tests ---"
-	pytest ./scilons_lm_datasets/tests/
+	pytest ./tests/
 
 pr:
 	@echo "--- 🚀 Running requirements for a PR ---"
