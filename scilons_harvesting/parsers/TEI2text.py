@@ -422,7 +422,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write(". ")
 
         elif name == "note":
-            if self.is_footnote or self.is_raw:
+            if self.is_footnote and not self.is_raw:
                 self.document.write(self.accumulated.getvalue())
                 self.document.write(os.linesep)
                 self.reference_string = None
