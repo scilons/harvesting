@@ -654,7 +654,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             )
         }
         metadata_list = {
-            key: ", ".join(self.metadata[key])
+            key: ", ".join(filter(lambda v: v.strip(), self.metadata[key]))
             for key in filter(
                 lambda k: type(self.metadata[k]) is list, self.metadata.keys()
             )
