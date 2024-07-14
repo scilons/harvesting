@@ -497,10 +497,11 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 self.document.write(" ")
                 self.label_out = True
             else:
-                # the general case, where the label can be defined inline in a formula, table or figure
-                self.document.write(" ")
-                self.document.write(self.accumulated.getvalue())
-                self.document.write(" ")
+                if not self.in_header:
+                    # the general case, where the label can be defined inline in a formula, table or figure
+                    self.document.write(" ")
+                    self.document.write(self.accumulated.getvalue())
+                    self.document.write(" ")
 
         elif name == "formula":
             if self.formula_string is not None:
