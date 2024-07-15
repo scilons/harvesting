@@ -23,7 +23,7 @@ We assume than the harvesting and the ingestion have been realized, and we have 
 
 ### Install
 
-This has been tested with Python 3.8-3.9. 
+This has been tested with Python <strike>3.8-3.9.</strike> 3.10
 
 ```console
 > git clone https://github.com/scilons/harvesting.git
@@ -37,7 +37,14 @@ It is advised to setup first a virtual environment to avoid falling into one of 
 > source env/bin/activate
 ```
 
-Install the dependencies, use:
+
+Install the package with dependencies, use:
+
+```console
+> make install
+```
+
+Or only install the dependencies, use:
 
 ```console
 > python3 -m pip install -r requirements.txt
@@ -212,3 +219,22 @@ The corresponding scripts and configs are organized as follows:
 - `scilons_lm_datasets`: A Python package that extends the lm-datasets framework and uses TEI2text parser.
 - `configs/lm_datasets_configs`: Configuration files are stored in this directory.
 - `scripts`: Bash/slurm scripts that execute the data preparation are stored and documented in this directory.
+
+
+## Development & Testing
+
+### Unit tests
+
+```bash
+make test
+```
+
+### Linting
+
+```bash
+make lint
+```
+
+## License
+
+Apache 2.0

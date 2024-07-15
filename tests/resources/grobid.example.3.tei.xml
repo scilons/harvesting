@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher>Institute of Electrical and Electronics Engineers (IEEE)</publisher>
+				<availability status="unknown"><p>Copyright Institute of Electrical and Electronics Engineers (IEEE)</p>
+				</availability>
+				<date type="published" when="2021">2021</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct>
+					<analytic>
+						<author>
+							<persName coords="1,36.17,204.55,162.87,9.83"><roleName>KUI XU , (Member, IEEE</roleName><forename type="first">Tao</forename><surname>Zhou</surname></persName>
+							<idno type="ORCID">0000-0001-6078-2575</idno>
+							<affiliation key="aff0">
+								<note type="raw_affiliation">College of Communications Engineering, PLA Army Engineering University, Nanjing 210007, China</note>
+								<orgName type="department">College of Communications Engineering</orgName>
+								<orgName type="institution">PLA Army Engineering University</orgName>
+								<address>
+									<postCode>210007</postCode>
+									<settlement>Nanjing</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName coords="1,107.34,226.74,22.68,6.86"><forename type="first">Kui</forename><surname>Xu</surname></persName>
+							<idno type="ORCID">0000-0001-6301-9145</idno>
+							<affiliation key="aff0">
+								<note type="raw_affiliation">College of Communications Engineering, PLA Army Engineering University, Nanjing 210007, China</note>
+								<orgName type="department">College of Communications Engineering</orgName>
+								<orgName type="institution">PLA Army Engineering University</orgName>
+								<address>
+									<postCode>210007</postCode>
+									<settlement>Nanjing</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName coords="1,210.55,204.55,67.41,9.83"><forename type="first">Xiaochen</forename><surname>Xia</surname></persName>
+							<idno type="ORCID">0000-0002-2186-4655</idno>
+							<affiliation key="aff0">
+								<note type="raw_affiliation">College of Communications Engineering, PLA Army Engineering University, Nanjing 210007, China</note>
+								<orgName type="department">College of Communications Engineering</orgName>
+								<orgName type="institution">PLA Army Engineering University</orgName>
+								<address>
+									<postCode>210007</postCode>
+									<settlement>Nanjing</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName coords="1,291.41,204.55,69.96,9.83"><roleName>AND</roleName><forename type="first">Wei</forename><surname>Xie</surname></persName>
+							<idno type="ORCID">0000-0002-9173-6499</idno>
+							<affiliation key="aff0">
+								<note type="raw_affiliation">College of Communications Engineering, PLA Army Engineering University, Nanjing 210007, China</note>
+								<orgName type="department">College of Communications Engineering</orgName>
+								<orgName type="institution">PLA Army Engineering University</orgName>
+								<address>
+									<postCode>210007</postCode>
+									<settlement>Nanjing</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName coords="1,364.25,204.55,53.86,9.83"><forename type="first">Jianhui</forename><surname>Xu</surname></persName>
+							<affiliation key="aff0">
+								<note type="raw_affiliation">College of Communications Engineering, PLA Army Engineering University, Nanjing 210007, China</note>
+								<orgName type="department">College of Communications Engineering</orgName>
+								<orgName type="institution">PLA Army Engineering University</orgName>
+								<address>
+									<postCode>210007</postCode>
+									<settlement>Nanjing</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System</title>
+					</analytic>
+					<monogr>
+						<title level="j" type="main">IEEE Access</title>
+						<title level="j" type="abbrev">IEEE Access</title>
+						<idno type="eISSN">2169-3536</idno>
+						<imprint>
+							<publisher>Institute of Electrical and Electronics Engineers (IEEE)</publisher>
+							<biblScope unit="volume">9</biblScope>
+							<biblScope unit="page" from="3828" to="3837"/>
+							<date type="published" when="2021" />
+						</imprint>
+					</monogr>
+					<idno type="MD5">CF05C13B56078D1ABE5B055610D69C8B</idno>
+					<idno type="DOI">10.1109/access.2020.3047450</idno>
+					<note type="submission">Received December 6, 2020, accepted December 17, 2020, date of publication December 25, 2020, date of current version January 7, 2021.</note>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.8.0-SNAPSHOT" ident="GROBID" when="2023-08-25T00:24+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<textClass>
+				<keywords>AIRS), cell-free massive multiple-input-multipleoutput</keywords>
+			</textClass>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s coords="1,100.06,297.79,369.80,8.91;1,43.42,309.75,95.03,8.91">The intelligent reflecting surface (IRS) is considered a core technology of next-generation mobile communication.</s><s coords="1,141.33,309.75,328.53,8.91;1,43.42,321.70,159.07,8.91">It has significant advantages in enhancing network coverage, spectrum efficiency, energy efficiency, and deployment cost.</s><s coords="1,205.24,321.70,264.62,8.91;1,43.42,333.66,426.44,8.91;1,43.42,345.61,368.32,8.91">Compared with the conventional massive multiple-input-multipleoutput (MIMO) system, cell-free massive MIMO overcomes the limitation imposed by inter-cell interference in traditional cellular mobile networks and realizes coherent transmission centered on users.</s><s coords="1,414.42,345.61,55.44,8.91;1,43.42,357.57,426.44,8.91;1,43.42,369.52,254.10,8.91">In this article, we consider a new application scenario for the IRS -an aerial IRS (AIRS)-aided cell-free massive MIMO system where multiple APs serve several users through an AIRS.</s><s coords="1,299.47,369.52,170.39,8.91;1,43.42,381.48,408.84,8.91">The users are in a ''shadow area'' where we cannot provide good quality of service (QoS) due to the remote location and the shelter of tall buildings.</s><s coords="1,454.37,381.48,15.49,8.91;1,43.42,393.43,426.44,8.91;1,43.42,405.39,275.96,8.91">Our goal is to optimize the power allocation and beamforming of each AP, the placement and reflection phase shift parameters of the AIRS to maximize the user's achievable rate.</s><s coords="1,322.33,405.39,147.54,8.91;1,43.42,417.35,426.44,8.91;1,43.42,429.30,64.54,8.91">Firstly, we consider the optimization for fixed placement of the AIRS, where we propose a joint optimization strategy to maximize the achievable rate of the user.</s><s coords="1,111.49,429.30,358.37,8.91;1,43.42,441.26,363.31,8.91">Then, we propose a fast optimal location search algorithm base on the path loss model to determine the optimal location of the AIRS and decrease the computational complexity.</s><s coords="1,409.52,441.26,60.34,8.91;1,43.42,453.21,426.44,8.91">The simulation results show that the proposed methods can improve the performance for the achievable rate of the system.</s><s coords="1,43.42,465.17,426.44,8.91;1,43.42,477.12,219.30,8.91">To the best of our knowledge, this article is the first to study the application scenario for the combination of IRS technology and a cell-free massive MIMO system.</s></p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<facsimile>
+		<surface n="1" ulx="0.0" uly="0.0" lrx="576.0" lry="782.929"/>
+		<surface n="2" ulx="0.0" uly="0.0" lrx="576.0" lry="782.929"/>
+		<surface n="3" ulx="0.0" uly="0.0" lrx="576.0" lry="782.929"/>
+		<surface n="4" ulx="0.0" uly="0.0" lrx="576.0" lry="782.929"/>
+		<surface n="5" ulx="0.0" uly="0.0" lrx="576.0" lry="782.929"/>
+		<surface n="6" ulx="0.0" uly="0.0" lrx="576.0" lry="782.929"/>
+		<surface n="7" ulx="0.0" uly="0.0" lrx="576.0" lry="782.929"/>
+		<surface n="8" ulx="0.0" uly="0.0" lrx="576.0" lry="782.929"/>
+		<surface n="9" ulx="0.0" uly="0.0" lrx="576.0" lry="782.929"/>
+		<surface n="10" ulx="0.0" uly="0.0" lrx="576.0" lry="782.929"/>
+	</facsimile>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>I. INTRODUCTION</head><p><s coords="1,36.17,567.53,241.20,8.91;1,36.17,579.48,93.11,8.91">Over the past decade, the mobile communication industry has developed rapidly.</s><s coords="1,133.89,579.48,143.48,8.91;1,36.17,591.44,241.20,8.91;1,36.17,603.39,35.13,8.91">Many key technologies have been studied in an effort to achieve the goal of a 1000-fold rate increase.</s><s coords="1,73.97,603.39,203.41,8.91;1,36.17,615.35,241.20,8.91;1,36.17,627.30,134.21,8.91">In past studies, the industry generally believed that wireless channels are uncontrollable due to the uncertainty of the propagation environment.</s><s coords="1,174.96,627.30,102.41,8.91;1,36.17,639.26,241.20,8.91;1,36.17,651.21,241.20,8.91">Most of the research on improving communication quality still focuses on optimizing the receiver and transmitter to adapt to the wireless channel.</s><s coords="1,36.17,663.17,241.20,8.91;1,36.17,675.12,241.20,8.91;1,36.17,687.08,172.77,8.91">In fact, using an intelligent reflecting surface (IRS), we can realize intelligent and reconfigurable wireless communication based on the propagation environment.</s></p><p><s coords="1,46.33,712.53,231.04,7.13;1,36.17,725.17,180.34,7.13">The associate editor coordinating the review of this manuscript and approving it for publication was Prakasam Periasamy .</s></p><p><s coords="1,307.04,555.57,231.24,8.91;1,297.08,567.53,241.20,8.91">IRS is also called a reconfigurable intelligent surface (RIS) <ref type="bibr" coords="1,323.95,567.53,10.58,8.91" target="#b0">[1]</ref>, <ref type="bibr" coords="1,342.79,567.53,11.62,8.91" target="#b1">[2]</ref> or software-controlled metasurface <ref type="bibr" coords="1,507.58,567.53,11.51,8.91" target="#b2">[3]</ref>- <ref type="bibr" coords="1,522.93,567.53,11.51,8.91" target="#b4">[5]</ref>.</s><s coords="1,297.08,579.48,241.20,8.91;1,297.08,591.44,241.20,8.91;1,297.08,603.39,241.20,8.91;1,297.08,615.35,163.88,8.91">It is a new technology that solves the problem of area coverage, energy spectrum efficiency, and spectrum efficiency and is considered as one of the core technologies supporting next-generation mobile communication.</s><s coords="1,465.64,615.35,72.65,8.91;1,297.08,627.30,241.20,8.91;1,297.08,639.26,241.20,8.91;1,297.08,651.21,241.20,8.91">Unlike traditional parabolic antennas or phased array antennas, IRS is a linear or planar structure that is controlled by a smart controller connected to the base station (BS) or the access point (AP).</s><s coords="1,297.08,663.17,241.20,8.91;1,297.08,675.12,166.40,8.91">An IRS contains many low-cost passive array elements, each of which has a sub-wavelength structure.</s><s coords="1,466.65,675.12,71.63,8.91;1,297.08,687.08,241.20,8.91;1,297.08,699.03,136.51,8.91">Each element can independently change the phase or amplitude of the incident signal using the smart controller.</s><s coords="1,437.62,699.03,100.66,8.91;1,297.08,710.99,241.20,8.91;1,297.08,722.94,241.20,8.91;2,36.17,66.29,104.09,8.91">By jointly designing the reflection phase of each element, we can realize the coherent superposition of reflected signals at specific positions to achieve beamforming <ref type="bibr" coords="2,126.15,66.29,10.58,8.91" target="#b5">[6]</ref>.</s><s coords="2,143.40,66.29,133.98,8.91;2,36.17,78.24,241.20,8.91;2,36.17,90.20,55.36,8.91">This is equivalent to ''changing'' the direction of the reflected signal so that it points to a specific location.</s><s coords="2,94.61,90.20,182.76,8.91;2,36.17,102.15,241.20,8.91;2,36.17,114.11,23.51,8.91">When the direct path between the transmitter and the receiver is blocked, the channel of the direct path is weak.</s><s coords="2,63.72,114.11,213.66,8.91;2,36.17,126.06,241.20,8.91;2,36.17,138.02,171.27,8.91">An IRS can be deployed at an appropriate location to establish a high-quality reflection channel to reflect the signal from the transmitter to the receiver.</s><s coords="2,210.65,138.02,66.73,8.91;2,36.17,149.97,241.20,8.91;2,36.17,161.93,241.20,8.91;2,36.17,173.88,207.93,8.91">By adjusting the reflection coefficient of each element in the IRS, the signals reflected by the IRS can be superposed coherently at the receiver to improve the quality of communication.</s><s coords="2,247.93,173.88,29.45,8.91;2,36.17,185.84,241.20,8.91;2,36.17,197.79,241.20,8.91;2,36.17,209.75,241.20,8.91;2,36.17,221.70,102.49,8.91">In fact, adjusting the reflection coefficient of the IRS is equivalent to changing the reflecting channel, which is why the IRS can realize real-time reconfigurable communication based on the propagation environment.</s></p><p><s coords="2,46.13,233.66,231.24,8.91;2,36.17,245.61,241.20,8.91;2,36.17,257.57,123.17,8.91">It is worth noting that although an IRS looks similar to a traditional multiple-input-multiple-output (MIMO) relay, there are obvious differences.</s><s coords="2,163.74,257.57,113.63,8.91;2,36.17,269.52,241.20,8.91;2,36.17,281.48,241.20,8.91;2,36.17,293.43,241.20,8.91;2,36.17,305.39,108.72,8.91">First, relay operations such as decoding and forwarding (DF) and amplifying and forwarding (AF) need to demodulate the received signals before forwarding them; consequently, the relays must possess signal processing capabilities.</s><s coords="2,147.93,305.39,129.44,8.91;2,36.17,317.34,241.20,8.91;2,36.17,329.30,99.68,8.91">In contrast, an IRS usually does not possess signal processing capability but instead simply reflects signals passively.</s><s coords="2,137.93,329.30,139.45,8.91;2,36.17,341.25,241.20,8.91">Therefore, there is no need to equip the IRS with a transmission radio frequency (RF) chain <ref type="bibr" coords="2,263.27,341.25,10.58,8.91" target="#b6">[7]</ref>.</s><s coords="2,36.17,353.21,241.20,8.91;2,36.17,365.17,241.20,8.91;2,36.17,377.12,72.37,8.91">Second, compared with traditional relays, IRS consumes little energy, and no additional thermal noise is introduced during the reflection.</s><s coords="2,111.94,377.12,165.44,8.91;2,36.17,389.08,199.01,8.91">IRS deployment costs are also low; they can even be deployed on urban building walls.</s><s coords="2,239.74,389.08,37.64,8.91;2,36.17,401.03,241.20,8.91;2,36.17,412.99,241.20,8.91;2,36.17,424.94,26.39,8.91">One way to improve the spectrum efficiency of the communication system is to deploy a large number of antennas at the AP or BS.</s><s coords="2,65.98,424.94,211.40,8.91;2,36.17,436.90,241.20,8.91;2,36.17,448.85,158.18,8.91">However, due to the limitations of antenna size and deployment cost, the number of antennas that can be equipped at the receiver and transmitter is limited.</s><s coords="2,196.38,448.85,81.00,8.91;2,36.17,460.81,241.20,8.91;2,36.17,472.76,178.82,8.91">Considering the cost and energy consumption, we want the number of antennas for APs and users to be as small as possible.</s><s coords="2,217.80,472.76,59.58,8.91;2,36.17,484.72,241.20,8.91;2,36.17,496.67,158.32,8.91">Using the IRS, we can achieve a performance gain that is similar to the performance of massive MIMO arrays.</s><s coords="2,197.71,496.67,79.66,8.91;2,36.17,508.63,241.20,8.91;2,36.17,520.58,112.06,8.91">Based on the above differences, the IRS has attracted increasing attention and has broad application prospects.</s></p><p><s coords="2,46.13,532.54,231.24,8.91;2,36.17,544.49,241.20,8.91;2,36.17,556.45,35.04,8.91">The existing studies on IRS mainly focus on the performance analysis and optimization of an IRS-assisted cellular network.</s><s coords="2,75.71,556.45,201.66,8.91;2,36.17,568.40,241.20,8.91;2,36.17,580.36,222.41,8.91">In <ref type="bibr" coords="2,88.51,556.45,10.58,8.91" target="#b7">[8]</ref>, the performance of an IRS-aided singleinput-single-output (SISO) communication system is studied, in which the authors compare an IRS with a DF relay.</s><s coords="2,261.88,580.36,15.49,8.91;2,36.17,592.31,241.20,8.91;2,36.17,604.27,241.20,8.91;2,36.17,616.22,241.20,8.91;2,36.17,628.18,241.20,8.91;2,36.17,640.13,56.57,8.91">The results show that the deployment of an IRS with a large number of reflection elements can achieve better performance under the premise of minimizing the total transmit power and maximizing energy efficiency when the system requires a high data rate.</s><s coords="2,95.16,640.13,182.22,8.91;2,36.17,652.09,241.20,8.91;2,36.17,664.04,241.20,8.91;2,36.17,676.00,22.96,8.91">In <ref type="bibr" coords="2,105.87,640.13,10.58,8.91" target="#b8">[9]</ref>, an IRS is deployed in a multiple-inputsingle-output (MISO) system to assist the communication between a multiple-antenna AP and several single-antenna users.</s><s coords="2,61.57,676.00,215.80,8.91;2,36.17,687.95,241.20,8.91;2,36.17,699.91,241.20,8.91;2,36.17,711.87,153.47,8.91">By jointly optimizing the transmit beamforming at the AP and the phase shift matrix of the IRS, the problem of minimizing transmit power under the constraint of the user signal-to-noise ratio (SNR) is solved.</s><s coords="2,193.39,711.87,83.99,8.91;2,36.17,723.82,241.20,8.91;2,297.08,66.29,241.20,8.91;2,297.08,78.24,241.20,8.91">In <ref type="bibr" coords="2,205.43,711.87,15.27,8.91" target="#b9">[10]</ref>, the capacity performance of an IRS aided-MIMO communication system is studied, and an IRS is used to assist the communication between a multi-antenna BS and a multi-antenna user.</s><s coords="2,297.08,90.20,241.20,8.91;2,297.08,102.15,241.20,8.91;2,297.08,114.11,205.27,8.91">An alternative iterative strategy is proposed to jointly optimize the IRS phase shift matrix and transmit the covariance matrix to improve the system capacity performance.</s><s coords="2,504.47,114.11,33.81,8.91;2,297.08,126.06,241.20,8.91;2,297.08,138.02,241.20,8.91">With the deepening research on IRS, academia has proposed a new IRS architecture-the aerial intelligent reflecting surface (AIRS).</s><s coords="2,297.08,149.97,241.20,8.91;2,297.08,161.93,241.20,8.91;2,297.08,173.88,195.75,8.91">Unlike conventional IRSs, AIRS can be deployed on aerial platforms such as unmanned aerial vehicles (UAVs) thus can provide stronger line-of-sight (LoS) links <ref type="bibr" coords="2,473.75,173.88,15.27,8.91" target="#b10">[11]</ref>.</s><s coords="2,497.21,173.88,41.08,8.91;2,297.08,185.84,241.20,8.91;2,297.08,197.79,87.55,8.91">Moreover, the AIRS can adapt to different propagation environments by changing its position.</s><s coords="2,388.14,197.79,150.15,8.91;2,297.08,209.75,194.51,8.91">With this mobility, AIRS can realize the panoramic reflection of incident signals <ref type="bibr" coords="2,472.50,209.75,15.27,8.91" target="#b11">[12]</ref>.</s></p><p><s coords="2,307.04,221.70,231.24,8.91;2,297.08,233.66,241.20,8.91;2,297.08,245.61,22.86,8.91">Cell-free massive MIMO has been considered a core architecture of the next-generation mobile communication network.</s><s coords="2,323.78,245.61,214.51,8.91;2,297.08,257.57,154.39,8.91">It overcomes the limitation of inter-cell interference in traditional cellular mobile networks.</s><s coords="2,453.77,257.57,84.51,8.91;2,297.08,269.52,241.20,8.91;2,297.08,281.48,241.20,8.91;2,297.08,293.43,241.20,8.91;2,297.08,305.39,102.39,8.91">In a cell-free massive MIMO system, multiple APs serve a small number of users in the coverage area simultaneously and realize user-centered coherent transmission under the control of a central processing unit (CPU) <ref type="bibr" coords="2,358.80,305.39,16.27,8.91" target="#b12">[13]</ref>- <ref type="bibr" coords="2,379.13,305.39,16.27,8.91" target="#b15">[16]</ref>.</s></p><p><s coords="2,307.04,317.34,231.24,8.91;2,297.08,329.30,39.55,8.91">Research on cell-free massive MIMO is being increasingly perfected.</s><s coords="2,341.13,329.30,197.15,8.91;2,297.08,341.26,45.65,8.91">However, some problems exist that need to be considered.</s><s coords="2,346.08,341.26,192.21,8.91;2,297.08,353.21,241.20,8.91;2,297.08,365.17,241.20,8.91;2,297.08,377.12,31.25,8.91">In the actual deployment of a cell-free massive MIMO system, the layout of urban buildings is uneven, and it is difficult to achieve uniform coverage in the deployment of APs.</s><s coords="2,332.19,377.12,206.10,8.91;2,297.08,389.08,241.20,8.91;2,297.08,401.03,180.95,8.91">For areas with a remote location or the shelter of tall buildings, the communication between users and APs is blocked; we call these ''shadow areas''.</s><s coords="2,482.82,401.03,55.46,8.91;2,297.08,412.99,241.20,8.91;2,297.08,424.94,241.20,8.91">In a cell-free massive MIMO system, we can choose the appropriate APs to serve a user based on their location, namely, AP clustering.</s><s coords="2,297.08,436.90,241.20,8.91;2,297.08,448.85,241.20,8.91;2,297.08,460.81,192.24,8.91">Specifically, we can serve users by clustering APs for these shadow areas, but the service quality may not be significantly improved because these areas are far from APs.</s><s coords="2,492.22,460.81,46.07,8.91;2,297.08,472.76,241.20,8.91;2,297.08,484.72,216.00,8.91">One simple way to improve the users' quality of service is to build more APSs in these areas to achieve high-density coverage.</s><s coords="2,515.85,484.72,22.44,8.91;2,297.08,496.67,241.20,8.91;2,297.08,508.63,108.04,8.91">However, the deployment cost and energy consumption increase as more APs are deployed.</s><s coords="2,408.02,508.63,130.26,8.91;2,297.08,520.58,87.29,8.91">Can we serve these shadow area users in another way?</s><s coords="2,387.12,520.58,151.16,8.91;2,297.08,532.54,241.20,8.91;2,297.08,544.49,33.76,8.91">Indeed, we can deploy an IRS to support the communication between users in a shadow area and the APs.</s></p><p><s coords="2,307.04,556.45,231.24,8.91;2,297.08,568.40,136.99,8.91">The addition of an IRS for a cell-free massive MIMO system solves the above problems.</s><s coords="2,436.40,568.40,101.89,8.91;2,297.08,580.36,241.20,8.91;2,297.08,592.31,127.90,8.91">For users in these shadow areas, the direct link is usually weak, so direct link transmission has poor performance.</s><s coords="2,429.15,592.31,109.13,8.91;2,297.08,604.27,141.42,8.91">In this case, an AIRS can be used to support communication.</s><s coords="2,441.41,604.27,96.88,8.91;2,297.08,616.22,241.20,8.91;2,297.08,628.18,176.20,8.91">Specifically, we can use an AIRS that is deployed on a UAV to support the communication between the APs and the user.</s><s coords="2,477.33,628.18,60.95,8.91;2,297.08,640.13,241.20,8.91;2,297.08,652.09,52.77,8.91">In this system, the smart controller of the AIRS is connected to the APs with a CPU.</s><s coords="2,354.23,652.09,184.05,8.91;2,297.08,664.04,241.20,8.91;2,297.08,676.00,241.20,8.91;2,297.08,687.96,190.72,8.91">All transmission parameters are adjusted by the CPU; and with channel estimation and some location technologies, the locations of APs, users and all the channel state information (CSI) are known by the CPU.</s><s coords="2,490.69,687.96,47.59,8.91;2,297.08,699.91,138.70,8.91">We call this information the ''user fingerprint''.</s><s coords="2,437.77,699.91,100.51,8.91;2,297.08,711.87,241.20,8.91;2,297.08,723.82,55.43,8.91">The ''shadow area'' users can be identified if the CPU obtains this ''user fingerprint information''.</s><s coords="2,354.19,723.82,184.09,8.91;3,36.17,66.29,85.85,8.91">Then, an AIRS is deployed by the CPU to assist with communication.</s><s coords="3,125.66,66.29,151.71,8.91;3,36.17,78.24,212.40,8.91">The advantages of adding AIRS to a cell-free massive MIMO system are listed as follows.</s></p><p><s coords="3,46.13,90.20,231.24,8.91;3,36.17,102.15,84.30,8.91">• The cost of deploying an AIRS is lower than the cost of deploying more APs.</s></p><p><s coords="3,46.13,114.11,231.25,8.91;3,36.17,126.06,47.32,8.91">• The power consumption of an AIRS is also lower than that of APs.</s></p><p><s coords="3,46.13,138.02,231.25,8.91;3,36.17,149.97,241.20,8.91;3,36.17,161.93,176.11,8.91">• The AIRS is deployed on a flyer such as a UAV or a balloon, so it can dynamically adjust its own location to serve users in different propagation environments.</s></p><p><s coords="3,46.13,173.88,231.24,8.91;3,36.17,185.84,137.66,8.91">• The addition of AIRS can improve the area coverage in a cell-free massive MIMO system.</s></p><p><s coords="3,46.13,197.79,231.24,8.91;3,36.17,209.75,32.13,8.91">The main contributions of this article are summarized as follows.</s><s coords="3,73.19,209.75,204.18,8.91;3,36.17,221.70,241.20,8.91;3,36.17,233.66,62.15,8.91">In this article, we extend the application of the IRS from traditional cellular networks to a cell-free Massive MIMO system.</s><s coords="3,102.08,233.66,175.29,8.91;3,36.17,245.61,241.20,8.91;3,36.17,257.57,241.20,8.91">We study an AIRS-aided cell-free massive MIMO downlink system where numbers of APs serve a single-antenna user in the ''shadow area'' through an AIRS.</s></p><p><s coords="3,36.17,269.52,241.20,8.91;3,36.17,281.48,241.20,8.91">We propose an interactive iterative optimization algorithm to maximize the achievable rate of the user at a fixed position.</s><s coords="3,36.17,293.43,241.20,8.91;3,36.17,305.39,241.20,8.91;3,36.17,317.34,202.86,8.91">Then we consider the effect of AIRS's location on achievable rate performance and propose a fast optimal location search algorithm to find the optimal position of the AIRS.</s></p><p><s coords="3,46.13,329.30,176.68,8.91">The organization of this article is as follows.</s><s coords="3,225.22,329.30,52.15,8.91;3,36.17,341.25,241.20,8.91;3,36.17,353.21,241.20,8.91;3,36.17,365.17,82.94,8.91">In Section II, we will introduce the system model of the AIRS-aided cellfree massive MIMO system and formulate the problem to be solved in this article.</s><s coords="3,121.62,365.17,155.76,8.91;3,36.17,377.12,241.20,8.91;3,36.17,389.08,241.20,8.91;3,36.17,401.03,241.20,8.91">In Section III, we begin by considering the case of AIRS with a fixed position; we use a joint iteration method to jointly optimize the phase shift of AIRS, the transmit power allocation and the precoding vectors of all APs.</s><s coords="3,36.17,412.99,241.20,8.91;3,36.17,424.94,241.20,8.91;3,36.17,436.90,146.06,8.91">Then, we consider the case of AIRS with a movable position, and we use a fast optimal location search algorithm to obtain the optimal placement of the AIRS.</s><s coords="3,185.60,436.90,91.77,8.91;3,36.17,448.85,241.20,8.91;3,36.17,460.81,111.51,8.91">In Section IV, we will perform a simulation of a real scene to verify the performance of the proposed algorithm.</s><s coords="3,152.11,460.81,125.26,8.91;3,36.17,472.76,79.69,8.91">Finally, we will conclude this article in Section V.</s></p><p><s coords="3,46.13,484.72,199.35,8.91">The notations used in this article are listed below.</s><s coords="3,248.27,484.72,29.10,8.91;3,36.17,496.81,13.31,8.67;3,52.25,491.82,8.43,4.50;3,60.67,496.67,126.71,8.91">We use j = √ -1 to express an imaginary unit.</s><s coords="3,189.13,496.67,88.25,8.91;3,36.17,508.63,156.90,8.91">For readability, we use bold capital letters to denote matrices.</s><s coords="3,196.62,508.63,80.76,8.91;3,36.17,520.58,154.76,8.91">A vector is denoted by an italic and bold lowercase letter.</s><s coords="3,194.50,520.58,82.88,8.91;3,36.17,532.54,202.71,9.24;3,238.88,530.65,18.07,6.59;3,258.38,532.54,2.49,8.91">Here, we denote the space of M × N as a complex-valued matrix by C M ×N .</s><s coords="3,263.69,532.54,13.69,8.91;3,36.17,544.41,241.21,9.96;3,36.17,556.45,84.91,9.88">For a vector g, we use |g| to denote the 1 -norm and use g to denote the 2 -norm.</s><s coords="3,123.05,555.79,154.33,9.96;3,36.17,568.40,241.20,8.91;3,36.17,580.36,54.33,8.91">Additionally, we use arg (g) to denote a vector, each element of which is a phase of the corresponding element in g.</s><s coords="3,94.28,580.36,183.10,8.91;3,36.17,592.31,241.20,8.91;3,36.17,604.19,18.83,8.99">We use diag(g) to denote a diagonal matrix, where each diagonal element is the corresponding element in x.</s><s coords="3,58.61,604.27,74.19,8.91;3,133.76,602.38,4.21,6.59;3,143.13,604.27,24.08,8.91;3,168.18,602.38,5.47,6.59;3,178.56,604.27,98.82,8.91;3,36.17,616.22,133.78,8.91">For a matrix F, F T and F H denote its transpose and conjugate transpose, respectively.</s><s coords="3,172.64,616.22,104.74,8.91;3,36.17,628.18,241.21,8.91;3,36.17,640.13,45.94,8.91">For a plural C, we use |C| to express the modulus of C, and we use arg(C) to denote the phase of C.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>II. SYSTEM AND CHANNEL MODEL A. SYSTEM MODEL</head><p><s coords="3,36.17,699.91,241.20,8.91;3,36.17,711.86,143.88,8.91">As shown in Fig. <ref type="figure" coords="3,112.69,699.91,3.74,8.91" target="#fig_0">1</ref>, some APs serve several users in this system under the control of a CPU.</s><s coords="3,183.14,711.86,94.24,8.91;3,36.17,723.82,241.20,8.91;3,297.08,211.77,241.20,8.91">The CPU knows which user is in the shadow area by ''user fingerprint information'', and it deploys an AIRS to assist with the communication.</s><s coords="3,297.08,223.73,241.20,8.91">The AIRS is deployed on a UAV, so it can move aerially.</s><s coords="3,297.08,235.68,241.20,8.91;3,297.08,247.64,241.20,8.91;3,297.08,259.59,182.52,8.91">In practice, the AIRS cannot be placed at any point in the air because it needs to be placed away from the shelters, and the flight altitude of the AIRS is also limited.</s><s coords="3,482.39,259.59,55.89,8.91;3,297.08,271.49,91.07,8.97">The placeable area is expressed as A.</s></p><p><s coords="3,307.04,283.50,209.61,8.91">We assume there are N APs and K shadow-area users.</s><s coords="3,518.37,283.50,19.92,8.91;3,297.08,295.46,241.21,8.91;3,297.08,307.41,87.13,8.91">Each AP is deployed with M antennas, and the AIRS consists of R reflection elements.</s><s coords="3,386.69,307.41,151.59,8.91;3,297.08,319.37,209.25,8.91">For the sake of discussion, we assume there is only one user in the shadow area, thus, K = 1.</s><s coords="3,508.04,319.37,30.25,8.91;3,297.08,331.32,177.98,8.91">We will research multi-user cases in our future work.</s><s coords="3,477.58,331.32,60.70,8.91;3,297.08,343.28,240.71,9.81;3,297.08,355.23,131.70,8.91">To simplify the description, we set up a coordinate system, where the AP m and the user is in the x-o-z plane.</s><s coords="3,431.19,355.17,91.67,8.97">A is in the x-o-z plane.</s><s coords="3,525.27,355.23,13.01,8.91;3,297.08,367.11,188.53,8.99">So, the coordinates of the AIRS are l = (x, 0, h).</s><s coords="3,489.06,367.19,49.23,8.91;3,297.08,379.14,241.21,8.91;3,297.08,391.10,39.85,8.91">In this case, we will optimize the horizontal coordinate x and height h of the AIRS.</s></p><p><s coords="3,307.04,403.05,231.24,8.91;3,297.08,415.01,105.76,8.91">All the direct links are blocked by tall buildings, so we assume they do not exist.</s><s coords="3,406.74,415.01,131.55,8.91;3,297.08,426.96,104.39,8.91">The transmit power of each AP is controlled by the CPU.</s><s coords="3,404.80,426.96,133.48,8.91;3,297.08,438.92,51.23,8.91">All APs transmit at the full allocated power.</s><s coords="3,351.91,438.92,186.37,8.91;3,297.08,450.15,64.93,10.53">We define the power allocation coefficient of nth AP as λ n .</s><s coords="3,364.41,450.15,173.88,9.96;3,297.08,468.01,63.11,10.61">The power allocation vector is defined as λ, λ = (λ 1 , λ 2 , . . .</s><s coords="3,361.86,468.01,78.60,10.53;3,446.11,460.89,5.05,6.59;3,442.36,479.85,13.48,6.59;3,457.50,468.01,30.51,10.53">, λ N ); then, we have N n=1 λ n = 1.</s><s coords="3,489.91,468.74,48.38,8.91;3,297.08,486.07,98.16,8.91">P represents the total transmit power.</s><s coords="3,398.25,486.07,140.03,8.91;3,297.08,498.03,43.64,8.91">All APs are serving the user at the same time.</s><s coords="3,343.66,498.03,194.62,8.91;3,297.08,509.98,11.04,8.91">The signal received at the user can be expressed as:</s></p><formula xml:id="formula_0" coords="3,298.84,531.43,239.44,25.19">y = (h r (l) G 1 (l) Pλ 1 w 1 + h r (l) G 2 (l) Pλ 2 w 2 + . . . + h r (l) G N (l) Pλ N w N )x + δ (1)</formula><p><s coords="3,297.08,568.32,71.14,9.89;3,368.22,566.41,14.35,6.77;3,386.71,568.40,151.58,8.91;3,297.08,580.36,34.07,8.91">where h r (l) ∈ C 1×R represents the channel from AIRS to the user.</s><s coords="3,334.51,580.21,44.29,9.96;3,378.81,578.47,16.87,6.59;3,400.31,580.36,137.98,8.91;3,297.08,592.31,71.76,8.91">G n (l) ∈ C R×M denotes the channel from the n-th AP to the AIRS.</s><s coords="3,373.48,592.23,164.81,8.99">l denotes the coordinates of the AIRS.</s><s coords="3,297.08,604.27,241.20,8.91;3,297.08,616.14,241.21,8.99;3,297.08,628.18,24.14,8.91">In this article, we only consider the optimization for the height h and horizontal position x of the AIRS, so l = (x, h).</s><s coords="3,324.75,628.03,213.54,9.96;3,297.08,640.05,26.78,8.99">As we can see, the channels h r (l) and G n (l) change with l.</s></p><p><s coords="3,342.11,642.26,19.15,7.11;3,361.27,638.24,15.19,6.59;3,380.76,640.13,157.53,8.91">∈ C R×R is the phase shift matrix of the AIRS.</s><s coords="3,312.54,651.36,51.75,10.61;3,364.29,650.20,28.27,11.77;3,392.56,650.20,25.92,11.13">= diag η 1 e jθ 1 , η 2 e jθ 2 , . . .</s><s coords="3,420.14,651.36,14.73,10.53;3,434.87,650.20,103.42,11.70;3,297.08,663.32,51.43,9.96">η R e jθ R , where η i ∈ [0, 1] , i = 1, 2, . . .</s><s coords="3,350.17,663.32,188.12,9.96;3,297.08,676.00,193.11,8.91">, R, represents the amplitude reflection coefficient of the corresponding element at the AIRS.</s><s coords="3,493.08,676.00,45.20,8.91;3,297.08,687.95,241.20,8.91;3,297.08,699.91,185.65,8.91">In practice, we usually set the value of all amplitude reflection coefficients to 1 to achieve the whole reflection.</s><s coords="3,486.82,699.18,51.46,10.53;3,297.08,711.86,241.21,8.91">θ i represents the phase shift coefficient of the i-th element at the AIRS.</s><s coords="3,297.08,723.82,241.20,8.91;4,36.17,65.56,126.43,10.53">Here, we assume the AIRS has a continuous phase shift, so θ i ∈ [0, 2π ), i = 1, 2, . . .</s><s coords="4,164.26,65.56,113.12,10.53;4,36.17,78.16,171.51,9.89;4,213.14,76.02,3.79,6.77;4,222.72,77.51,54.66,9.96;4,36.17,90.20,203.46,8.91">, R. w n is the beamforming vector at the n-th AP, which satisfies w n 2 ≤ 1. δ is the additive white Gaussian noise (AWGN) at the user.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>B. CHANNEL MODEL</head><p><s coords="4,36.17,127.03,241.20,8.91;4,36.17,138.99,241.20,8.91;4,36.17,150.95,241.21,8.91;4,36.17,162.17,84.96,9.96">Suppose that both APs and the AIRS are sub-wavelength uniform linear arrays (ULAs), the spacing between each antenna of the AP and each element of the AIRS is d = 0.5ν, and ν is the wavelength.</s><s coords="4,125.35,162.90,152.02,8.91;4,36.17,174.86,241.20,8.91">The antennas at each AP are placed vertically, and the AIRS is placed parallel to the ground.</s><s coords="4,36.17,186.66,241.21,9.96;4,36.17,198.77,8.30,8.91">So the baseband equivalent channels G n and h r is expressed as</s></p><formula xml:id="formula_1" coords="4,67.87,213.41,209.51,67.42">G n (l) = L 1 i=1 β G n,i (l) a r φ G n,i (l) a H t (ϕ G n,i (l) ) (2) h r (l) = L 2 i=1 β h r,i (l) a H t (ϕ h r,i (l) )<label>(3)</label></formula><p><s coords="4,36.17,287.14,241.21,9.88;4,36.17,298.95,132.84,9.96">where L 1 and L 2 denote the total number of paths for the channel G n and h r respectively.</s><s coords="4,173.06,299.10,104.32,8.91;4,36.17,310.32,241.21,9.96;4,36.17,323.01,89.21,8.91">For each channel, we set i = 1 to denote the LoS path and i &gt; 1 to denote the non-lineof-sight (NLoS) paths.</s><s coords="4,127.52,322.28,149.85,11.45;4,36.17,334.96,166.56,8.91">φ G n,i (l) is the angle of arrival (AoA) of the i-th path from the n-th AP to the AIRS.</s><s coords="4,204.73,334.23,72.65,11.45;4,36.17,346.19,241.20,11.40;4,36.17,358.92,190.82,8.91">ϕ G n,i (l) is the angle of departure (AoD) of the i-th path at the n-th AP. ϕ h r,i (l) is the AoD of the i-th path from the AIRS to the user.</s><s coords="4,229.71,358.20,47.67,11.45;4,36.17,370.26,241.20,11.45">a r φ G n,i (l) , a t ϕ G n,i (l) and a t ϕ h r,i (l) are the vectors of antenna arrays.</s><s coords="4,36.17,382.94,126.90,8.91">We can express them as follows</s></p><formula xml:id="formula_2" coords="4,52.92,398.53,220.58,33.32">a r φ G n,i (l) = [1, e -j2π d ν sin(φ G n,i (l) ) , e -j2π d ν 2 sin(φ G n,i (l) ) , . . . , e -j(R-1)2π d ν sin(φ G n,i (l) ) ] T (<label>4</label></formula><formula xml:id="formula_3" coords="4,273.51,422.61,3.87,8.91">)</formula><formula xml:id="formula_4" coords="4,52.92,434.12,220.58,33.32">a t ϕ G n,i (l) = [1, e -j2π d ν sin(ϕ G n,i (l) ) , e -j2π d ν 2 sin(ϕ G n,i (l) ) , . . . , e -j2π d ν (M -1) sin(ϕ G n,i (l) ) ] T (<label>5</label></formula><formula xml:id="formula_5" coords="4,273.51,458.21,3.87,8.91">)</formula><formula xml:id="formula_6" coords="4,52.92,469.72,220.58,33.19">a t ϕ h r,i (l) = [1, e -j2π d ν sin(ϕ h r,i (l) ) , e -j2π d ν 2 sin(ϕ h r,i (l) ) , . . . , e -j2π d ν (R-1) sin(ϕ h r,i (l) ) ] T (<label>6</label></formula><formula xml:id="formula_7" coords="4,273.51,493.67,3.87,8.91">)</formula><p><s coords="4,36.17,511.58,241.21,10.53;4,36.17,524.26,61.82,8.91">β n is the path loss of the corresponding channel, which can be expressed as</s></p><formula xml:id="formula_8" coords="4,106.82,540.07,166.68,23.80">β n (d(l)) = β 0 ( d(l) d 0 ) -α . (<label>7</label></formula><formula xml:id="formula_9" coords="4,273.51,546.91,3.87,8.91">)</formula><p><s coords="4,36.17,568.26,241.21,10.61;4,36.17,580.94,43.07,8.91">β 0 denotes the path loss at d 0 = 1, and α represents the path loss factor.</s><s coords="4,46.13,592.90,231.24,8.91;4,36.17,604.85,241.20,8.91;4,36.17,616.81,241.20,8.91;4,36.17,628.76,121.20,8.91">Since the AIRS is deployed in the air, for each channel, the LoS path is much stronger than the NLoS path, we can assume that all the channels forming APs to the user through the AIRS only have LoS path.</s><s coords="4,160.11,628.61,116.12,9.96;4,36.17,640.72,79.41,8.91">Then the channels G n and h r can be simplified as</s></p><formula xml:id="formula_10" coords="4,81.21,656.96,196.17,29.06">G n (l) = β G n (l) a r φ G n (l) a H t (ϕ G n (l) ) (8) h r (l) = β h r (l) a H t (ϕ h r (l) )<label>(9)</label></formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>C. PROBLEM FORMULATION</head><p><s coords="4,36.17,711.86,241.20,8.91;4,36.17,723.82,241.20,8.91;4,297.08,66.29,30.17,8.91">In this article, we mainly consider the user's achievable rate optimization for the AIRS-aided cell-free massive MIMO system.</s><s coords="4,329.45,66.29,208.84,8.91;4,297.08,78.24,241.20,8.91;4,297.08,89.47,241.21,10.53;4,297.08,101.42,21.48,9.96">Therefore, the purpose is to maximize the achievable rate of the user by jointly designing the transmit power allocation vector λ, the precoding vector of each AP w n , n = 1, . . .</s><s coords="4,320.22,101.42,218.07,9.96;4,297.08,114.03,77.82,8.99">, N , the phase shift matrix , and the placement of the AIRS l, l ∈ A.</s><s coords="4,378.20,114.11,160.09,8.91;4,297.08,126.06,49.81,8.91">Here we assume all the CSI are known by the CPU.</s><s coords="4,349.79,126.06,188.49,8.91;4,297.08,138.02,241.20,8.91;4,297.08,149.97,136.94,8.91">However the CSI is difficult to obtain, channel estimation for IRS-aided cell-free Massive MIMO system will be studied in our future work.</s><s coords="4,436.61,149.97,101.68,8.91;4,297.08,161.85,241.21,8.99;4,297.08,173.88,8.30,8.91">When the AIRS is placed in position l, the received SNR at the user can be expressed as</s></p><formula xml:id="formula_11" coords="4,341.91,188.38,192.23,42.19">γ (l) = N n=1 h r (l) G n (l) √ Pλ n w n σ 2 2 . (<label>10</label></formula><formula xml:id="formula_12" coords="4,534.14,214.23,4.15,8.91">)</formula><p><s coords="4,297.08,235.73,202.68,8.91">The achievable rate of the user can be expressed as</s></p><formula xml:id="formula_13" coords="4,319.26,252.28,183.49,42.19">Ra(l) = log 2 (1 + N n=1 h r (l) G n (l) √ Pλ n w n σ<label>2 2</label></formula><p><s coords="4,503.25,278.13,35.04,8.91">). ( <ref type="formula" coords="4,525.84,278.13,8.30,8.91">11</ref>)</s></p><p><s coords="4,297.08,299.63,177.52,8.91">Thus, the objective function is formulated as</s></p><formula xml:id="formula_14" coords="4,312.63,319.23,213.09,52.04">P1 : max λ,w n , ,l Ra(l) =log 2 (1 + P N n=1 h r (l) G n (l) √ λ n w n σ<label>2 2</label></formula><p><s coords="4,526.22,354.92,3.32,8.91">)</s></p><formula xml:id="formula_15" coords="4,317.61,375.14,216.53,74.52">s.t. N n λ n = 1; w n 2 ≤ 1, n = 1, . . . , N ; θ r ∈ [0, 2π ), r = 1, . . . R; l ∈ A. (<label>12</label></formula><formula xml:id="formula_16" coords="4,534.14,440.76,4.15,8.91">)</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>III. OPTIMIZATION STRATEGY</head><p><s coords="4,297.08,476.86,241.20,8.91;4,297.08,488.81,241.20,8.91;4,297.08,500.77,88.43,8.91">As we can see from (P1), it is very difficult to optimize all system parameters at the same time, so we will use a gradual optimization strategy.</s><s coords="4,390.33,500.77,147.95,8.91;4,297.08,512.72,157.93,8.91">First, we consider the optimization strategy of AIRS with a fixed position.</s><s coords="4,458.09,512.72,80.19,8.91;4,297.08,524.68,177.67,8.91">Then, we expand to the case to an AIRS with a variable position.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A. OPTIMIZATION FOR AIRS WITH FIXED POSITION</head><p><s coords="4,297.08,561.77,241.20,8.91;4,297.08,573.72,241.20,8.91;4,297.08,585.68,78.86,8.91">In this case, we do not consider the impact of AIRS location on system performance and assume that the AIRS is placed in a fixed position.</s><s coords="4,379.86,585.68,158.42,8.91;4,297.08,597.63,50.65,8.91;4,325.22,617.23,16.03,8.91">So, the objective function (P1) can be simplified to P2 :</s></p><formula xml:id="formula_17" coords="4,329.37,627.08,183.76,42.19">max λ n ,w n , Ra =log 2 (1 + P N n=1 h r G n √ λ n w n σ<label>2 2</label></formula><p><s coords="4,513.63,652.92,3.32,8.91">)</s></p><formula xml:id="formula_18" coords="4,335.19,673.15,198.95,60.48">s.t. N n λ n = 1; w n 2 ≤ 1, n = 1, . . . , N ; θ r ∈ [0, 2π ), r = 1, . . . R. (<label>13</label></formula><formula xml:id="formula_19" coords="4,534.14,723.82,4.15,8.91">)</formula><p><s coords="5,46.13,66.29,231.24,8.91;5,36.17,78.24,43.14,8.91">We will use an interactive iterative optimization method to solve (P2).</s><s coords="5,81.92,78.24,195.46,8.91;5,36.17,90.20,241.20,8.91;5,36.17,102.15,95.45,8.91">Since there is only one user in the system and all APs serve the user simultaneously, there is no interference between different users.</s><s coords="5,134.24,102.15,143.13,8.91;5,36.17,113.38,138.99,10.61">When the power distribution coefficient of each AP λ = [λ 1 , λ 2 , . . .</s><s coords="5,176.82,113.38,100.56,10.53;5,36.17,126.06,26.01,8.91;5,78.80,126.06,198.57,8.91;5,36.17,138.02,241.20,8.91;5,36.17,149.97,130.87,8.91">, λ N ] and the phase shift matrix are determined, the optimal precoding vector of each AP is the maximum ratio transmission (MRT) precoding <ref type="bibr" coords="5,51.39,149.97,15.27,8.91" target="#b16">[17]</ref>, which can be written as</s></p><formula xml:id="formula_20" coords="5,78.54,166.30,198.84,26.85">w opt n = (h r G n ) H h r G n 2 , n = 1, . . . , N .<label>(14)</label></formula><p><s coords="5,36.17,198.84,241.20,9.89;5,36.17,210.73,119.87,9.96;5,156.54,208.99,9.68,6.59;5,169.81,210.88,8.30,8.91">As we can see from ( <ref type="formula" coords="5,117.28,198.92,7.64,8.91" target="#formula_20">14</ref>), the w n mainly depend on the channel G n , thus we can simplified w n opt as</s></p><formula xml:id="formula_21" coords="5,111.96,227.06,161.27,26.97">w opt * n = a t (ϕ G n ) a t (ϕ G n ) 2 (<label>15</label></formula><formula xml:id="formula_22" coords="5,273.23,234.19,4.15,8.91">)</formula><p><s coords="5,36.17,259.81,241.20,8.91;5,36.17,271.76,241.20,8.91;5,36.17,283.64,59.23,9.89">This method is studied in <ref type="bibr" coords="5,142.26,259.81,15.27,8.91" target="#b11">[12]</ref>, which means we just beamforming the signal at each AP to the AIRS and do not consider the channel h r .</s><s coords="5,97.37,283.72,180.01,8.91;5,36.17,295.67,71.12,8.91">We will compare the two different beamforming methods later.</s></p><p><s coords="5,46.13,306.90,120.73,10.61">When w n and λ = [λ 1 , λ 2 , . . .</s><s coords="5,168.52,306.90,108.86,10.53;5,36.17,319.50,171.94,8.99">, λ N ] are fixed, the channel h is determined, which can be expressed as</s></p><formula xml:id="formula_23" coords="5,114.78,337.02,162.60,31.53">h = N n=1 G n λ n w n .<label>(16)</label></formula><p><s coords="5,36.17,375.60,130.32,8.91;5,98.58,399.00,56.99,8.91;5,155.57,403.16,3.79,6.77;5,159.85,399.00,8.30,8.91">Then, the problem (P2) becomes P3 : max log 2 (1</s></p><formula xml:id="formula_24" coords="5,121.00,391.93,152.23,34.92">+ P |h r h| σ 2 ) s.t. θ r ∈ [0, 2π ). (<label>17</label></formula><formula xml:id="formula_25" coords="5,273.23,417.04,4.15,8.91">)</formula><p><s coords="5,36.17,436.42,241.20,8.91;5,36.17,448.38,26.01,8.91;5,77.39,448.38,199.99,8.91;5,36.17,460.33,79.08,8.91">To solve (P2), we need to set all the values of the diagonal matrix so that the reflected signals are coherently superimposed at the user.</s><s coords="5,117.73,459.60,159.64,10.53;5,36.17,472.29,92.70,8.91">Therefore, the value of θ n should satisfy the following equation:</s></p><formula xml:id="formula_26" coords="5,65.50,489.27,207.72,13.38">θ opt n = -arg([h r ] n [h] n ), n = 1, . . . , R. (<label>18</label></formula><formula xml:id="formula_27" coords="5,273.23,491.66,4.15,8.91">)</formula><p><s coords="5,47.00,510.31,230.38,9.96">is a reference alignment phase; here, we can set = π.</s></p><p><s coords="5,36.17,522.92,212.88,9.89">[h] n and [h r ] n are the n-th elements of h and h r .</s><s coords="5,253.58,523.00,23.79,8.91;5,36.17,534.22,55.18,10.53">When θ n , n = 1, . . .</s><s coords="5,93.01,534.22,184.36,9.96;5,36.17,546.83,15.77,8.99;5,51.94,546.76,219.02,10.89">, R is determined, we can use the current gain of q n =h r G n to reallocate the transmit power of each AP.</s></p><formula xml:id="formula_28" coords="5,82.08,563.60,195.30,44.40">λ opt n = q n 2 2 N n=1 q n 2 2 n = 1, . . . , N .<label>(19)</label></formula><p><s coords="5,46.13,615.05,231.24,8.91;5,36.17,627.01,241.20,8.91;5,36.17,638.96,62.23,8.91">To obtain better achievable rate performance, we need to repeat the above steps until the achievable rate of the user converges.</s><s coords="5,101.87,638.96,175.50,8.91;5,36.17,650.92,61.72,8.91">The specific algorithmic implementation is in Algorithm 1.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>B. OPTIMIZATION OF VARIABLE POSITION</head><p><s coords="5,36.17,687.95,241.20,8.91;5,36.17,699.91,34.60,8.91">Now we consider the optimization of the AIRS with a variable position.</s><s coords="5,72.43,699.85,204.94,8.97;5,36.17,711.86,241.20,8.91;5,36.17,723.82,86.35,8.91">If the AIRS can move freely in A, we need to find the optimal placement to maximize system performance for the user's achievable rate.</s><s coords="5,124.31,723.82,153.07,8.91">So, the objective function is again (P1).</s><s coords="5,329.46,137.23,82.36,8.91">Optimize by (18).</s><s coords="5,314.51,149.03,15.50,8.94;5,307.04,160.99,46.47,9.06;5,353.51,165.29,3.79,6.59;5,357.80,160.41,48.99,9.96">end 5. Obtain q n , n = 1, . . .</s><s coords="5,408.45,160.41,23.74,9.96;5,432.19,160.99,44.97,10.89">, N , q n =h r G n .</s><s coords="5,480.61,161.14,57.68,8.91;5,307.04,173.09,134.43,8.91">Reallocate the transmit power according to (19).</s><s coords="5,444.22,172.37,64.20,9.96">Obtain a new λ.</s><s coords="5,511.17,173.09,27.12,8.91;5,307.04,184.32,112.66,10.53">Obtain the optimized w n , n = 1, . . .</s><s coords="5,421.36,184.32,76.73,9.96">, N by ( <ref type="formula" coords="5,453.28,185.05,8.30,8.91" target="#formula_20">14</ref>) or <ref type="bibr" coords="5,479.01,185.05,15.27,8.91" target="#b14">(15)</ref>.</s><s coords="5,307.04,196.85,171.30,9.06">6. Calculate the achievable rate Ra by <ref type="bibr" coords="5,459.25,197.00,15.27,8.91" target="#b10">(11)</ref>.</s><s coords="5,480.75,197.00,57.53,8.91;5,307.04,208.81,150.81,9.06">Check convergence, if yes, stop; if no, go to Step 2.</s></p><p><s coords="5,307.04,257.10,231.24,8.91;5,297.08,269.05,68.91,8.91">To solve this problem, we need to consider the impact of AIRS placement.</s><s coords="5,368.76,269.05,169.52,8.91;5,297.08,281.01,139.38,8.91">If the AIRS can be placed in any position, the problem will be easy to solve.</s><s coords="5,439.83,281.01,98.45,8.91;5,297.08,292.90,241.20,8.97;5,297.08,304.92,127.26,8.91">In this case, the optimal height h is the lowest in A that has the shortest distance to both the AIRS and the user.</s><s coords="5,427.99,304.92,110.30,8.91;5,297.08,316.87,241.20,8.91;5,297.08,328.83,178.60,8.91">However, the AIRS cannot be placed anywhere due to the flight height limit, and the placement requires it avoids building shelter.</s><s coords="5,478.21,328.77,60.08,8.97;5,297.08,340.78,241.20,8.91">A usually does not include all areas of the air and tends to be irregular.</s><s coords="5,297.08,352.74,241.20,8.91">It is difficult to optimize all the parameters at the same time.</s><s coords="5,297.08,364.69,241.20,8.91;5,297.08,376.65,241.20,8.91;5,297.08,388.60,241.20,8.91">We find that if the placement of the AIRS is determined, the optimization problem returns to the fixed placement case, and we can use Algorithm 1 to optimize the other parameters.</s><s coords="5,297.08,400.50,241.21,8.97;5,297.08,412.51,157.30,8.91">In other words, in each location in A, we can obtain an optimized achievable rate for the user.</s><s coords="5,457.99,412.51,80.29,8.91;5,297.08,424.47,188.43,8.91">One simple method to solve this problem is the exhaustive search.</s><s coords="5,488.85,424.47,49.43,8.91;5,297.08,436.36,241.21,8.97;5,297.08,448.38,241.20,8.91;5,297.08,460.33,120.33,8.91">Specifically, we can calculate the achievable rates of all locations in A and then choose the point with the highest achievable rate as the optimal location of the AIRS.</s><s coords="5,420.44,460.33,117.85,8.91;5,297.08,472.29,88.85,8.91">The algorithmic implementation is in Algorithm 2.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Algorithm 2 Exhaustive Search Algorithm (A2)</head><p><s coords="5,307.04,518.11,231.25,10.53;5,307.04,530.07,52.12,9.96">1. List all legal location points for the AIRS (x c , 0, h c ) ∈ A, c = 1, . . .</s><s coords="5,360.83,530.07,14.93,9.96">, C.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>2.</head><p><s coords="5,319.44,542.03,155.89,10.53">For each point(x c , 0, h c ), c = 1, . . .</s><s coords="5,476.99,542.03,61.30,9.96;5,307.04,554.71,231.24,8.91;5,307.04,565.94,59.09,10.53">, C, use Algorithm 1 to calculate the corresponding achievable rate Ra c , c = 1, . . .</s><s coords="5,367.80,565.94,14.93,9.96">, C.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>3.</head><p><s coords="5,318.75,578.62,219.53,8.91;5,307.04,590.57,7.74,8.91;5,315.44,590.96,3.94,3.42;5,319.88,589.85,19.88,9.96;5,339.76,590.96,3.94,3.42;5,344.20,590.57,149.43,8.91">Choose the point with the maximum achievable rate (x * , 0, h * ) as the optimal location of the AIRS.</s></p><p><s coords="5,307.04,628.18,231.24,8.91">The exhaustive search algorithm seems easy to implement.</s><s coords="5,297.08,640.13,241.20,8.91;5,297.08,652.03,181.01,8.97">However, it often requires substantial computing resources and time because the area A is very large.</s><s coords="5,482.37,652.09,55.91,8.91;5,297.08,664.04,241.20,8.91;5,297.08,675.94,212.14,8.97">To obtain the optimal placement of the AIRS, we need to pass through all of the locations in A, which in most cases is unrealistic.</s><s coords="5,511.74,676.00,26.55,8.91;5,297.08,687.95,241.20,8.91;5,297.08,699.91,131.44,8.91">Therefore, we propose a fast optimal location search algorithm to optimize the placement of AIRS.</s></p><p><s coords="5,307.04,711.78,231.24,8.99;5,297.08,723.76,241.21,8.97;6,36.17,66.29,40.41,8.91">It can be seen from ( <ref type="formula" coords="5,405.23,711.86,8.30,8.91" target="#formula_21">15</ref>) that for each location l in A, the corresponding optimal precoding vector of the n-th AP is</s></p><formula xml:id="formula_29" coords="6,109.39,79.50,167.99,27.00">w n (l) = a t (ϕ G n (l) ) a t (ϕ G n (l) ) 2 (20)</formula><p><s coords="6,46.13,111.35,231.24,9.96;6,36.17,123.46,32.38,8.91">The path loss of channels G n and h r can be expressed as follows:</s></p><formula xml:id="formula_30" coords="6,81.79,135.92,195.59,25.33">β G n (l) = β 0 l -l n 2 , n = 1, . . . , N ,<label>(21)</label></formula><formula xml:id="formula_31" coords="6,83.63,161.70,189.60,25.33">β h r (l) = β 0 l -l 0 2 . (<label>22</label></formula><formula xml:id="formula_32" coords="6,273.23,169.41,4.15,8.91">)</formula><p><s coords="6,36.17,191.87,241.20,8.91;6,36.17,203.75,241.21,8.99;6,36.17,215.79,78.14,8.91">Taking ( <ref type="formula" coords="6,69.95,191.87,8.11,8.91">20</ref>)-( <ref type="formula" coords="6,90.23,191.87,8.11,8.91" target="#formula_31">22</ref>) into <ref type="bibr" coords="6,122.49,191.87,15.27,8.91" target="#b10">(11)</ref>, we can obtain the optimal achievable rate Ra of the user when the AIRS is placed at l, which can be expressed as</s></p><formula xml:id="formula_33" coords="6,36.17,234.37,241.21,284.15">Ra = log 2 (1 + MP σ 2 β 0 l -l 0 2 |a H t (ϕ h r (l) ) × ( λ 1 β 0 l -l 1 2 a r (φ G 1 (l) ) + λ 2 β 0 l -l 2 2 a r (φ G 2 (l) )+ . . . + λ N β 0 l -l N 2 a r (φ G N (l) ))| 2 ) = log 2 (1 + MPβ 0 2 σ 2 | 1 l -l 0 2 l -l 1 2 × λ 1 a H t (ϕ h r (l) ) a r (φ G 1 (l) ) + . . . + 1 l -l 0 2 l -l N 2 × λ N a H t (ϕ h r (l) ) a r (φ G N (l) )| 2 ) = log 2 (1 + MPβ 0 2 σ 2 |B 1 A 1 + B 2 A 2 + . . . + B N A N | 2 ) (23) where A n = λ n a H t (ϕ h r (l) ) a r (φ G n (l) )., n = 1, . . . , N ,<label>(24)</label></formula><formula xml:id="formula_34" coords="6,43.70,520.19,233.68,24.47">B n = 1 √ l -l 0 l -l n , n = 1, . . . , N .<label>(25)</label></formula><p><s coords="6,46.13,549.95,231.24,8.91;6,36.17,561.91,32.28,8.91">It is difficult to find the maximum value of such a function directly.</s><s coords="6,70.60,561.91,206.77,8.91;6,36.17,573.86,159.34,8.91">Therefore, we will use an approximate optimal solution to find the optimal AIRS placement.</s><s coords="6,197.39,573.86,79.98,8.91;6,36.17,585.82,241.21,9.81;6,36.17,597.77,76.76,8.91">From the expression of A n , we find that if N = 1, then there is only one AP serving the user by AIRS.</s><s coords="6,117.22,597.77,160.16,8.91;6,36.17,609.73,132.06,9.88">When we find the optimal phase shift matrix of the AIRS, A 1 = R <ref type="bibr" coords="6,149.14,609.73,15.27,8.91" target="#b11">[12]</ref>.</s><s coords="6,170.54,609.73,106.84,9.81;6,36.17,621.68,241.20,8.91;6,36.17,633.58,241.21,8.97;6,36.17,645.59,59.84,9.88">In this case, A n depends on the number of AIRS elements R. Therefore, in any location of A, when the optimal is determined, the achievable rate depends on B 1 .</s><s coords="6,98.19,644.87,179.19,9.96;6,36.17,657.55,65.02,8.91">N &gt; 1 means that there is more than one APs serving the user.</s><s coords="6,103.67,657.55,173.71,9.81;6,36.17,669.50,241.21,9.81;6,36.17,680.73,125.82,10.53">Although both A n and B n change with location l, compared with B n , A n is much less sensitive to location because when l = l n , n = 1, . . .</s><s coords="6,163.65,680.73,113.72,10.53;6,36.17,693.41,241.20,8.91;6,36.17,705.37,34.31,8.91">, N , the denominator of B n is close to 0. Therefore, we only need to consider the following equation</s></p><formula xml:id="formula_35" coords="6,58.72,250.54,479.57,483.16">D(l) = B 1 + B 2 + . . . + B N FIGURE 2. The impact of h on B 1 . = 1 √ l -l 0 l -l 1 + 1 √ l -l 0 l -l 2 + . . . + 1 √ l -l 0 l -l N .<label>(26)</label></formula><p><s coords="6,297.08,336.24,241.21,10.61;6,297.08,348.20,21.48,9.96">Let l = (x, 0, h), l 0 = (w 0 , 0, 0), l n = (w n , 0, 0), n = 1, . . .</s><s coords="6,320.22,348.20,201.09,10.53">, N ; then, for each l n = (w n , 0, 0), n = 1, . . .</s><s coords="6,522.98,348.20,15.31,9.96;6,297.08,360.88,127.96,8.91">, N , we have the following equation:</s></p><formula xml:id="formula_36" coords="6,332.66,377.52,201.47,88.18">B n = 1 √ l -l 0 l -l n = 1 (h 2 + (x -w 0 ) 2 )(h 2 + (x -w n ) 2 ) = 1 (h 2 + t 2 )(h 2 + (t -) 2 ) (<label>27</label></formula><formula xml:id="formula_37" coords="6,534.14,448.73,4.15,8.91">)</formula><p><s coords="6,297.08,474.44,127.00,10.61">where t = x-w 0 , = w n -w 0 .</s><s coords="6,425.77,475.17,112.52,8.91;6,297.08,487.13,241.21,8.91;6,297.08,499.22,4.42,8.67;6,302.16,499.47,3.94,3.42;6,309.09,499.08,6.65,8.91">After polynomial expansion, for a given h, using the Cardano formula in <ref type="bibr" coords="6,471.59,487.13,15.27,8.91" target="#b11">[12]</ref>, the optimal x * is</s></p><formula xml:id="formula_38" coords="6,312.23,513.68,226.05,52.24">x * =          1 2 + w 0 h &gt; 1 2   1 2 ± 1 4 - h 2   + w 0 h ≤ 1 2 ,<label>(28)</label></formula><p><s coords="6,297.08,580.38,67.27,9.81;6,366.69,578.08,3.79,6.59;6,372.82,583.51,5.34,4.50">where h = | h |.</s><s coords="6,382.81,580.38,155.48,8.91;6,297.08,592.33,58.80,9.81">So the optimal horizontal position is depend on h .</s></p><p><s coords="6,307.04,604.29,231.24,9.88;6,297.08,616.24,30.46,8.91">We draw a function graph of B 1 to verify the conclusion in (24).</s><s coords="6,331.16,616.16,207.13,9.96;6,297.08,628.20,197.11,8.91">we set l 1 = (100, 0, 0), l 0 = (400, 0, 0) and l = (x, 0, h), x ∈ [0, 500], h = [50, 100, 150, 200].</s><s coords="6,497.83,628.20,40.46,8.91;6,297.08,640.15,241.21,8.91">As shown in Fig. <ref type="figure" coords="6,324.72,640.15,3.74,8.91">2</ref>, with the increase in h, the maximum-value points of</s></p><formula xml:id="formula_39" coords="6,297.08,652.26,241.21,35.04">B 1 change from 1 2 ± 1 4 -h 2 + w 0 to the midpoint 1 2</formula><p><s coords="6,313.80,675.38,23.72,9.88">+ w 0 .</s><s coords="6,340.37,675.38,6.64,8.91;6,352.20,673.08,3.79,6.59;6,361.89,675.38,81.85,8.91;6,444.40,675.76,3.94,3.42;6,451.69,675.38,86.60,9.81;6,297.08,687.95,18.54,8.91">If h ≤ 0.5, the optimal x * is close to AP n or the user.</s><s coords="6,318.45,687.95,6.64,8.91;6,330.27,685.65,3.79,6.59;6,339.92,687.95,81.77,8.91;6,422.35,688.34,3.94,3.42;6,429.62,687.95,108.67,9.81;6,297.08,699.91,33.20,8.91">If h ≥ 0.5, the optimal x * is the midpoint of AP n and the user.</s><s coords="6,332.78,699.18,127.87,10.53">D(l) is the sum of B n , n = 1, . . .</s><s coords="6,462.31,699.18,15.31,9.96">, N .</s></p><p><s coords="6,307.04,711.14,231.24,10.53;6,297.08,723.09,21.48,9.96">We use B m to denote the largest one among B n , n = 1, . . .</s><s coords="6,320.22,723.09,15.31,9.96">, N .</s><s coords="6,341.56,723.82,196.72,9.81;7,36.17,66.29,206.04,9.81">In fact, B m is the nearest AP to the AIRS, so B m determines the maximum-value point of D(l).</s><s coords="7,244.54,66.29,32.84,8.91;7,36.17,78.24,241.20,8.91;7,36.17,90.20,241.20,8.91;7,36.17,102.15,146.25,9.81">Usually, to maximize reflection performance, the AIRS should not be placed in the AP area; the optimal location of the AIRS should between AP m and the user.</s><s coords="7,187.07,102.15,90.31,8.91;7,36.17,114.11,241.20,8.91;7,36.17,126.06,215.20,8.91">This is because other APs are far away from the user, the path loss is higher if we place the AIRS between these APs and the user.</s><s coords="7,254.96,126.06,22.42,8.91;7,36.17,137.29,241.21,10.53;7,36.17,149.24,39.77,9.96">Thus, we can simplify and use B m to optimize l instead of using B n , n = 1, . . .</s><s coords="7,77.60,149.24,15.31,9.96">, N .</s></p><p><s coords="7,46.13,161.93,231.24,8.91;7,36.17,174.02,4.42,8.67;7,41.25,174.27,3.94,3.42;7,47.58,173.88,69.90,8.91">For each AIRS placement height h, we can find the optimal x * according to (28).</s><s coords="7,119.36,173.88,158.02,8.91;7,36.17,185.84,241.20,8.91;7,36.17,197.79,167.50,8.91">Then, we calculate the optimal locations corresponding to all heights and the achievable rate of users when the AIRS is placed at these locations.</s><s coords="7,205.42,197.79,71.95,8.91;7,36.17,209.75,241.20,8.91;7,36.17,221.70,94.08,8.91">We can choose the point with the largest optimized achievable rate as the optimal placement of the AIRS.</s></p><p><s coords="7,46.13,233.60,231.25,8.97;7,36.17,245.61,241.21,8.91;7,36.17,257.57,241.21,8.91;7,36.17,269.52,95.99,8.91">Although calculating all the heights of A seems complicated, the range for the AIRS altitude h is smaller than that for the AIRS horizontal position x due to the limited flight altitude of AIRS.</s><s coords="7,135.84,269.52,141.54,8.91;7,36.17,281.42,241.20,8.97;7,36.17,293.43,82.06,8.91">Thus, for a given h, we only need to calculate several horizontal positions of A and not all the horizontal positions.</s><s coords="7,121.43,293.43,155.95,8.91;7,36.17,305.39,138.45,8.91">The computing resources and time are greatly reduced using this method.</s><s coords="7,177.34,305.39,100.03,8.91;7,36.17,317.34,61.72,8.91">The specific algorithm is in Algorithm 3.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Algorithm 3 Fast Optimal Location Search Algorithm (A3)</head><p><s coords="7,36.17,366.23,241.21,9.06">Require: Range of A; horizontal coordinate of each AP</s></p><p><s coords="7,46.13,377.61,53.43,10.53">x n , n = 1, . . .</s><s coords="7,101.23,377.61,146.59,10.61">, N ; horizontal coordinate of user x 0 .</s><s coords="7,36.17,390.14,122.37,9.06;7,158.55,388.40,9.68,6.59;7,171.99,390.29,105.38,8.91;7,46.13,402.24,48.97,8.91;7,95.75,400.35,9.68,6.59;7,109.03,402.24,48.15,8.91;7,46.13,414.05,7.47,8.94">Ensure: The optimal height h opt and the optimal horizontal coordinate x opt of the AIRS 1.</s><s coords="7,58.43,414.14,218.94,8.97;7,46.13,426.09,155.70,9.87;7,202.33,424.26,3.79,6.59;7,206.61,425.43,22.00,10.53;7,229.60,424.26,3.79,6.59;7,233.89,426.15,5.81,8.91">For each height h ∈ A, find the horizontal range of A which can be expressed as [x min h , x max h ].</s><s coords="7,243.31,426.15,34.07,8.91;7,46.13,438.11,221.79,9.88;7,46.13,449.91,195.22,9.96;7,243.70,447.76,3.79,6.59;7,249.83,453.20,2.85,4.50;7,78.27,461.29,199.12,10.53;7,46.13,473.97,146.38,8.91;7,71.04,486.07,21.79,9.67;7,96.79,483.52,3.79,6.77;7,96.79,491.08,3.79,6.77;7,112.00,485.93,21.18,9.88">Find the coordinate of closest AP to the AIRS x m , = x m -x 0 ; 2. For h = H min -→ H max in A, obtain h = | h | if h &gt; 0.5, the theoretical optimal horizontal coordinate of the AIRS at height h is x h = 1 2 + x 0 .</s><s coords="7,66.06,497.73,128.74,9.06">else the optimal x of height H is</s></p><formula xml:id="formula_40" coords="7,46.13,510.57,167.42,71.93">x h = 1 2 ± 1 4 -H w 0 2 + x 0 . end Obtain x h ,h ∈ [H min , H max ] in A. end 3. For h = H min -→ H max in A.</formula><p><s coords="7,56.10,584.65,25.45,8.91">Check</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>IV. SIMULATION RESULTS</head><p><s coords="7,297.08,78.24,241.20,8.91;7,297.08,90.20,241.20,8.91;7,297.08,102.15,71.49,8.91">In this section, we will conduct a simulation in an actual scenario to verify the performance of the proposed optimization strategy.</s><s coords="7,371.95,102.15,166.34,8.91;7,297.08,114.11,150.63,8.91">As shown in Fig. <ref type="figure" coords="7,445.84,102.15,3.74,8.91" target="#fig_2">3</ref>, there are 4 APs and a single-antenna user in this system.</s><s coords="7,451.55,114.11,86.73,8.91;7,297.08,126.06,241.20,8.91;7,297.08,138.02,241.20,8.91;7,297.08,149.97,134.08,8.91">Due to the shelter of buildings and the uneven distribution of APs, the user is in a ''shadow area'', and we use an AIRS to assist the communication between the APs and the user.</s><s coords="7,433.07,149.97,105.22,8.91;7,297.08,161.93,119.41,8.91">The AIRS is deployed on a UAV, so it can move in the air.</s><s coords="7,418.76,161.93,119.52,8.91;7,297.08,173.88,241.20,8.91;7,297.08,185.84,165.63,8.91">We set up a three-dimensional rectangular coordinate system based on the line from the AP closest to the user to the user as the x-axis.</s><s coords="7,464.73,185.84,73.55,8.91;7,297.08,197.79,75.26,8.91">All APs are placed on the x-o-y plane.</s><s coords="7,374.83,197.79,155.50,8.91">The AIRS is placed on the x-o-z plane.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A. FIXED PLACEMENT</head><p><s coords="7,297.08,424.89,212.83,8.91">First, we will consider the AIRS with a fixed position.</s><s coords="7,512.04,424.89,26.24,8.91;7,297.08,436.85,241.20,8.91;7,297.08,448.80,50.95,8.91">We set the AIRS to be at a fixed location to verify the performance of Algorithm 1.</s><s coords="7,349.99,448.80,188.29,8.91;7,297.08,460.76,42.09,8.91">The parameter settings are summarized in detail in Table <ref type="table" coords="7,331.70,460.76,3.74,8.91" target="#tab_1">1</ref>.</s><s coords="7,307.04,664.04,231.24,8.91">In Fig. <ref type="figure" coords="7,339.53,664.04,3.74,8.91" target="#fig_3">4</ref>, we analyze the performance of Algorithm 1.</s><s coords="7,297.08,676.00,146.14,8.91">We compared four different settings:</s></p><p><s coords="7,307.04,687.80,231.24,9.06;7,297.08,699.91,74.10,8.91;7,387.63,699.91,50.86,8.91;7,454.48,699.91,83.80,8.91;7,297.08,711.14,82.02,9.96">1) Without any optimization: we do not optimize the phase shift matrix of the AIRS the power allocation vector λ of the APs.</s><s coords="7,382.13,711.86,156.16,8.91;7,297.08,723.82,114.04,8.91;8,46.13,288.75,231.25,9.06;8,36.17,300.13,172.21,9.96">All the APs are allocated equal power, and each AP performs MRT. 2) Only power allocation optimized: In this case, we optimize only the power allocation vector λ.</s><s coords="8,212.76,300.86,64.63,8.91;8,36.17,312.81,241.21,8.91;8,36.17,324.77,22.74,8.91">The phase shift matrix of the AIRS is randomly set, and each AP performs MRT.</s></p><p><s coords="8,46.13,336.58,231.24,9.06;8,36.17,348.68,241.20,8.91;8,47.42,360.64,50.64,8.91">3) Only phase shift optimized: In this case, we allocate equal power to each AP and optimize the phase shift matrix of the AIRS.</s><s coords="8,100.55,360.64,98.28,8.91;8,46.13,372.44,231.25,9.06;8,36.17,383.82,241.21,9.96;8,36.17,396.42,228.66,9.89;8,36.17,408.46,241.20,8.91">Each AP conducts MRT. 4) Proposed algorithm with whole channel beamforming: In this case, we optimize the power allocation vector λ the beamforming vectors w n and the phase shift matrix of the AIRS using the proposed Algorithm 1 in section III.</s><s coords="8,36.17,420.33,136.31,9.89">We use <ref type="bibr" coords="8,67.46,420.41,16.60,8.91" target="#b13">(14)</ref> to get the optimal w n .</s></p><p><s coords="8,46.13,432.22,231.25,9.06;8,36.17,444.17,241.20,9.06;8,36.17,456.28,241.20,8.91;8,36.17,468.15,46.36,9.89">5) Proposed algorithm with local channel beamforming: we optimize the achievable rate using the proposed Algorithm 1, the difference is that we use <ref type="bibr" coords="8,216.48,456.28,16.60,8.91" target="#b14">(15)</ref> to get the optimal w n .</s></p><p><s coords="8,46.13,480.19,231.24,8.91;8,36.17,492.14,241.20,8.91;8,36.17,504.10,50.95,8.91">As shown in Fig. <ref type="figure" coords="8,128.29,480.19,3.74,8.91" target="#fig_4">5</ref>, compared with no optimization, we obtain a significant performance gain with the proposed Algorithm 1.</s><s coords="8,89.07,504.10,188.30,8.91;8,297.08,65.56,241.21,9.96;8,297.08,78.24,128.93,8.91">Compared with optimizing the power allocation vector λ alone, we obtain a higher achievable rate after optimizing the phase shift matrix .</s><s coords="8,428.29,78.24,110.00,8.91;8,297.08,90.20,241.21,8.91;8,297.08,102.15,241.20,8.91;8,297.08,114.11,163.20,8.91">This is because if we do not optimize , the signals cannot be coherently superimposed on the user, and the use of the AIRS increases the transmission distance, which leads to a larger path loss.</s><s coords="8,462.11,114.11,76.17,8.91;8,297.08,126.06,241.20,8.91;8,297.08,138.02,100.66,8.91">Using the proposed Algorithm 1 can realize a significant performance increase in the user's achievable rate.</s><s coords="8,399.64,138.02,138.64,8.91;8,297.08,149.97,241.20,8.91;8,297.08,161.93,149.70,8.91">As we can see from Fig. <ref type="figure" coords="8,495.46,138.02,3.74,8.91" target="#fig_4">5</ref>, the local beamforming method has better achievable rate performance than the whole beamforming method.</s></p><p><s coords="8,307.04,173.88,231.24,8.91">In Fig. <ref type="figure" coords="8,341.66,173.88,3.74,8.91" target="#fig_4">5</ref>, we study the convergence of Algorithm 1.</s><s coords="8,297.08,185.84,184.10,8.91">We set the total transmit power to 20 dbm.</s><s coords="8,485.54,185.84,52.74,8.91;8,297.08,197.79,241.20,8.91;8,297.08,209.75,185.68,8.91">We find that Algorithm 1 has good astringency; after several iterations, we obtain a good achievable rate performance.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>B. UNFIXED PLACEMENT</head><p><s coords="8,297.08,248.60,241.20,8.91;8,297.08,260.55,38.48,8.91">Next, we turn to the optimization of AIRS with variable positions.</s><s coords="8,337.48,260.55,200.81,8.91;8,297.08,272.51,241.20,8.91;8,297.08,284.40,121.74,8.97">As shown in Fig. <ref type="figure" coords="8,405.54,260.55,3.74,8.91" target="#fig_2">3</ref>, due to the flight height of AIRS itself and the limitation of building occlusion, the AIRS's mobile range is limited to A .</s><s coords="8,422.09,284.46,116.19,8.91;8,297.08,296.42,241.20,8.91;8,297.08,308.37,118.65,8.91">In this case, we consider the optimization of the horizontal coordinate (x-axis) and the height of the AIRS (z-axis).</s><s coords="8,420.15,308.37,118.14,8.91;8,297.08,320.33,106.79,8.91">We will use Algorithm 3 to optimize AIRS placement.</s><s coords="8,406.77,320.33,131.52,8.91;8,297.08,332.28,80.83,8.91">The specific distance parameters are listed in Table <ref type="table" coords="8,370.43,332.28,3.74,8.91" target="#tab_2">2</ref>.</s><s coords="8,307.04,496.67,231.24,8.91;8,297.08,508.63,241.20,8.91;8,297.08,520.58,101.84,8.91">In Fig. <ref type="figure" coords="8,338.14,496.67,3.74,8.91">6</ref>, we compare the accuracy of the proposed fast optimal location search algorithm A3 with that of the exhaustive search algorithm A2.</s><s coords="8,401.74,520.52,136.55,8.97;8,297.08,532.54,200.43,8.91">For each height of A , we can use A2 to accurately find an optimal placement point.</s><s coords="8,500.33,532.54,37.96,8.91;8,297.08,544.49,241.20,8.91;8,297.08,556.45,241.20,8.91;8,297.08,568.34,215.97,8.97">However, exhaustive search requires substantial computing time and computing resource overhead because we need to calculate the optimized achievable rate for each point in A .</s><s coords="8,517.53,568.40,20.76,8.91;8,297.08,580.30,241.21,8.97;8,297.08,592.31,241.20,8.91;8,297.08,604.27,17.42,8.91">First, for each height of A, we use A2 to find the point with the highest achievable rate and record the maximum achievable rate.</s><s coords="8,317.56,604.27,220.72,8.91;8,297.08,616.22,173.52,8.91">Then, we use A3 to find the optimal points and obtain the maximum achievable rate at each height.</s><s coords="8,472.43,616.22,65.85,8.91;8,297.08,628.18,241.20,8.91;8,297.08,640.13,191.48,8.91">Finally, we compare the difference between the maximum achievable rates found by the two algorithms at each altitude.</s><s coords="8,492.97,640.13,45.31,8.91;8,297.08,652.09,241.20,8.91;8,297.08,664.04,241.20,8.91;8,297.08,676.00,241.20,8.91">As we can see from Fig. <ref type="figure" coords="8,358.03,652.09,3.74,8.91">6</ref>, the user's achievable rate at the optimal horizontal point at each height is in agreement with the result of the exhaustive search using Algorithm 2 approximately.</s><s coords="8,297.08,687.95,241.20,8.91;8,297.08,699.91,241.20,8.91;8,297.08,711.86,241.20,8.91;8,297.08,723.82,55.32,8.91">This means that using the proposed A3, we can obtain a performance gain approximate to that of A2 without the exhaustive search of regions so the amount of calculation has been reduced.</s><s coords="9,46.13,508.63,231.24,8.91;9,36.17,520.58,241.20,8.91">In Fig. <ref type="figure" coords="9,80.31,508.63,3.74,8.91">7</ref>, we compare the user's achievable rate performance given position optimization and non-optimization.</s><s coords="9,36.17,532.54,241.20,8.91;9,36.17,544.41,176.50,8.99">In the case of non-optimization, we randomly set the reference coordinate to l = (900, 0, 150).</s><s coords="9,218.29,544.49,59.09,8.91;9,36.17,556.37,211.25,8.99;9,247.42,554.27,9.68,6.59;9,269.61,559.59,7.77,4.50;9,36.17,568.40,58.89,8.91">Then, we use Algorithm 3 to obtain the optimal coordinate l opt = (1160, 0, 112).</s><s coords="9,97.42,568.40,179.95,8.91;9,36.17,580.36,241.20,8.91;9,36.17,592.31,241.20,8.91;9,36.17,604.27,125.01,8.91">From Fig. <ref type="figure" coords="9,139.52,568.40,3.74,8.91">7</ref>, we find that after optimizing the placement of the AIRS, we can obtain further performance improvement in terms of the achievable rate under the same total transmit power constraint.</s><s coords="9,163.92,604.27,113.45,8.91;9,36.17,616.22,215.85,8.91">In other words, we can optimize the placement to reduce the total transmit power.</s></p><p><s coords="9,46.13,628.18,231.24,8.91;9,36.17,640.13,213.17,8.91">In Fig. <ref type="figure" coords="9,79.85,628.18,3.74,8.91" target="#fig_6">8</ref>, we study the influence of different element numbers for the AIRS R on the system performance.</s><s coords="9,252.29,640.13,25.10,8.91;9,36.17,652.09,241.20,8.91;9,36.17,664.04,241.20,8.91;9,36.17,676.00,26.59,8.91">At the same total transmit power, we can increase R to improve the user's achievable rate rather than increase the total transmit power.</s><s coords="9,67.28,676.00,210.09,8.91;9,36.17,687.95,193.77,8.91">Furthermore, if we optimize the placement of the AIRS, the performance can be further improved.</s><s coords="9,232.50,687.95,44.87,8.91;9,36.17,699.91,241.21,8.91;9,36.17,711.86,241.20,8.91;9,36.17,723.82,26.59,8.91">In practice, we can increase R and optimize the AIRS's placement to obtain higher service quality for the user and save transmit power.</s><s coords="9,66.74,723.82,210.64,8.91;9,297.08,290.12,241.20,8.91;9,297.08,302.07,180.69,8.91">However, compared with increasing the number of elements of the AIRS, we can obtain significant performance gain by optimizing the placement of the AIRS.</s><s coords="9,479.44,302.07,58.84,8.91;9,297.08,314.03,241.20,8.91">In other words, we can have fewer elements by optimizing their placement.</s><s coords="9,297.08,325.98,239.63,8.91">Thus, it is necessary to optimize the placement of the AIRS.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>V. CONCLUSION</head><p><s coords="9,297.08,365.16,241.20,8.91;9,297.08,377.12,241.20,8.91;9,297.08,389.08,188.05,8.91">In this article, we initially consider the combination of an AIRS and a cell-free massive MIMO and study an AIRS-assisted cell-free massive MIMO system.</s><s coords="9,487.08,389.08,51.21,8.91;9,297.08,401.03,241.20,8.91;9,297.08,412.99,241.20,8.91;9,297.08,424.94,217.81,8.91">The mobility of the AIRS means that we can use it to dynamically adjust and control the service quality of the system to meet the needs of users in a cell-free massive MIMO system.</s><s coords="9,518.76,424.94,19.53,8.91;9,297.08,436.90,241.20,8.91;9,297.08,448.85,241.20,8.91;9,297.08,460.81,70.74,8.91">With the addition of the AIRS, the coverage, energy consumption and spectrum efficiency of future wireless networks will be greatly improved.</s><s coords="9,370.52,460.81,167.76,8.91;9,297.08,472.76,241.20,8.91;9,297.08,484.72,241.20,8.91;9,297.08,496.67,241.20,8.91;9,297.08,508.63,99.51,8.91">The purpose of this article is to determine how to maximize the user's achievable rate by optimizing the power allocation for each AP, the beamforming vector at each AP, the placement of the AIRS and the reflection phase shift of the AIRS.</s><s coords="9,399.94,508.63,138.34,8.91;9,297.08,520.58,241.20,8.91;9,297.08,532.54,241.20,8.91;9,297.08,544.49,241.20,8.91;9,297.08,556.45,84.93,8.91">First, we assume that the AIRS is placed at a fixed position, and we use an interactive iterative optimization algorithm to jointly design the power allocation vector, the precoding vector at each AP and the phase shift matrix of the AIRS.</s><s coords="9,386.43,556.45,151.85,8.91;9,297.08,568.40,241.20,8.91;9,297.08,580.36,241.20,8.91">Then, we consider the AIRS with a variable position, and we propose a fast optimal location search algorithm to obtain the optimal placement of the AIRS.</s><s coords="9,297.08,592.31,241.20,8.91;9,297.08,604.27,241.20,8.91;9,297.08,616.22,75.27,8.91">The simulation results show that we can obtain a significant performance improvement in the achievable rate by using the proposed methods.</s></p><p><s coords="9,307.04,628.18,231.24,8.91;9,297.08,640.13,62.05,8.91">This article first applies the AIRS to a cell-free massive MIMO system.</s><s coords="9,362.77,640.13,175.51,8.91;9,297.08,652.09,94.01,8.91">However, the research of this article needs to be further improved.</s><s coords="9,394.21,652.09,144.07,8.91;9,297.08,664.04,241.20,8.91">In this article, we only consider the single-user case, and the multi-user case needs to be studied.</s><s coords="9,297.08,676.00,241.20,8.91;9,297.08,687.95,241.20,8.91;9,297.08,699.91,25.19,8.91">We also assume that the AIRS is placed in the x-o-z plane and only optimize the height and horizontal coordinates of the AIRS.</s><s coords="9,325.62,699.91,212.66,8.91;9,297.08,711.87,152.55,8.91">The optimization needs to be extended to the whole three-dimensional coordinate system.</s><s coords="9,453.83,711.87,84.45,8.91;9,297.08,723.82,94.80,8.91">The above problems will be our future work.</s></p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0" coords="3,297.08,176.49,156.48,7.02"><head>FIGURE 1 .</head><label>1</label><figDesc><div><p><s coords="3,297.08,176.49,156.48,7.02">FIGURE 1. AIRS-aided cell-free mMIMO system.</s></p></div></figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1" coords="5,297.08,63.86,44.27,8.94;5,357.44,63.86,4.98,8.94;5,378.52,64.01,42.20,8.91;5,436.81,64.01,32.80,8.91;5,485.71,64.01,52.58,8.91;5,297.08,75.97,62.81,8.91;5,307.04,88.68,230.03,10.53;5,307.04,101.36,61.42,8.91;5,307.04,113.17,76.65,9.06;5,307.04,125.12,83.52,9.06;5,307.04,137.08,7.47,8.94"><head>1 . 2 .</head><label>12</label><figDesc><div><p><s coords="5,317.37,88.68,75.19,9.96">Initialize λ and .</s><s coords="5,395.42,88.68,128.39,10.53">Obtain the initial w n , n = 1, . . .</s><s coords="5,525.47,88.68,11.60,9.96;5,307.04,101.36,61.42,8.91">, N by (14) or<ref type="bibr" coords="5,349.37,101.36,15.27,8.91" target="#b14">(15)</ref>.</s><s coords="5,317.00,113.24,66.69,8.99;5,307.04,125.12,83.52,9.06;5,307.04,137.08,7.47,8.94">Obtain h by (16) 3. for r = 1 → R do 4.</s></p></div></figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2" coords="7,297.08,377.59,93.99,7.02"><head>FIGURE 3 .</head><label>3</label><figDesc><div><p><s coords="7,297.08,377.59,93.99,7.02">FIGURE 3. Simulation scene.</s></p></div></figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3" coords="8,36.17,254.82,157.06,7.02"><head>FIGURE 4 .</head><label>4</label><figDesc><div><p><s coords="8,36.17,254.82,157.06,7.02">FIGURE 4. Performance analysis of Algorithm 1.</s></p></div></figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4" coords="8,36.17,724.55,141.66,7.02"><head>FIGURE 5 .</head><label>5</label><figDesc><div><p><s coords="8,36.17,724.55,32.11,7.02">FIGURE 5.</s><s coords="8,72.35,724.61,105.48,6.95">The convergence of Algorithm 1.</s></p></div></figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5" coords="9,36.17,256.91,228.52,7.02;9,36.17,265.33,22.37,6.95"><head>FIGURE 6 .FIGURE 7 .</head><label>67</label><figDesc><div><p><s coords="9,36.17,256.91,228.52,7.02;9,36.17,265.33,22.37,6.95">FIGURE 6.The achievable rate of the optimal horizontal point at each height.</s></p></div></figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6" coords="9,297.08,258.59,47.81,7.02;9,371.18,258.63,73.51,6.97"><head>FIGURE 8 .</head><label>8</label><figDesc><div><p><s coords="9,297.08,258.59,32.11,7.02">FIGURE 8.</s><s coords="9,333.26,258.65,11.63,6.95;9,371.18,258.63,73.51,6.97">The of the AIRS element R.</s></p></div></figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_0" coords="7,46.13,582.76,231.25,144.89"><head></head><label></label><figDesc><div><p><s coords="7,56.38,668.34,38.21,8.91;7,95.24,668.67,3.94,3.42;7,94.59,673.24,3.79,6.59;7,99.68,667.61,79.71,10.53">Find all x * h , h ∈ [H min , H max ].</s><s coords="7,182.18,668.34,95.20,8.91;7,46.13,680.29,198.85,8.91;7,245.63,680.63,3.94,3.42;7,244.98,685.20,3.79,6.59;7,250.08,679.56,27.30,9.96;7,46.13,692.25,110.80,8.91;7,157.59,692.58,3.94,3.42;7,156.93,697.15,6.90,6.59;7,164.83,691.52,14.33,9.96;7,179.16,691.52,98.22,10.53;7,46.13,704.20,231.24,8.91;7,46.13,716.16,25.19,8.91">Calculate the optimized achievable rate of the corresponding position (x * h , h) by Algorithm 1, choose the x * h * , h * ∈ [H min , H max ] with the largest achievable rate as the optimal placement of the AIRS.</s><s coords="7,73.81,716.29,4.98,8.67;7,78.79,714.26,9.68,6.59;7,92.34,716.29,15.52,8.67;7,107.86,716.54,1.31,3.42">h opt = h</s></p></div></figDesc><table coords="7,46.13,582.76,231.25,94.36"><row><cell cols="4">the relationship between x h and [x min</cell><cell>h , x max</cell><cell>h ].</cell></row><row><cell>if x h ∈ [x min</cell><cell>h , x max</cell><cell cols="2">h ], the optimal x  *  h = x h . If there</cell></row><row><cell cols="4">are two optimal x h , choose the x h with a higher achievable</cell></row><row><cell cols="2">rate using Algorithm 1.</cell><cell></cell></row><row><cell cols="3">else compare the achievable rate at x min</cell><cell>h , x max</cell><cell>h , and</cell></row><row><cell cols="4">x h and choose the one with the highest achievable rate as</cell></row><row><cell>x  *  h .</cell><cell></cell><cell></cell></row><row><cell>4.</cell><cell></cell><cell></cell></row></table><note coords="7,109.18,716.54,2.63,3.42;7,112.30,716.16,9.40,8.91;7,122.36,714.26,9.68,6.59;7,135.91,716.29,14.96,8.67;7,151.53,716.49,3.94,3.42;7,150.87,721.06,6.90,6.59;7,158.77,716.16,2.49,8.91"><p><s coords="7,109.18,716.54,2.63,3.42;7,112.30,716.16,9.40,8.91;7,122.36,714.26,9.68,6.59;7,135.91,716.29,14.96,8.67;7,151.53,716.49,3.94,3.42;7,150.87,721.06,6.90,6.59;7,158.77,716.16,2.49,8.91">* , x opt = x * h * .</s></p></note></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_1" coords="7,297.08,485.36,109.84,7.02"><head>TABLE 1 .</head><label>1</label><figDesc><div><p><s coords="7,330.22,485.42,76.70,6.95">The parameter settings.</s></p></div></figDesc><table /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_2" coords="8,297.08,360.85,109.84,7.02"><head>TABLE 2 .</head><label>2</label><figDesc><div><p><s coords="8,330.22,360.90,76.70,6.95">The parameter settings.</s></p></div></figDesc><table /></figure>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_0" coords="2,36.17,746.99,45.57,5.88"><p><s coords="2,36.17,746.99,45.57,5.88">VOLUME 9, 2021</s></p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" n="3830" xml:id="foot_1" coords="3,492.71,746.99,45.57,5.88"><p><s coords="3,492.71,746.99,45.57,5.88">VOLUME 9, 2021</s></p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" n="3832" xml:id="foot_2" coords="5,492.71,746.99,45.57,5.88"><p><s coords="5,492.71,746.99,45.57,5.88">VOLUME 9, 2021</s></p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" n="3834" xml:id="foot_3" coords="7,492.71,746.99,45.57,5.88"><p><s coords="7,492.71,746.99,45.57,5.88">VOLUME 9, 2021</s></p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" n="3836" xml:id="foot_4" coords="9,492.71,746.99,45.57,5.88"><p><s coords="9,492.71,746.99,45.57,5.88">VOLUME 9, 2021</s></p></note>
+		</body>
+		<back>
+
+			<div type="funding">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s coords="1,36.17,241.61,410.72,6.86;1,36.17,250.82,416.63,6.86;1,36.17,260.02,307.43,6.86">This work was supported in part by the National Natural Science Foundation of China under Grant 62071485, Grant 61901519, Grant 61771486, and Grant 61671472, in part by the Basic Research Project of Jiangsu Province under Grant BK20192002, and in part by the Natural Science Foundation of Jiangsu Province under Grant BK20201334 and Grant BK20181335.</s></p></div>
+			</div>
+
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0" />			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct coords="10,53.78,79.56,223.60,6.78;10,53.78,88.52,223.60,6.78;10,53.78,97.49,223.60,6.78;10,53.78,106.45,83.18,6.78" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Reconfigurable intelligent surfaces for energy efficiency in wireless communication</title>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Zappone</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><forename type="middle">C</forename><surname>Alexandropoulos</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Debbah</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Yuen</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Trans. Wireless Commun</title>
+		<imprint>
+			<biblScope unit="volume">18</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="4157" to="4170" />
+			<date type="published" when="2019-08">Aug. 2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">C. Huang, A. Zappone, G. C. Alexandropoulos, M. Debbah, and C. Yuen, &apos;&apos;Reconfigurable intelligent surfaces for energy efficiency in wireless communication,&apos;&apos; IEEE Trans. Wireless Commun., vol. 18, no. 8, pp. 4157-4170, Aug. 2019.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,115.42,223.60,6.78;10,53.78,124.39,223.60,6.78;10,53.78,133.35,177.66,6.78" xml:id="b1">
+	<analytic>
+		<title level="a" type="main">Wireless communications through reconfigurable intelligent surfaces</title>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Basar</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">D</forename><surname>Renzo</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><forename type="middle">D</forename><surname>Rosny</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Debbah</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M.-S</forename><surname>Alouini</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Zhang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Access</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="page" from="116753" to="116773" />
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">E. Basar, M. D. Renzo, J. D. Rosny, M. Debbah, M.-S. Alouini, and R. Zhang, &apos;&apos;Wireless communications through reconfigurable intelligent surfaces,&apos;&apos; IEEE Access, vol. 7, pp. 116753-116773, 2019.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,142.32,223.60,6.78;10,53.78,151.29,223.60,6.78;10,53.78,160.25,223.60,6.78;10,53.78,169.22,73.92,6.78" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">A new wireless communication paradigm through software-controlled metasurfaces</title>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Liaskos</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Nie</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Tsioliaridou</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Pitsillides</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Ioannidis</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">I</forename><surname>Akyildiz</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Commun. Mag</title>
+		<imprint>
+			<biblScope unit="volume">56</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="162" to="169" />
+			<date type="published" when="2018-09">Sep. 2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">C. Liaskos, S. Nie, A. Tsioliaridou, A. Pitsillides, S. Ioannidis, and I. Akyildiz, &apos;&apos;A new wireless communication paradigm through software-controlled metasurfaces,&apos;&apos; IEEE Commun. Mag., vol. 56, no. 9, pp. 162-169, Sep. 2018.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,178.19,223.60,6.78;10,53.78,187.15,223.60,6.78;10,53.78,196.12,223.60,6.78;10,53.78,205.08,33.30,6.78" xml:id="b3">
+	<analytic>
+		<title level="a" type="main">Massive MIMO is a reality-What is next?: Five promising research directions for antenna arrays</title>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Björnson</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><surname>Sanguinetti</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">H</forename><surname>Wymeersch</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Hoydis</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">T</forename><forename type="middle">L</forename><surname>Marzetta</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Digit. Signal Process</title>
+		<imprint>
+			<biblScope unit="volume">94</biblScope>
+			<biblScope unit="page" from="3" to="20" />
+			<date type="published" when="2019-11">Nov. 2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">E. Björnson, L. Sanguinetti, H. Wymeersch, J. Hoydis, and T. L. Marzetta, &apos;&apos;Massive MIMO is a reality-What is next?: Five promising research directions for antenna arrays,&apos;&apos; Digit. Signal Process., vol. 94, pp. 3-20, Nov. 2019.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,214.05,223.60,6.78;10,53.78,223.02,223.60,6.78;10,53.78,231.98,223.60,6.78;10,53.78,240.95,223.60,6.78;10,53.78,249.92,223.60,6.78;10,53.78,258.88,47.39,6.78" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">Smart radio environments empowered by reconfigurable AI meta-surfaces: An idea whose time has come</title>
+		<author>
+			<persName coords=""><forename type="first">M</forename><forename type="middle">D</forename><surname>Renzo</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Debbah</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">D.-T</forename><surname>Phan-Huy</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Zappone</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M.-S</forename><surname>Alouini</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">C</forename><surname>Yuen</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">V</forename><surname>Sciancalepore</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><forename type="middle">C</forename><surname>Alexandropoulos</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Hoydis</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">H</forename><surname>Gacanin</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>De Rosny</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Bounceu</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">G</forename><surname>Lerosey</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">M</forename><surname>Fink</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">EURASIP J. Wireless Commun. Netw</title>
+		<imprint>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="1" to="20" />
+			<date type="published" when="2019">2019. 2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">M. D. Renzo, M. Debbah, D.-T. Phan-Huy, A. Zappone, M.-S. Alouini, C. Yuen, V. Sciancalepore, G. C. Alexandropoulos, J. Hoydis, H. Gacanin, J. de Rosny, A. Bounceu, G. Lerosey, and M. Fink, &apos;&apos;Smart radio envi- ronments empowered by reconfigurable AI meta-surfaces: An idea whose time has come,&apos;&apos; EURASIP J. Wireless Commun. Netw., vol. 2019, no. 1, pp. 1-20, 2019.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,267.85,223.60,6.78;10,53.78,276.82,223.60,6.78;10,53.78,285.78,135.78,6.78" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Towards smart and reconfigurable environment: Intelligent reflecting surface aided wireless network</title>
+		<author>
+			<persName coords=""><forename type="first">Q</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Zhang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Commun. Mag</title>
+		<imprint>
+			<biblScope unit="volume">58</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="106" to="112" />
+			<date type="published" when="2020-01">Jan. 2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Q. Wu and R. Zhang, &apos;&apos;Towards smart and reconfigurable environment: Intelligent reflecting surface aided wireless network,&apos;&apos; IEEE Commun. Mag., vol. 58, no. 1, pp. 106-112, Jan. 2020.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,294.75,223.60,6.78;10,53.78,303.71,223.60,6.78;10,53.78,312.68,163.09,6.78" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">Intelligent reflecting surface enhanced wireless network via joint active and passive beamforming</title>
+		<author>
+			<persName coords=""><forename type="first">Q</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Zhang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Trans. Wireless Commun</title>
+		<imprint>
+			<biblScope unit="volume">18</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="5394" to="5409" />
+			<date type="published" when="2019-11">Nov. 2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Q. Wu and R. Zhang, &apos;&apos;Intelligent reflecting surface enhanced wireless network via joint active and passive beamforming,&apos;&apos; IEEE Trans. Wireless Commun., vol. 18, no. 11, pp. 5394-5409, Nov. 2019.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,321.65,223.60,6.78;10,53.78,330.61,223.60,6.78;10,53.78,339.58,223.60,6.78" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Intelligent reflecting surface versus decode-and-forward: How large surfaces are needed to beat relaying?</title>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Björnson</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">O</forename><surname>Ozdogan</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><forename type="middle">G</forename><surname>Larsson</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Wireless Commun. Lett</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="244" to="248" />
+			<date type="published" when="2020-02">Feb. 2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">E. Björnson, O. Ozdogan, and E. G. Larsson, &apos;&apos;Intelligent reflecting surface versus decode-and-forward: How large surfaces are needed to beat relay- ing?&apos;&apos; IEEE Wireless Commun. Lett., vol. 9, no. 2, pp. 244-248, Feb. 2020.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,348.55,223.60,6.78;10,53.78,357.51,223.59,6.78;10,53.78,366.48,223.59,6.78;10,53.78,375.45,59.59,6.78" xml:id="b8">
+	<analytic>
+		<title level="a" type="main">Intelligent reflecting surface enhanced wireless network: Joint active and passive beamforming design</title>
+		<author>
+			<persName coords=""><forename type="first">Q</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Zhang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proc. IEEE Global Commun. Conf. (GLOBECOM)</title>
+		<meeting>IEEE Global Commun. Conf. (GLOBECOM)<address><addrLine>Abu Dhabi, United Arab Emirates</addrLine></address></meeting>
+		<imprint>
+			<date type="published" when="2018-12">Dec. 2018</date>
+			<biblScope unit="page" from="1" to="6" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Q. Wu and R. Zhang, &apos;&apos;Intelligent reflecting surface enhanced wireless network: Joint active and passive beamforming design,&apos;&apos; in Proc. IEEE Global Commun. Conf. (GLOBECOM), Abu Dhabi, United Arab Emirates, Dec. 2018, pp. 1-6.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,384.41,223.60,6.78;10,53.78,393.38,223.60,6.78;10,53.78,402.34,126.84,6.78" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Capacity characterization for intelligent reflecting surface aided MIMO communication</title>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Zhang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE J. Sel. Areas Commun</title>
+		<imprint>
+			<biblScope unit="volume">38</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="1823" to="1838" />
+			<date type="published" when="2020-08">Aug. 2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">S. Zhang and R. Zhang, &apos;&apos;Capacity characterization for intelligent reflect- ing surface aided MIMO communication,&apos;&apos; IEEE J. Sel. Areas Commun., vol. 38, no. 8, pp. 1823-1838, Aug. 2020.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,411.31,223.60,6.78;10,53.78,420.28,223.60,6.78;10,53.78,429.24,223.60,6.78;10,53.78,438.21,33.90,6.78" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">Joint precoding optimization for secure SWIPT in UAV-aided NOMA networks</title>
+		<author>
+			<persName coords=""><forename type="first">W</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">J</forename><surname>Tang</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">N</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">X</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">X</forename><forename type="middle">Y</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">Y</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">Y</forename><surname>Qian</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Trans. Commun</title>
+		<imprint>
+			<biblScope unit="volume">68</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="5028" to="5040" />
+			<date type="published" when="2020-08">Aug. 2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">W. Wang, J. Tang, N. Zhao, X. Liu, X. Y. Zhang, Y. Chen, and Y. Qian, &apos;&apos;Joint precoding optimization for secure SWIPT in UAV-aided NOMA networks,&apos;&apos; IEEE Trans. Commun., vol. 68, no. 8, pp. 5028-5040, Aug. 2020.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,447.18,223.60,6.78;10,53.78,456.14,223.60,6.78;10,53.78,465.11,223.60,6.78;10,53.78,474.08,24.64,6.78" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Enabling panoramic full-angle reflection via aerial intelligent reflecting surface</title>
+		<author>
+			<persName coords=""><forename type="first">H</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">Y</forename><surname>Zeng</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">S</forename><surname>Jin</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">R</forename><surname>Zhang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proc. IEEE Int. Conf. Commun. Workshops (ICC Workshops)</title>
+		<meeting>IEEE Int. Conf. Commun. Workshops (ICC Workshops)<address><addrLine>Dublin, Ireland</addrLine></address></meeting>
+		<imprint>
+			<date type="published" when="2020-06">Jun. 2020</date>
+			<biblScope unit="page" from="1" to="6" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">H. Lu, Y. Zeng, S. Jin, and R. Zhang, &apos;&apos;Enabling panoramic full-angle reflection via aerial intelligent reflecting surface,&apos;&apos; in Proc. IEEE Int. Conf. Commun. Workshops (ICC Workshops), Dublin, Ireland, Jun. 2020, pp. 1-6.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,483.04,223.60,6.78;10,53.78,492.01,223.59,6.78;10,53.78,500.97,148.77,6.78" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Channel hardening and favorable propagation in cell-free massive MIMO with stochastic geometry</title>
+		<author>
+			<persName coords=""><forename type="first">Z</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Björnson</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Trans. Commun</title>
+		<imprint>
+			<biblScope unit="volume">66</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="5205" to="5219" />
+			<date type="published" when="2018-11">Nov. 2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Z. Chen and E. Björnson, &apos;&apos;Channel hardening and favorable propagation in cell-free massive MIMO with stochastic geometry,&apos;&apos; IEEE Trans. Com- mun., vol. 66, no. 11, pp. 5205-5219, Nov. 2018.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,509.94,223.60,6.78;10,53.78,518.91,223.60,6.78;10,53.78,527.87,222.28,6.78" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Precoding and power optimization in cell-free massive MIMO systems</title>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Nayebi</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Ashikhmin</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">T</forename><forename type="middle">L</forename><surname>Marzetta</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">H</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">B</forename><forename type="middle">D</forename><surname>Rao</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Trans. Wireless Commun</title>
+		<imprint>
+			<biblScope unit="volume">16</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page" from="4445" to="4459" />
+			<date type="published" when="2017-07">Jul. 2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">E. Nayebi, A. Ashikhmin, T. L. Marzetta, H. Yang, and B. D. Rao, &apos;&apos;Precoding and power optimization in cell-free massive MIMO systems,&apos;&apos; IEEE Trans. Wireless Commun., vol. 16, no. 7, pp. 4445-4459, Jul. 2017.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,536.84,223.60,6.78;10,53.78,545.81,223.60,6.78;10,53.78,554.88,223.60,6.60;10,53.78,563.74,104.94,6.78" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Cell-free massive MIMO: Uniformly great service for everyone</title>
+		<author>
+			<persName coords=""><forename type="first">H</forename><forename type="middle">Q</forename><surname>Ngo</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">A</forename><surname>Ashikhmin</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">H</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">E</forename><forename type="middle">G</forename><surname>Larsson</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">T</forename><forename type="middle">L</forename><surname>Marzetta</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proc. IEEE 16th Int. Workshop Signal Process. Adv. Wireless Commun. (SPAWC)</title>
+		<meeting>IEEE 16th Int. Workshop Signal ess. Adv. Wireless Commun. (SPAWC)</meeting>
+		<imprint>
+			<date type="published" when="2015-06">Jun. 2015</date>
+			<biblScope unit="page" from="201" to="205" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">H. Q. Ngo, A. Ashikhmin, H. Yang, E. G. Larsson, and T. L. Marzetta, &apos;&apos;Cell-free massive MIMO: Uniformly great service for everyone,&apos;&apos; in Proc. IEEE 16th Int. Workshop Signal Process. Adv. Wireless Commun. (SPAWC), Jun. 2015, pp. 201-205.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,572.71,223.60,6.78;10,53.78,581.67,217.04,6.78" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Scalable cell-free massive MIMO systems</title>
+		<author>
+			<persName coords=""><forename type="first">E</forename><surname>Björnson</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">L</forename><surname>Sanguinetti</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Trans. Commun</title>
+		<imprint>
+			<biblScope unit="volume">68</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page" from="4247" to="4261" />
+			<date type="published" when="2020-07">Jul. 2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">E. Björnson and L. Sanguinetti, &apos;&apos;Scalable cell-free massive MIMO sys- tems,&apos;&apos; IEEE Trans. Commun., vol. 68, no. 7, pp. 4247-4261, Jul. 2020.</note>
+</biblStruct>
+
+<biblStruct coords="10,53.78,590.64,223.60,6.78;10,53.78,599.60,146.94,6.78" xml:id="b16">
+	<monogr>
+		<title level="m" type="main">Fundamentals of Wireless Communication</title>
+		<author>
+			<persName coords=""><forename type="first">D</forename><surname>Tse</surname></persName>
+		</author>
+		<author>
+			<persName coords=""><forename type="first">P</forename><surname>Viswanath</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2005">2005</date>
+			<publisher>Cambridge Univ. Press</publisher>
+			<pubPlace>Cambridge, U.K.</pubPlace>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">D. Tse and P. Viswanath, Fundamentals of Wireless Communication. Cambridge, U.K.: Cambridge Univ. Press, 2005.</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

@@ -1,0 +1,2610 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury</title>
+				<funder ref="#_2jUGnhe">
+					<orgName type="full">Natural Science Foundation of Heilongjiang</orgName>
+				</funder>
+				<funder>
+					<orgName type="full">Research Fund Project of Heilongjiang University of Chinese Medicine</orgName>
+				</funder>
+				<funder ref="#_PDjeHhn">
+					<orgName type="full">University Nursing Program for Young Scholar with Creative Talents in Heilongjiang Province</orgName>
+				</funder>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2021-11-20">20 November 2021</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct>
+					<analytic>
+						<author>
+							<persName><forename type="first">Mingming</forename><surname>Cao</surname></persName>
+							<idno type="ORCID">0000-0002-6452-2946</idno>
+							<affiliation key="aff0">
+								<orgName type="institution">Heilongjiang University of Chinese Medicine</orgName>
+								<address>
+									<addrLine>24 Heping Road Xiangfang District</addrLine>
+									<postCode>150040</postCode>
+									<settlement>Heilongjiang Harbin</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Wenjing</forename><surname>Song</surname></persName>
+							<idno type="ORCID">0000-0001-7618-6022</idno>
+							<affiliation key="aff0">
+								<orgName type="institution">Heilongjiang University of Chinese Medicine</orgName>
+								<address>
+									<addrLine>24 Heping Road Xiangfang District</addrLine>
+									<postCode>150040</postCode>
+									<settlement>Heilongjiang Harbin</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Runyu</forename><surname>Liang</surname></persName>
+							<idno type="ORCID">0000-0002-9184-5097</idno>
+							<affiliation key="aff0">
+								<orgName type="institution">Heilongjiang University of Chinese Medicine</orgName>
+								<address>
+									<addrLine>24 Heping Road Xiangfang District</addrLine>
+									<postCode>150040</postCode>
+									<settlement>Heilongjiang Harbin</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Lili</forename><surname>Teng</surname></persName>
+							<idno type="ORCID">0000-0002-8995-1931</idno>
+							<affiliation key="aff0">
+								<orgName type="institution">Heilongjiang University of Chinese Medicine</orgName>
+								<address>
+									<addrLine>24 Heping Road Xiangfang District</addrLine>
+									<postCode>150040</postCode>
+									<settlement>Heilongjiang Harbin</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Mei</forename><surname>Zhang</surname></persName>
+							<idno type="ORCID">0000-0002-6884-6438</idno>
+							<affiliation key="aff0">
+								<orgName type="institution">Heilongjiang University of Chinese Medicine</orgName>
+								<address>
+									<addrLine>24 Heping Road Xiangfang District</addrLine>
+									<postCode>150040</postCode>
+									<settlement>Heilongjiang Harbin</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Jiyao</forename><surname>Zhang</surname></persName>
+							<idno type="ORCID">0000-0003-0648-853X</idno>
+						</author>
+						<author role="corresp">
+							<persName><forename type="first">Luwen</forename><surname>Zhu</surname></persName>
+							<email>zhuluwen1983@126.com</email>
+							<idno type="ORCID">0000-0003-4638-7004</idno>
+							<affiliation key="aff0">
+								<orgName type="institution">Heilongjiang University of Chinese Medicine</orgName>
+								<address>
+									<addrLine>24 Heping Road Xiangfang District</addrLine>
+									<postCode>150040</postCode>
+									<settlement>Heilongjiang Harbin</settlement>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff1">
+								<orgName type="institution">Heilongjiang University of Chinese Medicine</orgName>
+								<address>
+									<addrLine>411 Guogeli Street Nangang District</addrLine>
+									<postCode>150001</postCode>
+									<settlement>Heilongjiang</settlement>
+									<region>Harbin</region>
+									<country key="CN">China</country>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2021-11-20">20 November 2021</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">F1AD4364BDB49FD087000857310930FE</idno>
+					<idno type="DOI">10.1155/2021/9098145</idno>
+					<note type="submission">Received 23 May 2021; Accepted 2 November 2021;</note>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.8.1-SNAPSHOT" ident="GROBID" when="2024-06-24T10:32+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>Ischemia-reperfusion (I/R) injury is a progressive injury that aggravates the pathological state when the organ tissue restores blood supply after a certain period of ischemia, including the myocardial, brain, liver, kidney, and intestinal. With growing evidence that microRNAs (miRNAs) play an important role as posttranscription gene silencing mediators in many I/R injury, in this review, we highlight the microRNAs that are related to I/R injury and their regulatory molecular pathways. In addition, we discussed the potential role of miRNA as a biomarker and its role as a target in I/R injury treatment. Developing miRNAs are not without its challenges, but prudent design combined with existing clinical treatments will result in more effective therapies for I/R injury. This review is aimed at providing new research results obtained in this research field. It is hoped that new research on this topic will not only generate new insights into the pathophysiology of miRNA in I/R injury but also can provide a basis for the clinical application of miRNA in I/R.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="1.">Introduction</head><p>Mature microRNA (miRNA) is a small but noncoding single-stranded RNA molecule with mature transcripts of 18-25 nucleotides. It acts as a negative regulator of gene expression by combining with the 3′-untranslated region (UTR) of complementary or partially complementary target messenger RNAs (mRNAs) to inhibit or degrade its expression. As a new gene expression regulation mechanism, its importance as a noncoding regulatory RNA is extensively studied <ref type="bibr" target="#b0">[1]</ref>. miRNAs can participate in a variety of biological processes, such as gene transcription, posttranscriptional processing, cell differentiation, ontogeny, heredity, and epigenetics <ref type="bibr" target="#b1">[2]</ref>. Notably, key roles have emerged in pathophysiological fields such as ischemiareperfusion (I/R) injury <ref type="bibr" target="#b2">[3]</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="2.">miRNA Biosynthesis and Function</head><p>miRNAs are believed to be transcribed from DNA, and although it cannot be translated, it can regulate gene expression by changing the translation efficiency and/or stability of targeted mRNAs after transcription <ref type="bibr" target="#b3">[4]</ref>. The initial transcript (primary miRNA; pri-miRNA) of miRNA is a long RNA transcript containing at least one hairpin-shaped miRNA precursor, which has a short existence time. It is cut by Ribonuclease III (RNase III) endonuclease and/or splicing elements similar to Drosha to form a 60-70 nt pre-miRNA with stem ring structure <ref type="bibr" target="#b4">[5]</ref>. This structure is then transported from the nucleolus into the cytoplasm by Exportin-5, a guanosine triphosphate-(GTP-) bound form-(RanGTP-) dependent double-stranded RNA (dsRNA) binding protein that mediates the nuclear output of miRNAs <ref type="bibr" target="#b5">[6]</ref>. In the cytoplasm, Dicer-like endonuclease cuts pre-miRNA into a double-stranded 18~25 nt mature miRNA and unwinds the chain into strand of miRNA and a miRNA passenger chain (miRNA * ). In one instance, the miRNA chains combine with the RNA-induced silencing complex (RISC), whereas the miRNA * is subsequently degraded. The miRNA/RISC complex combines with specific target sequence mRNA in a partially complementary manner, especially through base pairing in the 3′-UTR of mRNA, which leads to mRNA transcription inhibition or elimination, thus inhibiting protein expression <ref type="bibr" target="#b6">[7]</ref>.</p><p>miRNAs can regulate gene expression, depending on their ability to complement one or more mRNA partial sequences, which are generally in the 3′-UTR region. This binding of miRNAs to target mRNAs can inhibit protein translation. In some cases, dsRNA is formed by binding to miRNAs, thus triggering the degradation of mRNAs <ref type="bibr" target="#b7">[8]</ref>. However, in other cases, miRNA complexes only inhibit protein translation machines but can also inhibit protein translation by other methods that do not degrade RNA <ref type="bibr" target="#b8">[9]</ref>. Most miRNAs can be found in the cytoplasm. However, increasing evidence shows that some mature miRNAs can reenter the nucleus and regulate the biological occurrence of other miRNAs or even their own expression <ref type="bibr" target="#b9">[10]</ref>. The mediated nuclear transport of mature miRNAs is also dependent on the association of importin-8 (IPO8) with the argonaute-2 (Ago2) complex which determines the RISC-carrying miRNA chain transport to the nucleus <ref type="bibr" target="#b10">[11]</ref>. In addition, the exogenous gene miRNAs regulate the expression of target genes, establish cell-to-cell communication, and participate in regulating different biological processes. Furthermore, exon-shuttle miRNAs and other RNAs are transported into cells without being degraded by extracellular RNAs. Montecalvo et al. <ref type="bibr" target="#b11">[12]</ref> found that the transfer of nano-ovum (&lt;100 nm) obtained from the intracellular pathway is a new communication mechanism between dendritic cells, while the transfer mechanism of exogenous shuttle miRNAs between dendritic cells serves a role in communication and posttranscriptional regulation (Figure <ref type="figure" target="#fig_0">1</ref>).</p><p>Because the function of most miRNA inhibitory genes depends on partial complementation, a single miRNA can target multiple mRNA, while multiple miRNAs can also act on a single mRNA, thus cooperatively regulating the expression intensity of genes in different tissues and cells. Therefore, miRNAs may have extensive fine-tuning effects on protein-coding genes. Undoubtedly, the discovery of miRNAs has changed our understanding of gene regulation in the postgenome era.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.">miRNAs and I/R Injury</head><p>I/R is a pathological state characterized by reduced tissue blood supply, accompanied by adverse reactions such as metabolite accumulation, vascular permeability <ref type="bibr" target="#b12">[13]</ref>, interstitial edema <ref type="bibr" target="#b13">[14]</ref>, and endothelial dysfunction <ref type="bibr" target="#b14">[15]</ref> during ischemia, followed by the recovery of perfusion and accompanied reoxygenation, which increases the sensitivity of tis-sues in ischemia-induced hypoxia to oxygen after recovery of circulation, resulting in the activation of inflammatory factors and excessive autophagy. Furthermore, increases in reactive oxygen species (ROS), endothelial injury, and complement activation result in secondary injury to ischemic tissue and I/R injury <ref type="bibr" target="#b15">[16]</ref>. I/R injury leads to some problems, including acute myocardial infarction (AMI) <ref type="bibr" target="#b16">[17]</ref>, ischemic stroke (IS) <ref type="bibr" target="#b17">[18]</ref>, acute kidney injury (AKI) <ref type="bibr" target="#b18">[19]</ref>, trauma <ref type="bibr" target="#b19">[20]</ref>, circulatory arrest <ref type="bibr" target="#b20">[21]</ref>, sickle cell disease, and sleep apnea <ref type="bibr" target="#b21">[22]</ref>. In addition, I/R injury is a major problem in organ transplantation and general surgery <ref type="bibr" target="#b22">[23]</ref>. Some evidences show that miRNAs are involved in the regulation of many pathophysiological processes of I/R injury with significant differential expression; these small RNAs are becoming promising therapeutic targets for ischemic diseases (Figure <ref type="figure" target="#fig_1">2</ref>).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.1.">Myocardial Ischemia/Reperfusion Injury.</head><p>Early reperfusion after AMI is an effective treatment method, but which may lead to myocardial cell dysfunction <ref type="bibr" target="#b23">[24]</ref>. Therefore, it is prudent to reveal new molecular targets and networks involved in triggering and resisting myocardial I/R injury pathophysiology. Some studies have suggested that miRNAs are involved in this process. Dong et al. <ref type="bibr" target="#b24">[25]</ref> used microarray analysis to investigate the expression characteristics of miR-NAs in rat hearts after 6 h of I/R in early AMI. The results showed that among the 341 mature miRNA sequences, 38 miRNAs were differentially expressed in infarcted regions (21 up and 17 downregulated), and 33 miRNAs were abnormally expressed in marginal regions compared with noninfarcted regions. Specifically, miR-21, which is present in cardiac progenitor cell-derived exosomes, is significantly downregulated in infarcted areas and upregulated in border areas. Previously, we used denovirus-mediated miR-21 gene transfer technology, further confirmed the protective effect of miR-21 on myocardial cell injury caused by ischemia <ref type="bibr" target="#b25">[26]</ref>. Overexpression of miR-21 significantly reduced the necrotic area of the heart after I/R and reduced the necrotic volume of the myocardium, thus leading to long-term remodeling of the heart and reduction of apoptosis. This was the first time that multiple miRNAs were confirmed to have abnormal expression in the early (6 h) border and infarcted area of AMI. However, it is still necessary to reveal the complex role of miRNAs in the pathophysiological process of AMI through computational analysis, prediction, or depletion experiments.</p><p>The fatty acid synthase (Fas) death pathway is considered an important medium for myocardial cell death and AMI during myocardial ischemia reperfusion injury (MI/ RI) <ref type="bibr" target="#b26">[27,</ref><ref type="bibr" target="#b27">28]</ref>. The latest research by He et al. <ref type="bibr" target="#b28">[29]</ref> used microarray analysis technology to show miRNAs differentially expressed after morphine preconditioning treatment. The results show that overexpression of miR-133b-5p increased cell activity, inhibited lactate dehydrogenase activity, and inhibited Fas gene and protein expression, thus reducing cell apoptosis and alleviating hypoxia/reoxygenation (H/R) intrusion. However, the in vitro data provided by miR-133b-5p mimetics and inhibitors may not fully replicate the in vivo environment and cannot fully prove that miR-  3 International Journal of Genomics 133b-5p/Fas plays a key role in cardiac protection against I/ R injury mediated by morphine pretreatment. Simultaneously, miR-133b-5 may also have a "one-to-man" target gene regulation mechanism, and further relevant pathways should therefore be explored.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.2.">Brain Ischemia/Reperfusion</head><p>Injury. Rapid reconstruction of occluded blood vessels and early reperfusion to limit cerebral ischemia injury is an important stroke treatment strategy <ref type="bibr" target="#b17">[18,</ref><ref type="bibr" target="#b29">30]</ref>. However, this approach also leads to I/R injury. In recent years, the expression of miRNAs in the brain tissues has received considerable attention. The basic biological research process of miRNAs in IS has been rapidly carried out and is expected to be upgraded. Min et al. <ref type="bibr" target="#b0">[1]</ref> found that miRNA expression profiles changed significantly, with 15 miRNAs upregulated and 44 miRNAs downregulated in brain I/R injury. The target genes of these differentially expressed miRNAs are mainly involved in metabolic and cellular processes and are recognized as pivotal nodes of miRNA-gene ontology (GO) networks. Another study also found that miR-21 and miR-29b both have upregulation effects in hypoxic and glucose-deficient neurons and astrocytes, and these neurons and astrocytes simulate I/R in vitro <ref type="bibr" target="#b30">[31]</ref>. Both studies emphasized the role of miRNAs in the pathogenesis of brain I/R injury. However, the exact role and regulatory mechanism of miRNAs in brain I/R injury remain unclear.</p><p>A recent study reported that miR-146a is upregulated in the brain tissue of mice with experimental cerebral I/R injury. Inhibition of miR-146a results in upregulation of expression of interleukin receptor-related kinase-1 (IRAK1). IRAK1 aggravates neurobehavioral disorders caused by I/R, which expands the infarct scope, aggravates blood-brain barrier leakage, and intensifies brain I/R-induced neuronal cell death by activating the nuclear factor kappa B (NF-κB) signaling pathway and nuclear accumulation of p65. Therefore, we hypothesize that miR-146a may be a potential target for the brain I/R injury treatment <ref type="bibr" target="#b31">[32]</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.3.">Hepatic Ischemia/Reperfusion</head><p>Injury. Hepatic I/R injury is a common complication of liver transplantation and general anesthesia <ref type="bibr" target="#b32">[33]</ref>. miR-370 is a marker with important functions in several human tumors, including gastric cancer <ref type="bibr" target="#b33">[34]</ref>, liver cancer <ref type="bibr" target="#b34">[35]</ref>, prostate cancer <ref type="bibr" target="#b35">[36]</ref>, and laryngeal squamous cell carcinoma <ref type="bibr" target="#b36">[37]</ref>. In recent years, researchers have found that miR-370 is also a promising noninvasive biomarker for patients with liver I/R injury. Li et al. <ref type="bibr" target="#b37">[38]</ref> found that miR-370 levels increased after liver I/R. Inhibition of miR-370 can reduce the expression of serum transaminase and proinflammatory cytokines and improve histological damage in the liver. They also confirmed that this mechanism may be linked to miR-370 targeting of the 3′-UTR of transforming growth factor-β receptor II (TGFβRII) with a potential role in hepatic I/R injury. Meanwhile, Zare et al. <ref type="bibr" target="#b38">[39]</ref> found that bone marrow-derived mesenchymal stem cell (BM-MSCs) had a stronger effect on liver I/R mice than ischemic preconditioning. In addition, in BM-MSCs, downregulating the inhibitory effect of miR-370 on liver injury may play a role by decreasing the expres-sion of Bax and upregulating Bcl2. However, the exact regulatory mechanism of miR-370 in hepatic I/R injury is still not fully understood, and further research is needed to clarify the mechanism. Interestingly, the expression level of miR-370 also has a protective effect against MI/RI <ref type="bibr" target="#b39">[40]</ref>. Therefore, it can be concluded that the effect of miR-370 is stimulus-and cell/tissue-type dependent.</p><p>3.4. Renal Ischemia/Reperfusion Injury. Renal I/R injury may be related to surgical treatment and is a common phenomenon in kidney transplantation <ref type="bibr" target="#b40">[41,</ref><ref type="bibr" target="#b41">42]</ref>. On one hand, renal injury caused by I/R, especially acute renal failure, is closely related to hypoxia and inflammatory reaction <ref type="bibr" target="#b42">[43]</ref> which promotes endothelial cell activation, injury, and leukocyte adhesion, triggers leukocyte clamping, and damages microvascular blood flow. On the other hand, the initial nonimmune hypoxia injury and subsequent reperfusion will also activate the natural immune response, resulting in different degrees of tissue damage. The prognosis of AKI is poor because there is no effective treatment or prevention of I/ R-induced AKI. Therefore, there is an urgent need to develop an effective method to treat AKI caused by I/R. Study has shown that preventing the execution of mitochondrial fission and maintaining mitochondrial homeostasis is a potential treatment <ref type="bibr" target="#b43">[44]</ref>. miRNAs are important regulators of gene expression. They can silence genetic information after transcription by targeting the 3 ′ -UTR of mRNAs and eventually inhibit protein synthesis or increase mRNA degradation.</p><p>Wang et al. <ref type="bibr" target="#b44">[45]</ref> detected miRNAs in the kidney 12 h after renal I/R injury with an miRNA chip and determined that 36 miRNAs were abnormally expressed in the kidneys of rats with renal I/R injury, of which 15 miRNAs showed significant change. Quantitative real-time PCR results were also consistent with the chip results. Notably, miR-10a, miR-192, and miR-194 in the plasma of rats with renal I/R injury were significantly increased, of which miR-10a was increased within 1 h of reperfusion, and the peak time of miR-192 and miR-194 is similar to that of serum creatinine 6 h after reperfusion. Therefore, miR-10a in plasma may be the best biomarker for renal I/R injury in rats.</p><p>Zou et al. <ref type="bibr" target="#b45">[46]</ref> quantitative determination of miR-30c-5p, miR-378a-3p, and miR-192-5p levels in the urine of rats and AKI patients confirmed miR-30c-5p and miR-192-5p as possible diagnostic markers of I/R-induced AKI. Previous studies have shown that hypoxia inducible factor-1α (HIF1α) is a key transcription factor that protects cells from hypoxic injury <ref type="bibr" target="#b46">[47,</ref><ref type="bibr" target="#b47">48]</ref>. miR-30c-5p is upregulated in an H/ R model and can protect epithelial cells from anoxic damage, whereas HIF1α obviously promotes this protective effect. In addition, miR-30c-5p stabilizes the expression level of HIF1α by targeting suppressor of cytokine signaling-3 (SOCS3) <ref type="bibr" target="#b45">[46]</ref>. Some studies have confirmed that renal I/R injury can activate critical inflammatory cascades, including activation of NF-κB <ref type="bibr" target="#b48">[49,</ref><ref type="bibr" target="#b49">50]</ref>. In the process of renal I/R injury, oxidative stress and inflammatory reactions are manifested by activation of the HIF1α hypoxia and NF-κB inflammation signaling pathways, whereas transcription of most inflammatory factors and adhesion factors are regulated by both of these. A study showed that HIF1α and NF-κB have synergistic effects in the treatment of AKI <ref type="bibr" target="#b50">[51]</ref>. Since the NF-κB signaling pathway is an important target for miRNAs to respond to renal I/R, elucidating whether NF-κB activity is regulated by miR-30c-5p could be of interest.</p><p>3.5. Intestine Ischemia/Reperfusion Injury. Intestinal I/R injury is an important problem in abdominal aortic aneurysm surgery, small bowel transplantation, extracorporeal circulation, strangulated hernia, and neonatal necrotizing enterocolitis <ref type="bibr" target="#b51">[52]</ref>. Among the pattern recognition receptors, toll-like receptor (TLR) is the main sensor that produces an inflammatory network and is also a key regulator of the natural immune system <ref type="bibr" target="#b52">[53]</ref>. Uncontrolled activation of the natural immune system by TLR plays a key role in I/R-mediated tissue injury. Tumor necrosis factor-α (TNFα) and interleukin-1β (IL-1β) are the two most effective cytokines secreted during TLR ligand stimulation of the natural immune activation process <ref type="bibr" target="#b53">[54]</ref>. IL-1β signaling induces the NF-κB signaling pathway through activation of myeloid differentiation primary response-88 (MyD88), IL-1R-related kinases (IRAK1, IRAK2, IRAK4), TNF-related associated factor-6 (TRAF6), and TGFβ-activated kinases, thus immediately and temporarily activating normal physiological responses to pathogens. miR-146a is considered to have a negative effect on the innate immune response <ref type="bibr" target="#b54">[55,</ref><ref type="bibr" target="#b55">56]</ref>. Chassin et al. <ref type="bibr" target="#b56">[57]</ref> used mouse intestinal I/R injury models and human intestinal mucosa biopsy to observe the enhanced expression of the TLR signaling molecule IRAK1 protein in ischemic epithelial cells and found that its reactivity to natural immune stimulation was significantly enhanced. When miR-146a is induced by 3,3 ′ -diinodolylmethane (DIM), it controls the level of epithelial IRAK1 protein in mouse and human mucosal tissues through translation inhibition and protection of I/R injury. This indicates the application or pharmacological induction of miR-146a as a new strategy to control natural immune hyperreactivity and reduce transient hypoxia or tissue injury after I/R. miR-146a improves the survival of intestinal epithelial cells under ischemia and I/R injury by inhibiting TLR4, TRAF6, and phosphorylation of NF-κ light polypeptide gene enhancer in B-cells inhibitor-α (p-IκBα), thus leading to a decrease in nuclear translocation of NF-κB p65, an increase in cell survival rate, and a decrease in cell apoptosis <ref type="bibr" target="#b57">[58]</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.">Diagnostic Biomarkers of I/R</head><p>In the past, endothelial cell injury and troponin have been used as markers of I/R injury <ref type="bibr" target="#b58">[59,</ref><ref type="bibr" target="#b59">60]</ref>, but the progression and prognosis of the disease cannot be accurately determined by the degree of endothelial cell injury, while the delayed release time of troponin often leads to low sensitivity. Recently, differential changes in miRNAs in I/R injury have been confirmed. Given the specificity, timing, and relative conservativeness of miRNA expression, miRNAs have great potential as biomarkers. miRNAs showed high conservation in sequences of different species, which promotes the translation from animal models to humans. miRNAs have high tissue specificity, which is an obvious imbalance in many human diseases <ref type="bibr" target="#b60">[61]</ref>. In addition, they are stable in tissues and body fluids (such as plasma, serum, and exosomes), which make miRNAs suitable as repositories for biomarker discovery.</p><p>Rensen et al. <ref type="bibr" target="#b61">[62]</ref> performed miRNA sequence analysis using microarray analysis and quantitative polymerase chain reaction (qPCR) techniques in groups of patients with either acute ischemic stroke (AIS) (10 cases) or neurological diseases (10 cases). A total of 183 different miRNAs were detected in the cerebrospinal fluid, of which two miRNAs (let-7c and miR-221-3p) were both associated with stroke. A total of 287 different miRNAs were detected in the blood, of which two miRNAs (miR-151 a-3p and miR-140-5p) were upregulated and one miRNA (miR-18b-5p) was downregulated in the stroke group.</p><p>Xue et al. <ref type="bibr" target="#b62">[63]</ref> proved for the first time that miR-26a-1, miR-146, and miR-199a-1 can be used as candidate biomarkers for AMI. The expression levels of miR-26a-1, miR-146, and miR-199a-1 in AMI patients were significantly higher than those in normal individuals. Meanwhile, the expression levels of three kinds of miRNAs in AMI patients before and after percutaneous coronary intervention (PCI) were significantly higher than those in the control group. The combined detection of three kinds of miRNAs had higher AUC values before and after PCI, suggesting that the combined application of miRNAs has higher accuracy in the diagnosis of AMI.</p><p>No miR-519e-5p was detected in the plasma of healthy volunteers and non-AMI patients (IS patients and pulmonary embolism (PE) patients), but the levels of three circulating miRNAs in IS and PE were all increased, while the plasma miR-519e-5p level was only detected in AMI <ref type="bibr" target="#b63">[64]</ref>. Circulating miR-21-5p and miR-361-5p (especially miR-361-5p) showed an upward trend similar to that of plasma cardiac troponin I (cTnI) in early AMI (0-4 h). Circulating miR-519e-5p levels are relatively low in AMI patients, which is contrary to the expression in other ischemic diseases. These results indicate circulating miR-519e-5p as an effective biomarker for distinguishing acute AMI from PE and IS. Recently, a study showed that miR-423-5p can be used as a useful biomarker for clinical ischemic diseases. Rizzacasa et al. <ref type="bibr" target="#b64">[65]</ref> reported that miR-423-5p may be related to the risk and severity of either stable or unstable coronary heart disease (CHD) 6 months after AMI. miR-423-5p provides a new genetic marker for the early prevention and intervention of CHD.</p><p>Schulte et al. <ref type="bibr" target="#b65">[66]</ref> proved that miR-126, miR-197, and miR-223 derived from serum participate in intravascular inflammation and platelet activation and may be considered as biomarkers of cardiovascular death in patients with CHD. Jickling et al. <ref type="bibr" target="#b66">[67]</ref> compared the levels of miRNAs between the peripheral blood of 24 patients with IS and 24 patients with risk factors. Microarray analysis showed that the expression levels of six miRNAs were downregulated (miR-122, miR-148A, let-7i, miR-19a, miR-320d, miR-4429), and two were upregulated (miR-363 and miR-487b).</p><p>Zhou et al. <ref type="bibr" target="#b67">[68]</ref> reported that high levels of miR-134 can be detected in serum samples of patients with AIS within 24 h, which may be suitable as a potential genetic marker of the disease. Zhang et al. <ref type="bibr" target="#b68">[69]</ref> found that the plasma miR-192 levels in patients with AKI were significantly higher than those in patients without AKI 2 h after admission. It is suggested that the dynamic change of miR-192 in plasma levels in patients with AKI may be a predictor of early ischemic AKI.</p><p>In summary, miRNAs associated with I/R injury are promising biomarkers for identifying ischemic diseases and assessing their prognosis (Table <ref type="table" target="#tab_0">1</ref>). With the development of qPCR, miRNAs have been widely used in the translation field <ref type="bibr" target="#b69">[70]</ref>. The I/R-related diseases discussed above were not diagnosed at the onset of a large number of studies; the diagnostic value of these miRNAs remains to be determined in future. Therefore, to apply these miRNAs in clinical practice, clinical trials with large sample sizes and longterm follow-up are needed.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.">Targeted miRNAs Treating I/R Injury</head><p>Studies have found that correcting the expression of one or several key genes in I/R injury can restore the physiological expression levels of damaged genes, which provides an opportunity for the molecular-targeted therapy of ischemic diseases. As a key regulator of gene expression, miRNAs not only open up a new research field for biomarker research of ischemic diseases but also for the treatment of ischemic diseases <ref type="bibr" target="#b70">[71]</ref>. To date, several methods have been developed to down-or upregulate miRNAs, among which miRNA mimetics and inhibitors have shown promise as new therapeutic drugs in clinical application <ref type="bibr" target="#b71">[72]</ref>.</p><p>5.1. Anti-miRNA Oligodeoxynucleotide Technology. The most effective inhibitor of miRNA is anti-miRNA oligonucleotides (AMO), which can combine with miRNA, inhibit the combination of endogenous miRNA and mRNA, and relieve the inhibitory effect of miRNA on mRNA. AMO is unstable and easily degraded in vivo; therefore, various chemical modifications are used to improve the stability of AMO in vivo. These include locked nucleic acid (LNA), 2′ -fluoro-RNA (2′-F-RNA), 2′-O-methoxyethyl (MOE), peptide nucleic acid (PNA), and phosphorodiamidate morpholino oligonucleotides (PMOs). Properly designing a specific AMO can improve the performance and efficiency of targeting miRNAs by increasing nuclease resistance and target affinity <ref type="bibr" target="#b72">[73]</ref>.</p><p>AMO can be a potential therapeutic method by inhibiting disease-related miRNAs. In the treatment of I/R-related diseases, ischemic postconditioning (IPost) can downregulate relevant miRNAs to protect the heart from infarction after reperfusion. Tu et al. <ref type="bibr" target="#b73">[74]</ref> introduced 2-O methyl AMO complementary to miR-21 sequence into mouse myocardium and found that using Antagomir-21 instead of an interfering agent can reduce the protective effect of post on mouse MI/RI. In addition, after reperfusion for 3h, Antagomir-21 drug-treated hearts showed a significant decrease in cardiac function recovery, showing a decrease in left ventricular ejection fraction (EF) and fractional shortening (FS) and an increase in left ventricular end diastolic diameter (LVEDD) and left ventricular end-systolic diameter (LVESD).</p><p>Shen et al. <ref type="bibr" target="#b74">[75]</ref> found that the infusion of LNA-miR-30 family inhibitor can correspondingly increase the levels of cystathionine-gamma-lyase (CSE) and hydrogen sulfide (H 2 S) after AMI, reduce the infarct area, reduce the number of apoptotic cells in the infarct area, and improve cardiac function after AMI. There are also reports of in vivo studies, using intravenous injection or tissue local injection, that evaluated the feasibility and effectiveness of miRNA application as a treatment.</p><p>5.2. siRNA Gene Knockout Technology. Small interfering RNA (siRNA) is a chemically synthesized dsRNA with a length of 19-23 nt. To function, an siRNA must be absorbed by specific cells and enter the cytoplasm. siRNAs are contained in RISC and transferred to the Argonaute protein of the RISC catalytic core. Protein-RNA complexes separate dsRNA and discard the passenger strands <ref type="bibr" target="#b75">[76,</ref><ref type="bibr" target="#b76">77]</ref>. Then, RISC, guided by the antisense strand, downregulates the expression of precise genes by either degrading specific mRNA or physically blocking mRNA translation <ref type="bibr" target="#b77">[78,</ref><ref type="bibr" target="#b78">79]</ref>.</p><p>siRNA-mediated silencing has been proven to be effective in targeting miRNAs of interest in mice. For example, siRNA knockout of lethal-7 (let-7) can effectively inhibit the expression of let-7 in nerve cells, thereby reducing apoptosis and neurological deficits after cerebral I/R injury <ref type="bibr" target="#b79">[80]</ref>. A recent study showed that mice treated with necrosis-related factor (Nrf) siRNA showed a decrease in the AMI area and an improvement in cardiac function during MI/RI <ref type="bibr" target="#b80">[81]</ref>. These studies show that downregulation of miRNAs through siRNAs may be a promising tool for the treatment of ischemic diseases. 5.3. miRNA Sponge Technology. miRNA sponges are RNA molecules with a plurality of miRNAs in series, which can separate the required miRNAs from the target miRNAs <ref type="bibr" target="#b81">[82]</ref>. Endogenous miRNA sponges, also known as competing endogenous RNAs (ceRNAs), act to buffer the activity of miRNAs on physiologically related targets. Its principle is dominant negative regulation, and it can efficiently inhibit miRNA action for a prolonged time <ref type="bibr" target="#b82">[83]</ref>. The application of miRNA sponges in the treatment of ischemic diseases has only just begun. Li et al. <ref type="bibr" target="#b83">[84]</ref> infected miRNA sponges with miR-497 binding site and adenovirus with recombinant plasmid into neonatal rat cardiomyocytes (NRCS) under aortic regurgitation (AR) and left ventricular myocardium of mice under I/R. Studies have found that miRNA sponges inhibiting miR-497 can upregulate the expression of the antiapoptosis gene Bcl2 and autophagy gene LC3B, significantly reduce cell apoptosis, and enhance autophagic flux. In addition, the effectiveness of miRNA sponges can be evaluated by detecting the expression of the target genes with a fluorescence reporting system. Generally, if there is a target miRNA, the fluorescence reporting system should be significantly inhibited by miRNA sponges.</p><p>At present, miRNA sponges are mainly used in the experimental field of miRNA function research, while their clinical application still needs further evaluation. miRNA sponge technology has many advantages, including equivalent efficacy to AMO, and is also simpler than gene knockout with application in various cell lines and models. Furthermore, miRNA sponges only affect mature mRNAs and can inhibit the action of a specific miRNA without affecting other miRNAs. However, in the field of ischemic disease treatment, antisense technology may be more promising pending the continuous development and improvement of antisense technology and transfer of oligonucleotides into cells.</p><p>5.4. Peptide Nucleic Acid Technology. PNA is a synthetic analog of DNA, which was introduced by Nielsen et al. <ref type="bibr" target="#b84">[85]</ref> in 1991. Anti-miRNA PNA can bind miRNAs through steric hindrance and inhibit their interaction with RISC, thereby reducing the expression of miRNAs <ref type="bibr" target="#b85">[86]</ref>. PNA has a number of advantages over other anti-miRNA substances, such as not having to target full-length miRNAs. Thus, PNA is a good candidate for biomedical applications <ref type="bibr" target="#b86">[87]</ref>. Studies have shown that PNAs have the ability to efficiently inhibit miR-155, which is expressed in the hematopoietic system in primary B cells as well as in a mouse model of lymphoma <ref type="bibr" target="#b87">[88,</ref><ref type="bibr" target="#b88">89]</ref>. A study has shown that intraocular injection of antisense vascular endothelial growth factor (Vegf) PNA or antisense Ephrin type-A receptor 2 (EphA2) PNA can significantly reduce their respective target mRNAs in ischemic retinas and inhibit retinal neovascularization <ref type="bibr" target="#b89">[90]</ref>. Downregulation of miRNA by PNA is expected to be an effective intervention for ischemic diseases. However, more data are needed on its potential side effects or toxicity.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.5.">miRNA Overexpression Vectors.</head><p>In recent years, viral transfection (including lentivirus and adenovirus) has continued to occupy a central position in gene therapy as transgenic vectors, with high transfection efficiency. Using different viral vector tools can realize efficient and stable transduction of cells and animals and gradually become a substitute for miRNA overexpression plasmids. For example, Qu et al. <ref type="bibr" target="#b90">[91]</ref> found that the increased overexpression of miRNA-126 promoted cerebrovascular generation and neurogenesis, which further improved neurobehavioral results in ischemic mice. Wang et al. <ref type="bibr" target="#b91">[92]</ref> administered lentivirus carrying miR-214 to reduce the area of AMI after I/R injury by targeting the expression of Bri1-Ems-Suppressor1-(BES1-) interacting Myc-like protein-1 (Bim1) and preventing its transfer from cytoplasm to mitochondria in vivo and vitro. This significantly reduced the apoptosis of myocardial cells induced by I/R and further protected the heart from I/R injury without toxicity.</p><p>Overexpression of traditional viral vectors is usually systemic rather than specific to target cells or tissues. However, various adenoviral vector systems have shown improve targeting for gene delivery, which are expected to be used in gene therapy and treatment of diseases related to I/R. These vectors are easy to handle, have a wide range of tropism, and have a high titer capability. Furthermore, they have been optimized to avoid unnecessary side effects and target specific tissues or cell types <ref type="bibr" target="#b92">[93]</ref>.</p><p>5.6. miRNA Mimetics. miRNA mimetics are small, chemically modified dsRNAs that mimic mature miRNAs in vivo, which have been widely used in functional experiments. Selvamani and Sohrabji <ref type="bibr" target="#b93">[94]</ref> successfully inhibited the expression of caspase-3 in neuronal cells of female stroke patients through synthetic miR-363 mimetics targeting overexpressed caspase-3 protein. Although miR-363 therapy has a strong neuroprotective effect on middle-aged women, it does not reduce the infarct volume of men or improve sensorimotor function. The mi363-3p mimetic is located in neurons and may reduce the infarct volumen by influencing on the apoptosis process. miR-144 has strong acute myocardial protection in I/R injury models. Zhou et al. <ref type="bibr" target="#b94">[95]</ref> proved that intravenous injection of miR-144 mimetics has a strong effect on remodeling after AMI, which indicate that miR-144 has a potential therapeutic effect after AMI.</p><p>Many miRNA mimetics, such as pre-miRNA precursor (Ambion) and miRIDIANTM microRNA mimetic (Thermo Scientific Dharmacon), have been commercialized. Because miRNA mimetics have no carrier toxicity, if the drug delivery system was verified to have no side effects after long-term use, it will be a promising therapy for anti-ischemic diseases.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="6.">Discussion</head><p>As a relatively new research field in ischemic diseases, miR-NAs have attracted attention with broad application prospects. The therapies based on miRNA have achieved remarkable results in various I/R injury in vivo and in vitro. The role of miRNAs in diagnosis, changes, and prognosis of different types of ischemic diseases is exciting. It is noteworthy that the expression level of miRNAs in plasma, serum, and blood cells in patients with ischemic diseases has changed greatly, which emphasizes the potential role of miRNAs in the diagnosis and treatment of ischemic 7 International Journal of Genomics diseases. With further in-depth study about the mechanism of miRNAs in the occurrence and development of diseases, some treatment methods based on miRNA will change human disease treatment dramatically. Once the problems and challenges of miRNAs in the ischemic disease treatments are solved, miRNAs will become one of prominent candidates competing with protein inhibitors. However, some technical and practical difficulties still need to be solved before they can be converted into clinical practice.</p><p>Increasing evidence shows that miRNAs are extensively involved in I/R injury. For instance, miRNAs play a crucial role in I/R injury and regulation of the inflammatory NF-κB signaling pathway. The lack of conservativeness of miRNA sequences between different species in basic research studies is still an obstacle to its clinical application. These miRNA-related therapies are effective in humans, and its potential adverse reactions remain to be answered. In addition, the regulation of miRNAs on target genes affects their transcription or degradation, as well as the regulation of other expressed miRNAs after returning to the nucleus, and the functions of exogenous miRNAs in cell-to-cell communication may be different between animals and humans. Therefore, the in-depth preclinical research should be performed on targeted diseases to determine their functional characteristics before patients receive treatment.</p><p>In summary, this study highlighted the broad applications of miRNAs I/R injury and elaborated on targeted therapies using gene expression regulation methods. These included antisense oligonucleotides and siRNA gene knockout techniques, miRNA sponges, PNA techniques, miRNA overexpression vectors, and miRNA mimics which interfere with miRNA expression and their application to treat I/R injury. Currently, many of these technologies have shortcomings with stability and delivery as the most common problems, which are potential reasons why miRNAs have not yet reached clinical translation. Only when miRNAs are reasonably designed and combined with existing clinical treatment methods can more effective disease treatment schemes be formed. This review provided new research results obtained in this research field. It is hoped that new research on this topic will not only generate new insights into the pathophysiology of miRNA in I/R injury but also can provide a basis for the clinical application of miRNA in I/R. There is no doubt that pursuing this course of treatment will be long, making it challenging. Therefore, it is prudent to continue to explore miRNAs as potential therapies for I/R injury.</p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Figure 1 :</head><label>1</label><figDesc>Figure 1: miRNA biosynthesis processing.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Figure 2 :</head><label>2</label><figDesc>Figure 2: miRNAs in cerebral, intestinal, hepatic, cardiac, and renal I/R injury. Solid arrow indicates promote. Dotted arrow indicates inhibit.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_0"><head>Table 1 :</head><label>1</label><figDesc>miRNAs associated with I/R injury as a clinical biomarker of ischemic diseases.</figDesc><table><row><cell>miRNA</cell></row></table></figure>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_0"><p>4140, 2021, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2021/9098145 by Cochrane Romania, Wiley Online Library on [24/06/2024]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License</p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_1"><p>International Journal of Genomics 4140, 2021, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2021/9098145 by Cochrane Romania, Wiley Online Library on [24/06/2024]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License</p></note>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><head>Acknowledgments</head><p>This work was supported by the <rs type="funder">Natural Science Foundation of Heilongjiang</rs> (<rs type="grantNumber">LH2020H083</rs>), the <rs type="funder">University Nursing Program for Young Scholar with Creative Talents in Heilongjiang Province</rs> (<rs type="grantNumber">UPYSCT-2018226</rs>), and the <rs type="funder">Research Fund Project of Heilongjiang University of Chinese Medicine</rs> (2015bs02).</p></div>
+			</div>
+			<listOrg type="funding">
+				<org type="funding" xml:id="_2jUGnhe">
+					<idno type="grant-number">LH2020H083</idno>
+				</org>
+				<org type="funding" xml:id="_PDjeHhn">
+					<idno type="grant-number">UPYSCT-2018226</idno>
+				</org>
+			</listOrg>
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Abbreviations</head><p>2 ′ -F-RNA: 2 ′ -Fluoro-RNA Ago2:</p><p>Argonaute-2 AIS:</p><p>Acute ischemic stroke AKI:</p><p>Acute kidney injury AMI:</p><p>Acute myocardial infarction AMO:</p><p>Anti-miRNA oligonucleotides AR:</p><p>Aortic regurgitation Bax:</p><p>Bcl2-associated X protein Bcl2:</p><p>B-cell lymphoma-2 BES1:</p><p>Bri1-Ems-Suppressor1 Bim1:</p><p>BES1-interacting Myc-like protein-1 Peptide nucleic acid pre-miRNA: miRNA precursor pri-miRNA: Primary miRNA qPCR:</p><p>Quantitative polymerase chain reaction RISC:</p><p>RNA-induced silencing complex ROS:</p><p>Reactive oxygen species siRNA:</p><p>Small interfering RNA SOCS3:</p><p>Suppressor of cytokine signaling-3 TGFβRII:</p><p>Transforming growth factor-β receptor II TLR:</p><p>Toll-like receptor TNFα:</p><p>Tumor necrosis factor-α TRAF6:</p><p>TNF receptor associated factor-6 UTR:</p><p>Untranslated region Vegf:</p><p>Vascular endothelial growth factor.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Conflicts of Interest</head><p>The authors declare that there is no conflict of interest regarding the publication of this paper.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Authors' Contributions</head><p>MingMing Cao and Luwen Zhu designed the study. <ref type="bibr">Min</ref> </p></div>			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct xml:id="b0">
+	<analytic>
+		<title level="a" type="main">MicroRNAs: a novel promising therapeutic target for cerebral ischemia/reperfusion injury?</title>
+		<author>
+			<persName><forename type="first">X</forename><forename type="middle">L</forename><surname>Min</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">Y</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Cao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">T</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">H</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Neural Regeneration Research</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="1799" to="1808"/>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b1">
+	<analytic>
+		<title level="a" type="main">MicroRNAs: history, biogenesis, and their evolving role in animal development and disease</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Bhaskaran</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Mohan</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Veterinary Pathology</title>
+		<imprint>
+			<biblScope unit="volume">51</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="759" to="774"/>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b2">
+	<analytic>
+		<title level="a" type="main">MicroRNAs in ischemia-reperfusion injury</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">B</forename><surname>Weiss</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">U</forename><surname>Eisenhardt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">B</forename><surname>Stark</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Bode</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Moser</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Grundmann</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">American Journal of Cardiovascular Disease</title>
+		<imprint>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="237" to="247"/>
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b3">
+	<analytic>
+		<title level="a" type="main">Principles of miRNA-mRNA interactions: beyond sequence complementarity</title>
+		<author>
+			<persName><forename type="first">F</forename><surname>Afonso-Grunz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Müller</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cellular and Molecular Life Sciences</title>
+		<imprint>
+			<biblScope unit="volume">72</biblScope>
+			<biblScope unit="issue">16</biblScope>
+			<biblScope unit="page" from="3127" to="3141"/>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b4">
+	<analytic>
+		<title level="a" type="main">Regulatory mechanisms of microRNA expression</title>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">F</forename><surname>Gulyaeva</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><forename type="middle">E</forename><surname>Kushlinskiy</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Translational Medicine</title>
+		<imprint>
+			<biblScope unit="volume">14</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">143</biblScope>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Exportin 5 is a RanGTP-dependent dsRNA-binding protein that mediates nuclear export of pre-miRNAs</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">T</forename><surname>Bohnsack</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Czaplinski</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Gorlich</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">RNA</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="185" to="191"/>
+			<date type="published" when="2004">2004</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b6">
+	<analytic>
+		<title level="a" type="main">miRNA: a passenger stranded in RNA-induced silencing complex?</title>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">M</forename><surname>Mah</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Buske</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">K</forename><surname>Humphries</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Kuchenbauer</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Critical Reviews in Eukaryotic Gene Expression</title>
+		<imprint>
+			<biblScope unit="volume">20</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="141" to="148"/>
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Diversifying microRNA sequence and function</title>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">L</forename><surname>Ameres</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">D</forename><surname>Zamore</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Reviews. Molecular Cell Biology</title>
+		<imprint>
+			<biblScope unit="volume">14</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="475" to="488"/>
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b8">
+	<analytic>
+		<title level="a" type="main">MicroRNA hsa-miR-370-3p suppresses the expression and induction of CYP2D6 by facilitating mRNA degradation</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Zeng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Biochemical Pharmacology</title>
+		<imprint>
+			<biblScope unit="volume">140</biblScope>
+			<biblScope unit="page" from="139" to="149"/>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Nuclear microRNAs and their unconventional role in regulating non-coding RNAs</title>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">W</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Zen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">Y</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Chen</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Protein &amp; Cell</title>
+		<imprint>
+			<biblScope unit="volume">4</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="325" to="330"/>
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b10">
+	<analytic>
+		<title level="a" type="main">Importin 8 Regulates the Transport of Mature MicroRNAs into the Cell Nucleus</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">Y</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Zen</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Biological Chemistry</title>
+		<imprint>
+			<biblScope unit="volume">289</biblScope>
+			<biblScope unit="issue">15</biblScope>
+			<biblScope unit="page" from="10270" to="10275"/>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Mechanism of transfer of functional microRNAs between mouse dendritic cells via exosomes</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Montecalvo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">T</forename><surname>Larregina</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><forename type="middle">J</forename><surname>Shufesky</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Blood</title>
+		<imprint>
+			<biblScope unit="volume">119</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="756" to="766"/>
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Ischemia-reperfusion injury induces occludin phosphorylation/ubiquitination and retinal vascular permeability in a VEGFR-2-dependent manner</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Muthusamy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">M</forename><surname>Lin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Shanmugam</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">M</forename><surname>Lindner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">F</forename><surname>Abcouwer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">A</forename><surname>Antonetti</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Cerebral Blood Flow and Metabolism</title>
+		<imprint>
+			<biblScope unit="volume">34</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="522" to="531"/>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Development of 'no-reflow' phenomenon in ischemia/reperfusion injury: failure of active vasomotility and not simply passive vasoconstriction</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Nanobashvili</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Neumayer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Fuegl</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">European Surgical Research</title>
+		<imprint>
+			<biblScope unit="volume">35</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="417" to="424"/>
+			<date type="published" when="2003">2003</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Endothelial dysfunction and reactive oxygen species production in ischemia/reperfusion and nitrate tolerance</title>
+		<author>
+			<persName><forename type="first">K</forename><surname>Szocs</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">General Physiology and Biophysics</title>
+		<imprint>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="265" to="295"/>
+			<date type="published" when="2004">2004</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b15">
+	<analytic>
+		<title level="a" type="main">MicroRNAs as potential pharmaco-targets in ischemia-reperfusion injury compounded by diabetes</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Dehaini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Awada</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>El-Yazbi</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cells</title>
+		<imprint>
+			<biblScope unit="volume">8</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page">152</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b16">
+	<analytic>
+		<title level="a" type="main">Ischemia-reperfusion injury is still a big hurdle to overcome for treatment of acute myocardial infarction</title>
+		<author>
+			<persName><forename type="first">T</forename><surname>Inoue</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Cardiology</title>
+		<imprint>
+			<biblScope unit="volume">67</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="305" to="306"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Interrupting reperfusion as a stroke therapy: ischemic postconditioning reduces infarct size after focal ischemia in rats</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">M</forename><surname>Sapolsky</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">K</forename><surname>Steinberg</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Cerebral Blood Flow and Metabolism</title>
+		<imprint>
+			<biblScope unit="volume">26</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="1114" to="1121"/>
+			<date type="published" when="2006">2006</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b18">
+	<analytic>
+		<title level="a" type="main">BacMam delivery of a protective gene to reduce renal ischemia-reperfusion injury</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Hitchman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">B</forename><surname>Hitchman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">A</forename><surname>King</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Human Gene Therapy</title>
+		<imprint>
+			<biblScope unit="volume">28</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="747" to="756"/>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b19">
+	<analytic>
+		<title level="a" type="main">Selective activation of inflammatory pathways by intermittent hypoxia in obstructive sleep apnea syndrome</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Ryan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">T</forename><surname>Taylor</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><forename type="middle">T</forename><surname>Mcnicholas</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Circulation</title>
+		<imprint>
+			<biblScope unit="volume">112</biblScope>
+			<biblScope unit="issue">17</biblScope>
+			<biblScope unit="page" from="2660" to="2667"/>
+			<date type="published" when="2005">2005</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b20">
+	<analytic>
+		<title level="a" type="main">Lower limb ischaemia and reperfusion injury in healthy volunteers measured by oxidative and inflammatory biomarkers</title>
+		<author>
+			<persName><forename type="first">N</forename><forename type="middle">L</forename><surname>Halladin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Ekeløf</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Alamili</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Perfusion</title>
+		<imprint>
+			<biblScope unit="volume">30</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="64" to="70"/>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b21">
+	<analytic>
+		<title level="a" type="main">Adenosine A2A receptors induced on iNKT and NK cells reduce pulmonary inflammation and injury in mice with sickle cell disease</title>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">L</forename><surname>Wallace</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Linden</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Blood</title>
+		<imprint>
+			<biblScope unit="volume">116</biblScope>
+			<biblScope unit="issue">23</biblScope>
+			<biblScope unit="page" from="5010" to="5020"/>
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b22">
+	<analytic>
+		<title level="a" type="main">The effect of amifostine on lung ischaemia-reperfusion injury in rats</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Bougioukas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Didilis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Emigholz</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Interactive Cardiovascular and Thoracic Surgery</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="page" from="273" to="279"/>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Ischemia/reperfusion injury following acute myocardial infarction: a critical issue for clinicians and forensic pathologists</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Neri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Riezzo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Pascale</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Pomara</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Turillazzi</surname></persName>
+		</author>
+		<idno>ID 7018393</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Mediators of Inflammation</title>
+		<imprint>
+			<biblScope unit="volume">2017</biblScope>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b24">
+	<analytic>
+		<title level="a" type="main">MicroRNA Expression Signature and the Role of MicroRNA-21 in the Early Phase of Acute Myocardial Infarction</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Dong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Cheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Yang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Biological Chemistry</title>
+		<imprint>
+			<biblScope unit="volume">284</biblScope>
+			<biblScope unit="issue">43</biblScope>
+			<biblScope unit="page" from="29514" to="29525"/>
+			<date type="published" when="2009">2009</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b25">
+	<analytic>
+		<title level="a" type="main">Online Library for rules of use; OA articles are governed by the applicable Creative Commons License exosomal miR-21 by targeting PDCD4</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Xiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Pan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><forename type="middle">H</forename><surname>Li</surname></persName>
+		</author>
+		<idno type="DOI">10.1155/2021/9098145byCochraneRomania</idno>
+		<idno>24/06/2024</idno>
+		<ptr target="https://onlinelibrary.wiley.com/terms-and-conditions)onWiley"/>
+	</analytic>
+	<monogr>
+		<title level="m">See the Terms and Conditions</title>
+		<imprint>
+			<date type="published" when="2016">2021. 2016</date>
+			<biblScope unit="volume">4140</biblScope>
+		</imprint>
+	</monogr>
+	<note>Cell Death &amp; Disease. article e2277</note>
+</biblStruct>
+
+<biblStruct xml:id="b26">
+	<analytic>
+		<title level="a" type="main">Involvement of CD95/Apo1/Fas in cell death after myocardial ischemia</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Jeremias</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Kupatt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Martin-Villalba</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Circulation</title>
+		<imprint>
+			<biblScope unit="volume">102</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="915" to="920"/>
+			<date type="published" when="2000">2000</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b27">
+	<analytic>
+		<title level="a" type="main">Fas pathway is a critical mediator of cardiac myocyte death and MI during ischemia-reperfusion in vivo</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Sata</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">J</forename><surname>Lefer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">M</forename><surname>Factor</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Walsh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">N</forename><surname>Kitsis</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">American Journal of Physiology Heart and Circulatory Physiology</title>
+		<imprint>
+			<biblScope unit="volume">284</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="456" to="H463"/>
+			<date type="published" when="2003">2003</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b28">
+	<analytic>
+		<title level="a" type="main">MicroRNA-133b-5p Is Involved in Cardioprotection of Morphine Preconditioning in Rat Cardiomyocytes by Targeting Fas</title>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">F</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">J</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><forename type="middle">Y</forename><surname>Han</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Canadian Journal of Cardiology</title>
+		<imprint>
+			<biblScope unit="volume">32</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="996" to="1007"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b29">
+	<analytic>
+		<title level="a" type="main">Stroke prevalence, mortality and disability-adjusted life years in adults aged 20-64 years in 1990-2013: data from the Global Burden of Disease 2013 Study</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">V</forename><surname>Krishnamurthi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">E</forename><surname>Moran</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><forename type="middle">L</forename><surname>Feigin</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Neuroepidemiology</title>
+		<imprint>
+			<biblScope unit="volume">45</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="190" to="202"/>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b30">
+	<analytic>
+		<title level="a" type="main">Temporal differences in microRNA expression patterns in astrocytes and neurons after ischemic injury</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">T</forename><surname>Ziu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Fletcher</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Rana</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">F</forename><surname>Jimenez</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Digicaylioglu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page">14724</biblScope>
+			<date type="published" when="2011">2011</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b31">
+	<analytic>
+		<title level="a" type="main">The role of microRNA-146a in regulating the expression of IRAK1 in cerebral ischemia-reperfusion injury</title>
+		<author>
+			<persName><forename type="first">B</forename><surname>Chu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Zhai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Li</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Canadian Journal of Physiology and Pharmacology</title>
+		<imprint>
+			<biblScope unit="volume">96</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="611" to="617"/>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b32">
+	<analytic>
+		<title level="a" type="main">A review of melatonin in hepatic ischemia/reperfusion injury and clinical liver disease</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Feng</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Annals of Medicine</title>
+		<imprint>
+			<biblScope unit="volume">46</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page" from="503" to="511"/>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b33">
+	<analytic>
+		<title level="a" type="main">Upregulation of miR-370 contributes to the progression of gastric carcinoma via suppression of FOXO1</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Fan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Zhao</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Biomedicine &amp; Pharmacotherapy</title>
+		<imprint>
+			<biblScope unit="volume">67</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="521" to="526"/>
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b34">
+	<analytic>
+		<title level="a" type="main">MiR-370 promotes cell death of liver cancer cells by Akt/ FoxO3a signalling pathway</title>
+		<author>
+			<persName><forename type="first">G</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><forename type="middle">B</forename><surname>Hou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">Y</forename><surname>Jia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><forename type="middle">H</forename><surname>Bi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">J</forename><surname>Chen</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">European Review for Medical and Pharmacological Sciences</title>
+		<imprint>
+			<biblScope unit="volume">20</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page" from="2011" to="2019"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b35">
+	<analytic>
+		<title level="a" type="main">Upregulation of MircoRNA-370 induces proliferation in human prostate cancer cells by downregulating the transcription factor FOXO1</title>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Zeng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Mao</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page">45825</biblScope>
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b36">
+	<analytic>
+		<title level="a" type="main">miR-370 targeted FoxM1 functions as a tumor suppressor in laryngeal squamous cell carcinoma (LSCC)</title>
+		<author>
+			<persName><forename type="first">W</forename><surname>Yungang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Xiaoyu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Pang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Wenming</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Pan</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Biomedicine &amp; Pharmacotherapy</title>
+		<imprint>
+			<biblScope unit="volume">68</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="149" to="154"/>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b37">
+	<analytic>
+		<title level="a" type="main">A role of microRNA-370 in hepatic ischaemia-reperfusion injury by targeting transforming growth factor-β receptor II</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Yu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Liver International</title>
+		<imprint>
+			<biblScope unit="volume">35</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="1124" to="1132"/>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b38">
+	<analytic>
+		<title level="a" type="main">The protective effect of bone marrow-derived mesenchymal stem cells in liver ischemia/reperfusion injury via down-regulation of miR-370</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">A</forename><surname>Zare</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Zare</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Azarpira</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Pakbaz</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Iranian Journal of Basic Medical Sciences</title>
+		<imprint>
+			<biblScope unit="volume">22</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="683" to="689"/>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b39">
+	<analytic>
+		<title level="a" type="main">Analysis of plasma miR-208a and miR-370 expression levels for early diagnosis of coronary artery disease</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Fei</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Biomedical Reports</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="332" to="336"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b40">
+	<analytic>
+		<title level="a" type="main">Acute kidney injury</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Bellomo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">A</forename><surname>Kellum</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Ronco</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Lancet</title>
+		<imprint>
+			<biblScope unit="volume">380</biblScope>
+			<biblScope unit="issue">9843</biblScope>
+			<biblScope unit="page" from="756" to="766"/>
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b41">
+	<analytic>
+		<title level="a" type="main">A European Renal Best Practice (ERBP) position statement on the Kidney Disease Improving Global Outcomes (KDIGO) clinical practice guidelines on acute kidney injury: part 1: definitions, conservative management and contrast-induced nephropathy</title>
+		<author>
+			<persName><forename type="first">D</forename><surname>Erbp</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Fliser</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Laville</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Nephrology, Dialysis, Transplantation</title>
+		<imprint>
+			<biblScope unit="volume">27</biblScope>
+			<biblScope unit="issue">12</biblScope>
+			<biblScope unit="page" from="4263" to="4272"/>
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b42">
+	<analytic>
+		<title level="a" type="main">Initiation of the inflammatory response after renal ischemia/reperfusion injury during renal transplantation</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Gu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Tao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Xiong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Sun</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">International Urology and Nephrology</title>
+		<imprint>
+			<biblScope unit="volume">50</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="2027" to="2035"/>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b43">
+	<analytic>
+		<title level="a" type="main">Fundc1-dependent mitophagy is obligatory to ischemic preconditioningconferred renoprotection in ischemic AKI via suppression of Drp1-mediated mitochondrial fission</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Zhou</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Redox Biology</title>
+		<imprint>
+			<biblScope unit="volume">30</biblScope>
+			<biblScope unit="page">101415</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b44">
+	<analytic>
+		<title level="a" type="main">Screening plasma miRNAs as biomarkers for renal ischemia-reperfusion injury in rats</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">F</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Zha</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">W</forename><surname>Li</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Medical Science Monitor</title>
+		<imprint>
+			<biblScope unit="volume">20</biblScope>
+			<biblScope unit="page" from="283" to="289"/>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b45">
+	<analytic>
+		<title level="a" type="main">MicroRNA-30c-5p ameliorates hypoxiareoxygenation-induced tubular epithelial cell injury via HIF1α stabilization by targeting SOCS3</title>
+		<author>
+			<persName><forename type="first">Y</forename><forename type="middle">F</forename><surname>Zou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><forename type="middle">T</forename><surname>Liao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><forename type="middle">J</forename><surname>Fu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Q</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><forename type="middle">X</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Zhang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Oncotarget</title>
+		<imprint>
+			<biblScope unit="volume">8</biblScope>
+			<biblScope unit="issue">54</biblScope>
+			<biblScope unit="page" from="92801" to="92814"/>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b46">
+	<analytic>
+		<title level="a" type="main">Endoplasmic reticulum stress as a novel inducer of hypoxia inducible factor-1 activity: its role in the susceptibility to myocardial ischemiareperfusion induced by chronic intermittent hypoxia</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Belaidi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Thomas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Bourdier</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">International Journal of Cardiology</title>
+		<imprint>
+			<biblScope unit="volume">210</biblScope>
+			<biblScope unit="page" from="45" to="53"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b47">
+	<analytic>
+		<title level="a" type="main">The protective effect of HIF-1α in T lymphocytes on cardiac damage in diabetic mice</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Lin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Tang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Annals of Clinical and Laboratory Science</title>
+		<imprint>
+			<biblScope unit="volume">46</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="32" to="43"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b48">
+	<analytic>
+		<title level="a" type="main">Effect of milrinone on the inflammatory response and NF-kB activation in renal ischemia-reperfusion injury in mice</title>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">S</forename><surname>Jung</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">D</forename><surname>Joo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">W</forename><surname>Kim</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Korean Journal of Anesthesiology</title>
+		<imprint>
+			<biblScope unit="volume">66</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="136" to="142"/>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b49">
+	<analytic>
+		<title level="a" type="main">Enhanced MCP-1 expression during ischemia/ reperfusion injury is mediated by oxidative stress and NF-κB</title>
+		<author>
+			<persName><forename type="first">F</forename><forename type="middle">L</forename><surname>Sung</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">Y</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">K W</forename><surname>Au-Yeung</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><forename type="middle">L</forename><surname>Siow</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">O</forename><surname>Karmin</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Kidney International</title>
+		<imprint>
+			<biblScope unit="volume">62</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="1160" to="1170"/>
+			<date type="published" when="2002">2002</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b50">
+	<analytic>
+		<title level="a" type="main">Lipocalin-2 protects against renal ischemia/reperfusion injury in mice through autophagy activation mediated by HIF1α and NF-κb crosstalk</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Qiu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Pang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Zhang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Biomedicine &amp; Pharmacotherapy</title>
+		<imprint>
+			<biblScope unit="volume">108</biblScope>
+			<biblScope unit="page" from="244" to="253"/>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b51">
+	<analytic>
+		<title level="a" type="main">Ischemia-reperfusion injury of the intestine and protective strategies against injury</title>
+		<author>
+			<persName><forename type="first">I</forename><forename type="middle">H</forename><surname>Mallick</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">C</forename><surname>Winslet</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">M</forename><surname>Seifalian</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Digestive Diseases and Sciences</title>
+		<imprint>
+			<biblScope unit="volume">49</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="1359" to="1377"/>
+			<date type="published" when="2004">2004</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b52">
+	<analytic>
+		<title level="a" type="main">Increased expression of toll-like receptor (TLR) 2 and TLR4 in the colonic mucosa of children with inflammatory bowel disease</title>
+		<author>
+			<persName><forename type="first">B</forename><surname>Szebeni</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Veres</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Dezsõfi</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Clinical and Experimental Immunology</title>
+		<imprint>
+			<biblScope unit="volume">151</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="34" to="41"/>
+			<date type="published" when="2008">2008</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b53">
+	<analytic>
+		<title level="a" type="main">Dendritic Cell IL-1α and IL-1β Are Polyubiquitinated and Degraded by the Proteasome</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">S</forename><surname>Ainscough</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Frank</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Gerberick</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Zahedi-Nejad</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Biological Chemistry</title>
+		<imprint>
+			<biblScope unit="volume">289</biblScope>
+			<biblScope unit="issue">51</biblScope>
+			<biblScope unit="page" from="35582" to="35592"/>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b54">
+	<analytic>
+		<title level="a" type="main">miR-146a mediates protective innate immune tolerance in the neonate intestine</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Chassin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Kocur</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Pott</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cell Host &amp; Microbe</title>
+		<imprint>
+			<biblScope unit="volume">8</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="358" to="368"/>
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b55">
+	<analytic>
+		<title level="a" type="main">NF-kappaB-dependent induction of microRNA miR-146, an inhibitor targeted to signaling proteins of innate immune responses</title>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">D</forename><surname>Taganov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">P</forename><surname>Boldin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">J</forename><surname>Chang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Baltimore</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Proceedings of the National Academy of Sciences of the United States of America</title>
+		<imprint>
+			<biblScope unit="volume">103</biblScope>
+			<biblScope unit="issue">33</biblScope>
+			<biblScope unit="page" from="12481" to="12486"/>
+			<date type="published" when="2006">2006</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b56">
+	<analytic>
+		<title level="a" type="main">MicroRNA-146amediated downregulation of IRAK1 protects mouse and human small intestine against ischemia/reperfusion injury</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Chassin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Hempel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Stockinger</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">EMBO Molecular Medicine</title>
+		<imprint>
+			<biblScope unit="volume">4</biblScope>
+			<biblScope unit="issue">12</biblScope>
+			<biblScope unit="page" from="1308" to="1319"/>
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b57">
+	<analytic>
+		<title level="a" type="main">MiR-146a protects small intestine against ischemia/reperfusion injury by down-regulating TLR4/TRAF6/NF-κB pathway</title>
+		<author>
+			<persName><forename type="first">X</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Zheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Liu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Cellular Physiology</title>
+		<imprint>
+			<biblScope unit="volume">233</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="2476" to="2488"/>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b58">
+	<analytic>
+		<title level="a" type="main">Cardiac troponin I exacerbates myocardial ischaemia/reperfusion injury by inducing the adhesion of monocytes to vascular endothelial cells via a TLR4/NF-κB-dependent pathway</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Han</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Liao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Gao</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Clinical Science</title>
+		<imprint>
+			<biblScope unit="volume">130</biblScope>
+			<biblScope unit="issue">24</biblScope>
+			<biblScope unit="page" from="2279" to="2293"/>
+			<date type="published" when="2016">2016</date>
+			<pubPlace>London, England</pubPlace>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b59">
+	<analytic>
+		<title level="a" type="main">Different signaling pathways induce apoptosis in endothelial cells and cardiac myocytes during ischemia/reperfusion injury</title>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">M</forename><surname>Scarabelli</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Stephanou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Pasini</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Circulation Research</title>
+		<imprint>
+			<biblScope unit="volume">90</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="745" to="748"/>
+			<date type="published" when="2002">2002</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b60">
+	<analytic>
+		<title level="a" type="main">Circulating noncoding RNAs as biomarkers of cardiovascular disease and injury</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Viereck</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Thum</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Circulation Research</title>
+		<imprint>
+			<biblScope unit="volume">120</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="381" to="399"/>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b61">
+	<analytic>
+		<title level="a" type="main">miRNA expression profiles in cerebrospinal fluid and blood of patients with acute ischemic stroke</title>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">S</forename><surname>Sørensen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">B</forename><surname>Nygaard</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">Y</forename><surname>Nielsen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Jensen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Christensen</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Translational Stroke Research</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="711" to="718"/>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b62">
+	<analytic>
+		<title level="a" type="main">Circulating miR-26a-1, miR-146a and miR-199a-1 are potential candidate biomarkers for acute myocardial infarction</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Xue</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Liu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Molecular Medicine</title>
+		<imprint>
+			<biblScope unit="volume">25</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">18</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b63">
+	<analytic>
+		<title level="a" type="main">Atherosclerosis-related circulating miRNAs as novel and sensitive predictors for acute myocardial infarction</title>
+		<author>
+			<persName><forename type="first">F</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Long</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Zhao</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page">105734</biblScope>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b64">
+	<analytic>
+		<title level="a" type="main">MiR-423 is differentially expressed in patients with stable and unstable coronary artery disease: a pilot study</title>
+		<author>
+			<persName><forename type="first">B</forename><surname>Rizzacasa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Morini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Mango</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">14</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page">216363</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b65">
+	<analytic>
+		<title level="a" type="main">miRNA-197 and miRNA-223 predict cardiovascular death in a cohort of patients with symptomatic coronary artery disease</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Schulte</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Molz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Appelbaum</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="issue">12</biblScope>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note>article e0145930</note>
+</biblStruct>
+
+<biblStruct xml:id="b66">
+	<analytic>
+		<title level="a" type="main">microRNA expression in peripheral blood cells following acute ischemic stroke and their predicted gene targets</title>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">C</forename><surname>Jickling</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">P</forename><surname>Ander</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Zhan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Noblett</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Stamova</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Liu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page">99283</biblScope>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b67">
+	<analytic>
+		<title level="a" type="main">Increased serum exosomal miR-134 expression in the acute ischemic stroke patients</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Chen</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">BMC Neurology</title>
+		<imprint>
+			<biblScope unit="volume">18</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">198</biblScope>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b68">
+	<analytic>
+		<title level="a" type="main">Implications of dynamic changes in miR-192 expression in ischemic acute kidney injury</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Xue</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">International Urology and Nephrology</title>
+		<imprint>
+			<biblScope unit="volume">49</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="541" to="550"/>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b69">
+	<analytic>
+		<title level="a" type="main">Micro-RNA: a new therapeutic strategy for cardiovascular diseases</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Samanta</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Balasubramanian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Rajasingh</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Trends in Cardiovascular Medicine</title>
+		<imprint>
+			<biblScope unit="volume">26</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="407" to="419"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b70">
+	<analytic>
+		<title level="a" type="main">micro-RNAs: innovative targets for cerebral ischemia and stroke</title>
+		<author>
+			<persName><forename type="first">Y</forename><forename type="middle">B</forename><surname>Ouyang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Stary</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">Y</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Giffard</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Current Drug Targets</title>
+		<imprint>
+			<biblScope unit="volume">14</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="90" to="101"/>
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b71">
+	<analytic>
+		<title/>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">X</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">E</forename><surname>Rothenberg</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Microrna</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Allergy and Clinical Immunology</title>
+		<imprint>
+			<biblScope unit="volume">141</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="1202" to="1207"/>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b72">
+	<analytic>
+		<title level="a" type="main">Anti-miRNA oligonucleotides: a comprehensive guide for design</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">F</forename><surname>Lima</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Cerqueira</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Figueiredo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Oliveira</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><forename type="middle">F</forename><surname>Azevedo</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">RNA Biology</title>
+		<imprint>
+			<biblScope unit="volume">15</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="338" to="352"/>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b73">
+	<analytic>
+		<title level="a" type="main">Ischemic postconditioningmediated miRNA-21 protects against cardiac ischemia/reperfusion injury via PTEN/Akt pathway</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Tu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Wan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Fan</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">8</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page">75872</biblScope>
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b74">
+	<analytic>
+		<title level="a" type="main">miRNA-30 family inhibition protects against cardiac ischemic injury by regulating cystathionine-γ-lyase expression</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Shen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Shen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Miao</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Antioxidants &amp; Redox Signaling</title>
+		<imprint>
+			<biblScope unit="volume">22</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="224" to="240"/>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b75">
+	<analytic>
+		<title level="a" type="main">siRNA nanomedicine: the promise of bioreducible materials</title>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">L</forename><surname>Kozielski</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">Y</forename><surname>Tzeng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">J</forename><surname>Green</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Expert Review of Medical Devices</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="7" to="10"/>
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b76">
+	<analytic>
+		<title level="a" type="main">RNA interference</title>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">J</forename><surname>Hannon</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">418</biblScope>
+			<biblScope unit="issue">6894</biblScope>
+			<biblScope unit="page" from="244" to="251"/>
+			<date type="published" when="2002">2002</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b77">
+	<analytic>
+		<title level="a" type="main">Induction of therapeutic gene silencing in leukocyteimplicated diseases by targeted and stabilized nanoparticles: a mini-review</title>
+		<author>
+			<persName><forename type="first">D</forename><surname>Peer</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Controlled Release</title>
+		<imprint>
+			<biblScope unit="volume">148</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="63" to="68"/>
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b78">
+	<analytic>
+		<title level="a" type="main">Advances in synthetic siRNA delivery</title>
+		<author>
+			<persName><forename type="first">N</forename><surname>Manjunath</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">M</forename><surname>Dykxhoorn</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Discovery Medicine</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="issue">48</biblScope>
+			<biblScope unit="page" from="418" to="430"/>
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b79">
+	<analytic>
+		<title level="a" type="main">Let-7a gene knockdown protects against cerebral ischemia/reperfusion injury</title>
+		<author>
+			<persName><forename type="first">Z</forename><forename type="middle">K</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><forename type="middle">F</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><forename type="middle">M</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><forename type="middle">F</forename><surname>Yu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Neural Regeneration Research</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="262" to="269"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b80">
+	<analytic>
+		<title level="a" type="main">The long noncoding RNA NRF regulates programmed necrosis and myocardial injury during ischemia and reperfusion by targeting miR-873</title>
+		<author>
+			<persName><forename type="first">K</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">Y</forename><surname>Liu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cell Death and Differentiation</title>
+		<imprint>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="1394" to="1405"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b81">
+	<analytic>
+		<title level="a" type="main">miRspongeR: an R/Bioconductor package for the identification and analysis of miRNA sponge interaction networks and modules</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Xu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">BMC Bioinformatics</title>
+		<imprint>
+			<biblScope unit="volume">20</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">235</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b82">
+	<analytic>
+		<title level="a" type="main">miRNA sponges: soaking up miRNAs for regulation of gene expression</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">O</forename><surname>Bak</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">G</forename><surname>Mikkelsen</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Wiley interdisciplinary reviews</title>
+		<imprint>
+			<date type="published" when="2014">2014</date>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="page" from="317" to="333"/>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b83">
+	<analytic>
+		<title level="a" type="main">Inhibition of microRNA-497 ameliorates anoxia/reoxygenation injury in cardiomyocytes by suppressing cell apoptosis and enhancing autophagy</title>
+		<author>
+			<persName><forename type="first">X</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Zeng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Q</forename><surname>Li</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Oncotarget</title>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="issue">22</biblScope>
+			<biblScope unit="page" from="18829" to="18844"/>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b84">
+	<analytic>
+		<title level="a" type="main">Sequence-selective recognition of DNA by strand displacement with a thymine-substituted polyamide</title>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">E</forename><surname>Nielsen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Egholm</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">H</forename><surname>Berg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">O</forename><surname>Buchardt</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Science</title>
+		<imprint>
+			<biblScope unit="volume">254</biblScope>
+			<biblScope unit="issue">5037</biblScope>
+			<biblScope unit="page" from="1497" to="1500"/>
+			<date type="published" when="1991">1991</date>
+			<pubPlace>New York, N.Y.</pubPlace>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b85">
+	<analytic>
+		<title level="a" type="main">Potential of peptide nucleic acids in future therapeutic applications</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Montazersaheb</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">S</forename><surname>Hejazi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">Nozad</forename><surname>Charoudeh</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Advanced pharmaceutical bulletin</title>
+		<imprint>
+			<biblScope unit="volume">8</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="551" to="563"/>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b86">
+	<analytic>
+		<title level="a" type="main">Next generation miRNA inhibition using short anti-seed PNAs encapsulated in PLGA nanoparticles</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Malik</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Lim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><forename type="middle">J</forename><surname>Slack</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">T</forename><surname>Braddock</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Bahal</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Controlled Release</title>
+		<imprint>
+			<biblScope unit="volume">327</biblScope>
+			<biblScope unit="page" from="406" to="419"/>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b87">
+	<analytic>
+		<title level="a" type="main">Efficient inhibition of miR-155 function in vivo by peptide nucleic acids</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">M</forename><surname>Fabani</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Abreu-Goodger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Williams</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Nucleic Acids Research</title>
+		<imprint>
+			<biblScope unit="volume">38</biblScope>
+			<biblScope unit="issue">13</biblScope>
+			<biblScope unit="page" from="4466" to="4475"/>
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b88">
+	<analytic>
+		<title level="a" type="main">MicroRNA silencing for cancer therapy targeted to the tumour microenvironment</title>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">J</forename><surname>Cheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Bahal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><forename type="middle">A</forename><surname>Babar</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">518</biblScope>
+			<biblScope unit="issue">7537</biblScope>
+			<biblScope unit="page" from="107" to="110"/>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b89">
+	<analytic>
+		<title level="a" type="main">Vegf or EphA2 Antisense Polyamide-nucleic acids; Vascular Localization and Suppression of Retinal Neovascularization</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Shen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">M</forename><surname>Hatara</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">F</forename><surname>Hackett</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">A</forename><surname>Campochiaro</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Molecular therapy : the journal of the American Society of Gene Therapy</title>
+		<imprint>
+			<biblScope unit="volume">15</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="1924" to="1930"/>
+			<date type="published" when="2007">2007</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b90">
+	<analytic>
+		<title level="a" type="main">MicroRNA-126 regulates angiogenesis and neurogenesis in a mouse model of focal cerebral ischemia</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Qu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Pan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Molecular therapy Nucleic acids</title>
+		<imprint>
+			<biblScope unit="volume">16</biblScope>
+			<biblScope unit="page" from="15" to="25"/>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b91">
+	<analytic>
+		<title level="a" type="main">MicroRNA-214 protects against hypoxia/reoxygenation induced cell damage and myocardial ischemia/reperfusion injury via suppression of PTEN and Bim1 expression</title>
+		<author>
+			<persName><forename type="first">X</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Ha</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Hu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Oncotarget</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">52</biblScope>
+			<biblScope unit="page" from="86926" to="86936"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b92">
+	<analytic>
+		<title level="a" type="main">Current use of adenovirus vectors and their production methods</title>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">E</forename><surname>Sayedahmed</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Kumari</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">K</forename></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Methods in Molecular Biology</title>
+		<imprint>
+			<biblScope unit="volume">1937</biblScope>
+			<biblScope unit="page" from="155" to="175"/>
+			<date type="published" when="2019">2019</date>
+			<pubPlace>Clifton, NJ</pubPlace>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b93">
+	<analytic>
+		<title level="a" type="main">Mir363-3p improves ischemic stroke outcomes in female but not male rats</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Selvamani</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Sohrabji</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Neurochemistry International</title>
+		<imprint>
+			<biblScope unit="volume">107</biblScope>
+			<biblScope unit="page" from="168" to="181"/>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b94">
+	<analytic>
+		<title level="a" type="main">Discovery of potential therapeutic miRNA targets in cardiac ischemia-reperfusion injury</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Q</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">S</forename><surname>Lew</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">M</forename><surname>Richards</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Cardiovascular Pharmacology and Therapeutics</title>
+		<imprint>
+			<biblScope unit="volume">21</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="296" to="309"/>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b95">
+	<analytic>
+		<title/>
+	</analytic>
+	<monogr>
+		<title level="j">International Journal of Genomics</title>
+		<imprint/>
+	</monogr>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>
