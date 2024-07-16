@@ -8,6 +8,7 @@ https://github.com/howisonlab/softcite-dataset/blob/master/code/corpus/TEI2Lossy
 """
 
 import argparse
+import dataclasses
 import logging
 import ntpath
 import os
@@ -20,6 +21,8 @@ from xml.sax import make_parser
 
 import dateparser
 import yaml
+
+from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
 
 try:
     import StringIO
@@ -646,6 +649,11 @@ class TEIContentHandler(xml.sax.ContentHandler):
 
     def identify_language(self, text: str) -> Dict[str, Union[str, float]]:
         # via fasttext model
+        if self.langid_model is None:
+            raise ValueError(
+                "Cannot identify language because no langid model is loaded."
+            )
+
         labels, scores = self.langid_model.predict(text)
         label = labels[0].replace("__label__", "")
         score = min(float(scores[0]), 1.0)
@@ -898,10 +906,13 @@ def create_reference_map(tei_file, config=None):
 
 
 def convert_tei_file(
-    tei_file: IO, config: Dict, reference_map={}, langid_model=None
-) -> Tuple[str, Dict]:
+    tei_file: IO, config: dict | GrobidConfig, reference_map={}, langid_model=None
+) -> Tuple[str, dict]:
     """Extract plain text and metadata (title, doi, authors, ...) from TEI XML file object."""
     # Init handler with config
+    if isinstance(config, GrobidConfig):
+        config = dataclasses.asdict(config)
+
     handler = TEIContentHandler(config=config, langid_model=langid_model)
     handler.reference_map = reference_map
 

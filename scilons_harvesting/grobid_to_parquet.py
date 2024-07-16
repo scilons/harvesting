@@ -127,12 +127,12 @@ def generate_docs_from_file_path(
 
                         if lang is None:
                             lang = "unknown"
-                        else:
-                            lang = lang.lower()
+                        # else:
+                        #     lang = lang.lower()
 
-                            if "-" in lang:
-                                # lang code is a lang-country iso code -> take only lang
-                                lang = lang.split("-")[0]
+                        #     if "-" in lang:
+                        #         # lang code is a lang-country iso code -> take only lang
+                        #         lang = lang.split("-")[0]
 
                         # for debugging -> save source file info
                         source_file_path = "/".join(input_file_path.parts[-3:])

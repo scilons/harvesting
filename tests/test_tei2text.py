@@ -1,22 +1,42 @@
 import os
 
+import fasttext
+
+from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
 from scilons_harvesting.parsers.TEI2text import convert_tei_file
 from tests.resources import TEST_DATA_PATH
 
+LANGID_MODEL_PATH = os.path.join(TEST_DATA_PATH, "lid201-model.ftz")
+ENGLISH_LANG_CODE = "eng_Latn"
+
+GROBIT_CONFIG = GrobidConfig(
+    formula="semantics",
+    bibliographical_section=True,
+    reference_markers="author_title",
+    table="text",
+    fasttext_langid_model=LANGID_MODEL_PATH,
+)
+
+GROBIT_CONFIG_WITHOUT_REFS = GrobidConfig(
+    formula="semantics",
+    bibliographical_section=False,
+    reference_markers="author_title",
+    table="text",
+    fasttext_langid_model=LANGID_MODEL_PATH,
+)
+
 
 def test_extract_sample1_with_references():
-    config = {
-        "formula": "semantics",
-        "bibliographical_section": True,
-        "reference_markers": "author_title",
-        "table": "text",
-    }
     with open(os.path.join(TEST_DATA_PATH, "grobid.example.1.tei.xml")) as f:
-        output = convert_tei_file(f, config=config)
+        output = convert_tei_file(
+            f,
+            config=GROBIT_CONFIG,
+            langid_model=fasttext.load_model(GROBIT_CONFIG.fasttext_langid_model),
+        )
 
         assert len(output) == 2
         document, metadata = output
-        assert metadata["language"] == "en"
+        assert metadata["language"] == ENGLISH_LANG_CODE
 
         assert document.startswith(
             "MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury"
@@ -38,18 +58,18 @@ def test_extract_sample1_with_references():
 
 
 def test_extract_sample1_without_references():
-    config = {
-        "formula": "semantics",
-        "bibliographical_section": False,
-        "reference_markers": "author_title",
-        "table": "text",
-    }
     with open(os.path.join(TEST_DATA_PATH, "grobid.example.1.tei.xml")) as f:
-        output = convert_tei_file(f, config=config)
+        output = convert_tei_file(
+            f,
+            config=GROBIT_CONFIG_WITHOUT_REFS,
+            langid_model=fasttext.load_model(
+                GROBIT_CONFIG_WITHOUT_REFS.fasttext_langid_model
+            ),
+        )
 
         assert len(output) == 2
         document, metadata = output
-        assert metadata["language"] == "en"
+        assert metadata["language"] == ENGLISH_LANG_CODE
 
         assert document.startswith(
             "MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury"
@@ -73,18 +93,16 @@ def test_extract_sample1_without_references():
 
 
 def test_extract_sample2_with_references():
-    config = {
-        "formula": "semantics",
-        "bibliographical_section": True,
-        "reference_markers": "author_title",
-        "table": "text",
-    }
     with open(os.path.join(TEST_DATA_PATH, "example.2.tei.xml")) as f:
-        output = convert_tei_file(f, config=config)
+        output = convert_tei_file(
+            f,
+            config=GROBIT_CONFIG,
+            langid_model=fasttext.load_model(GROBIT_CONFIG.fasttext_langid_model),
+        )
 
         assert len(output) == 2
         document, metadata = output
-        assert metadata["language"] == "en"
+        assert metadata["language"] == ENGLISH_LANG_CODE
 
         assert document.startswith(
             "Conditional validity of inductive conformal predictors"
@@ -101,18 +119,18 @@ def test_extract_sample2_with_references():
 
 
 def test_extract_sample2_without_references():
-    config = {
-        "formula": "semantics",
-        "bibliographical_section": False,
-        "reference_markers": "author_title",
-        "table": "text",
-    }
     with open(os.path.join(TEST_DATA_PATH, "example.2.tei.xml")) as f:
-        output = convert_tei_file(f, config=config)
+        output = convert_tei_file(
+            f,
+            config=GROBIT_CONFIG_WITHOUT_REFS,
+            langid_model=fasttext.load_model(
+                GROBIT_CONFIG_WITHOUT_REFS.fasttext_langid_model
+            ),
+        )
 
         assert len(output) == 2
         document, metadata = output
-        assert metadata["language"] == "en"
+        assert metadata["language"] == ENGLISH_LANG_CODE
 
         assert document.startswith(
             "Conditional validity of inductive conformal predictors"
@@ -131,18 +149,16 @@ def test_extract_sample2_without_references():
 
 
 def test_extract_sample3_with_references():
-    config = {
-        "formula": "semantics",
-        "bibliographical_section": True,
-        "reference_markers": "author_title",
-        "table": "text",
-    }
     with open(os.path.join(TEST_DATA_PATH, "grobid.example.3.tei.xml")) as f:
-        output = convert_tei_file(f, config=config)
+        output = convert_tei_file(
+            f,
+            config=GROBIT_CONFIG,
+            langid_model=fasttext.load_model(GROBIT_CONFIG.fasttext_langid_model),
+        )
 
         assert len(output) == 2
         document, metadata = output
-        assert metadata["language"] == "en"
+        assert metadata["language"] == ENGLISH_LANG_CODE
 
         assert document.startswith(
             "Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System"
@@ -164,18 +180,18 @@ def test_extract_sample3_with_references():
 
 
 def test_extract_sample3_without_references():
-    config = {
-        "formula": "semantics",
-        "bibliographical_section": False,
-        "reference_markers": "author_title",
-        "table": "text",
-    }
     with open(os.path.join(TEST_DATA_PATH, "grobid.example.3.tei.xml")) as f:
-        output = convert_tei_file(f, config=config)
+        output = convert_tei_file(
+            f,
+            config=GROBIT_CONFIG_WITHOUT_REFS,
+            langid_model=fasttext.load_model(
+                GROBIT_CONFIG_WITHOUT_REFS.fasttext_langid_model
+            ),
+        )
 
         assert len(output) == 2
         document, metadata = output
-        assert metadata["language"] == "en"
+        assert metadata["language"] == ENGLISH_LANG_CODE
 
         assert document.startswith(
             "Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System"
