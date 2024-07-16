@@ -67,9 +67,7 @@ def test_extract_sample1_without_references():
         assert metadata["publication_year"] == 2021
         assert metadata["doi"] == "10.1155/2021/9098145"
 
-        assert not document.endswith(
-            "International Journal of Genomics"
-        )
+        assert not document.endswith("International Journal of Genomics")
 
         # assert metadata['journal'] == "Molecular therapy : the journal of the American Society of Gene Therapy"
 
@@ -129,9 +127,7 @@ def test_extract_sample2_without_references():
         assert metadata["publication_year"] == ""
         assert metadata["doi"] == ""
 
-        assert not document.endswith(
-            ", 12:91–96, 1941."
-        )
+        assert not document.endswith(", 12:91–96, 1941.")
 
 
 def test_extract_sample3_with_references():
@@ -153,12 +149,12 @@ def test_extract_sample3_with_references():
         )
 
         assert (
-                metadata["title"]
-                == "Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System"
+            metadata["title"]
+            == "Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System"
         )
         assert (
-                metadata["authors"]
-                == "KUI XU , (Member, IEEE Tao Zhou, Kui Xu, Xiaochen Xia, AND Wei Xie, Jianhui Xu"
+            metadata["authors"]
+            == "KUI XU , (Member, IEEE Tao Zhou, Kui Xu, Xiaochen Xia, AND Wei Xie, Jianhui Xu"
         )
         assert metadata["pdf_md5_hash"] == "CF05C13B56078D1ABE5B055610D69C8B"
         assert metadata["publication_year"] == 2021
@@ -186,12 +182,12 @@ def test_extract_sample3_without_references():
         )
 
         assert (
-                metadata["title"]
-                == "Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System"
+            metadata["title"]
+            == "Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System"
         )
         assert (
-                metadata["authors"]
-                == "KUI XU , (Member, IEEE Tao Zhou, Kui Xu, Xiaochen Xia, AND Wei Xie, Jianhui Xu"
+            metadata["authors"]
+            == "KUI XU , (Member, IEEE Tao Zhou, Kui Xu, Xiaochen Xia, AND Wei Xie, Jianhui Xu"
         )
         assert metadata["pdf_md5_hash"] == "CF05C13B56078D1ABE5B055610D69C8B"
         assert metadata["publication_year"] == 2021

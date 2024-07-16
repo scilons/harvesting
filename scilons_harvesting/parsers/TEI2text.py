@@ -15,12 +15,11 @@ import re
 import xml
 import zipfile
 from pathlib import Path
-from typing import IO, Dict, Tuple
+from typing import IO, Dict, Tuple, Union
 from xml.sax import make_parser
 
 import dateparser
 import yaml
-from ftlangdetect import detect
 
 try:
     import StringIO
@@ -133,9 +132,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
     # ISO language code of the main language of the article
     language = None
 
-    def __init__(self, config=None):
+    def __init__(self, config=None, langid_model=None):
         xml.sax.ContentHandler.__init__(self)
         self.config = config
+        self.langid_model = langid_model
 
     def startElement(self, name, attrs):
         if (
@@ -618,7 +618,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
             or name == "m:mtext"
         ):
             if self.config["formula"] == "semantics":
-                self.formula_string += self.accumulated.getvalue()
+                if self.formula_string is None:
+                    self.formula_string = self.accumulated.getvalue()
+                else:
+                    self.formula_string += self.accumulated.getvalue()
 
         if name == "m:mspace":
             if self.config["formula"] == "semantics":
@@ -641,11 +644,21 @@ class TEIContentHandler(xml.sax.ContentHandler):
             return None
         return self.document.getvalue().strip()
 
+    def identify_language(self, text: str) -> Dict[str, Union[str, float]]:
+        # via fasttext model
+        labels, scores = self.langid_model.predict(text)
+        label = labels[0].replace("__label__", "")
+        score = min(float(scores[0]), 1.0)
+        return {
+            "lang": label,
+            "score": score,
+        }
+
     def getMetadata(self):
         if self.metadata is None:
             return None
         body = self.document.getvalue().strip().replace("\n", " ")
-        language = detect(text=body, low_memory=True)
+        language = self.identify_language(text=body)
         self.metadata["language"].write(language["lang"])
 
         metadata_string_io = {
@@ -884,10 +897,12 @@ def create_reference_map(tei_file, config=None):
     return reference_map
 
 
-def convert_tei_file(tei_file: IO, config: Dict, reference_map={}) -> Tuple[str, Dict]:
+def convert_tei_file(
+    tei_file: IO, config: Dict, reference_map={}, langid_model=None
+) -> Tuple[str, Dict]:
     """Extract plain text and metadata (title, doi, authors, ...) from TEI XML file object."""
     # Init handler with config
-    handler = TEIContentHandler(config=config)
+    handler = TEIContentHandler(config=config, langid_model=langid_model)
     handler.reference_map = reference_map
 
     # XML parser from file

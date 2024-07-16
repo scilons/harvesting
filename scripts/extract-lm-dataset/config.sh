@@ -12,7 +12,7 @@ export PYTHONPATH="/netscratch/mostendorff/experiments/lm-datasets/src:/netscrat
 
 export TOKENIZER_PATH="/netscratch/mostendorff/datasets/huggingface_transformers/pytorch/scibert-scivocab-uncased"
 
-export ANY_PARTITION="batch,V100-16GB,V100-32GB,RTX6000,RTX3090"
+export ANY_PARTITION="batch,V100-16GB,V100-32GB,RTX3090"
 
 export SLURM_MEM_PER_CPU="10GB"
 export SLURM_MEM="150GB"
@@ -20,6 +20,10 @@ export SLURM_MEM="150GB"
 export SRUN_CPU="srun -K \
     --container-mounts=/netscratch:/netscratch,$HOME:$HOME --container-workdir=${BASE_DIR} --container-image=$IMAGE \
     --ntasks=1 --nodes=1 --cpus-per-task=24 --mem-per-cpu=${SLURM_MEM_PER_CPU} --partition=${ANY_PARTITION}  --time=3-00:00:00 --export ALL"
+
+export SRUN_12xCPUS="srun -K \
+    --container-mounts=/netscratch:/netscratch,$HOME:$HOME --container-workdir=${BASE_DIR} --container-image=$IMAGE \
+    --ntasks=1 --nodes=1 --cpus-per-task=12 --mem-per-cpu=${SLURM_MEM_PER_CPU} --partition=${ANY_PARTITION}  --time=3-00:00:00 --export ALL"
 
 export OUTPUT_DIR=${BASE_DIR}/data/scilons/texts
 export SHUFFLED_OUTPUT_DIR=${BASE_DIR}/data/scilons/texts_shuffled
