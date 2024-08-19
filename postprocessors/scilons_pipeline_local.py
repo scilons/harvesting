@@ -2,7 +2,6 @@ import os
 
 import dotenv
 
-from scilons_harvesting.llm_datasets.writers import ParquetWriter
 from datatrove.executor import LocalPipelineExecutor
 from datatrove.pipeline.dedup import MinhashDedupCluster, MinhashDedupFilter, MinhashDedupSignature
 from datatrove.pipeline.dedup.minhash import MinhashConfig, MinhashDedupBuckets
@@ -15,6 +14,7 @@ from datatrove.pipeline.filters import (
 from datatrove.pipeline.formatters import PIIFormatter
 from datatrove.pipeline.readers import JsonlReader, ParquetReader
 from datatrove.pipeline.tokens import TokensCounter
+from datatrove.pipeline.writers import ParquetWriter
 from datatrove.pipeline.writers.jsonl import JsonlWriter
 
 import argparse
@@ -197,7 +197,7 @@ def main():
             MinhashDedupFilter(input_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/remove_ids"),
             # run the PII removal
             PIIFormatter(),
-            JsonlWriter(f"{S3_MINHASH_BASE_PATH}/{lang}/deduped_output"),
+            ParquetWriter(f"{S3_MINHASH_BASE_PATH}/{lang}/deduped_output"),
         ],
         tasks=TOTAL_TASKS,
         logging_dir=f"{S3_LOGS_FOLDER}/filtering",
