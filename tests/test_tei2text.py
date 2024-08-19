@@ -6,7 +6,7 @@ from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
 from scilons_harvesting.parsers.TEI2text import convert_tei_file
 from tests.resources import TEST_DATA_PATH
 
-LANGID_MODEL_PATH = os.path.join(TEST_DATA_PATH, "lid201-model.ftz")
+LANGID_MODEL_PATH = os.path.join(TEST_DATA_PATH, "..", "..", "resources", "lid201-model.ftz")
 ENGLISH_LANG_CODE = "eng_Latn"
 
 GROBIT_CONFIG = GrobidConfig(
@@ -43,12 +43,12 @@ def test_extract_sample1_with_references():
         )
 
         assert (
-            metadata["title"]
-            == "MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury"
+                metadata["title"]
+                == "MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury"
         )
         assert (
-            metadata["authors"]
-            == "Mingming Cao, Wenjing Song, Runyu Liang, Lili Teng, Mei Zhang, Jiyao Zhang, Luwen Zhu"
+                metadata["authors"]
+                == "Mingming Cao, Wenjing Song, Runyu Liang, Lili Teng, Mei Zhang, Jiyao Zhang, Luwen Zhu"
         )
         assert metadata["pdf_md5_hash"] == "F1AD4364BDB49FD087000857310930FE"
         assert metadata["publication_year"] == 2021
@@ -76,12 +76,12 @@ def test_extract_sample1_without_references():
         )
 
         assert (
-            metadata["title"]
-            == "MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury"
+                metadata["title"]
+                == "MicroRNA as a Potential Biomarker and Treatment Strategy for Ischemia-Reperfusion Injury"
         )
         assert (
-            metadata["authors"]
-            == "Mingming Cao, Wenjing Song, Runyu Liang, Lili Teng, Mei Zhang, Jiyao Zhang, Luwen Zhu"
+                metadata["authors"]
+                == "Mingming Cao, Wenjing Song, Runyu Liang, Lili Teng, Mei Zhang, Jiyao Zhang, Luwen Zhu"
         )
         assert metadata["pdf_md5_hash"] == "F1AD4364BDB49FD087000857310930FE"
         assert metadata["publication_year"] == 2021
@@ -109,8 +109,8 @@ def test_extract_sample2_with_references():
         )
 
         assert (
-            metadata["title"]
-            == "Conditional validity of inductive conformal predictors"
+                metadata["title"]
+                == "Conditional validity of inductive conformal predictors"
         )
         assert metadata["authors"] == "Vovk Vladimir"
         assert metadata["pdf_md5_hash"] == ""
@@ -137,8 +137,8 @@ def test_extract_sample2_without_references():
         )
 
         assert (
-            metadata["title"]
-            == "Conditional validity of inductive conformal predictors"
+                metadata["title"]
+                == "Conditional validity of inductive conformal predictors"
         )
         assert metadata["authors"] == "Vovk Vladimir"
         assert metadata["pdf_md5_hash"] == ""
@@ -165,12 +165,12 @@ def test_extract_sample3_with_references():
         )
 
         assert (
-            metadata["title"]
-            == "Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System"
+                metadata["title"]
+                == "Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System"
         )
         assert (
-            metadata["authors"]
-            == "KUI XU , (Member, IEEE Tao Zhou, Kui Xu, Xiaochen Xia, AND Wei Xie, Jianhui Xu"
+                metadata["authors"]
+                == "KUI XU , (Member, IEEE Tao Zhou, Kui Xu, Xiaochen Xia, AND Wei Xie, Jianhui Xu"
         )
         assert metadata["pdf_md5_hash"] == "CF05C13B56078D1ABE5B055610D69C8B"
         assert metadata["publication_year"] == 2021
@@ -198,12 +198,12 @@ def test_extract_sample3_without_references():
         )
 
         assert (
-            metadata["title"]
-            == "Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System"
+                metadata["title"]
+                == "Achievable Rate Optimization for Aerial Intelligent Reflecting Surface-Aided Cell-Free Massive MIMO System"
         )
         assert (
-            metadata["authors"]
-            == "KUI XU , (Member, IEEE Tao Zhou, Kui Xu, Xiaochen Xia, AND Wei Xie, Jianhui Xu"
+                metadata["authors"]
+                == "KUI XU , (Member, IEEE Tao Zhou, Kui Xu, Xiaochen Xia, AND Wei Xie, Jianhui Xu"
         )
         assert metadata["pdf_md5_hash"] == "CF05C13B56078D1ABE5B055610D69C8B"
         assert metadata["publication_year"] == 2021
