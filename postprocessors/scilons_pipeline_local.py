@@ -2,7 +2,7 @@ import os
 
 import dotenv
 
-dotenv.load_dotenv(override=True)
+from scilons_harvesting.llm_datasets.writers import ParquetWriter
 from datatrove.executor import LocalPipelineExecutor
 from datatrove.pipeline.dedup import MinhashDedupCluster, MinhashDedupFilter, MinhashDedupSignature
 from datatrove.pipeline.dedup.minhash import MinhashConfig, MinhashDedupBuckets
@@ -23,6 +23,7 @@ import nltk
 from datasets import load_dataset
 from nltk.corpus import stopwords
 
+dotenv.load_dotenv(override=True)
 
 def get_dataset_langs(dataset_name: str, hf_token: str) -> list:
     """

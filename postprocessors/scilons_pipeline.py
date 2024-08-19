@@ -1,7 +1,7 @@
 import argparse
 import os
 
-import nltk
+import dotenv
 from datasets import load_dataset
 from datatrove.executor.slurm import SlurmPipelineExecutor
 from datatrove.pipeline.dedup import MinhashDedupCluster, MinhashDedupFilter, MinhashDedupSignature
@@ -17,13 +17,14 @@ from datatrove.pipeline.formatters import PIIFormatter
 from datatrove.pipeline.readers import JsonlReader, HuggingFaceDatasetReader
 from datatrove.pipeline.tokens import TokensCounter
 from datatrove.pipeline.writers.jsonl import JsonlWriter
-from nltk.corpus import stopwords
 
 # datatrove fails to start slurm jobs from an interactive slurm job,
 # so hack to pretend we aren't inside an interactive slurm job by removing SLURM env vars
 for var in list(os.environ):
     if var.startswith('SLURM_'):
         del os.environ[var]
+
+dotenv.load_dotenv(override=True)
 
 def get_dataset_langs(dataset_name: str, hf_token: str) -> list:
     """
