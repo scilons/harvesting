@@ -1,24 +1,8 @@
-import sys
 import os
 
 import dotenv
-from datatrove.io import DataFolderLike
-from tqdm import tqdm
 
 dotenv.load_dotenv(override=True)
-
-import nltk
-from nltk.corpus import stopwords
-
-# Print current working directory
-print("Current working directory:", os.getcwd())
-
-# Append the src directory to sys.path
-src_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src'))
-print("src_path:", src_path)
-sys.path[0] = src_path
-print("sys.path:", sys.path)
-
 from datatrove.executor import LocalPipelineExecutor
 from datatrove.pipeline.dedup import MinhashDedupCluster, MinhashDedupFilter, MinhashDedupSignature
 from datatrove.pipeline.dedup.minhash import MinhashConfig, MinhashDedupBuckets
@@ -27,11 +11,9 @@ from datatrove.pipeline.filters import (
     FineWebQualityFilter,
     GopherQualityFilter,
     GopherRepetitionFilter,
-    LanguageFilter,
-    URLFilter,
 )
 from datatrove.pipeline.formatters import PIIFormatter
-from datatrove.pipeline.readers import JsonlReader, HuggingFaceDatasetReader, ParquetReader
+from datatrove.pipeline.readers import JsonlReader, ParquetReader
 from datatrove.pipeline.tokens import TokensCounter
 from datatrove.pipeline.writers.jsonl import JsonlWriter
 

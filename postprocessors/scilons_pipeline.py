@@ -1,37 +1,23 @@
-import sys
+import argparse
 import os
 
-# Print current working directory
-print("Current working directory:", os.getcwd())
-
-# Append the src directory to sys.path
-src_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src'))
-print("src_path:", src_path)
-sys.path[0] = src_path
-print("sys.path:", sys.path)
-
+import nltk
+from datasets import load_dataset
 from datatrove.executor.slurm import SlurmPipelineExecutor
 from datatrove.pipeline.dedup import MinhashDedupCluster, MinhashDedupFilter, MinhashDedupSignature
 from datatrove.pipeline.dedup.minhash import MinhashConfig, MinhashDedupBuckets
-from datatrove.pipeline.extractors import Trafilatura
 from datatrove.pipeline.filters import (
     C4QualityFilter,
     FineWebQualityFilter,
     GopherQualityFilter,
     GopherRepetitionFilter,
     LanguageFilter,
-    URLFilter,
 )
 from datatrove.pipeline.formatters import PIIFormatter
 from datatrove.pipeline.readers import JsonlReader, HuggingFaceDatasetReader
 from datatrove.pipeline.tokens import TokensCounter
 from datatrove.pipeline.writers.jsonl import JsonlWriter
-
-import argparse
-from datasets import load_dataset
-import nltk
 from nltk.corpus import stopwords
-from stopwords import get_stopwords
 
 # datatrove fails to start slurm jobs from an interactive slurm job,
 # so hack to pretend we aren't inside an interactive slurm job by removing SLURM env vars
@@ -59,37 +45,37 @@ def get_dataset_langs(dataset_name: str, hf_token: str) -> list:
         else:
             raise e
 
-def get_filtered_stopwords(lang_list: list) -> dict:
-    """
-    Takes list of available langs (i.e. configs) and returns a dict with lang codes as keys and lists of stopwords as values. 
-    If no stopword list is found the list will be empty.
-    """
-
-    nltk.download('stopwords')
-
-    stopwords_list = {lang: [] for lang in lang_list}
-    
-    for lang in available_langs:
-        try:
-            stopwords_list[lang] = get_stopwords(lang)
-        except:
-            if lang == 'zh-tw' or lang == 'zh-cn':
-                stopwords_list[lang] = get_stopwords('zh')
-            elif lang == 'en-us':
-                stopwords_list[lang] = get_stopwords('en')
-            # If available get from NTLK
-            elif lang == 'bn':
-                stopwords_list[lang] = list(set(stopwords.words('bengali')))
-            elif lang == 'et':
-                stopwords_list[lang] = list(set(stopwords.words('greek')))
-            elif lang == 'he':
-                stopwords_list[lang] = list(set(stopwords.words('hebrew')))
-            elif lang == 'ne':
-                stopwords_list[lang] = list(set(stopwords.words('nepali')))
-            else:
-                pass
-
-    return stopwords_list
+# def get_filtered_stopwords(lang_list: list) -> dict:
+#     """
+#     Takes list of available langs (i.e. configs) and returns a dict with lang codes as keys and lists of stopwords as values.
+#     If no stopword list is found the list will be empty.
+#     """
+#
+#     nltk.download('stopwords')
+#
+#     stopwords_list = {lang: [] for lang in lang_list}
+#
+#     for lang in available_langs:
+#         try:
+#             stopwords_list[lang] = get_stopwords(lang)
+#         except:
+#             if lang == 'zh-tw' or lang == 'zh-cn':
+#                 stopwords_list[lang] = get_stopwords('zh')
+#             elif lang == 'en-us':
+#                 stopwords_list[lang] = get_stopwords('en')
+#             # If available get from NTLK
+#             elif lang == 'bn':
+#                 stopwords_list[lang] = list(set(stopwords.words('bengali')))
+#             elif lang == 'et':
+#                 stopwords_list[lang] = list(set(stopwords.words('greek')))
+#             elif lang == 'he':
+#                 stopwords_list[lang] = list(set(stopwords.words('hebrew')))
+#             elif lang == 'ne':
+#                 stopwords_list[lang] = list(set(stopwords.words('nepali')))
+#             else:
+#                 pass
+#
+#     return stopwords_list
 
 
 def main():
