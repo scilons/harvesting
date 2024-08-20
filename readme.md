@@ -30,7 +30,7 @@ This has been tested with Python <strike>3.8-3.9.</strike> 3.10
 > cd harvesting/
 ```
 
-It is advised to setup first a virtual environment to avoid falling into one of these gloomy python dependency marshlands:
+It is advised to set up first a virtual environment to avoid falling into one of these gloomy python dependency marshlands:
 
 ```console
 > virtualenv --system-site-packages -p python3 env
@@ -111,6 +111,23 @@ The TEI files in a zip file present under the path specified by `--input-corpus`
 
 Path of files within a zip archive: The path to a TEI file present in a zip archive is replicated in the produced zip archives with the converted text files.
 
+### Postprocessing
+
+The postprocessing script is used to clean the text files produced by the TEI2text parser. It removes the metadata and the references sections, and it normalizes the text, remove duplicates, etc.. 
+It's a pipeline based on the datatrove library and can be extended with new processors. 
+
+Before starting, if you are running the pipeline locally on a mac or if you plan to read/write through Huggingface, create a `.env` file with the following content:
+```bash
+HUGGINGFACEHUB_API_TOKEN={YOUR_HUGGINGFACEHUB_API_TOKEN}
+OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
+```
+
+To run the pipeline, use the following command:
+```bash
+python -m postprocessors.scilons_pipeline_local 
+```
+
+The version `[scilons_pipeline.py](postprocessors/scilons_pipeline.py)` is supposed to be run on a cluster with slurm. 
 
 ### Other unused stuff
 
