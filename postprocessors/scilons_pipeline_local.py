@@ -9,10 +9,10 @@ from datatrove.pipeline.filters import (
     C4QualityFilter,
     FineWebQualityFilter,
     GopherQualityFilter,
-    GopherRepetitionFilter,
+    GopherRepetitionFilter, LanguageFilter,
 )
 from datatrove.pipeline.formatters import PIIFormatter
-from datatrove.pipeline.readers import JsonlReader, ParquetReader
+from datatrove.pipeline.readers import JsonlReader, ParquetReader, HuggingFaceDatasetReader
 from datatrove.pipeline.tokens import TokensCounter
 from datatrove.pipeline.writers import ParquetWriter
 from datatrove.pipeline.writers.jsonl import JsonlWriter
@@ -24,6 +24,7 @@ from datasets import load_dataset
 from nltk.corpus import stopwords
 
 dotenv.load_dotenv(override=True)
+
 
 def get_dataset_langs(dataset_name: str, hf_token: str) -> list:
     """
@@ -50,21 +51,15 @@ def get_stopwords(lang):
     nltk.download('stopwords')
     return stopwords.words(lang)
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--token",
-        type=str,
-        help="Hugging Face API token")
-    args = parser.parse_args()
 
-    hf_token = args.token
-    if hf_token is None:
-        if os.environ.get("HUGGINGFACEHUB_API_TOKEN") is None:
+def run_pipeline(hf_dataset=None, input_dir=None, output_dir=None, hf_token=None):
+    if hf_dataset is None and input_dir is None:
+        raise ValueError("Please provide a dataset or an input directory.")
+
+    if hf_dataset:
+        if hf_token is None:
             raise ValueError(
-                "Please provide a Hugging Face API token either with the parameter --token or via env variable HUGGINGFACEHUB_API_TOKEN.")
-        else:
-            hf_token = os.environ.get("HUGGINGFACEHUB_API_TOKEN")
+                "Please provide a Hugging Face API token either via --hf-token param or via env variable (HUGGINGFACEHUB_API_TOKEN) or .env file.")
 
     # Get all configs/langs in the tmp4b datasets
     # available_langs = get_dataset_langs("malteos/tmp4b", hf_token)
@@ -77,8 +72,9 @@ def main():
     #
     #     if lang == 'en':
 
-
-    OUTPUT_PATH = "output"
+    OUTPUT_PATH = output_dir
+    # ENGLISH
+    LANG = "en"
 
     # Read all the files .parquet recursively and store them in a list
     # (to be used in ParquetDatasetReader)
@@ -88,43 +84,53 @@ def main():
     #         if file.endswith('.parquet'):
     #             out.append(os.path.join(root, file))
 
-    # ENGLISH
-    lang = "en"
-    main_processing_executor = LocalPipelineExecutor(
-        pipeline=[
-            ParquetReader(
-                data_folder=f"input/{lang}/",
-                glob_pattern="**/*.parquet",
-            ),
-            # HuggingFaceDatasetReader(
-            #     dataset="malteos/tmp4b",
-            #     dataset_options={"token": hf_token, "name": lang}
-            # ),
-            # LanguageFilter(
-            #     # Language is default to english
-            #     exclusion_writer=JsonlWriter(
-            #         f"{OUTPUT_PATH}/2_non_english/",
-            #         output_filename=f"${lang}/" + "/${rank}.jsonl.gz",
-            #     )
-            #     # folder structure: language/dump/file
-            # ),
-            GopherRepetitionFilter(
-                exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/3_gopher_rep/{lang}")
-            ),
-            GopherQualityFilter(
-                #Just because this time we are hacking
-                stop_words=get_stopwords("english"),
-                exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/4_gopher_qual/{lang}")
-            ),
-            C4QualityFilter(
-                filter_no_terminal_punct=False,
-                exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/5_c4/{lang}"),
-            ),
-            FineWebQualityFilter(
-                exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/6_fineweb_qual/{lang}")
-            ),
-            JsonlWriter(output_folder=f"{OUTPUT_PATH}/output"),
-        ],
+    pipeline = []
+    if input_dir:
+        pipeline += [ParquetReader(
+            data_folder=f"{input_dir}",
+            glob_pattern="**/*.parquet",
+        )]
+    else:
+        pipeline += HuggingFaceDatasetReader(
+            dataset="malteos/tmp4b",
+            dataset_options={"token": hf_token, "name": LANG}
+        )
+
+    pipeline += [
+        # HuggingFaceDatasetReader(
+        #     dataset="malteos/tmp4b",
+        #     dataset_options={"token": hf_token, "name": lang}
+        # ),
+        # LanguageFilter(
+        #     # Language is default to english
+        #     exclusion_writer=JsonlWriter(
+        #         f"{OUTPUT_PATH}/2_non_english/",
+        #         output_filename=f"${lang}/" + "/${rank}.jsonl.gz",
+        #     )
+        #     # folder structure: language/dump/file
+        # ),
+        GopherRepetitionFilter(
+            exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}")
+        ),
+        GopherQualityFilter(
+            # Just because this time we are hacking
+            stop_words=get_stopwords("english"),
+            exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/4_gopher_qual/{LANG}")
+        ),
+        C4QualityFilter(
+            filter_no_terminal_punct=False,
+            exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/5_c4/{LANG}"),
+        ),
+        FineWebQualityFilter(
+            exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/6_fineweb_qual/{LANG}")
+        ),
+        ParquetWriter(output_folder=f"{OUTPUT_PATH}/main_processing_output"),
+    ]
+
+    executor = LocalPipelineExecutor
+
+    main_processing_executor = executor(
+        pipeline=pipeline,
         tasks=1,
         logging_dir=f"{OUTPUT_PATH}/logs",
         workers=1
@@ -141,71 +147,114 @@ def main():
         n_grams=5,
     )
 
-    S3_MINHASH_BASE_PATH = f"{OUTPUT_PATH}/minhash"
-    S3_LOGS_FOLDER = f"{OUTPUT_PATH}/logs/minhash"
+    MINHASH_BASE_PATH = f"{OUTPUT_PATH}/minhash"
+    LOGS_FOLDER = f"{OUTPUT_PATH}/logs/minhash"
 
     TOTAL_TASKS = 2
 
     # this is the original data that we want to deduplicate
-    INPUT_READER = JsonlReader(f"{OUTPUT_PATH}/output")  # this is the output from the first part
+    INPUT_READER = ParquetReader(f"{OUTPUT_PATH}/main_processing_output")  # this is the output from the first part
 
     # stage 1 computes minhash signatures for each task (each task gets a set of files)
-    stage1 = LocalPipelineExecutor(
+    stage1 = executor(
         pipeline=[
             INPUT_READER,
             MinhashDedupSignature(
-                output_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/signatures", config=minhash_config
+                output_folder=f"{MINHASH_BASE_PATH}/{LANG}/signatures", config=minhash_config
             ), ],
         tasks=TOTAL_TASKS,
         workers=1,
-        logging_dir=f"{S3_LOGS_FOLDER}/signatures",
+        logging_dir=f"{LOGS_FOLDER}/signatures",
         depends=main_processing_executor,  # only start after the first one completes
     )
 
-    stage2 = LocalPipelineExecutor(
+    stage2 = executor(
         pipeline=[
             MinhashDedupBuckets(
-                input_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/signatures",
-                output_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/buckets",
+                input_folder=f"{MINHASH_BASE_PATH}/{LANG}/signatures",
+                output_folder=f"{MINHASH_BASE_PATH}/{LANG}/buckets",
                 config=MinhashConfig(use_64bit_hashes=True, num_buckets=1, hashes_per_bucket=1),
             ), ],
         # tasks=minhash_config.num_buckets * 50,  # the code supports parallelizing each bucket. here we run 50
         tasks=TOTAL_TASKS,
         workers=1,
         # workers per bucket
-        logging_dir=f"{S3_LOGS_FOLDER}/buckets",
+        logging_dir=f"{LOGS_FOLDER}/buckets",
         depends=stage1,
     )
 
-    stage3 = LocalPipelineExecutor(
+    stage3 = executor(
         pipeline=[
             MinhashDedupCluster(
-                input_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/buckets",
-                output_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/remove_ids",
+                input_folder=f"{MINHASH_BASE_PATH}/{LANG}/buckets",
+                output_folder=f"{MINHASH_BASE_PATH}/{LANG}/remove_ids",
                 config=minhash_config,
             ), ],
         tasks=1,  # this step runs on a single task
-        logging_dir=f"{S3_LOGS_FOLDER}/clustering",
+        logging_dir=f"{LOGS_FOLDER}/clustering",
         workers=1,
         depends=stage2, )
 
-    stage4 = LocalPipelineExecutor(
+    stage4 = executor(
         pipeline=[
             INPUT_READER,
             TokensCounter(),  # you can remove this one, it's just a nice way to know how many tokens we have
             # before and after dedup
-            MinhashDedupFilter(input_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/remove_ids"),
+            MinhashDedupFilter(input_folder=f"{MINHASH_BASE_PATH}/{LANG}/remove_ids"),
             # run the PII removal
             PIIFormatter(),
-            ParquetWriter(f"{S3_MINHASH_BASE_PATH}/{lang}/deduped_output"),
+            ParquetWriter(f"{MINHASH_BASE_PATH}/{LANG}/deduped_output"),
         ],
         tasks=TOTAL_TASKS,
-        logging_dir=f"{S3_LOGS_FOLDER}/filtering",
+        logging_dir=f"{LOGS_FOLDER}/filtering",
         workers=1,
         depends=stage3,
     )
     # launch dedup pipelines
     stage4.run()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    input_group = parser.add_mutually_exclusive_group(required=True)
+    input_group.add_argument(
+        "--hf-dataset",
+        type=str,
+        help="Hugging Face repository dataset"
+    )
+
+    input_group.add_argument(
+        "--input-dir",
+        type=str,
+        help="Input directory"
+    )
+
+    parser.add_argument(
+        "--output-dir",
+        type=str,
+        help="Output directory",
+        required=True
+    )
+
+    parser.add_argument(
+        "--token",
+        type=str,
+        help="Hugging Face API token, this can be supplied, alternatively via an environment variable via .env file.",
+        required=False
+    )
+
+    args = parser.parse_args()
+
+    hf_token = args.token
+    if hf_token is None:
+        if os.environ.get("HUGGINGFACEHUB_API_TOKEN") is None:
+            raise ValueError(
+                "Please provide a Hugging Face API token either with the parameter --token or via env variable HUGGINGFACEHUB_API_TOKEN.")
+        else:
+            hf_token = os.environ.get("HUGGINGFACEHUB_API_TOKEN")
+
+    run_pipeline(hf_dataset=args.hf_dataset, input_dir=args.input_dir, output_dir=args.output_dir, hf_token=hf_token)
 
 
 # Classify 'unknown'?
