@@ -110,19 +110,19 @@ def run_pipeline(hf_dataset=None, input_dir=None, output_dir=None, hf_token=None
         #     # folder structure: language/dump/file
         # ),
         GopherRepetitionFilter(
-            exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}")
+            exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}")
         ),
         GopherQualityFilter(
             # Just because this time we are hacking
-            stop_words=get_stopwords("english"),
-            exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/4_gopher_qual/{LANG}")
+            # stop_words=get_stopwords("english"),
+            exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/4_gopher_qual/{LANG}")
         ),
         C4QualityFilter(
             filter_no_terminal_punct=False,
-            exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/5_c4/{LANG}"),
+            exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/5_c4/{LANG}"),
         ),
         FineWebQualityFilter(
-            exclusion_writer=JsonlWriter(f"{OUTPUT_PATH}/removed/6_fineweb_qual/{LANG}")
+            exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/6_fineweb_qual/{LANG}")
         ),
         ParquetWriter(output_folder=f"{OUTPUT_PATH}/main_processing_output"),
     ]
