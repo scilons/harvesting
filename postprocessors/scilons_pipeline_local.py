@@ -117,10 +117,10 @@ def run_pipeline(hf_dataset=None, input_dir=None, output_dir=None, hf_token=None
             # stop_words=get_stopwords("english"),
             exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/4_gopher_qual/{LANG}")
         ),
-        C4QualityFilter(
-            filter_no_terminal_punct=False,
-            exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/5_c4/{LANG}"),
-        ),
+        # C4QualityFilter(
+        #     filter_no_terminal_punct=False,
+        #     exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/5_c4/{LANG}"),
+        # ),
         FineWebQualityFilter(
             exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/6_fineweb_qual/{LANG}")
         ),
