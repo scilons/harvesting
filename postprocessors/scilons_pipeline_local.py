@@ -2,7 +2,7 @@ import os
 
 import dotenv
 
-from datatrove.executor import LocalPipelineExecutor
+from datatrove.executor import LocalPipelineExecutor, SlurmPipelineExecutor
 from datatrove.pipeline.dedup import MinhashDedupCluster, MinhashDedupFilter, MinhashDedupSignature
 from datatrove.pipeline.dedup.minhash import MinhashConfig, MinhashDedupBuckets
 from datatrove.pipeline.filters import (
@@ -52,7 +52,13 @@ def get_stopwords(lang):
     return stopwords.words(lang)
 
 
-def run_pipeline(hf_dataset=None, input_dir=None, output_dir=None, hf_token=None):
+def run_pipeline(
+        hf_dataset=None,
+        input_dir=None,
+        output_dir=None,
+        hf_token=None,
+        local=True
+):
     if hf_dataset is None and input_dir is None:
         raise ValueError("Please provide a dataset or an input directory.")
 
@@ -97,10 +103,6 @@ def run_pipeline(hf_dataset=None, input_dir=None, output_dir=None, hf_token=None
         )
 
     pipeline += [
-        # HuggingFaceDatasetReader(
-        #     dataset="malteos/tmp4b",
-        #     dataset_options={"token": hf_token, "name": lang}
-        # ),
         # LanguageFilter(
         #     # Language is default to english
         #     exclusion_writer=JsonlWriter(
@@ -110,42 +112,82 @@ def run_pipeline(hf_dataset=None, input_dir=None, output_dir=None, hf_token=None
         #     # folder structure: language/dump/file
         # ),
         GopherRepetitionFilter(
-            exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}")
+            exclusion_writer=ParquetWriter(
+                f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}"
+            )
         ),
         GopherQualityFilter(
             # Just because this time we are hacking
             # stop_words=get_stopwords("english"),
-            exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/4_gopher_qual/{LANG}")
+            exclusion_writer=ParquetWriter(
+                f"{OUTPUT_PATH}/removed/4_gopher_qual/{LANG}"
+            )
         ),
         # C4QualityFilter(
         #     filter_no_terminal_punct=False,
+        #     remove_citations=False,
+        #     filter_javascript=False,
+        #     filter_curly_bracket=False,
+        #     filter_policy=False,
         #     exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/5_c4/{LANG}"),
         # ),
         FineWebQualityFilter(
-            exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/6_fineweb_qual/{LANG}")
+            exclusion_writer=ParquetWriter(
+                f"{OUTPUT_PATH}/removed/6_fineweb_qual/{LANG}"
+            )
         ),
         ParquetWriter(output_folder=f"{OUTPUT_PATH}/main_processing_output"),
     ]
 
-    executor = LocalPipelineExecutor
+    params = {
+        "tasks": 1,
+        "workers": 1
+    }
+
+    if local:
+        executor = LocalPipelineExecutor
+
+        minhash_config = MinhashConfig(
+            use_64bit_hashes=True,  # better precision -> fewer false positives (collisions)
+            num_buckets=1,
+            hashes_per_bucket=1,
+            n_grams=5,
+        )
+
+    else:
+        executor = SlurmPipelineExecutor
+        slurm_params = {
+            "job_name": f"tmp4b{LANG}",
+            "time": "10:00:00",
+            "randomize_start_duration": 180,
+            "workers": 10,
+            "tasks": 10,
+            "mem_per_cpu_gb": 2,
+            "partition": "RTXA6000" #"batch"
+        }
+
+        params = {
+            **params,
+            **slurm_params
+        }
+        minhash_config = MinhashConfig(
+            use_64bit_hashes=True,
+            num_buckets=14,
+            hashes_per_bucket=8,
+            n_grams=5,
+        )
+
 
     main_processing_executor = executor(
         pipeline=pipeline,
-        tasks=1,
-        logging_dir=f"{OUTPUT_PATH}/logs",
-        workers=1
+        **params
     )
 
     main_processing_executor.run()
 
     # Minhash dedup process
     # you can also change ngrams or the number of buckets and their size here
-    minhash_config = MinhashConfig(
-        use_64bit_hashes=True,  # better precision -> fewer false positives (collisions)
-        num_buckets=1,
-        hashes_per_bucket=1,
-        n_grams=5,
-    )
+
 
     MINHASH_BASE_PATH = f"{OUTPUT_PATH}/minhash"
     LOGS_FOLDER = f"{OUTPUT_PATH}/logs/minhash"
