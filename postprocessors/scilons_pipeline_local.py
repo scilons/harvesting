@@ -1,26 +1,20 @@
+import argparse
 import os
 
 import dotenv
-
+import nltk
+from datasets import load_dataset
 from datatrove.executor import LocalPipelineExecutor, SlurmPipelineExecutor
 from datatrove.pipeline.dedup import MinhashDedupCluster, MinhashDedupFilter, MinhashDedupSignature
 from datatrove.pipeline.dedup.minhash import MinhashConfig, MinhashDedupBuckets
 from datatrove.pipeline.filters import (
-    C4QualityFilter,
     FineWebQualityFilter,
     GopherQualityFilter,
-    GopherRepetitionFilter, LanguageFilter,
-)
+    GopherRepetitionFilter, C4QualityFilter, )
 from datatrove.pipeline.formatters import PIIFormatter
-from datatrove.pipeline.readers import JsonlReader, ParquetReader, HuggingFaceDatasetReader
+from datatrove.pipeline.readers import ParquetReader, HuggingFaceDatasetReader
 from datatrove.pipeline.tokens import TokensCounter
 from datatrove.pipeline.writers import ParquetWriter
-from datatrove.pipeline.writers.jsonl import JsonlWriter
-
-import argparse
-
-import nltk
-from datasets import load_dataset
 from nltk.corpus import stopwords
 
 dotenv.load_dotenv(override=True)
@@ -112,6 +106,7 @@ def run_pipeline(
         #     # folder structure: language/dump/file
         # ),
         GopherRepetitionFilter(
+            dup_line_frac=0.5,
             exclusion_writer=ParquetWriter(
                 f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}"
             )
