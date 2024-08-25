@@ -459,7 +459,8 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "p" or name == "figDesc" or (name == "note" and self.is_footnote):
             # end of paragraph
             if not self.in_header or self.in_abstract:
-                self.document.write(self.accumulated.getvalue())
+                self.document.write(self.accumulated.getvalue()
+                                    .replace("\n", " "))
                 self.document.write(os.linesep)
                 if not self.has_s_element:
                     self.document.write(os.linesep)
