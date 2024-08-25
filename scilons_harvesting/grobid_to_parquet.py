@@ -213,7 +213,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--langid_model",
-        default="lid201-model.ftz",
+        default="resources/models/lid201-model.ftz",
         type=str,
         help="Path to fasttext language identification model",
     )

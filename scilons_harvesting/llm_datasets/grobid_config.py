@@ -32,4 +32,4 @@ class GrobidConfig:
     # https://github.com/laurieburchell/open-lid-dataset
     # lid201-model.ftz
     # https://data.statmt.org/lid/lid201-model.ftz
-    fasttext_langid_model: str = "lid201-model.ftz"
+    fasttext_langid_model: str = "resources/models/lid201-model.ftz"
