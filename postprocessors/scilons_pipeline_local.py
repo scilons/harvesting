@@ -105,12 +105,12 @@ def run_pipeline(
         #     )
         #     # folder structure: language/dump/file
         # ),
-        GopherRepetitionFilter(
-            dup_line_frac=0.5,
-            exclusion_writer=ParquetWriter(
-                f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}"
-            )
-        ),
+        # GopherRepetitionFilter(
+        #     dup_line_frac=0.5,
+        #     exclusion_writer=ParquetWriter(
+        #         f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}"
+        #     )
+        # ),
         GopherQualityFilter(
             # Just because this time we are hacking
             # stop_words=get_stopwords("english"),
@@ -126,11 +126,13 @@ def run_pipeline(
         #     filter_policy=False,
         #     exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/5_c4/{LANG}"),
         # ),
-        FineWebQualityFilter(
-            exclusion_writer=ParquetWriter(
-                f"{OUTPUT_PATH}/removed/6_fineweb_qual/{LANG}"
-            )
-        ),
+        # FineWebQualityFilter(
+        #     new_line_ratio=0.5,
+        #     line_punct_thr=1.0,
+        #     exclusion_writer=ParquetWriter(
+        #         f"{OUTPUT_PATH}/removed/6_fineweb_qual/{LANG}"
+        #     )
+        # ),
         ParquetWriter(output_folder=f"{OUTPUT_PATH}/main_processing_output"),
     ]
 
