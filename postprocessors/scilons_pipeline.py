@@ -2,21 +2,20 @@ import argparse
 import os
 
 import dotenv
+import nltk
 from datasets import load_dataset
-from datatrove.executor.slurm import SlurmPipelineExecutor
+from datatrove.executor import LocalPipelineExecutor, SlurmPipelineExecutor
 from datatrove.pipeline.dedup import MinhashDedupCluster, MinhashDedupFilter, MinhashDedupSignature
 from datatrove.pipeline.dedup.minhash import MinhashConfig, MinhashDedupBuckets
 from datatrove.pipeline.filters import (
-    C4QualityFilter,
     FineWebQualityFilter,
     GopherQualityFilter,
-    GopherRepetitionFilter,
-    LanguageFilter,
-)
+    GopherRepetitionFilter, C4QualityFilter, )
 from datatrove.pipeline.formatters import PIIFormatter
-from datatrove.pipeline.readers import JsonlReader, HuggingFaceDatasetReader
+from datatrove.pipeline.readers import ParquetReader, HuggingFaceDatasetReader
 from datatrove.pipeline.tokens import TokensCounter
-from datatrove.pipeline.writers.jsonl import JsonlWriter
+from datatrove.pipeline.writers import ParquetWriter
+from nltk.corpus import stopwords
 
 # datatrove fails to start slurm jobs from an interactive slurm job,
 # so hack to pretend we aren't inside an interactive slurm job by removing SLURM env vars
@@ -26,9 +25,10 @@ for var in list(os.environ):
 
 dotenv.load_dotenv(override=True)
 
+
 def get_dataset_langs(dataset_name: str, hf_token: str) -> list:
     """
-    Function that gets a list of all available configs (i.e. langs) in the tmp4b dataset in order to 
+    Function that gets a list of all available configs (i.e. langs) in the tmp4b dataset in order to
     then download its own stopwords for the Gopher Quality Filtering.
     """
     try:
@@ -45,6 +45,7 @@ def get_dataset_langs(dataset_name: str, hf_token: str) -> list:
             return configs
         else:
             raise e
+
 
 # def get_filtered_stopwords(lang_list: list) -> dict:
 #     """
@@ -78,160 +79,274 @@ def get_dataset_langs(dataset_name: str, hf_token: str) -> list:
 #
 #     return stopwords_list
 
+def get_stopwords(lang):
+    nltk.download('stopwords')
+    return stopwords.words(lang)
 
-def main():
 
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--token", type=str, help="Hugging Face API token")
-    args = parser.parse_args()
+def run_pipeline(
+        hf_dataset=None,
+        input_dir=None,
+        output_dir=None,
+        hf_token=None,
+        local=True
+):
+    if hf_dataset is None and input_dir is None:
+        raise ValueError("Please provide a dataset or an input directory.")
 
-    hf_token = args.token
+    if hf_dataset:
+        if hf_token is None:
+            raise ValueError(
+                "Please provide a Hugging Face API token either via --hf-token param or via env variable (HUGGINGFACEHUB_API_TOKEN) or .env file.")
 
     # Get all configs/langs in the tmp4b datasets
-    #available_langs = get_dataset_langs("malteos/tmp4b", hf_token)
-    available_langs = ['en']
-    #stopwords_list = get_filtered_stopwords(available_langs)
+    # available_langs = get_dataset_langs("malteos/tmp4b", hf_token)
+    # available_langs = ['en']
+    # stopwords_list = get_filtered_stopwords(available_langs)
     # Need to think about what happens when lang = unknown in terms of LanguageFilter and GopherQualityFilter.
 
     # iterate over all configs in tmp4b and apply filters
-    for lang in available_langs:
+    # for lang in available_langs:
+    #
+    #     if lang == 'en':
 
-        if lang == 'en':
-            MAIN_OUTPUT_PATH = "/netscratch/abu"
-            FILTERING_OUTPUT_PATH = f"{MAIN_OUTPUT_PATH}/base_processing"
+    OUTPUT_PATH = output_dir
+    # ENGLISH
+    LANG = "en"
 
-            main_processing_executor = SlurmPipelineExecutor(
-            job_name=f"cc_{lang}",
-            pipeline=[
-                HuggingFaceDatasetReader(
-                    dataset="malteos/tmp4b",
-                    dataset_options={"token": hf_token, "name": lang}
-                ),
-                LanguageFilter(
-                    languages=lang, # need to make sure lang codes in tmp4b and in fasttext are same
-                    exclusion_writer=JsonlWriter(f"{FILTERING_OUTPUT_PATH}/2_non_english/",
-                    output_filename="${language}/" + "/${rank}.jsonl.gz",)
-                    # folder structure: language/dump/file
-                    ),
-                GopherRepetitionFilter(
-                    exclusion_writer=JsonlWriter(f"{FILTERING_OUTPUT_PATH}/removed/3_gopher_rep/{lang}")
-                    ),
-                GopherQualityFilter(
-                    language=lang,
-                    exclusion_writer=JsonlWriter(f"{FILTERING_OUTPUT_PATH}/removed/4_gopher_qual/{lang}")
-                    ),
-                C4QualityFilter(
-                    filter_no_terminal_punct=False,
-                    exclusion_writer=JsonlWriter(f"{FILTERING_OUTPUT_PATH}/removed/5_c4/{lang}"),
-                    ),
-                FineWebQualityFilter(
-                    exclusion_writer=JsonlWriter(f"{FILTERING_OUTPUT_PATH}/removed/6_fineweb_qual/{lang}")
-                    ),
-                JsonlWriter(f"{FILTERING_OUTPUT_PATH}/output"),
-                ],
-            tasks=10,
-            time="10:00:00",
-            logging_dir=f"{MAIN_OUTPUT_PATH}/logs/base_processing/{lang}",
-            slurm_logs_folder=f"{MAIN_OUTPUT_PATH}/logs/base_processing/{lang}/slurm_logs",  # must be local
-            randomize_start_duration=180,  # don't hit the bucket all at once with the list requests
-            mem_per_cpu_gb=2,
-            partition="RTXA6000",
+    # Read all the files .parquet recursively and store them in a list
+    # (to be used in ParquetDatasetReader)
+    # out = []
+    # for root, dirs, files in tqdm(os.walk('output')):
+    #     for file in files:
+    #         if file.endswith('.parquet'):
+    #             out.append(os.path.join(root, file))
+
+    pipeline = []
+    if input_dir:
+        pipeline += [ParquetReader(
+            data_folder=f"{input_dir}",
+            glob_pattern="**/*.parquet",
+        )]
+    else:
+        pipeline += HuggingFaceDatasetReader(
+            dataset="malteos/tmp4b",
+            dataset_options={"token": hf_token, "name": LANG}
+        )
+
+    pipeline += [
+        # LanguageFilter(
+        #     # Language is default to english
+        #     exclusion_writer=JsonlWriter(
+        #         f"{OUTPUT_PATH}/2_non_english/",
+        #         output_filename=f"${lang}/" + "/${rank}.jsonl.gz",
+        #     )
+        #     # folder structure: language/dump/file
+        # ),
+        # GopherRepetitionFilter(
+        #     dup_line_frac=0.5,
+        #     exclusion_writer=ParquetWriter(
+        #         f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}"
+        #     )
+        # ),
+        GopherQualityFilter(
+            # Just because this time we are hacking
+            # stop_words=get_stopwords("english"),
+            exclusion_writer=ParquetWriter(
+                f"{OUTPUT_PATH}/removed/4_gopher_qual/{LANG}"
             )
-        
-        main_processing_executor.run()
+        ),
+        # C4QualityFilter(
+        #     filter_no_terminal_punct=False,
+        #     remove_citations=False,
+        #     filter_javascript=False,
+        #     filter_curly_bracket=False,
+        #     filter_policy=False,
+        #     exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/5_c4/{LANG}"),
+        # ),
+        # FineWebQualityFilter(
+        #     new_line_ratio=0.5,
+        #     line_punct_thr=1.0,
+        #     exclusion_writer=ParquetWriter(
+        #         f"{OUTPUT_PATH}/removed/6_fineweb_qual/{LANG}"
+        #     )
+        # ),
+        ParquetWriter(output_folder=f"{OUTPUT_PATH}/main_processing_output"),
+    ]
 
-        # Minhash dedup process 
-        # you can also change ngrams or the number of buckets and their size here
+    params = {
+        "tasks": 1,
+        "workers": 1
+    }
+
+    if local:
+        executor = LocalPipelineExecutor
+
         minhash_config = MinhashConfig(
+            use_64bit_hashes=True,  # better precision -> fewer false positives (collisions)
+            num_buckets=1,
+            hashes_per_bucket=1,
+            n_grams=5,
+        )
+
+    else:
+        executor = SlurmPipelineExecutor
+        slurm_params = {
+            "job_name": f"tmp4b{LANG}",
+            "time": "10:00:00",
+            "randomize_start_duration": 180,
+            "workers": 10,
+            "tasks": 10,
+            "mem_per_cpu_gb": 2,
+            "partition": "RTXA6000"  # "batch"
+        }
+
+        params = {
+            **params,
+            **slurm_params
+        }
+        minhash_config = MinhashConfig(
+            use_64bit_hashes=True,
             num_buckets=14,
             hashes_per_bucket=8,
             n_grams=5,
-            )
-            
-        S3_MINHASH_BASE_PATH = f"{MAIN_OUTPUT_PATH}/minhash"
-        S3_LOGS_FOLDER = f"{MAIN_OUTPUT_PATH}/logs/minhash"
-        LOCAL_LOGS_FOLDER = "logs/minhash"
-        
-        TOTAL_TASKS = 1000
-        
-        # this is the original data that we want to deduplicate
-        INPUT_READER = JsonlReader(f"{FILTERING_OUTPUT_PATH}/output/{lang}")  # this is the output from the first part
-        
-        # stage 1 computes minhash signatures for each task (each task gets a set of files)
-        stage1 = SlurmPipelineExecutor(
-            job_name=f"mh1_{lang}",
-            pipeline=[
-                INPUT_READER,
-                MinhashDedupSignature(
-                    output_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/signatures", config=minhash_config
-                    ),],
-            tasks=TOTAL_TASKS,
-            time="5:00:00",
-            partition="batch",
-            logging_dir=f"{S3_LOGS_FOLDER}/signatures",
-            slurm_logs_folder=f"{LOCAL_LOGS_FOLDER}/signatures/slurm_logs",
-            randomize_start_duration=180,
-            depends=main_processing_executor,  # only start after the first one completes
-            )
-            
-        stage2 = SlurmPipelineExecutor(
-            job_name=f"mh2_{lang}",
-            pipeline=[
-                MinhashDedupBuckets(
-                    input_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/signatures",
-                    output_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/buckets",
-                    config=MinhashConfig(use_64bit_hashes=True),
-                    ),],
-            tasks=minhash_config.num_buckets * 50,  # the code supports parallelizing each bucket. here we run 50
-            # workers per bucket
-            randomize_start_duration=180,
-            logging_dir=f"{S3_LOGS_FOLDER}/buckets",
-            partition="batch",
-            time="02:00:00",
-            mem_per_cpu_gb=4,
-            cpus_per_task=3,  # you can add run more (smaller) tasks if you do not have a lot of memory
-            depends=stage1,
-            )
-            
-        stage3 = SlurmPipelineExecutor(
-            job_name=f"mh3_{lang}",
-            pipeline=[
-                MinhashDedupCluster(
-                    input_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/buckets",
-                    output_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/remove_ids",
-                    config=minhash_config,
-                    ),],
-            tasks=1,  # this step runs on a single task
-            logging_dir=f"{S3_LOGS_FOLDER}/clustering",
-            partition="batch",
-            time="30:00:00",  # and can also be quite slow. Usually not this slow though
-            mem_per_cpu_gb=25,
-            cpus_per_task=8,  # if you dedup a full dump, you do need a lot of memory for this one
-            depends=stage2,)
-            
-        stage4 = SlurmPipelineExecutor(
-            job_name=f"mh4_{lang}",
-            pipeline=[
-                INPUT_READER,
-                TokensCounter(),  # you can remove this one, it's just a nice way to know how many tokens we have
-                # before and after dedup
-                MinhashDedupFilter(input_folder=f"{S3_MINHASH_BASE_PATH}/{lang}/remove_ids"),
-                # run the PII removal
-                PIIFormatter(),
-                JsonlWriter(f"{S3_MINHASH_BASE_PATH}/{lang}/deduped_output"),
-                ],
-            tasks=TOTAL_TASKS,
-            logging_dir=f"{S3_LOGS_FOLDER}/filtering",
-            partition="batch",
-            time="5:00:00",
-            mem_per_cpu_gb=4,
-            depends=stage3,
-            )
-        # launch dedup pipelines
-        stage4.run()
+        )
+
+    main_processing_executor = executor(
+        pipeline=pipeline,
+        **params
+    )
+
+    main_processing_executor.run()
+
+    # Minhash dedup process
+    # you can also change ngrams or the number of buckets and their size here
+
+    MINHASH_BASE_PATH = f"{OUTPUT_PATH}/minhash"
+    LOGS_FOLDER = f"{OUTPUT_PATH}/logs/minhash"
+
+    TOTAL_TASKS = 2
+
+    # this is the original data that we want to deduplicate
+    INPUT_READER = ParquetReader(f"{OUTPUT_PATH}/main_processing_output")  # this is the output from the first part
+
+    # stage 1 computes minhash signatures for each task (each task gets a set of files)
+    stage1 = executor(
+        pipeline=[
+            INPUT_READER,
+            MinhashDedupSignature(
+                output_folder=f"{MINHASH_BASE_PATH}/{LANG}/signatures", config=minhash_config
+            ), ],
+        tasks=TOTAL_TASKS,
+        workers=1,
+        logging_dir=f"{LOGS_FOLDER}/signatures",
+        depends=main_processing_executor,  # only start after the first one completes
+    )
+
+    stage2 = executor(
+        pipeline=[
+            MinhashDedupBuckets(
+                input_folder=f"{MINHASH_BASE_PATH}/{LANG}/signatures",
+                output_folder=f"{MINHASH_BASE_PATH}/{LANG}/buckets",
+                config=MinhashConfig(use_64bit_hashes=True, num_buckets=1, hashes_per_bucket=1),
+            ), ],
+        # tasks=minhash_config.num_buckets * 50,  # the code supports parallelizing each bucket. here we run 50
+        tasks=TOTAL_TASKS,
+        workers=1,
+        # workers per bucket
+        logging_dir=f"{LOGS_FOLDER}/buckets",
+        depends=stage1,
+    )
+
+    stage3 = executor(
+        pipeline=[
+            MinhashDedupCluster(
+                input_folder=f"{MINHASH_BASE_PATH}/{LANG}/buckets",
+                output_folder=f"{MINHASH_BASE_PATH}/{LANG}/remove_ids",
+                config=minhash_config,
+            ), ],
+        tasks=1,  # this step runs on a single task
+        logging_dir=f"{LOGS_FOLDER}/clustering",
+        workers=1,
+        depends=stage2, )
+
+    stage4 = executor(
+        pipeline=[
+            INPUT_READER,
+            TokensCounter(),  # you can remove this one, it's just a nice way to know how many tokens we have
+            # before and after dedup
+            MinhashDedupFilter(input_folder=f"{MINHASH_BASE_PATH}/{LANG}/remove_ids"),
+            # run the PII removal
+            PIIFormatter(),
+            ParquetWriter(f"{MINHASH_BASE_PATH}/{LANG}/deduped_output"),
+        ],
+        tasks=TOTAL_TASKS,
+        logging_dir=f"{LOGS_FOLDER}/filtering",
+        workers=1,
+        depends=stage3,
+    )
+    # launch dedup pipelines
+    stage4.run()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    input_group = parser.add_mutually_exclusive_group(required=True)
+    input_group.add_argument(
+        "--hf-dataset",
+        type=str,
+        help="Hugging Face repository dataset"
+    )
+
+    input_group.add_argument(
+        "--input-dir",
+        type=str,
+        help="Input directory"
+    )
+
+    parser.add_argument(
+        "--slurm",
+        help="Run on a slurm cluster",
+        type=bool,
+        action="store_true",
+        default=False
+    )
+    #
+    # parser.add_argument(
+    #     "--config",
+    #     type=str,
+    #     help="Config to use for the dataset",
+    # )
+
+    parser.add_argument(
+        "--output-dir",
+        type=str,
+        help="Output directory",
+        required=True
+    )
+
+    parser.add_argument(
+        "--token",
+        type=str,
+        help="Hugging Face API token, this can be supplied, alternatively via an environment variable via .env file.",
+        required=False
+    )
+
+    args = parser.parse_args()
+
+    hf_token = args.token
+    if hf_token is None:
+        if os.environ.get("HUGGINGFACEHUB_API_TOKEN") is None:
+            raise ValueError(
+                "Please provide a Hugging Face API token either with the parameter --token or via env variable HUGGINGFACEHUB_API_TOKEN.")
+        else:
+            hf_token = os.environ.get("HUGGINGFACEHUB_API_TOKEN")
+
+    run_pipeline(hf_dataset=args.hf_dataset, input_dir=args.input_dir, output_dir=args.output_dir,
+                 hf_token=hf_token, local=not args.slurm)
 
 
 # Classify 'unknown'?
 if __name__ == '__main__':
-
     main()
