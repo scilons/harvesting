@@ -2,11 +2,12 @@ import os
 
 import fasttext
 
+from resources import DATA_PATH
 from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
 from scilons_harvesting.parsers.TEI2text import convert_tei_file
 from tests.resources import TEST_DATA_PATH
 
-LANGID_MODEL_PATH = os.path.join(TEST_DATA_PATH, "..", "..", "resources", "models", "lid201-model.ftz")
+LANGID_MODEL_PATH = os.path.join(DATA_PATH, "models", "lid201-model.ftz")
 ENGLISH_LANG_CODE = "eng_Latn"
 
 GROBIT_CONFIG = GrobidConfig(
