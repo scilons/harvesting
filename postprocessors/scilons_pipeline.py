@@ -15,6 +15,7 @@ from datatrove.pipeline.formatters import PIIFormatter
 from datatrove.pipeline.readers import ParquetReader, HuggingFaceDatasetReader
 from datatrove.pipeline.tokens import TokensCounter
 from datatrove.pipeline.writers import ParquetWriter
+from datatrove.utils.hashing import HashConfig
 from nltk.corpus import stopwords
 
 # datatrove fails to start slurm jobs from an interactive slurm job,
@@ -183,7 +184,8 @@ def run_pipeline(
         executor = LocalPipelineExecutor
 
         minhash_config = MinhashConfig(
-            use_64bit_hashes=True,  # better precision -> fewer false positives (collisions)
+            #use_64bit_hashes=True, # Datatrove 0.2.0
+            hash_config=HashConfig(precision=64),  # better precision -> fewer false positives (collisions)
             num_buckets=1,
             hashes_per_bucket=1,
             n_grams=5,
@@ -206,7 +208,8 @@ def run_pipeline(
             **slurm_params
         }
         minhash_config = MinhashConfig(
-            use_64bit_hashes=True,
+            #use_64bit_hashes=True, # Datatrove 0.2.0
+            hash_config=HashConfig(precision=64),  # better precision -> fewer false positives (collisions)
             num_buckets=14,
             hashes_per_bucket=8,
             n_grams=5,
@@ -248,7 +251,11 @@ def run_pipeline(
             MinhashDedupBuckets(
                 input_folder=f"{MINHASH_BASE_PATH}/{LANG}/signatures",
                 output_folder=f"{MINHASH_BASE_PATH}/{LANG}/buckets",
-                config=MinhashConfig(use_64bit_hashes=True, num_buckets=1, hashes_per_bucket=1),
+                config=MinhashConfig(
+                    hash_config=HashConfig(precision=64),
+                    num_buckets=1,
+                    hashes_per_bucket=1
+                ),
             ), ],
         # tasks=minhash_config.num_buckets * 50,  # the code supports parallelizing each bucket. here we run 50
         tasks=TOTAL_TASKS,
@@ -308,7 +315,6 @@ def main():
     parser.add_argument(
         "--slurm",
         help="Run on a slurm cluster",
-        type=bool,
         action="store_true",
         default=False
     )
