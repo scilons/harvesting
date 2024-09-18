@@ -61,6 +61,6 @@ class LangDetector:
                         for result in per_lang_and_results[lang]
                     ]
                 )
-                / doc_size
+                / doc_size if doc_size > 0 else 0.0
             )
         return WeightedScores(data=weighted_scores_for_langs)
