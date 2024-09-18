@@ -20,7 +20,8 @@ from xml.sax import make_parser
 
 import dateparser
 import yaml
-from ftlangdetect import detect
+
+from scilons_harvesting.utils.lang_detector import LangDetector
 
 try:
     import StringIO
@@ -125,6 +126,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
         "journal": None,
         "publication_year": None,
         "language": None,
+        "language_score": None,
     }
     current_author_str = None
 
@@ -189,6 +191,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 "journal_abbrev": StringIO(),
                 "publication_year": StringIO(),
                 "language": StringIO(),
+                "language_score": StringIO(),
             }
             self.accumulated = StringIO()
 
@@ -644,9 +647,13 @@ class TEIContentHandler(xml.sax.ContentHandler):
     def getMetadata(self):
         if self.metadata is None:
             return None
-        body = self.document.getvalue().strip().replace("\n", " ")
-        language = detect(text=body, low_memory=True)
-        self.metadata["language"].write(language["lang"])
+
+        # language detection
+        detector = LangDetector()
+        lines = self.document.getvalue().strip().split("\n")
+        language, score = detector.compute_weighted_scores(lines).get_best_lang()
+        self.metadata["language"].write(language)
+        self.metadata["language_score"].write(str(score))
 
         metadata_string_io = {
             key: self.metadata[key].getvalue().strip()
@@ -938,9 +945,11 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, li
                 map_reference = None
                 if config["reference_markers"] != "original":
                     map_reference = create_reference_map(input_file_path, config=config)
-                txt_content, main_language, biblio = convert_tei_file(
-                    input_file_path, config=config, reference_map=map_reference
-                )
+                # txt_content, main_language, biblio = convert_tei_file(
+                #     input_file_path, config=config, reference_map=map_reference
+                # )
+                txt_content, metadata = convert_tei_file(input_file_path, config=config, reference_map=map_reference)
+                main_language = metadata["language"]
                 if txt_content is None:
                     continue
                 if output_path is not None:
@@ -1109,9 +1118,10 @@ if __name__ == "__main__":
                 map_reference = None
                 if the_config["reference_markers"] != "original":
                     map_reference = create_reference_map(input_file, config=the_config)
-                txt_content, main_language, biblio = convert_tei_file(
+                txt_content, metadata = convert_tei_file(
                     input_file, config=the_config, reference_map=map_reference
                 )
+                main_language = metadata["language"]
                 if txt_content is not None:
                     output_file = get_output_filename(
                         input_file, output_path, main_language
