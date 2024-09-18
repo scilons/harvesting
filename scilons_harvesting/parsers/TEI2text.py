@@ -23,6 +23,7 @@ import dateparser
 import yaml
 
 from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
+from scilons_harvesting.utils.lang_detector import LangDetector
 
 try:
     import StringIO
@@ -649,26 +650,27 @@ class TEIContentHandler(xml.sax.ContentHandler):
             return None
         return self.document.getvalue().strip()
 
-    def identify_language(self, text: str) -> Dict[str, Union[str, float]]:
+    def identify_language(self, lines: list[str]) -> Dict[str, Union[str, float]]:
         # via fasttext model
         if self.langid_model is None:
             raise ValueError(
                 "Cannot identify language because no langid model is loaded."
             )
 
-        labels, scores = self.langid_model.predict(text)
-        label = labels[0].replace("__label__", "")
-        score = min(float(scores[0]), 1.0)
+        detector = LangDetector(self.langid_model)
+        weighted_scores = detector.compute_weighted_scores(lines)
+        lang, score = weighted_scores.get_best_lang()
+
         return {
-            "lang": label,
+            "lang": lang,
             "score": score,
         }
 
     def getMetadata(self):
         if self.metadata is None:
             return None
-        body = self.document.getvalue().strip().replace("\n", " ")
-        language = self.identify_language(text=body)
+        lines = self.document.getvalue().strip().split("\n")
+        language = self.identify_language(lines=lines)
         self.metadata["language"].write(language["lang"])
         self.metadata["language_score"].write(str(language["score"]))
 
