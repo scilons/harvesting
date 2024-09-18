@@ -7,7 +7,7 @@ from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
 from scilons_harvesting.utils.lang_detector import LangDetector
 
 LANGID_MODEL_PATH = os.path.join(DATA_PATH, "models", "lid201-model.ftz")
-GROBIT_CONFIG = GrobidConfig(
+GROBID_CONFIG = GrobidConfig(
     formula="semantics",
     bibliographical_section=True,
     reference_markers="author_title",
@@ -19,7 +19,7 @@ ENGLISH_LANG_CODE = "eng_Latn"
 
 def test_line_by_line_language_detection():
     detector = LangDetector(
-        langid_model=fasttext.load_model(GROBIT_CONFIG.fasttext_langid_model),
+        langid_model=fasttext.load_model(GROBID_CONFIG.fasttext_langid_model),
     )
 
     lines = [
@@ -32,3 +32,17 @@ def test_line_by_line_language_detection():
     lang, score = weighted_scores.get_best_lang()
     assert lang == ENGLISH_LANG_CODE
     assert score > 0.5
+
+
+def test_line_by_line_language_detection_nasty_corner_case():
+    detector = LangDetector(
+        langid_model=fasttext.load_model(GROBID_CONFIG.fasttext_langid_model),
+    )
+
+    lines = [
+        "",
+    ]
+    weighted_scores = detector.compute_weighted_scores(lines)
+    lang, score = weighted_scores.get_best_lang()
+    assert lang == "jpn_Jpan"
+    assert score == 0.0
