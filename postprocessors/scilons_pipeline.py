@@ -10,7 +10,7 @@ from datatrove.pipeline.dedup.minhash import MinhashConfig, MinhashDedupBuckets
 from datatrove.pipeline.filters import (
     FineWebQualityFilter,
     GopherQualityFilter,
-    GopherRepetitionFilter, C4QualityFilter, )
+    GopherRepetitionFilter, C4QualityFilter, LambdaFilter)
 from datatrove.pipeline.formatters import PIIFormatter
 from datatrove.pipeline.readers import ParquetReader, HuggingFaceDatasetReader
 from datatrove.pipeline.tokens import TokensCounter
@@ -150,6 +150,9 @@ def run_pipeline(
         #         f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}"
         #     )
         # ),
+        LambdaFilter(lambda sample: float(sample.metadata["language_score"]) > 0.8, exclusion_writer=ParquetWriter(
+            f"{OUTPUT_PATH}/removed/langscore/{LANG}"
+        )),
         GopherQualityFilter(
             # Just because this time we are hacking
             # stop_words=get_stopwords("english"),
