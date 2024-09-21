@@ -113,7 +113,7 @@ def run_pipeline(
 
     OUTPUT_PATH = output_dir
     # ENGLISH
-    LANG = "en"
+    LANG = "eng_Latn"
 
     # Read all the files .parquet recursively and store them in a list
     # (to be used in ParquetDatasetReader)
@@ -187,7 +187,7 @@ def run_pipeline(
         executor = LocalPipelineExecutor
 
         minhash_config = MinhashConfig(
-            #use_64bit_hashes=True, # Datatrove 0.2.0
+            # use_64bit_hashes=True, # Datatrove 0.2.0
             hash_config=HashConfig(precision=64),  # better precision -> fewer false positives (collisions)
             num_buckets=1,
             hashes_per_bucket=1,
@@ -211,7 +211,7 @@ def run_pipeline(
             **slurm_params
         }
         minhash_config = MinhashConfig(
-            #use_64bit_hashes=True, # Datatrove 0.2.0
+            # use_64bit_hashes=True, # Datatrove 0.2.0
             hash_config=HashConfig(precision=64),  # better precision -> fewer false positives (collisions)
             num_buckets=14,
             hashes_per_bucket=8,
@@ -352,8 +352,13 @@ def main():
         else:
             hf_token = os.environ.get("HUGGINGFACEHUB_API_TOKEN")
 
-    run_pipeline(hf_dataset=args.hf_dataset, input_dir=args.input_dir, output_dir=args.output_dir,
-                 hf_token=hf_token, local=not args.slurm)
+    run_pipeline(
+        hf_dataset=args.hf_dataset,
+        input_dir=args.input_dir,
+        output_dir=args.output_dir,
+        hf_token=hf_token,
+        local=not args.slurm
+    )
 
 
 # Classify 'unknown'?
