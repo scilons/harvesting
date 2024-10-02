@@ -1,4 +1,5 @@
 import argparse
+import multiprocessing
 import os
 
 import dotenv
@@ -90,7 +91,9 @@ def run_pipeline(
         input_dir=None,
         output_dir=None,
         hf_token=None,
-        local=True
+        local=True,
+        tasks=1,
+        workers=0
 ):
     if hf_dataset is None and input_dir is None:
         raise ValueError("Please provide a dataset or an input directory.")
@@ -131,7 +134,7 @@ def run_pipeline(
         )]
     else:
         pipeline += HuggingFaceDatasetReader(
-            dataset="malteos/tmp4b",
+            dataset=hf_dataset,
             dataset_options={"token": hf_token, "name": LANG}
         )
 
@@ -179,8 +182,8 @@ def run_pipeline(
     ]
 
     params = {
-        "tasks": 1,
-        "workers": 1
+        "tasks": tasks,
+        "workers": multiprocessing.cpu_count() if workers == 0 else workers,
     }
 
     if local:
@@ -189,19 +192,19 @@ def run_pipeline(
         minhash_config = MinhashConfig(
             # use_64bit_hashes=True, # Datatrove 0.2.0
             hash_config=HashConfig(precision=64),  # better precision -> fewer false positives (collisions)
-            num_buckets=1,
-            hashes_per_bucket=1,
+            num_buckets=workers,
+            hashes_per_bucket=8,
             n_grams=5,
         )
 
     else:
         executor = SlurmPipelineExecutor
         slurm_params = {
-            "job_name": f"tmp4b{LANG}",
+            "job_name": f"scilons_pipeline_{LANG}",
             "time": "10:00:00",
             "randomize_start_duration": 180,
-            "workers": 10,
-            "tasks": 10,
+            "workers": workers,
+            "tasks": tasks,
             "mem_per_cpu_gb": 2,
             "partition": "RTXA6000"  # "batch"
         }
@@ -213,7 +216,7 @@ def run_pipeline(
         minhash_config = MinhashConfig(
             # use_64bit_hashes=True, # Datatrove 0.2.0
             hash_config=HashConfig(precision=64),  # better precision -> fewer false positives (collisions)
-            num_buckets=14,
+            num_buckets=workers,
             hashes_per_bucket=8,
             n_grams=5,
         )
@@ -231,7 +234,7 @@ def run_pipeline(
     MINHASH_BASE_PATH = f"{OUTPUT_PATH}/minhash"
     LOGS_FOLDER = f"{OUTPUT_PATH}/logs/minhash"
 
-    TOTAL_TASKS = 2
+    TOTAL_TASKS = tasks
 
     # this is the original data that we want to deduplicate
     INPUT_READER = ParquetReader(f"{OUTPUT_PATH}/main_processing_output")  # this is the output from the first part
@@ -244,7 +247,7 @@ def run_pipeline(
                 output_folder=f"{MINHASH_BASE_PATH}/{LANG}/signatures", config=minhash_config
             ), ],
         tasks=TOTAL_TASKS,
-        workers=1,
+        workers=workers,
         logging_dir=f"{LOGS_FOLDER}/signatures",
         depends=main_processing_executor,  # only start after the first one completes
     )
@@ -256,13 +259,13 @@ def run_pipeline(
                 output_folder=f"{MINHASH_BASE_PATH}/{LANG}/buckets",
                 config=MinhashConfig(
                     hash_config=HashConfig(precision=64),
-                    num_buckets=1,
-                    hashes_per_bucket=1
+                    num_buckets=workers,
+                    hashes_per_bucket=8
                 ),
             ), ],
         # tasks=minhash_config.num_buckets * 50,  # the code supports parallelizing each bucket. here we run 50
         tasks=TOTAL_TASKS,
-        workers=1,
+        workers=workers,
         # workers per bucket
         logging_dir=f"{LOGS_FOLDER}/buckets",
         depends=stage1,
@@ -292,7 +295,7 @@ def run_pipeline(
         ],
         tasks=TOTAL_TASKS,
         logging_dir=f"{LOGS_FOLDER}/filtering",
-        workers=1,
+        workers=workers,
         depends=stage3,
     )
     # launch dedup pipelines
@@ -321,12 +324,20 @@ def main():
         action="store_true",
         default=False
     )
-    #
-    # parser.add_argument(
-    #     "--config",
-    #     type=str,
-    #     help="Config to use for the dataset",
-    # )
+
+    parser.add_argument(
+        "--tasks",
+        type=int,
+        help="number of tasks (should be < than the number of files)",
+        default=1
+    )
+
+    parser.add_argument(
+        "--workers",
+        type=int,
+        help="Number of workers (relative to the number available CPUs)",
+        default=0
+    )
 
     parser.add_argument(
         "--output-dir",
@@ -357,7 +368,9 @@ def main():
         input_dir=args.input_dir,
         output_dir=args.output_dir,
         hf_token=hf_token,
-        local=not args.slurm
+        local=not args.slurm,
+        tasks = args.tasks,
+        workers = args.workers
     )
 
 
