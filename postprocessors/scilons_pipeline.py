@@ -252,6 +252,17 @@ def run_pipeline(
         depends=main_processing_executor,  # only start after the first one completes
     )
 
+    if not local:
+        stage2_params = {
+            "time": "10:00:00",
+            "job_name": f"scilons_pipeline_{LANG}",
+            "partition": "batch"    # "RTXA6000"
+        }
+    else:
+        stage2_params = {
+
+        }
+
     stage2 = executor(
         pipeline=[
             MinhashDedupBuckets(
@@ -265,6 +276,7 @@ def run_pipeline(
             ), ],
         # tasks=minhash_config.num_buckets * 50,  # the code supports parallelizing each bucket. here we run 50
         tasks=TOTAL_TASKS,
+        **stage2_params,
         workers=workers,
         # workers per bucket
         logging_dir=f"{LOGS_FOLDER}/buckets",
@@ -279,9 +291,11 @@ def run_pipeline(
                 config=minhash_config,
             ), ],
         tasks=1,  # this step runs on a single task
+        **stage2_params,
         logging_dir=f"{LOGS_FOLDER}/clustering",
         workers=1,
-        depends=stage2, )
+        depends=stage2,
+    )
 
     stage4 = executor(
         pipeline=[
@@ -294,6 +308,7 @@ def run_pipeline(
             ParquetWriter(f"{MINHASH_BASE_PATH}/{LANG}/deduped_output"),
         ],
         tasks=TOTAL_TASKS,
+        **stage2_params,
         logging_dir=f"{LOGS_FOLDER}/filtering",
         workers=workers,
         depends=stage3,
