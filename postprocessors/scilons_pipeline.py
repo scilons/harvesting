@@ -115,6 +115,8 @@ def run_pipeline(
     #     if lang == 'en':
 
     OUTPUT_PATH = output_dir
+    LOGS_FOLDER = f"logs"
+
     # ENGLISH
     LANG = "eng_Latn"
 
@@ -181,13 +183,12 @@ def run_pipeline(
         ParquetWriter(output_folder=f"{OUTPUT_PATH}/main_processing_output"),
     ]
 
-    params = {
-        "tasks": tasks,
-        "workers": multiprocessing.cpu_count() if workers == 0 else workers,
-    }
-
     if local:
         executor = LocalPipelineExecutor
+        params = {
+            "tasks": tasks,
+            "workers": multiprocessing.cpu_count() if workers == 0 else workers,
+        }
 
         minhash_config = MinhashConfig(
             # use_64bit_hashes=True, # Datatrove 0.2.0
@@ -199,20 +200,16 @@ def run_pipeline(
 
     else:
         executor = SlurmPipelineExecutor
-        slurm_params = {
+        params = {
             "tasks": tasks,
             "time": "10:00:00",
             "job_name": f"scilons_pipeline_{LANG}",
             "partition": "batch",  # "RTXA6000"
-            "randomize_start_duration": 180,
             "workers": workers,
+            "randomize_start_duration": 180,
             "mem_per_cpu_gb": 10
         }
 
-        params = {
-            **params,
-            **slurm_params
-        }
         minhash_config = MinhashConfig(
             # use_64bit_hashes=True, # Datatrove 0.2.0
             hash_config=HashConfig(precision=64),  # better precision -> fewer false positives (collisions)
@@ -223,7 +220,8 @@ def run_pipeline(
 
     main_processing_executor = executor(
         pipeline=pipeline,
-        **params
+        **params,
+        logging_dir=f"{LOGS_FOLDER}/main_processing_executor",
     )
 
     main_processing_executor.run()
@@ -232,18 +230,17 @@ def run_pipeline(
     # you can also change ngrams or the number of buckets and their size here
 
     MINHASH_BASE_PATH = f"{OUTPUT_PATH}/minhash"
-    LOGS_FOLDER = f"{OUTPUT_PATH}/logs/minhash"
 
     TOTAL_TASKS = tasks
 
     if not local:
-        stage2_params = {
+        minhash_slurm_params = {
             "time": "10:00:00",
             "job_name": f"scilons_pipeline_{LANG}",
             "partition": "batch"  # "RTXA6000"
         }
     else:
-        stage2_params = {
+        minhash_slurm_params = {
         }
 
     # this is the original data that we want to deduplicate
@@ -257,9 +254,9 @@ def run_pipeline(
                 output_folder=f"{MINHASH_BASE_PATH}/{LANG}/signatures", config=minhash_config
             ), ],
         tasks=TOTAL_TASKS,
-        **stage2_params,
+        **minhash_slurm_params,
         workers=workers,
-        logging_dir=f"{LOGS_FOLDER}/signatures",
+        logging_dir=f"{LOGS_FOLDER}/minhash/signatures",
         depends=main_processing_executor,  # only start after the first one completes
     )
 
@@ -276,10 +273,10 @@ def run_pipeline(
             ), ],
         # tasks=minhash_config.num_buckets * 50,  # the code supports parallelizing each bucket. here we run 50
         tasks=TOTAL_TASKS,
-        **stage2_params,
+        **minhash_slurm_params,
         workers=workers,
         # workers per bucket
-        logging_dir=f"{LOGS_FOLDER}/buckets",
+        logging_dir=f"{LOGS_FOLDER}/minhash/buckets",
         depends=stage1,
     )
 
@@ -291,8 +288,8 @@ def run_pipeline(
                 config=minhash_config,
             ), ],
         tasks=1,  # this step runs on a single task
-        **stage2_params,
-        logging_dir=f"{LOGS_FOLDER}/clustering",
+        **minhash_slurm_params,
+        logging_dir=f"{LOGS_FOLDER}/minhash/clustering",
         workers=1,
         depends=stage2,
     )
@@ -308,8 +305,8 @@ def run_pipeline(
             ParquetWriter(f"{MINHASH_BASE_PATH}/{LANG}/deduped_output"),
         ],
         tasks=TOTAL_TASKS,
-        **stage2_params,
-        logging_dir=f"{LOGS_FOLDER}/filtering",
+        **minhash_slurm_params,
+        logging_dir=f"{LOGS_FOLDER}/minhash/filtering",
         workers=workers,
         depends=stage3,
     )
