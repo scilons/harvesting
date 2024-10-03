@@ -203,7 +203,7 @@ def run_pipeline(
             "tasks": tasks,
             "time": "10:00:00",
             "job_name": f"scilons_pipeline_{LANG}",
-            "partition": "batch",    # "RTXA6000"
+            "partition": "batch",  # "RTXA6000"
             "randomize_start_duration": 180,
             "workers": workers,
             "mem_per_cpu_gb": 10
@@ -236,6 +236,16 @@ def run_pipeline(
 
     TOTAL_TASKS = tasks
 
+    if not local:
+        stage2_params = {
+            "time": "10:00:00",
+            "job_name": f"scilons_pipeline_{LANG}",
+            "partition": "batch"  # "RTXA6000"
+        }
+    else:
+        stage2_params = {
+        }
+
     # this is the original data that we want to deduplicate
     INPUT_READER = ParquetReader(f"{OUTPUT_PATH}/main_processing_output")  # this is the output from the first part
 
@@ -247,21 +257,11 @@ def run_pipeline(
                 output_folder=f"{MINHASH_BASE_PATH}/{LANG}/signatures", config=minhash_config
             ), ],
         tasks=TOTAL_TASKS,
+        **stage2_params,
         workers=workers,
         logging_dir=f"{LOGS_FOLDER}/signatures",
         depends=main_processing_executor,  # only start after the first one completes
     )
-
-    if not local:
-        stage2_params = {
-            "time": "10:00:00",
-            "job_name": f"scilons_pipeline_{LANG}",
-            "partition": "batch"    # "RTXA6000"
-        }
-    else:
-        stage2_params = {
-
-        }
 
     stage2 = executor(
         pipeline=[
@@ -384,8 +384,8 @@ def main():
         output_dir=args.output_dir,
         hf_token=hf_token,
         local=not args.slurm,
-        tasks = args.tasks,
-        workers = args.workers
+        tasks=args.tasks,
+        workers=args.workers
     )
 
 
