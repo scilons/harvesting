@@ -200,13 +200,13 @@ def run_pipeline(
     else:
         executor = SlurmPipelineExecutor
         slurm_params = {
-            "job_name": f"scilons_pipeline_{LANG}",
+            "tasks": tasks,
             "time": "10:00:00",
+            "job_name": f"scilons_pipeline_{LANG}",
+            "partition": "batch",    # "RTXA6000"
             "randomize_start_duration": 180,
             "workers": workers,
-            "tasks": tasks,
-            "mem_per_cpu_gb": 2,
-            "partition": "RTXA6000"  # "batch"
+            "mem_per_cpu_gb": 10
         }
 
         params = {
