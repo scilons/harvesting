@@ -202,7 +202,7 @@ def run_pipeline(
         executor = SlurmPipelineExecutor
         params = {
             "tasks": tasks,
-            "time": "10:00:00",
+            "time": "72:00:00",
             "job_name": f"scilons_pipeline_{LANG}",
             "partition": "batch",  # "RTXA6000"
             "workers": workers,
@@ -235,7 +235,7 @@ def run_pipeline(
 
     if not local:
         minhash_slurm_params = {
-            "time": "10:00:00",
+            "time": "72:00:00",
             "job_name": f"scilons_pipeline_{LANG}",
             "partition": "batch"  # "RTXA6000"
         }
@@ -297,12 +297,15 @@ def run_pipeline(
     stage4 = executor(
         pipeline=[
             INPUT_READER,
-            TokensCounter(),  # you can remove this one, it's just a nice way to know how many tokens we have
+            # TokensCounter(),  # you can remove this one, it's just a nice way to know how many tokens we have
             # before and after dedup
             MinhashDedupFilter(input_folder=f"{MINHASH_BASE_PATH}/{LANG}/remove_ids"),
             # run the PII removal
             PIIFormatter(),
-            ParquetWriter(f"{MINHASH_BASE_PATH}/{LANG}/deduped_output"),
+            ParquetWriter(
+                f"{MINHASH_BASE_PATH}/{LANG}/deduped_output"
+
+            ),
         ],
         tasks=TOTAL_TASKS,
         **minhash_slurm_params,
