@@ -183,6 +183,7 @@ def run_pipeline(
         ParquetWriter(output_folder=f"{OUTPUT_PATH}/main_processing_output"),
     ]
 
+    workers = multiprocessing.cpu_count() if workers == 0 else workers
     if local:
         executor = LocalPipelineExecutor
         params = {
