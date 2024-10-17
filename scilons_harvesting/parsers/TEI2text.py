@@ -152,7 +152,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
         # formula can be inline or not
         if name == "formula":
             self.is_inline_formula = False
-            self.formula_string = None
+            self.formula_string = ""
             if attrs.getLength() != 0:
                 if "rend" in attrs and attrs.getValue("rend") == "inline":
                     # this is inline formula
@@ -173,8 +173,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
             or name == "m:mspace"
         ):
             if self.config["formula"] == "semantics":
-                if self.formula_string is None:
-                    self.formula_string = ""
+                self.formula_string = ""
 
         # reset read text in XML
         self.clear()
