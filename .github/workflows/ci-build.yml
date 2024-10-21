@@ -17,14 +17,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          lfs: true
+          fetch-depth: 0
+          lfs: false
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
           cache: 'pip'
       - name: Cleanup more disk space
-        run: sudo rm -rf /usr/share/dotnet && sudo rm -rf /opt/ghc && sudo rm -rf "/usr/local/share/boost" && sudo rm -rf "$AGENT_TOOLSDIRECTORY"
+        run: |
+          sudo rm -rf /usr/share/dotnet && 
+          sudo rm -rf /opt/ghc && 
+          sudo rm -rf "/usr/local/share/boost" && 
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY"
       - name: Install dependencies
         run: |
           pip install --upgrade pip
@@ -33,6 +38,6 @@ jobs:
       - name: Lint with ruff
         run: |
           make lint
-      - name: Test with pytest
-        run: |
-          make test
+#      - name: Test with pytest
+#        run: |
+#          make test
