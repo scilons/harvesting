@@ -8,6 +8,7 @@ https://github.com/howisonlab/softcite-dataset/blob/master/code/corpus/TEI2Lossy
 """
 
 import argparse
+import dataclasses
 import logging
 import ntpath
 import os
@@ -15,12 +16,14 @@ import re
 import xml
 import zipfile
 from pathlib import Path
-from typing import IO, Dict, Tuple
+from typing import IO, Dict, Tuple, Union
 from xml.sax import make_parser
 
 import dateparser
 import yaml
-from ftlangdetect import detect
+
+from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
+from scilons_harvesting.utils.lang_detector import LangDetector
 
 try:
     import StringIO
@@ -133,9 +136,10 @@ class TEIContentHandler(xml.sax.ContentHandler):
     # ISO language code of the main language of the article
     language = None
 
-    def __init__(self, config=None):
+    def __init__(self, config=None, langid_model=None):
         xml.sax.ContentHandler.__init__(self)
         self.config = config
+        self.langid_model = langid_model
 
     def startElement(self, name, attrs):
         if (
@@ -189,6 +193,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
                 "journal_abbrev": StringIO(),
                 "publication_year": StringIO(),
                 "language": StringIO(),
+                "language_score": StringIO(),
             }
             self.accumulated = StringIO()
 
@@ -455,7 +460,8 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "p" or name == "figDesc" or (name == "note" and self.is_footnote):
             # end of paragraph
             if not self.in_header or self.in_abstract:
-                self.document.write(self.accumulated.getvalue())
+                self.document.write(self.accumulated.getvalue()
+                                    .replace("\n", " "))
                 self.document.write(os.linesep)
                 if not self.has_s_element:
                     self.document.write(os.linesep)
@@ -617,7 +623,9 @@ class TEIContentHandler(xml.sax.ContentHandler):
             or name == "m:mtext"
         ):
             if self.config["formula"] == "semantics":
-                if self.formula_string is not None:
+                if self.formula_string is None:
+                    self.formula_string = self.accumulated.getvalue()
+                else:
                     self.formula_string += self.accumulated.getvalue()
 
         if name == "m:mspace":
@@ -641,12 +649,29 @@ class TEIContentHandler(xml.sax.ContentHandler):
             return None
         return self.document.getvalue().strip()
 
+    def identify_language(self, lines: list[str]) -> Dict[str, Union[str, float]]:
+        # via fasttext model
+        if self.langid_model is None:
+            raise ValueError(
+                "Cannot identify language because no langid model is loaded."
+            )
+
+        detector = LangDetector(self.langid_model)
+        weighted_scores = detector.compute_weighted_scores(lines)
+        lang, score = weighted_scores.get_best_lang()
+
+        return {
+            "lang": lang,
+            "score": score,
+        }
+
     def getMetadata(self):
         if self.metadata is None:
             return None
-        body = self.document.getvalue().strip().replace("\n", " ")
-        language = detect(text=body, low_memory=True)
+        lines = self.document.getvalue().strip().split("\n")
+        language = self.identify_language(lines=lines)
         self.metadata["language"].write(language["lang"])
+        self.metadata["language_score"].write(str(language["score"]))
 
         metadata_string_io = {
             key: self.metadata[key].getvalue().strip()
@@ -850,7 +875,7 @@ def convert_tei_string(stringXml, config=None):
         handler = TEIReferenceMapHandler(config=config)
         parser.setContentHandler(handler)
         try:
-            parser.parseString(stringXml)
+            parser.parse(stringXml)
             reference_map = handler.getReferenceMap()
         except Exception as e:
             print(e)
@@ -861,7 +886,7 @@ def convert_tei_string(stringXml, config=None):
     handler.reference_map = reference_map
     parser.setContentHandler(handler)
     try:
-        parser.parseString(stringXml)
+        parser.parse(stringXml)
     except Exception as e:
         print(e)
         return None
@@ -884,10 +909,15 @@ def create_reference_map(tei_file, config=None):
     return reference_map
 
 
-def convert_tei_file(tei_file: IO, config: Dict, reference_map={}) -> Tuple[str, Dict]:
+def convert_tei_file(
+    tei_file: [IO, str], config: dict | GrobidConfig, reference_map={}, langid_model=None
+) -> Tuple[str, dict]:
     """Extract plain text and metadata (title, doi, authors, ...) from TEI XML file object."""
     # Init handler with config
-    handler = TEIContentHandler(config=config)
+    if isinstance(config, GrobidConfig):
+        config = dataclasses.asdict(config)
+
+    handler = TEIContentHandler(config=config, langid_model=langid_model)
     handler.reference_map = reference_map
 
     # XML parser from file
@@ -906,9 +936,9 @@ def convert_tei_file(tei_file: IO, config: Dict, reference_map={}) -> Tuple[str,
     return text, metadata
 
 
-def get_output_filename(input_file, output_path, language=None):
+def get_output_filename(input_file, output_path, language: str=None):
     if output_path is None:
-        if language is None:
+        if not language:
             output_file = input_file.replace(".tei.xml", ".txt")
         else:
             output_file = input_file.replace(".tei.xml", "." + language + ".txt")
@@ -938,11 +968,13 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, li
                 map_reference = None
                 if config["reference_markers"] != "original":
                     map_reference = create_reference_map(input_file_path, config=config)
-                txt_content, main_language, biblio = convert_tei_file(
+                txt_content, meta = convert_tei_file(
                     input_file_path, config=config, reference_map=map_reference
                 )
                 if txt_content is None:
                     continue
+
+                main_language = meta['language']['lang']
                 if output_path is not None:
                     only_suffix_path = input_file_path.replace(
                         os.path.commonprefix([input_file_path, path_to_tei_files]), ""
@@ -997,13 +1029,15 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, li
                             with archive.open(
                                 tei_file_in_zip, mode="r"
                             ) as tei_content_in_zip:
-                                txt_content, main_language, biblio = convert_tei_file(
+                                txt_content, meta = convert_tei_file(
                                     tei_content_in_zip,
                                     config=the_config,
                                     reference_map=map_reference,
                                 )
                                 if txt_content is None:
                                     continue
+
+                                main_language = meta['language']['lang']
                                 output_file = get_output_file_zip(
                                     tei_file_in_zip,
                                     input_file,
@@ -1109,12 +1143,12 @@ if __name__ == "__main__":
                 map_reference = None
                 if the_config["reference_markers"] != "original":
                     map_reference = create_reference_map(input_file, config=the_config)
-                txt_content, main_language, biblio = convert_tei_file(
+                txt_content, metadata = convert_tei_file(
                     input_file, config=the_config, reference_map=map_reference
                 )
                 if txt_content is not None:
                     output_file = get_output_filename(
-                        input_file, output_path, main_language
+                        input_file, output_path, metadata['languagae']['lang']
                     )
                     with open(output_file, "w") as outfile:
                         outfile.write(txt_content)
@@ -1154,15 +1188,16 @@ if __name__ == "__main__":
                             with archive.open(
                                 tei_file_in_zip, mode="r"
                             ) as tei_content_in_zip:
-                                txt_content, main_language, biblio = convert_tei_file(
+                                txt_content, metadata = convert_tei_file(
                                     tei_content_in_zip,
                                     config=the_config,
                                     reference_map=map_reference,
                                 )
                                 if txt_content is None:
                                     continue
+                                main_language = metadata['language']['lang']
                                 output_file = get_output_file_zip(
-                                    tei_file_in_zip, input_file, output_path
+                                    tei_file_in_zip, input_file, output_path, main_language
                                 )
                                 zip_output.writestr(output_file, txt_content)
 

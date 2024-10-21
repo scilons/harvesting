@@ -17,14 +17,19 @@ Todo:
 """
 
 import argparse
+import json
 import logging
+import os
+import random
 import zipfile
 from dataclasses import asdict
 from itertools import islice
 from pathlib import Path
 from typing import Generator, Iterable, Tuple
+from xml.sax import SAXException
 from zipfile import BadZipFile, LargeZipFile
 
+import fasttext
 import multiprocess
 import pyarrow as pa
 from pyarrow import RecordBatch
@@ -80,6 +85,10 @@ def generate_docs_from_file_path(
         "hf_token": config.hf_token,
     }
 
+    # load fasttext model
+    logger.info("Loading fasttext model from %s", config.fasttext_langid_model)
+    langid_model = fasttext.load_model(config.fasttext_langid_model)
+
     logger.info("Reading from %s (%i/%i)", input_file_path, file_idx + 1, files_count)
     doc_counter = 0
     # print("y")
@@ -108,6 +117,7 @@ def generate_docs_from_file_path(
                             tei_content_in_zip,
                             config=the_config,
                             reference_map=map_reference,
+                            langid_model=langid_model,
                         )
                         if tei_doc is None:
                             continue
@@ -117,12 +127,12 @@ def generate_docs_from_file_path(
 
                         if lang is None:
                             lang = "unknown"
-                        else:
-                            lang = lang.lower()
+                        # else:
+                        #     lang = lang.lower()
 
-                            if "-" in lang:
-                                # lang code is a lang-country iso code -> take only lang
-                                lang = lang.split("-")[0]
+                        #     if "-" in lang:
+                        #         # lang code is a lang-country iso code -> take only lang
+                        #         lang = lang.split("-")[0]
 
                         # for debugging -> save source file info
                         source_file_path = "/".join(input_file_path.parts[-3:])
@@ -150,11 +160,13 @@ def generate_docs_from_file_path(
                             )
                             break
 
-                except ValueError as e:
+                except (ValueError, SAXException) as e:
                     logger.error("Errors parsing: %s (%s)", input_file_path, e)
 
     except (BadZipFile, LargeZipFile) as e:
         logger.error("File error: %s (%s)", input_file_path, e)
+
+    logger.info("Completed %s (%i/%i)", input_file_path, file_idx + 1, files_count)
 
 
 if __name__ == "__main__":
@@ -200,19 +212,23 @@ if __name__ == "__main__":
         help="Output file settings",
     )
     parser.add_argument(
+        "--langid_model",
+        default="resources/models/lid201-model.ftz",
+        type=str,
+        help="Path to fasttext language identification model",
+    )
+    parser.add_argument(
+        "--shuffle_input_files", action="store_true", help="Shuffle input files"
+    )
+    parser.add_argument(
         "--override", action="store_true", help="Override existing output files"
     )
     parser.add_argument("--debug", action="store_true", help="Verbose logging")
 
     args = parser.parse_args()
 
-    logging.basicConfig(
-        format="%(asctime)s - %(levelname)s - %(name)s -   %(message)s",
-        datefmt="%Y-%m-%d %H:%M:%S",
-        level=logging.DEBUG if args.debug else logging.INFO,
-        handlers=[logging.StreamHandler()],
-    )
-    logger.info("Starting ...")
+    # Set a fixed random seed
+    random.seed(42)
 
     override = args.override
     input_dir = args.input_dir
@@ -221,21 +237,45 @@ if __name__ == "__main__":
     workers = args.workers
 
     input_dir_path = Path(input_dir)
-    input_glob_pattern = "*.zip"
+    input_glob_pattern = "*_tei.zip"
     max_docs_per_input_file = args.max_docs_per_input_file
     max_input_files = args.max_input_files
     max_rows_per_output_file = args.max_rows_per_output_file
     max_rows_per_output_file_group = args.max_rows_per_output_file_group
+    shuffle_input_files = args.shuffle_input_files
+    langid_model = args.langid_model
+
+    args_path = output_dir_path / "grobid_to_parquet_args.json"
+    log_path = output_dir_path / "grobid_to_parquet.log"
+
+    # Prepare output directory
+    os.makedirs(output_dir_path, exist_ok=True)
+
+    logging.basicConfig(
+        format="%(asctime)s - %(levelname)s - %(name)s -   %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        level=logging.DEBUG if args.debug else logging.INFO,
+        handlers=[logging.StreamHandler(), logging.FileHandler(log_path)],
+    )
+    logger.info("Starting ...")
 
     logger.info(f"Input dir: {input_dir} ({input_glob_pattern=})")
     logger.info(f"Output dir: {output_dir}")
 
     input_file_paths = list(sorted(input_dir_path.rglob(input_glob_pattern)))
 
+    logger.info(f"Files found: {len(input_file_paths):,}")
+
+    if shuffle_input_files:
+        # shuffle order of input files
+        random.shuffle(input_file_paths)
+
+        logger.info("Input file paths shuffled")
+
     if max_input_files > 0:
         input_file_paths = input_file_paths[:max_input_files]
 
-    logger.info(f"Input files: {len(input_file_paths):,} ({max_input_files=})")
+    logger.info(f"Input files selected: {len(input_file_paths):,} ({max_input_files=})")
 
     """
     BERT config
@@ -250,6 +290,7 @@ if __name__ == "__main__":
         reference_markers="original",
         bibliographical_section=False,
         formula="semantics",
+        fasttext_langid_model=langid_model,
     )
     grobid_config.max_docs_per_zip = max_docs_per_input_file
 
@@ -269,6 +310,8 @@ if __name__ == "__main__":
                     if doc:
                         yield doc
         else:
+            logger.info(f"Worker processes: {workers}")
+
             with multiprocess.Pool(workers) as pool:
                 for doc in flatmap(
                     pool,
@@ -289,6 +332,26 @@ if __name__ == "__main__":
 
     file_options = ParquetFileFormat().make_write_options(compression="zstd")
 
+    # Do files exist already?
+    existing_output_file_paths = list(output_dir_path.rglob("*.parquet"))
+    if existing_output_file_paths:
+        if override:
+            logger.warning(
+                f"Removing existing output file (override enabled): {len(existing_output_file_paths)} files"
+            )
+            for fp in existing_output_file_paths:
+                os.remove(fp)
+        else:
+            raise FileExistsError(
+                "Output exists already (enable override to fix): %s",
+                existing_output_file_paths,
+            )
+
+    # Save args
+    with open(args_path, "w") as f:
+        json.dump(vars(args), f)
+
+    # Write dataset from iterator
     write_dataset(
         data=record_batch_generator(
             document_generator(),
@@ -297,7 +360,8 @@ if __name__ == "__main__":
         ),
         base_dir=str(output_dir_path),
         schema=schema,
-        partitioning=["language", "publication_year"],
+        # partitioning=["language", "publication_year"],
+        partitioning=["language"],
         format="parquet",
         file_options=file_options,
         basename_template="part-{i}.parquet",

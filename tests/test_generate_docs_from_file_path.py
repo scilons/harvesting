@@ -1,6 +1,8 @@
 import logging
+import os
 from pathlib import Path
 
+from resources import DATA_PATH
 from scilons_harvesting.grobid_to_parquet import generate_docs_from_file_path
 from scilons_harvesting.llm_datasets.grobid_config import GrobidConfig
 from tests.resources import TEST_DATA_PATH
@@ -18,6 +20,8 @@ def test_generate_docs_from_file_path():
         reference_markers="original",
         bibliographical_section=False,
         formula="semantics",
+        fasttext_langid_model=os.path.join(DATA_PATH, "models", "lid201-model.ftz"),
+
     )
     args = file_idx, files_count, zip_file_path, config
 

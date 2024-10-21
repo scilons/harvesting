@@ -25,3 +25,11 @@ class GrobidConfig:
     default_language_code: str = "other"
     languages = ["en", "fr", "es", "it", "de", "pt", "nl", "zh", "ar", "hi", "ru"]
     # languages = []
+
+    # https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin
+    # lid.176.bin
+    # lid.176.ftz
+    # https://github.com/laurieburchell/open-lid-dataset
+    # lid201-model.ftz
+    # https://data.statmt.org/lid/lid201-model.ftz
+    fasttext_langid_model: str = "resources/models/lid201-model.ftz"

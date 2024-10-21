@@ -37,6 +37,7 @@ class Document:
     # id: str
     # url: str
     language: str
+    language_score: str
     # tlsh: str
     # text_len: int
     # lang_identification_prob: float
@@ -69,6 +70,7 @@ def get_document_pa_schema():
         [
             ("text", pa.string()),
             ("language", pa.string()),
+            ("language_score", pa.string()),
             # ("domain", pa.string()),
             # ("tlsh", pa.string()),
             # ("text_len", pa.uint32()),

@@ -96,10 +96,13 @@
             "args": [
                 "--input_dir=/netscratch/mostendorff/datasets/scilons/unpaywall",
                 "--output_dir=${workspaceFolder}/data/scilon_unpaywall_pq_test_with_procs/",
-                "--max_input_files=20",
+                "--max_input_files=10",
                 "--max_docs_per_input_file=1_000",
+                "--shuffle_input_files",
                 "--workers=1",
                 // "--workers=4",
+                // "--workers=5",
+                "--override",
             ]
         },
         // {
