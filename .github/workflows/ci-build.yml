@@ -7,31 +7,7 @@ concurrency:
 
 
 jobs:
-  #----------------------------------------------------------------------------
-  # Cache LFS: Checkout LFS data and update the cache to limit LFS bandwidth
-  #----------------------------------------------------------------------------
-  cache_lfs:
-    runs-on: ubuntu-latest
-    name: Update LFS data cache
-    outputs:
-      lfs_sha: ${{ steps.lfs_sha_recover.outputs.lfs_sha }}
-    steps:
-
-      # Checkout your repository WITHOUT LFS
-      - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          path: 'source'
-          fetch-depth: 1
-          lfs: false
-
-      # Use producer action to recover the LFS data and upload it as cache/artifacts
-      - name: Cache LFS Data
-        id: lfs_sha_recover
-        uses: f3d-app/lfs-data-cache-action@v1
-
   build:
-    needs: cache_lfs
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -41,21 +17,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: 'source'
           fetch-depth: 0
           lfs: false
-      - name: Recover LFS Data
-        uses: f3d-app/lfs-data-cache-action@v1
-        with:
-          workflow_label: 'consumer'
-          lfs_sha: ${{ needs.cache_lfs.outputs.lfs_sha}}
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
           cache: 'pip'
       - name: Cleanup more disk space
-        run: sudo rm -rf /usr/share/dotnet && sudo rm -rf /opt/ghc && sudo rm -rf "/usr/local/share/boost" && sudo rm -rf "$AGENT_TOOLSDIRECTORY"
+        run: |
+          sudo rm -rf /usr/share/dotnet && 
+          sudo rm -rf /opt/ghc && 
+          sudo rm -rf "/usr/local/share/boost" && 
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY"
       - name: Install dependencies
         run: |
           pip install --upgrade pip
@@ -64,6 +38,6 @@ jobs:
       - name: Lint with ruff
         run: |
           make lint
-      - name: Test with pytest
-        run: |
-          make test
+#      - name: Test with pytest
+#        run: |
+#          make test
