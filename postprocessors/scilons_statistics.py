@@ -14,6 +14,7 @@ from datatrove.pipeline.filters import (
     GopherRepetitionFilter, C4QualityFilter, LambdaFilter)
 from datatrove.pipeline.formatters import PIIFormatter
 from datatrove.pipeline.readers import ParquetReader, HuggingFaceDatasetReader
+from datatrove.pipeline.stats import TokenStats, DocStats, LineStats, ParagraphStats, SentenceStats, WordStats
 from datatrove.pipeline.tokens import TokensCounter, LengthCounter
 from datatrove.pipeline.writers import ParquetWriter
 from datatrove.utils.hashing import HashConfig
@@ -64,9 +65,24 @@ def run_pipeline(
         )
 
     pipeline += [
-        TokensCounter(),
-        LengthCounter(),
-        ParquetWriter(output_folder=f"{OUTPUT_PATH}/statistics"),
+        TokenStats(
+            output_folder=f"{OUTPUT_PATH}/token_stats"
+        ),
+        LineStats(
+            output_folder=f"{OUTPUT_PATH}/line_stats"
+        ),
+        ParagraphStats(
+            output_folder=f"{OUTPUT_PATH}/paragraph_stats"
+        ),
+        SentenceStats(
+            output_folder=f"{OUTPUT_PATH}/sentence_stats"
+        ),
+        WordStats(
+            output_folder=f"{OUTPUT_PATH}/word_stats"
+        ),
+        DocStats(
+            output_folder=f"{OUTPUT_PATH}/docstats"
+        )
     ]
 
     workers = multiprocessing.cpu_count() if workers == 0 else workers
