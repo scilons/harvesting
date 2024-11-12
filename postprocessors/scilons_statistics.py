@@ -28,6 +28,7 @@ for var in list(os.environ):
 
 dotenv.load_dotenv(override=True)
 
+
 def run_pipeline(
         hf_dataset=None,
         input_dir=None,
@@ -44,7 +45,6 @@ def run_pipeline(
         if hf_token is None:
             raise ValueError(
                 "Please provide a Hugging Face API token either via --hf-token param or via env variable (HUGGINGFACEHUB_API_TOKEN) or .env file.")
-
 
     OUTPUT_PATH = output_dir
     LOGS_FOLDER = f"logs"
@@ -66,21 +66,27 @@ def run_pipeline(
 
     pipeline += [
         TokenStats(
+            groups_to_compute=["summary", "histogram"],
             output_folder=f"{OUTPUT_PATH}/token_stats"
         ),
         LineStats(
+            groups_to_compute=["summary", "histogram"],
             output_folder=f"{OUTPUT_PATH}/line_stats"
         ),
         ParagraphStats(
+            groups_to_compute=["summary", "histogram"],
             output_folder=f"{OUTPUT_PATH}/paragraph_stats"
         ),
         SentenceStats(
+            groups_to_compute=["summary", "histogram"],
             output_folder=f"{OUTPUT_PATH}/sentence_stats"
         ),
         WordStats(
+            groups_to_compute=["summary", "histogram"],
             output_folder=f"{OUTPUT_PATH}/word_stats"
         ),
         DocStats(
+            groups_to_compute=["summary", "histogram"],
             output_folder=f"{OUTPUT_PATH}/docstats"
         )
     ]
