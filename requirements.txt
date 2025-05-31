@@ -2,10 +2,11 @@ huggingface_hub>=0.15.1
 tqdm>=4.65.0
 datetime
 dateparser
-pytest
 fasttext
+multiprocess
+pyarrow
 
-datatrove[all]>=0.3.0
+datatrove[all]==0.3.0
 
 # fix pandas error: https://stackoverflow.com/questions/78634235/numpy-dtype-size-changed-may-indicate-binary-incompatibility-expected-96-from
 numpy==1.26.4
