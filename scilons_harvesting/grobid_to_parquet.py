@@ -237,7 +237,7 @@ if __name__ == "__main__":
     workers = args.workers
 
     input_dir_path = Path(input_dir)
-    input_glob_pattern = "*_tei.zip"
+    input_glob_pattern = "tei.zip"
     max_docs_per_input_file = args.max_docs_per_input_file
     max_input_files = args.max_input_files
     max_rows_per_output_file = args.max_rows_per_output_file
