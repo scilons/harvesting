@@ -1,20 +1,24 @@
 import glob
+import logging
 import os
 from datasets import load_dataset
 from tokenizers import Tokenizer
 from tokenizers.models import BPE
 from tokenizers.trainers import BpeTrainer
 from tokenizers.pre_tokenizers import Whitespace
-from transformers import PreTrainedTokenizerFast
+
+logger = logging.getLogger(__name__)
 
 # -------- CONFIG --------
 SPECIAL_TOKENS = ["<s>", "<pad>", "</s>", "<unk>", "<mask>"]
 # ------------------------
 
 def train(data_dir, output_dir, vocab_size, parquet_column):
-    # Load Parquet files
+    logging.info("🔍 Loading dataset from Parquet files...")
     parquet_files = sorted(glob.glob(os.path.join(data_dir, "*.parquet")))
     assert parquet_files, "No .parquet files found in data/"
+
+    logging.info(f"Found {len(parquet_files)}.")
     dataset = load_dataset(
         "parquet",
         data_files=parquet_files,
@@ -36,11 +40,12 @@ def train(data_dir, output_dir, vocab_size, parquet_column):
         vocab_size=vocab_size,
         special_tokens=SPECIAL_TOKENS
     )
-    print("🔁 Training tokenizer from iterator...")
+    logging.info("🔁 Training tokenizer from iterator...")
     tokenizer.train_from_iterator(text_iterator(), trainer=trainer)
     # Save JSON tokenizer
     tokenizer.save("sciroberta-tokenizer.json")
     # Wrap for Transformers
+    from transformers import PreTrainedTokenizerFast
     hf_tokenizer = PreTrainedTokenizerFast(tokenizer_file="sciroberta-tokenizer.json")
     hf_tokenizer.add_special_tokens({
         "bos_token": "<s>",
@@ -50,7 +55,7 @@ def train(data_dir, output_dir, vocab_size, parquet_column):
         "mask_token": "<mask>",
     })
     hf_tokenizer.save_pretrained(output_dir)
-    print(f"✅ Tokenizer saved to: {output_dir}")
+    logging.info(f"✅ Tokenizer saved to: {output_dir}")
 
     return hf_tokenizer
 
@@ -68,7 +73,7 @@ if __name__ == "__main__":
     hf_tokenizer = train(args.data_dir, args.output_dir, args.vocab_size, args.text_column)
 
 
-    print("Training complete! Tokenizer is ready for use.")
-    print(f"Tokenizer files saved in: {args.output_dir}")
-    print(f"Special tokens: {hf_tokenizer.special_tokens_map}")
-    print(f"Vocabulary size: {hf_tokenizer.vocab_size}")
+    logging.info("Training complete! Tokenizer is ready for use.")
+    logging.info(f"Tokenizer files saved in: {args.output_dir}")
+    logging.info(f"Special tokens: {hf_tokenizer.special_tokens_map}")
+    logging.info(f"Vocabulary size: {hf_tokenizer.vocab_size}")
