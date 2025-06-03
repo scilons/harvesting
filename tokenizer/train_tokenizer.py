@@ -71,8 +71,14 @@ if __name__ == "__main__":
     parser.add_argument("--output-dir", type=str, default="sciroberta-tokenizer", help="Directory to save the tokenizer.")
     args = parser.parse_args()
 
-    hf_tokenizer = train(args.data_dir, args.output_dir, args.vocab_size, args.text_column)
+    logging.basicConfig(
+        format="%(asctime)s - %(levelname)s - %(name)s -   %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        level=logging.INFO,
+        handlers=[logging.StreamHandler()]
+    )
 
+    hf_tokenizer = train(args.data_dir, args.output_dir, args.vocab_size, args.text_column)
 
     logging.info("Training complete! Tokenizer is ready for use.")
     logging.info(f"Tokenizer files saved in: {args.output_dir}")
