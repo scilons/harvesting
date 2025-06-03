@@ -67,7 +67,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train a tokenizer on a dataset of text files.")
     parser.add_argument("--data-dir", type=str, default="data", help="Directory containing the dataset files.")
     parser.add_argument("--text-column", type=str, default="text", help="Column name containing the text data.")
-    parser.add_argument("--vocab-size", type=int, default=32000, help="Size of the vocabulary.")
+    parser.add_argument("--vocab-size", type=int, default=50265, help="Size of the vocabulary.")
     parser.add_argument("--output-dir", type=str, default="sciroberta-tokenizer", help="Directory to save the tokenizer.")
     args = parser.parse_args()
 
