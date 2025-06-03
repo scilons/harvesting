@@ -61,7 +61,12 @@ def train(data_dir, output_dir, vocab_size, parquet_column):
     return hf_tokenizer
 
 if __name__ == "__main__":
-    # Add command-line parameters to the tokenizer
+    logging.basicConfig(
+        format="%(asctime)s - %(levelname)s - %(name)s -   %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        level=logging.INFO,
+        handlers=[logging.StreamHandler()]
+    )
 
     import argparse
     parser = argparse.ArgumentParser(description="Train a tokenizer on a dataset of text files.")
@@ -70,13 +75,6 @@ if __name__ == "__main__":
     parser.add_argument("--vocab-size", type=int, default=50265, help="Size of the vocabulary.")
     parser.add_argument("--output-dir", type=str, default="sciroberta-tokenizer", help="Directory to save the tokenizer.")
     args = parser.parse_args()
-
-    logging.basicConfig(
-        format="%(asctime)s - %(levelname)s - %(name)s -   %(message)s",
-        datefmt="%Y-%m-%d %H:%M:%S",
-        level=logging.INFO,
-        handlers=[logging.StreamHandler()]
-    )
 
     hf_tokenizer = train(args.data_dir, args.output_dir, args.vocab_size, args.text_column)
 
