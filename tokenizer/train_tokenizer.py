@@ -1,11 +1,11 @@
 import glob
 import logging
 import os
-from datasets import load_dataset
+from datasets import load_dataset, tqdm
 from tokenizers import Tokenizer
 from tokenizers.models import BPE
 from tokenizers.trainers import BpeTrainer
-from tokenizers.pre_tokenizers import Whitespace
+from tokenizers.pre_tokenizers import Whitespace, ByteLevel
 
 logger = logging.getLogger(__name__)
 
@@ -35,10 +35,11 @@ def train(data_dir, output_dir, vocab_size, parquet_column):
 
     # Initialize tokenizer
     tokenizer = Tokenizer(BPE())
-    tokenizer.pre_tokenizer = Whitespace()
+    tokenizer.pre_tokenizer = ByteLevel()
     trainer = BpeTrainer(
         vocab_size=vocab_size,
-        special_tokens=SPECIAL_TOKENS
+        special_tokens=SPECIAL_TOKENS,
+        show_progress=True
     )
     logging.info("🔁 Training tokenizer from iterator...")
     tokenizer.train_from_iterator(text_iterator(), trainer=trainer)
