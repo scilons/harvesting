@@ -19,7 +19,7 @@ export SLURM_MEM="150GB"
 
 export SRUN_CPU="srun -K \
     --container-mounts=/netscratch:/netscratch,$HOME:$HOME,/ds-slt:/ds-slt --container-workdir=${BASE_DIR} --container-image=$IMAGE \
-    --ntasks=1 --nodes=1 --cpus-per-task=24 --mem-per-cpu=${SLURM_MEM_PER_CPU} --partition=${ANY_PARTITION}  --time=3-00:00:00 --export ALL"
+      --ntasks=1 --nodes=1 --cpus-per-task=24 --mem-per-cpu=${SLURM_MEM_PER_CPU} --partition=${ANY_PARTITION}  --time=3-00:00:00 --export ALL"
 
 export SRUN_12xCPUS="srun -K \
     --container-mounts=/netscratch:/netscratch,$HOME:$HOME,/ds-slt:/ds-slt --container-workdir=${BASE_DIR} --container-image=$IMAGE \
