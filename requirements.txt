@@ -5,6 +5,7 @@ dateparser
 fasttext
 multiprocess
 pyarrow
+python-dotenv
 
 datatrove[all]==0.3.0
 
