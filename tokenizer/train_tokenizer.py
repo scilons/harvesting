@@ -44,10 +44,10 @@ def train(data_dir, output_dir, vocab_size, parquet_column):
     logging.info("🔁 Training tokenizer from iterator...")
     tokenizer.train_from_iterator(text_iterator(), trainer=trainer)
     # Save JSON tokenizer
-    tokenizer.save("sciroberta-tokenizer.json")
+    tokenizer.save(output_dir / "vocab.json")
     # Wrap for Transformers
     from transformers import PreTrainedTokenizerFast
-    hf_tokenizer = PreTrainedTokenizerFast(tokenizer_file="sciroberta-tokenizer.json")
+    hf_tokenizer = PreTrainedTokenizerFast(tokenizer_file=output_dir / "vocab.json")
     hf_tokenizer.add_special_tokens({
         "bos_token": "<s>",
         "eos_token": "</s>",
