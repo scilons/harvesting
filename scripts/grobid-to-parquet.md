@@ -18,16 +18,16 @@ python -m scilons_harvesting.grobid_to_parquet --input_dir=/netscratch/mostendor
 ```
 
 Via Slurm:
-
+    
 ```bash
 $SRUN_CPU --time 3-00:00:00 python -m scilons_harvesting.grobid_to_parquet \
-    --input_dir=/netscratch/mostendorff/datasets/scilons/unpaywall \
-    --output_dir=/netscratch/mostendorff/datasets/scilons/unpaywall_texts_pq_v2 \
+    --input_dir=/ds-slt/sci-LLM/scilons/unpaywall \
+    --output_dir=/netscratch/lfoppiano/scilons/datasets/unpaywall_texts_pq_v4 \
     --workers=24 --max_input_files=100 --shuffle_input_files 
 
 $SRUN_12xCPUS --time 3-00:00:00 python -m scilons_harvesting.grobid_to_parquet \
-    --input_dir=/netscratch/mostendorff/datasets/scilons/unpaywall \
-    --output_dir=/netscratch/mostendorff/datasets/scilons/unpaywall_texts_pq_v2 \
+    --input_dir=/ds-slt/sci-LLM/scilons/unpaywall \
+    --output_dir=/netscratch/lfoppiano/scilons/datasets/unpaywall_texts_pq_v4 \
     --workers=12 --max_input_files=100 --shuffle_input_files 
 ```
 

@@ -82,7 +82,6 @@ def get_dataset_langs(dataset_name: str, hf_token: str) -> list:
 #     return stopwords_list
 
 def get_stopwords(lang):
-    nltk.download('stopwords')
     return stopwords.words(lang)
 
 
@@ -318,7 +317,8 @@ def run_pipeline(
     stage4.run()
 
 
-def main():
+# Classify 'unknown'?
+if __name__ == '__main__':
     parser = argparse.ArgumentParser()
 
     input_group = parser.add_mutually_exclusive_group(required=True)
@@ -379,6 +379,9 @@ def main():
         else:
             hf_token = os.environ.get("HUGGINGFACEHUB_API_TOKEN")
 
+    nltk.download('punkt_tab')
+    nltk.download('stopwords')
+
     run_pipeline(
         hf_dataset=args.hf_dataset,
         input_dir=args.input_dir,
@@ -388,8 +391,3 @@ def main():
         tasks=args.tasks,
         workers=args.workers
     )
-
-
-# Classify 'unknown'?
-if __name__ == '__main__':
-    main()
