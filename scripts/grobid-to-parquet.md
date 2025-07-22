@@ -34,7 +34,9 @@ $SRUN_12xCPUS --time 3-00:00:00 python -m scilons_harvesting.grobid_to_parquet \
 ## Upload to HF
 
 ```bash
-$SRUN_CPU huggingface-cli upload malteos/testsci /netscratch/mostendorff/datasets/scilons/unpaywall_texts_pq data --include="*/001_part.parquet" --repo-type=dataset
+$SRUN_CPU huggingface-cli upload \
+  malteos/testsci \
+  /netscratch/mostendorff/datasets/scilons/unpaywall_texts_pq data --include="*/001_part.parquet" --repo-type=dataset
 
 $SRUN_12xCPUS huggingface-cli upload malteos/tmp4c-2 /netscratch/mostendorff/datasets/scilons/unpaywall_texts_pq_v2 data --include="*/*.parquet" --repo-type=dataset
 
