@@ -221,7 +221,7 @@ def process_zip_file(zip_path: Path) -> CountResult:
 
 def find_zip_files(input_dir: Path) -> List[Path]:
     """Find all zip files in the input directory recursively."""
-    zip_files = list(input_dir.rglob("*.zip"))
+    zip_files = list(input_dir.rglob("tei.zip"))
     logger.info(f"Found {len(zip_files)} zip files in {input_dir}")
     return zip_files
 
