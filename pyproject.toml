@@ -37,6 +37,9 @@ homepage = "https://github.com/scilons/harvesting/"
 dev = ["ruff>=0.0.254", "pytest", "pytest-xdist"]
 codecarbon = ["codecarbon"]
 
+[project.scripts]
+count-tei-citations = "scilons_harvesting.count_tei_citations:main"
+
 
 [tool.setuptools.packages.find]
 exclude = ["tests", "results"]
