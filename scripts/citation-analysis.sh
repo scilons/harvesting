@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=citation_analysis
-#SBATCH --partition=batch  # or your cluster's CPU partition name
+#SBATCH --partition=batch,RTX3090,RTXA6000,V100-32GB
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=24
