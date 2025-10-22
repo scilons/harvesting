@@ -16,7 +16,7 @@ srun --container-image=/netscratch/$USER/enroot/harvesting-datatrove.sqsh \
     --container-workdir=/netscratch/$USER/scilons/harvesting \
     --export=ALL \
     ./.venv/bin/python statistics/analyze_dataset_languages.py \
-    --local-path /netscratch/$USER/scilons/datasets/unpaywall_texts_pq_v4/eng_Latn
+    --local-path /netscratch/$USER/scilons/datasets/unpaywall_texts_pq_v4/eng_Latn \
     --sample 0.01 \
     --output /netscratch/$USER/scilons/harvesting/language_distribution_sample.csv \
     --verbose
