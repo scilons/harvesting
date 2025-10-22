@@ -180,7 +180,8 @@ def analyze_local_parquet_directory(
     memory_limit: int = 2 * 1024 * 1024 * 1024,  # 2GB default
     sample_fraction: Optional[float] = None,
     lightweight: bool = False,
-    verbose: bool = False
+    verbose: bool = False,
+    max_rows: Optional[int] = None
 ) -> Dict[str, int]:
     """
     Analyze local Parquet dataset with directory-based language structure.
@@ -191,6 +192,7 @@ def analyze_local_parquet_directory(
         sample_fraction: Fraction of rows to sample (0.0-1.0)
         lightweight: Use metadata-only analysis (fastest)
         verbose: Enable verbose logging
+        max_rows: Maximum number of rows to process
 
     Returns:
         Dictionary mapping languages to document counts
