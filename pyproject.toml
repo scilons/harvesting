@@ -39,7 +39,7 @@ codecarbon = ["codecarbon"]
 
 [project.scripts]
 count-tei-citations = "scilons_harvesting.count_tei_citations:main"
-analyze-dataset-languages = "scilons_harvesting.analyze_dataset_languages:main"
+analyze-dataset-languages = "statistics.analyze_dataset_languages:main"
 
 
 [tool.setuptools.packages.find]

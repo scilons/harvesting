@@ -3,22 +3,33 @@
 Analyze language distribution in the SciLonS Hugging Face dataset.
 
 This script reads the Parquet dataset from Hugging Face and provides:
-- Document count per language
+- Document count per language (from directory structure or columns)
+- Memory-efficient processing for large datasets
+- Multiple analysis modes (lightweight, memory-constrained, sampling)
 - Language distribution statistics
-- Optional sampling and filtering capabilities
 
 Usage:
+    # Lightweight analysis (metadata only, fastest)
+    python analyze_dataset_languages.py --local-path /path/to/texts_pq_4 --lightweight
+
+    # Memory-constrained analysis
+    python analyze_dataset_languages.py --local-path /path/to/texts_pq_4 --memory-limit 4GB
+
+    # Sample analysis
+    python analyze_dataset_languages.py --local-path /path/to/texts_pq_4 --sample 0.01
+
+    # Hugging Face dataset analysis
     python analyze_dataset_languages.py --dataset scilons/texts_pq_4
-    python analyze_dataset_languages.py --dataset scilons/texts_pq_4 --sample 0.01
-    python analyze_dataset_languages.py --local-path /path/to/local/parquet
 """
 
 import argparse
 import logging
 import sys
-from collections import Counter
+import os
+import random
+from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 # Try different import approaches for Parquet support
 try:
@@ -53,6 +64,45 @@ logging.basicConfig(
     ]
 )
 logger = logging.getLogger(__name__)
+
+
+def get_memory_limit(memory_limit_str: Optional[str]) -> int:
+    """Convert memory limit string to bytes."""
+    if not memory_limit_str:
+        return 2 * 1024 * 1024 * 1024  # Default 2GB
+
+    memory_limit_str = memory_limit_str.upper().strip()
+
+    if memory_limit_str.endswith('GB'):
+        return int(float(memory_limit_str[:-2]) * 1024 * 1024 * 1024)
+    elif memory_limit_str.endswith('MB'):
+        return int(float(memory_limit_str[:-2]) * 1024 * 1024)
+    elif memory_limit_str.endswith('KB'):
+        return int(float(memory_limit_str[:-2]) * 1024)
+    else:
+        # Assume bytes
+        return int(memory_limit_str)
+
+
+def extract_language_from_path(file_path: Path, base_path: Path) -> str:
+    """Extract language code from directory structure (first level)."""
+    relative_path = file_path.relative_to(base_path)
+
+    # Language should be the first level directory
+    if len(relative_path.parts) >= 1:
+        return relative_path.parts[0]
+
+    return 'unknown'
+
+
+def count_rows_in_parquet(file_path: Path) -> int:
+    """Count rows in a Parquet file without loading it."""
+    try:
+        parquet_file = pq.ParquetFile(file_path)
+        return parquet_file.metadata.num_rows
+    except Exception as e:
+        logger.warning(f"Could not count rows in {file_path}: {e}")
+        return 0
 
 
 def analyze_huggingface_dataset(
@@ -125,20 +175,161 @@ def analyze_huggingface_dataset(
         raise
 
 
-def analyze_local_parquet(
+def analyze_local_parquet_directory(
+    base_path: str,
+    memory_limit: int = 2 * 1024 * 1024 * 1024,  # 2GB default
+    sample_fraction: Optional[float] = None,
+    lightweight: bool = False,
+    verbose: bool = False
+) -> Dict[str, int]:
+    """
+    Analyze local Parquet dataset with directory-based language structure.
+
+    Args:
+        base_path: Path to dataset root directory
+        memory_limit: Memory limit in bytes
+        sample_fraction: Fraction of rows to sample (0.0-1.0)
+        lightweight: Use metadata-only analysis (fastest)
+        verbose: Enable verbose logging
+
+    Returns:
+        Dictionary mapping languages to document counts
+    """
+    base_path = Path(base_path)
+
+    if not base_path.exists():
+        raise FileNotFoundError(f"Dataset path does not exist: {base_path}")
+
+    logger.info(f"Analyzing dataset at: {base_path}")
+    logger.info(f"Memory limit: {memory_limit / (1024**3):.1f} GB")
+
+    language_counts = Counter()
+    total_files = 0
+    total_documents = 0
+
+    # Find all Parquet files
+    parquet_files = list(base_path.rglob("*.parquet"))
+    logger.info(f"Found {len(parquet_files)} Parquet files")
+
+    if not parquet_files:
+        logger.warning("No Parquet files found!")
+        return {}
+
+    if lightweight:
+        # Ultra-lightweight analysis using only metadata
+        logger.info("Lightweight analysis (metadata only)...")
+
+        for parquet_file in parquet_files:
+            try:
+                # Extract language from path
+                language = extract_language_from_path(parquet_file, base_path)
+
+                # Count rows from metadata only
+                row_count = count_rows_in_parquet(parquet_file)
+
+                if row_count > 0:
+                    language_counts[language] += row_count
+                    total_documents += row_count
+                    total_files += 1
+
+            except Exception as e:
+                logger.warning(f"Error processing {parquet_file}: {e}")
+                continue
+
+        logger.info(f"Processed {total_files} files, {total_documents:,} total documents (metadata only)")
+        return dict(language_counts)
+
+    # Memory-constrained analysis
+    logger.info("Memory-constrained analysis with batch processing...")
+
+    # Group files by language directory
+    files_by_language = defaultdict(list)
+    for parquet_file in parquet_files:
+        language = extract_language_from_path(parquet_file, base_path)
+        files_by_language[language].append(parquet_file)
+
+    logger.info(f"Found {len(files_by_language)} language directories")
+
+    # Process each language
+    for i, (language, files) in enumerate(files_by_language.items()):
+        logger.info(f"Processing language {i+1}/{len(files_by_language)}: {language} ({len(files)} files)")
+
+        language_doc_count = 0
+
+        for file_path in files:
+            try:
+                # Get file info
+                file_size = file_path.stat().st_size
+                file_rows = count_rows_in_parquet(file_path)
+
+                if file_rows == 0:
+                    continue
+
+                # Calculate safe batch size based on memory limit
+                # Estimate: 1 row ≈ 1KB of memory when loaded
+                safe_batch_size = min(file_rows, max(1000, memory_limit // 1024))
+
+                if verbose:
+                    logger.debug(f"  File: {file_path.name} ({file_rows:,} rows, {file_size/1024/1024:.1f} MB)")
+
+                # Process file in batches
+                parquet_file = pq.ParquetFile(file_path)
+
+                for batch_idx in range(0, file_rows, safe_batch_size):
+                    batch_end = min(batch_idx + safe_batch_size, file_rows)
+
+                    # Read batch
+                    table = parquet_file.read_row_groups(
+                        [i for i, rg in enumerate(parquet_file.row_groups)
+                         if rg.num_rows > batch_idx and rg.num_rows <= batch_end]
+                    )
+
+                    if table.num_rows == 0:
+                        continue
+
+                    # Apply sampling
+                    if sample_fraction:
+                        sample_size = int(table.num_rows * sample_fraction)
+                        if sample_size < table.num_rows:
+                            indices = random.sample(range(table.num_rows), sample_size)
+                            table = table.take(indices)
+
+                    batch_count = table.num_rows
+                    language_doc_count += batch_count
+                    total_documents += batch_count
+
+                    if verbose:
+                        logger.debug(f"    Batch {batch_idx//safe_batch_size + 1}: {batch_count:,} documents")
+
+                total_files += 1
+
+            except Exception as e:
+                logger.error(f"Error processing {file_path}: {e}")
+                continue
+
+        language_counts[language] = language_doc_count
+        logger.info(f"  {language}: {language_doc_count:,} documents")
+
+    logger.info(f"Processed {total_files} files, {total_documents:,} total documents")
+    return dict(language_counts)
+
+
+def analyze_local_parquet_columns(
     parquet_path: str,
     sample_fraction: Optional[float] = None,
     max_rows: Optional[int] = None,
-    use_pandas: bool = True
+    use_pandas: bool = True,
+    memory_limit: int = 2 * 1024 * 1024 * 1024
 ) -> Dict[str, int]:
     """
-    Analyze language distribution from local Parquet file.
+    Analyze language distribution from local Parquet files using language columns.
 
     Args:
         parquet_path: Path to local Parquet file or directory
         sample_fraction: Fraction of data to sample (0.0-1.0)
         max_rows: Maximum number of rows to process
         use_pandas: Whether to use pandas (True) or pyarrow (False)
+        memory_limit: Memory limit in bytes for batch processing
 
     Returns:
         Dictionary mapping languages to document counts
@@ -199,11 +390,12 @@ def analyze_local_parquet(
                 logger.info("Using pyarrow to read Parquet...")
                 parquet_file_pq = pq.ParquetFile(parquet_file)
 
-                # Process in batches to manage memory
-                batch_size = 10000
-                total_rows = 0
+                # Calculate safe batch size
+                total_rows = parquet_file_pq.metadata.num_rows
+                safe_batch_size = min(10000, max(1000, memory_limit // 1024))
 
-                for batch in parquet_file_pq.iter_batches(batch_size=batch_size):
+                total_processed = 0
+                for batch in parquet_file_pq.iter_batches(batch_size=safe_batch_size):
                     # Convert batch to pandas for easier processing
                     batch_df = batch.to_pandas()
 
@@ -212,8 +404,8 @@ def analyze_local_parquet(
                         batch_df = batch_df.sample(frac=sample_fraction, random_state=42)
 
                     # Apply max rows limit
-                    if max_rows and total_rows + len(batch_df) > max_rows:
-                        batch_df = batch_df.head(max_rows - total_rows)
+                    if max_rows and total_processed + len(batch_df) > max_rows:
+                        batch_df = batch_df.head(max_rows - total_processed)
 
                     # Find language column
                     language_col = None
@@ -230,11 +422,11 @@ def analyze_local_parquet(
                         logger.warning(f"No language column found in {parquet_file}")
                         language_counts['unknown'] += len(batch_df)
 
-                    total_rows += len(batch_df)
-                    logger.info(f"Processed {total_rows:,} rows from {parquet_file.name}")
+                    total_processed += len(batch_df)
+                    logger.info(f"Processed {total_processed:,} rows from {parquet_file.name}")
 
                     # Check if we reached max rows
-                    if max_rows and total_rows >= max_rows:
+                    if max_rows and total_processed >= max_rows:
                         break
 
             else:
@@ -247,32 +439,37 @@ def analyze_local_parquet(
     return dict(language_counts)
 
 
-def print_language_summary(language_counts: Dict[str, int], total_docs: Optional[int] = None):
+def print_language_summary(language_counts: Dict[str, int], title: str = "LANGUAGE DISTRIBUTION"):
     """Print a formatted summary of language distribution."""
-    if not total_docs:
-        total_docs = sum(language_counts.values())
+    total_docs = sum(language_counts.values())
 
     print("\n" + "="*80)
-    print("LANGUAGE DISTRIBUTION SUMMARY")
+    print(f"{title}")
     print("="*80)
     print(f"Total documents: {total_docs:,}")
     print(f"Languages detected: {len(language_counts)}")
-    print(f"Total languages: {len([k for k, v in language_counts.items() if v > 0])}")
 
     # Sort by count (descending)
     sorted_languages = sorted(language_counts.items(), key=lambda x: x[1], reverse=True)
 
     print(f"\nTOP 20 LANGUAGES:")
-    print("-" * 50)
-    print(f"{'Language':<15} {'Documents':<12} {'Percentage':<12}")
-    print("-" * 50)
+    print("-" * 60)
+    print(f"{'Language':<20} {'Documents':<15} {'Percentage':<12}")
+    print("-" * 60)
 
     for lang, count in sorted_languages[:20]:
         percentage = (count / total_docs) * 100 if total_docs > 0 else 0
-        print(f"{lang:<15} {count:<12,} {percentage:>10.2f}%")
+        print(f"{lang:<20} {count:<15,} {percentage:>10.2f}%")
 
     if len(sorted_languages) > 20:
         print(f"\n... and {len(sorted_languages) - 20} more languages")
+
+    # Show summary statistics
+    if len(sorted_languages) > 1:
+        print(f"\nSUMMARY STATISTICS:")
+        print(f"- Average documents per language: {total_docs/len(sorted_languages):,.0f}")
+        print(f"- Median documents per language: {sorted_languages[len(sorted_languages)//2][1]:,.0f}")
+        print(f"- Largest language: {sorted_languages[0][0]} ({sorted_languages[0][1]:,} docs)")
 
     # Show unknown/missing languages
     unknown_count = language_counts.get('unknown', 0)
@@ -295,7 +492,7 @@ def save_results(language_counts: Dict[str, int], output_path: str):
 
         for lang, count in sorted_languages:
             percentage = (count / total_docs) * 100 if total_docs > 0 else 0
-            writer.writerow([lang, count, f"{percentage:.4f}"])
+            writer.writerow([lang, count, f"{percentage:.6f}"])
 
     logger.info(f"Results saved to {output_path}")
 
@@ -306,17 +503,20 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-    # Analyze Hugging Face dataset (full)
+    # Lightweight analysis (metadata only, fastest)
+    python analyze_dataset_languages.py --local-path /path/to/texts_pq_4 --lightweight
+
+    # Memory-constrained analysis
+    python analyze_dataset_languages.py --local-path /path/to/texts_pq_4 --memory-limit 4GB
+
+    # Sample analysis
+    python analyze_dataset_languages.py --local-path /path/to/texts_pq_4 --sample 0.01
+
+    # Hugging Face dataset analysis
     python analyze_dataset_languages.py --dataset scilons/texts_pq_4
 
-    # Analyze with 1% sampling for faster testing
-    python analyze_dataset_languages.py --dataset scilons/texts_pq_4 --sample 0.01
-
-    # Analyze local Parquet file
-    python analyze_dataset_languages.py --local-path /path/to/data.parquet
-
-    # Analyze with limits
-    python analyze_dataset_languages.py --dataset scilons/texts_pq_4 --max-rows 100000
+    # Local Parquet with language columns
+    python analyze_dataset_languages.py --local-path /path/to/data.parquet --column-based
         """
     )
 
@@ -329,7 +529,26 @@ Examples:
     group.add_argument(
         '--local-path',
         type=str,
-        help='Path to local Parquet file or directory'
+        help='Path to local dataset directory (SciLonS format with language subdirs)'
+    )
+
+    parser.add_argument(
+        '--lightweight',
+        action='store_true',
+        help='Use lightweight metadata-only analysis (fastest, for directory-based datasets)'
+    )
+
+    parser.add_argument(
+        '--memory-limit',
+        type=str,
+        default='2GB',
+        help='Memory limit (e.g., 1GB, 512MB, 2GB). Default: 2GB'
+    )
+
+    parser.add_argument(
+        '--column-based',
+        action='store_true',
+        help='Process Parquet files using language columns instead of directory structure'
     )
 
     parser.add_argument(
@@ -378,17 +597,31 @@ Examples:
                 max_rows=args.max_rows,
                 split=args.split
             )
-        else:
-            # Analyze local Parquet
-            language_counts = analyze_local_parquet(
-                parquet_path=args.local_path,
-                sample_fraction=args.sample,
-                max_rows=args.max_rows,
-                use_pandas=PANDAS_AVAILABLE
-            )
-
-        # Print summary
-        print_language_summary(language_counts)
+            print_language_summary(language_counts, f"HUGGING FACE DATASET: {args.dataset}")
+        elif args.local_path:
+            if args.column_based:
+                # Analyze local Parquet with language columns
+                memory_limit = get_memory_limit(args.memory_limit)
+                language_counts = analyze_local_parquet_columns(
+                    parquet_path=args.local_path,
+                    sample_fraction=args.sample,
+                    max_rows=args.max_rows,
+                    use_pandas=PANDAS_AVAILABLE,
+                    memory_limit=memory_limit
+                )
+                print_language_summary(language_counts, "LOCAL PARQUET ANALYSIS (COLUMN-BASED)")
+            else:
+                # Analyze local dataset with directory structure
+                memory_limit = get_memory_limit(args.memory_limit)
+                language_counts = analyze_local_parquet_directory(
+                    base_path=args.local_path,
+                    memory_limit=memory_limit,
+                    sample_fraction=args.sample,
+                    lightweight=args.lightweight,
+                    verbose=args.verbose
+                )
+                analysis_type = "LIGHTWEIGHT" if args.lightweight else "MEMORY-EFFICIENT"
+                print_language_summary(language_counts, f"LOCAL DATASET ANALYSIS ({analysis_type})")
 
         # Save results if requested
         if args.output:
