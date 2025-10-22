@@ -280,10 +280,6 @@ def analyze_local_parquet_directory(
                 processed_rows = 0
 
                 for rg_idx in range(num_row_groups):
-                    # Check if we should skip due to max rows limit
-                    if max_rows and total_documents >= max_rows:
-                        break
-
                     # Read this row group
                     try:
                         table = parquet_file.read_row_group(rg_idx)
