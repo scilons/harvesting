@@ -4,7 +4,7 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=24
-#SBATCH --mem=100G  # Adjust memory based on your needs
+#SBATCH --mem=100G
 #SBATCH --time=72:00:00
 #SBATCH --output=logs/citation_analysis.log
 #SBATCH --error=logs/citation_analysis.log
