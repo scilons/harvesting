@@ -275,31 +275,48 @@ def analyze_local_parquet_directory(
                 # Process file in batches
                 parquet_file = pq.ParquetFile(file_path)
 
-                for batch_idx in range(0, file_rows, safe_batch_size):
-                    batch_end = min(batch_idx + safe_batch_size, file_rows)
+                # Get total number of row groups
+                num_row_groups = parquet_file.num_row_groups
+                processed_rows = 0
 
-                    # Read batch
-                    table = parquet_file.read_row_groups(
-                        [i for i, rg in enumerate(parquet_file.row_groups)
-                         if rg.num_rows > batch_idx and rg.num_rows <= batch_end]
-                    )
+                for rg_idx in range(num_row_groups):
+                    # Check if we should skip due to max rows limit
+                    if max_rows and total_documents >= max_rows:
+                        break
 
-                    if table.num_rows == 0:
+                    # Read this row group
+                    try:
+                        table = parquet_file.read_row_group(rg_idx)
+                    except Exception as e:
+                        logger.debug(f"    Skipping row group {rg_idx} due to error: {e}")
                         continue
 
-                    # Apply sampling
+                    # Apply sampling to this row group
                     if sample_fraction:
                         sample_size = int(table.num_rows * sample_fraction)
                         if sample_size < table.num_rows:
                             indices = random.sample(range(table.num_rows), sample_size)
                             table = table.take(indices)
 
+                    # Apply max rows limit
+                    if max_rows and total_documents + table.num_rows > max_rows:
+                        remaining_rows = max_rows - total_documents
+                        if remaining_rows > 0:
+                            table = table.slice(0, remaining_rows)
+                        else:
+                            break
+
                     batch_count = table.num_rows
                     language_doc_count += batch_count
                     total_documents += batch_count
+                    processed_rows += batch_count
 
                     if verbose:
-                        logger.debug(f"    Batch {batch_idx//safe_batch_size + 1}: {batch_count:,} documents")
+                        logger.debug(f"    Row group {rg_idx + 1}/{num_row_groups}: {batch_count:,} documents")
+
+                    # Check if we should stop due to sample limit
+                    if sample_fraction and processed_rows >= int(file_rows * sample_fraction):
+                        break
 
                 total_files += 1
 
@@ -390,40 +407,61 @@ def analyze_local_parquet_columns(
                 logger.info("Using pyarrow to read Parquet...")
                 parquet_file_pq = pq.ParquetFile(parquet_file)
 
-                # Calculate safe batch size
-                total_rows = parquet_file_pq.metadata.num_rows
+                # Calculate safe batch size based on memory limit
+                file_rows = parquet_file_pq.metadata.num_rows
                 safe_batch_size = min(10000, max(1000, memory_limit // 1024))
 
                 total_processed = 0
-                for batch in parquet_file_pq.iter_batches(batch_size=safe_batch_size):
-                    # Convert batch to pandas for easier processing
-                    batch_df = batch.to_pandas()
 
-                    # Apply sampling
-                    if sample_fraction:
-                        batch_df = batch_df.sample(frac=sample_fraction, random_state=42)
+                # Process by row groups for better memory control
+                num_row_groups = parquet_file_pq.num_row_groups
+                for rg_idx in range(num_row_groups):
+                    # Check max rows limit
+                    if max_rows and total_processed >= max_rows:
+                        break
 
-                    # Apply max rows limit
-                    if max_rows and total_processed + len(batch_df) > max_rows:
-                        batch_df = batch_df.head(max_rows - total_processed)
+                    try:
+                        # Read this row group
+                        table = parquet_file_pq.read_row_group(rg_idx)
 
-                    # Find language column
-                    language_col = None
-                    for col in ['language', 'lang', 'language_code']:
-                        if col in batch_df.columns:
-                            language_col = col
-                            break
+                        # Apply max rows limit
+                        if max_rows and total_processed + table.num_rows > max_rows:
+                            remaining_rows = max_rows - total_processed
+                            if remaining_rows > 0:
+                                table = table.slice(0, remaining_rows)
+                            else:
+                                break
 
-                    if language_col:
-                        # Count languages
-                        languages = batch_df[language_col].fillna('unknown').astype(str).str.lower().str.strip()
-                        language_counts.update(languages.value_counts().to_dict())
-                    else:
-                        logger.warning(f"No language column found in {parquet_file}")
-                        language_counts['unknown'] += len(batch_df)
+                        # Convert to pandas for easier processing
+                        batch_df = table.to_pandas()
 
-                    total_processed += len(batch_df)
-                    logger.info(f"Processed {total_processed:,} rows from {parquet_file.name}")
+                        # Apply sampling
+                        if sample_fraction:
+                            batch_df = batch_df.sample(frac=sample_fraction, random_state=42)
+
+                        # Find language column
+                        language_col = None
+                        for col in ['language', 'lang', 'language_code']:
+                            if col in batch_df.columns:
+                                language_col = col
+                                break
+
+                        if language_col:
+                            # Count languages
+                            languages = batch_df[language_col].fillna('unknown').astype(str).str.lower().str.strip()
+                            language_counts.update(languages.value_counts().to_dict())
+                        else:
+                            logger.warning(f"No language column found in {parquet_file}")
+                            language_counts['unknown'] += len(batch_df)
+
+                        total_processed += len(batch_df)
+
+                        if total_processed % 50000 == 0:
+                            logger.info(f"Processed {total_processed:,} rows from {parquet_file.name}")
+
+                    except Exception as e:
+                        logger.debug(f"    Skipping row group {rg_idx} due to error: {e}")
+                        continue
 
                     # Check if we reached max rows
                     if max_rows and total_processed >= max_rows:
