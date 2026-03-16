@@ -460,8 +460,7 @@ class TEIContentHandler(xml.sax.ContentHandler):
         elif name == "p" or name == "figDesc" or (name == "note" and self.is_footnote):
             # end of paragraph
             if not self.in_header or self.in_abstract:
-                self.document.write(self.accumulated.getvalue()
-                                    .replace("\n", " "))
+                self.document.write(self.accumulated.getvalue().replace("\n", " "))
                 self.document.write(os.linesep)
                 if not self.has_s_element:
                     self.document.write(os.linesep)
@@ -910,7 +909,10 @@ def create_reference_map(tei_file, config=None):
 
 
 def convert_tei_file(
-    tei_file: [IO, str], config: dict | GrobidConfig, reference_map={}, langid_model=None
+    tei_file: [IO, str],
+    config: dict | GrobidConfig,
+    reference_map={},
+    langid_model=None,
 ) -> Tuple[str, dict]:
     """Extract plain text and metadata (title, doi, authors, ...) from TEI XML file object."""
     # Init handler with config
@@ -936,7 +938,7 @@ def convert_tei_file(
     return text, metadata
 
 
-def get_output_filename(input_file, output_path, language: str=None):
+def get_output_filename(input_file, output_path, language: str = None):
     if output_path is None:
         if not language:
             output_file = input_file.replace(".tei.xml", ".txt")
@@ -974,7 +976,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, li
                 if txt_content is None:
                     continue
 
-                main_language = meta['language']['lang']
+                main_language = meta["language"]["lang"]
                 if output_path is not None:
                     only_suffix_path = input_file_path.replace(
                         os.path.commonprefix([input_file_path, path_to_tei_files]), ""
@@ -1037,7 +1039,7 @@ def convert_batch_tei_files(path_to_tei_files, output_path=None, config=None, li
                                 if txt_content is None:
                                     continue
 
-                                main_language = meta['language']['lang']
+                                main_language = meta["language"]["lang"]
                                 output_file = get_output_file_zip(
                                     tei_file_in_zip,
                                     input_file,
@@ -1148,7 +1150,7 @@ if __name__ == "__main__":
                 )
                 if txt_content is not None:
                     output_file = get_output_filename(
-                        input_file, output_path, metadata['languagae']['lang']
+                        input_file, output_path, metadata["languagae"]["lang"]
                     )
                     with open(output_file, "w") as outfile:
                         outfile.write(txt_content)
@@ -1195,9 +1197,12 @@ if __name__ == "__main__":
                                 )
                                 if txt_content is None:
                                     continue
-                                main_language = metadata['language']['lang']
+                                main_language = metadata["language"]["lang"]
                                 output_file = get_output_file_zip(
-                                    tei_file_in_zip, input_file, output_path, main_language
+                                    tei_file_in_zip,
+                                    input_file,
+                                    output_path,
+                                    main_language,
                                 )
                                 zip_output.writestr(output_file, txt_content)
 

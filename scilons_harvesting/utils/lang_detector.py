@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import Callable, cast
 
 from fasttext import FastText
 
@@ -10,7 +9,8 @@ class WeightedScores:
 
     def get_best_lang(self) -> tuple[str, float]:
         """Returns the most likely language (str) and its confidence score (float) in tuple
-        Returns
+
+        Returns:
         -------
         tuple[str, float]
 
@@ -29,7 +29,8 @@ class LangDetector:
         ----------
         lines : list[str]
             Lines from a document to be identified
-        Returns
+
+        Returns:
         -------
         WeightedScores
 
@@ -43,7 +44,7 @@ class LangDetector:
             output = {
                 "lang": labels[0].replace("__label__", ""),
                 "score": min(float(scores[0]), 1.0),
-                "size": len(line)
+                "size": len(line),
             }
             if output["lang"] not in per_lang_and_results.keys():
                 per_lang_and_results[output["lang"]] = []
@@ -61,6 +62,8 @@ class LangDetector:
                         for result in per_lang_and_results[lang]
                     ]
                 )
-                / doc_size if doc_size > 0 else 0.0
+                / doc_size
+                if doc_size > 0
+                else 0.0
             )
         return WeightedScores(data=weighted_scores_for_langs)

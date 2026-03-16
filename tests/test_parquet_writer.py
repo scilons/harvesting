@@ -24,7 +24,9 @@ def test_parquet_writer():
             max_file_size=10 * 2**10,
         ) as writer:
             for i in range(n):
-                writer.write(Document(text=texts[i], language="en", language_score="1.0"))
+                writer.write(
+                    Document(text=texts[i], language="en", language_score="1.0")
+                )
 
         # load
         loaded_n = 0

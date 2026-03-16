@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-Keyword extraction from a directory of zip files containing TEI XML files.
+"""Keyword extraction from a directory of zip files containing TEI XML files.
 
 This script processes thousands of zip files in parallel, extracting keywords from:
 - TEI header/keywords/term elements
@@ -14,26 +13,24 @@ Usage:
 
 import argparse
 import logging
+import sys
 import xml.sax
 import zipfile
-from pathlib import Path
-from typing import Counter, Dict, List, Tuple, Set
-from xml.sax import make_parser
-from multiprocessing import Pool, cpu_count
-import sys
-import re
-import string
-from collections import defaultdict, Counter
+from collections import Counter
 from dataclasses import dataclass, field
+from multiprocessing import Pool, cpu_count
+from pathlib import Path
+from typing import List, Tuple
+from xml.sax import make_parser
 
 # Set up logging
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(message)s',
+    format="%(asctime)s - %(levelname)s - %(message)s",
     handlers=[
         logging.StreamHandler(sys.stdout),
-        logging.FileHandler('keyword_extraction.log')
-    ]
+        logging.FileHandler("keyword_extraction.log"),
+    ],
 )
 logger = logging.getLogger(__name__)
 
@@ -41,6 +38,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class KeywordResult:
     """Results from processing a single zip file."""
+
     zip_path: str
     document_count: int
     keywords: Counter = field(default_factory=Counter)
@@ -69,7 +67,7 @@ class TEIKeywordExtractor(xml.sax.ContentHandler):
             self.in_term = True
 
     def endElement(self, name):
-        content = ''.join(self.current_content).strip()
+        content = "".join(self.current_content).strip()
 
         if name == "keywords":
             self.in_keywords = False
@@ -88,31 +86,138 @@ class TEIKeywordExtractor(xml.sax.ContentHandler):
 
         # Clean the keyword text
         # Remove extra whitespace and convert to lowercase
-        cleaned = ' '.join(keyword_text.split()).lower()
+        cleaned = " ".join(keyword_text.split()).lower()
 
         # Remove leading/trailing punctuation but keep internal punctuation like hyphens
-        cleaned = cleaned.strip('.,;:()[]{}"\'')
+        cleaned = cleaned.strip(".,;:()[]{}\"'")
 
         if not cleaned:
             return
 
         # Filter out stop words
         stop_words = {
-            'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with',
-            'by', 'from', 'as', 'is', 'was', 'are', 'were', 'been', 'be', 'have',
-            'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could', 'should',
-            'may', 'might', 'must', 'can', 'this', 'that', 'these', 'those', 'i',
-            'you', 'he', 'she', 'it', 'we', 'they', 'me', 'him', 'her', 'us', 'them',
-            'my', 'your', 'his', 'her', 'its', 'our', 'their', 'mine', 'yours',
-            'hers', 'ours', 'theirs', 'what', 'which', 'who', 'when', 'where', 'why',
-            'how', 'all', 'any', 'both', 'each', 'few', 'many', 'most', 'other',
-            'some', 'such', 'no', 'nor', 'not', 'only', 'own', 'same', 'so',
-            'than', 'too', 'very', 'just', 'now', 'also', 'here', 'there',
-            'paper', 'article', 'study', 'research', 'analysis', 'method', 'approach',
-            'result', 'conclusion', 'introduction', 'abstract', 'data', 'figure',
-            'table', 'section', 'chapter', 'university', 'department', 'journal',
-            'conference', 'proceedings', 'international', 'national', 'american',
-            'european', 'asian', 'african', 'australian'
+            "the",
+            "and",
+            "or",
+            "but",
+            "in",
+            "on",
+            "at",
+            "to",
+            "for",
+            "of",
+            "with",
+            "by",
+            "from",
+            "as",
+            "is",
+            "was",
+            "are",
+            "were",
+            "been",
+            "be",
+            "have",
+            "has",
+            "had",
+            "do",
+            "does",
+            "did",
+            "will",
+            "would",
+            "could",
+            "should",
+            "may",
+            "might",
+            "must",
+            "can",
+            "this",
+            "that",
+            "these",
+            "those",
+            "i",
+            "you",
+            "he",
+            "she",
+            "it",
+            "we",
+            "they",
+            "me",
+            "him",
+            "her",
+            "us",
+            "them",
+            "my",
+            "your",
+            "his",
+            "her",
+            "its",
+            "our",
+            "their",
+            "mine",
+            "yours",
+            "hers",
+            "ours",
+            "theirs",
+            "what",
+            "which",
+            "who",
+            "when",
+            "where",
+            "why",
+            "how",
+            "all",
+            "any",
+            "both",
+            "each",
+            "few",
+            "many",
+            "most",
+            "other",
+            "some",
+            "such",
+            "no",
+            "nor",
+            "not",
+            "only",
+            "own",
+            "same",
+            "so",
+            "than",
+            "too",
+            "very",
+            "just",
+            "now",
+            "also",
+            "here",
+            "there",
+            "paper",
+            "article",
+            "study",
+            "research",
+            "analysis",
+            "method",
+            "approach",
+            "result",
+            "conclusion",
+            "introduction",
+            "abstract",
+            "data",
+            "figure",
+            "table",
+            "section",
+            "chapter",
+            "university",
+            "department",
+            "journal",
+            "conference",
+            "proceedings",
+            "international",
+            "national",
+            "american",
+            "european",
+            "asian",
+            "african",
+            "australian",
         }
 
         # Skip if the cleaned keyword is a stop word
@@ -128,8 +233,7 @@ class TEIKeywordExtractor(xml.sax.ContentHandler):
 
 
 def process_tei_file(tei_content: bytes) -> Tuple[int, Counter]:
-    """
-    Process a single TEI XML file and return keyword analysis.
+    """Process a single TEI XML file and return keyword analysis.
 
     Args:
         tei_content: Raw bytes content of TEI XML file
@@ -145,6 +249,7 @@ def process_tei_file(tei_content: bytes) -> Tuple[int, Counter]:
 
         # Parse the content
         import io
+
         parser.parse(io.BytesIO(tei_content))
 
         return (1, handler.keywords)
@@ -155,8 +260,7 @@ def process_tei_file(tei_content: bytes) -> Tuple[int, Counter]:
 
 
 def process_zip_file(zip_path: Path) -> KeywordResult:
-    """
-    Process a single zip file containing TEI XML files.
+    """Process a single zip file containing TEI XML files.
 
     Args:
         zip_path: Path to the zip file
@@ -171,23 +275,28 @@ def process_zip_file(zip_path: Path) -> KeywordResult:
     errors = []
 
     try:
-        with zipfile.ZipFile(zip_path, 'r') as archive:
-            tei_files = [info for info in archive.infolist()
-                        if info.filename.endswith('.tei.xml')
-                        and not info.filename.startswith('__')]
+        with zipfile.ZipFile(zip_path, "r") as archive:
+            tei_files = [
+                info
+                for info in archive.infolist()
+                if info.filename.endswith(".tei.xml")
+                and not info.filename.startswith("__")
+            ]
 
             logger.debug(f"Found {len(tei_files)} TEI files in {zip_path.name}")
 
             for file_info in tei_files:
                 try:
-                    with archive.open(file_info, 'r') as tei_file:
+                    with archive.open(file_info, "r") as tei_file:
                         content = tei_file.read()
                         doc_count, keywords = process_tei_file(content)
                         total_documents += doc_count
                         all_keywords.update(keywords)
 
                 except Exception as e:
-                    error_msg = f"Error processing {file_info.filename} in {zip_path.name}: {e}"
+                    error_msg = (
+                        f"Error processing {file_info.filename} in {zip_path.name}: {e}"
+                    )
                     logger.warning(error_msg)
                     errors.append(error_msg)
 
@@ -196,12 +305,14 @@ def process_zip_file(zip_path: Path) -> KeywordResult:
         logger.error(error_msg)
         errors.append(error_msg)
 
-    logger.info(f"Completed {zip_path.name}: {total_documents} docs, {len(all_keywords)} keywords")
+    logger.info(
+        f"Completed {zip_path.name}: {total_documents} docs, {len(all_keywords)} keywords"
+    )
     return KeywordResult(
         zip_path=str(zip_path),
         document_count=total_documents,
         keywords=all_keywords,
-        errors=errors
+        errors=errors,
     )
 
 
@@ -221,13 +332,17 @@ def process_chunk(chunk):
     return chunk_results
 
 
-def process_files_parallel(zip_files: List[Path], num_workers: int) -> List[KeywordResult]:
+def process_files_parallel(
+    zip_files: List[Path], num_workers: int
+) -> List[KeywordResult]:
     """Process zip files in parallel using multiprocessing."""
     logger.info(f"Processing {len(zip_files)} files with {num_workers} workers")
 
     # Create chunks of files for each worker
     chunk_size = max(1, len(zip_files) // num_workers)
-    file_chunks = [zip_files[i:i + chunk_size] for i in range(0, len(zip_files), chunk_size)]
+    file_chunks = [
+        zip_files[i : i + chunk_size] for i in range(0, len(zip_files), chunk_size)
+    ]
 
     logger.info(f"Created {len(file_chunks)} chunks for processing")
 
@@ -254,9 +369,9 @@ def print_summary(results: List[KeywordResult]):
     for result in results:
         all_keywords.update(result.keywords)
 
-    print("\n" + "="*80)
+    print("\n" + "=" * 80)
     print("KEYWORD EXTRACTION SUMMARY")
-    print("="*80)
+    print("=" * 80)
     print(f"Total zip files processed: {len(results)}")
     print(f"Total documents: {total_documents:,}")
     print(f"Total unique keywords: {len(all_keywords):,}")
@@ -264,28 +379,38 @@ def print_summary(results: List[KeywordResult]):
     print(f"Total errors: {total_errors}")
 
     if total_documents > 0:
-        print(f"\nKEYWORD STATISTICS:")
-        print(f"  Average keywords per document: {sum(all_keywords.values())/total_documents:.2f}")
-        print(f"  Average unique keywords per document: {len(all_keywords)/total_documents:.2f}")
+        print("\nKEYWORD STATISTICS:")
+        print(
+            f"  Average keywords per document: {sum(all_keywords.values())/total_documents:.2f}"
+        )
+        print(
+            f"  Average unique keywords per document: {len(all_keywords)/total_documents:.2f}"
+        )
 
     # Show top keywords
     if all_keywords:
-        print(f"\nTOP 50 KEYWORDS:")
+        print("\nTOP 50 KEYWORDS:")
         print("-" * 60)
         for keyword, count in all_keywords.most_common(50):
             print(f"  {keyword:<40} {count:>6}")
 
     # Show per-file details
-    print(f"\nPER-FILE RESULTS:")
+    print("\nPER-FILE RESULTS:")
     print("-" * 90)
     print(f"{'Zip File':<50} {'Docs':<8} {'Keywords':<12} {'Occurrences':<12}")
     print("-" * 90)
 
     for result in sorted(results, key=lambda x: Path(x.zip_path).name):
-        zip_name = Path(result.zip_path).name[:47] + "..." if len(Path(result.zip_path).name) > 50 else Path(result.zip_path).name
+        zip_name = (
+            Path(result.zip_path).name[:47] + "..."
+            if len(Path(result.zip_path).name) > 50
+            else Path(result.zip_path).name
+        )
         keyword_count = len(result.keywords)
         occurrence_count = sum(result.keywords.values())
-        print(f"{zip_name:<50} {result.document_count:<8} {keyword_count:<12} {occurrence_count:<12}")
+        print(
+            f"{zip_name:<50} {result.document_count:<8} {keyword_count:<12} {occurrence_count:<12}"
+        )
 
     # Show errors if any
     if total_errors > 0:
@@ -317,41 +442,35 @@ Examples:
     python extract_tei_keywords.py --input-dir /path/to/zip/files --workers 12
     python extract_tei_keywords.py --input-dir /path/to/zip/files --output keywords.csv
     python extract_tei_keywords.py --input-dir /path/to/zip/files --limit 100 --verbose
-        """
+        """,
     )
 
     parser.add_argument(
-        '--input-dir',
+        "--input-dir",
         type=Path,
         required=True,
-        help='Directory containing zip files with TEI XML content'
+        help="Directory containing zip files with TEI XML content",
     )
 
     parser.add_argument(
-        '--workers',
+        "--workers",
         type=int,
         default=min(8, cpu_count()),
-        help='Number of parallel workers (default: min(8, CPU count))'
+        help="Number of parallel workers (default: min(8, CPU count))",
     )
 
     parser.add_argument(
-        '--output',
-        type=Path,
-        help='Optional output file to save results'
+        "--output", type=Path, help="Optional output file to save results"
     )
 
     parser.add_argument(
-        '--limit',
+        "--limit",
         type=int,
         default=0,
-        help='Limit number of zip files to process (for testing, default: all)'
+        help="Limit number of zip files to process (for testing, default: all)",
     )
 
-    parser.add_argument(
-        '--verbose',
-        action='store_true',
-        help='Enable verbose logging'
-    )
+    parser.add_argument("--verbose", action="store_true", help="Enable verbose logging")
 
     args = parser.parse_args()
 
@@ -377,7 +496,7 @@ Examples:
 
     # Apply limit if specified
     if args.limit > 0:
-        zip_files = zip_files[:args.limit]
+        zip_files = zip_files[: args.limit]
         logger.info(f"Limited to first {args.limit} zip files")
 
     logger.info(f"Starting processing with {args.workers} workers")
@@ -404,7 +523,7 @@ Examples:
 
 def save_results(results: List[KeywordResult], output_path: Path):
     """Save keyword results to a CSV file."""
-    with open(output_path, 'w', encoding='utf-8') as f:
+    with open(output_path, "w", encoding="utf-8") as f:
         # Write header
         f.write("Zip File,Documents,Unique Keywords,Total Occurrences,Errors\n")
 
@@ -414,7 +533,9 @@ def save_results(results: List[KeywordResult], output_path: Path):
             unique_keywords = len(result.keywords)
             total_occurrences = sum(result.keywords.values())
             errors_count = len(result.errors)
-            f.write(f"{zip_name},{result.document_count},{unique_keywords},{total_occurrences},{errors_count}\n")
+            f.write(
+                f"{zip_name},{result.document_count},{unique_keywords},{total_occurrences},{errors_count}\n"
+            )
 
         # Add summary at the end
         total_documents = sum(r.document_count for r in results)
@@ -425,7 +546,7 @@ def save_results(results: List[KeywordResult], output_path: Path):
         for result in results:
             all_keywords.update(result.keywords)
 
-        f.write(f"\nSUMMARY\n")
+        f.write("\nSUMMARY\n")
         f.write(f"Total zip files processed: {len(results)}\n")
         f.write(f"Total documents: {total_documents}\n")
         f.write(f"Total unique keywords: {len(all_keywords)}\n")
@@ -433,17 +554,21 @@ def save_results(results: List[KeywordResult], output_path: Path):
         f.write(f"Total errors: {total_errors}\n")
 
         if total_documents > 0:
-            f.write(f"Average keywords per document: {sum(all_keywords.values())/total_documents:.2f}\n")
-            f.write(f"Average unique keywords per document: {len(all_keywords)/total_documents:.2f}\n")
+            f.write(
+                f"Average keywords per document: {sum(all_keywords.values())/total_documents:.2f}\n"
+            )
+            f.write(
+                f"Average unique keywords per document: {len(all_keywords)/total_documents:.2f}\n"
+            )
 
         # Write top keywords
         if all_keywords:
-            f.write(f"\nTOP 500 KEYWORDS\n")
+            f.write("\nTOP 500 KEYWORDS\n")
             f.write("Keyword,Count\n")
             for keyword, count in all_keywords.most_common(500):
                 # Escape commas in keywords for CSV
                 escaped_keyword = keyword.replace('"', '""')
-                if ',' in escaped_keyword:
+                if "," in escaped_keyword:
                     escaped_keyword = f'"{escaped_keyword}"'
                 f.write(f"{escaped_keyword},{count}\n")
 

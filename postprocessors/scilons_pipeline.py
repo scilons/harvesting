@@ -6,15 +6,18 @@ import dotenv
 import nltk
 from datasets import load_dataset
 from datatrove.executor import LocalPipelineExecutor, SlurmPipelineExecutor
-from datatrove.pipeline.dedup import MinhashDedupCluster, MinhashDedupFilter, MinhashDedupSignature
+from datatrove.pipeline.dedup import (
+    MinhashDedupCluster,
+    MinhashDedupFilter,
+    MinhashDedupSignature,
+)
 from datatrove.pipeline.dedup.minhash import MinhashConfig, MinhashDedupBuckets
 from datatrove.pipeline.filters import (
-    FineWebQualityFilter,
     GopherQualityFilter,
-    GopherRepetitionFilter, C4QualityFilter, LambdaFilter)
+    LambdaFilter,
+)
 from datatrove.pipeline.formatters import PIIFormatter
-from datatrove.pipeline.readers import ParquetReader, HuggingFaceDatasetReader
-from datatrove.pipeline.tokens import TokensCounter
+from datatrove.pipeline.readers import HuggingFaceDatasetReader, ParquetReader
 from datatrove.pipeline.writers import ParquetWriter
 from datatrove.utils.hashing import HashConfig
 from nltk.corpus import stopwords
@@ -22,15 +25,14 @@ from nltk.corpus import stopwords
 # datatrove fails to start slurm jobs from an interactive slurm job,
 # so hack to pretend we aren't inside an interactive slurm job by removing SLURM env vars
 for var in list(os.environ):
-    if var.startswith('SLURM_'):
+    if var.startswith("SLURM_"):
         del os.environ[var]
 
 dotenv.load_dotenv(override=True)
 
 
 def get_dataset_langs(dataset_name: str, hf_token: str) -> list:
-    """
-    Function that gets a list of all available configs (i.e. langs) in the tmp4b dataset in order to
+    """Function that gets a list of all available configs (i.e. langs) in the tmp4b dataset in order to
     then download its own stopwords for the Gopher Quality Filtering.
     """
     try:
@@ -81,18 +83,19 @@ def get_dataset_langs(dataset_name: str, hf_token: str) -> list:
 #
 #     return stopwords_list
 
+
 def get_stopwords(lang):
     return stopwords.words(lang)
 
 
 def run_pipeline(
-        hf_dataset=None,
-        input_dir=None,
-        output_dir=None,
-        hf_token=None,
-        local=True,
-        tasks=1,
-        workers=0
+    hf_dataset=None,
+    input_dir=None,
+    output_dir=None,
+    hf_token=None,
+    local=True,
+    tasks=1,
+    workers=0,
 ):
     if hf_dataset is None and input_dir is None:
         raise ValueError("Please provide a dataset or an input directory.")
@@ -100,7 +103,8 @@ def run_pipeline(
     if hf_dataset:
         if hf_token is None:
             raise ValueError(
-                "Please provide a Hugging Face API token either via --hf-token param or via env variable (HUGGINGFACEHUB_API_TOKEN) or .env file.")
+                "Please provide a Hugging Face API token either via --hf-token param or via env variable (HUGGINGFACEHUB_API_TOKEN) or .env file."
+            )
 
     # Get all configs/langs in the tmp4b datasets
     # available_langs = get_dataset_langs("malteos/tmp4b", hf_token)
@@ -114,7 +118,7 @@ def run_pipeline(
     #     if lang == 'en':
 
     OUTPUT_PATH = output_dir
-    LOGS_FOLDER = f"logs"
+    LOGS_FOLDER = "logs"
 
     # ENGLISH
     LANG = "eng_Latn"
@@ -129,14 +133,15 @@ def run_pipeline(
 
     pipeline = []
     if input_dir:
-        pipeline += [ParquetReader(
-            data_folder=f"{input_dir}",
-            glob_pattern="**/*.parquet",
-        )]
+        pipeline += [
+            ParquetReader(
+                data_folder=f"{input_dir}",
+                glob_pattern="**/*.parquet",
+            )
+        ]
     else:
         pipeline += HuggingFaceDatasetReader(
-            dataset=hf_dataset,
-            dataset_options={"token": hf_token, "name": LANG}
+            dataset=hf_dataset, dataset_options={"token": hf_token, "name": LANG}
         )
 
     pipeline += [
@@ -154,9 +159,10 @@ def run_pipeline(
         #         f"{OUTPUT_PATH}/removed/3_gopher_rep/{LANG}"
         #     )
         # ),
-        LambdaFilter(lambda sample: float(sample.metadata["language_score"]) > 0.8, exclusion_writer=ParquetWriter(
-            f"{OUTPUT_PATH}/removed/langscore/{LANG}"
-        )),
+        LambdaFilter(
+            lambda sample: float(sample.metadata["language_score"]) > 0.8,
+            exclusion_writer=ParquetWriter(f"{OUTPUT_PATH}/removed/langscore/{LANG}"),
+        ),
         GopherQualityFilter(
             # Just because this time we are hacking
             # stop_words=get_stopwords("english"),
@@ -192,7 +198,9 @@ def run_pipeline(
 
         minhash_config = MinhashConfig(
             # use_64bit_hashes=True, # Datatrove 0.2.0
-            hash_config=HashConfig(precision=64),  # better precision -> fewer false positives (collisions)
+            hash_config=HashConfig(
+                precision=64
+            ),  # better precision -> fewer false positives (collisions)
             num_buckets=workers,
             hashes_per_bucket=8,
             n_grams=5,
@@ -207,12 +215,14 @@ def run_pipeline(
             "partition": "batch",  # "RTXA6000"
             "workers": workers,
             "randomize_start_duration": 180,
-            "mem_per_cpu_gb": 10
+            "mem_per_cpu_gb": 10,
         }
 
         minhash_config = MinhashConfig(
             # use_64bit_hashes=True, # Datatrove 0.2.0
-            hash_config=HashConfig(precision=64),  # better precision -> fewer false positives (collisions)
+            hash_config=HashConfig(
+                precision=64
+            ),  # better precision -> fewer false positives (collisions)
             num_buckets=workers,
             hashes_per_bucket=8,
             n_grams=5,
@@ -237,22 +247,25 @@ def run_pipeline(
         minhash_slurm_params = {
             "time": "72:00:00",
             "job_name": f"scilons_pipeline_{LANG}",
-            "partition": "batch"  # "RTXA6000"
+            "partition": "batch",  # "RTXA6000"
         }
     else:
-        minhash_slurm_params = {
-        }
+        minhash_slurm_params = {}
 
     # this is the original data that we want to deduplicate
-    INPUT_READER = ParquetReader(f"{OUTPUT_PATH}/main_processing_output")  # this is the output from the first part
+    INPUT_READER = ParquetReader(
+        f"{OUTPUT_PATH}/main_processing_output"
+    )  # this is the output from the first part
 
     # stage 1 computes minhash signatures for each task (each task gets a set of files)
     stage1 = executor(
         pipeline=[
             INPUT_READER,
             MinhashDedupSignature(
-                output_folder=f"{MINHASH_BASE_PATH}/{LANG}/signatures", config=minhash_config
-            ), ],
+                output_folder=f"{MINHASH_BASE_PATH}/{LANG}/signatures",
+                config=minhash_config,
+            ),
+        ],
         tasks=TOTAL_TASKS,
         **minhash_slurm_params,
         workers=workers,
@@ -268,9 +281,10 @@ def run_pipeline(
                 config=MinhashConfig(
                     hash_config=HashConfig(precision=64),
                     num_buckets=workers,
-                    hashes_per_bucket=8
+                    hashes_per_bucket=8,
                 ),
-            ), ],
+            ),
+        ],
         # tasks=minhash_config.num_buckets * 50,  # the code supports parallelizing each bucket. here we run 50
         tasks=TOTAL_TASKS,
         **minhash_slurm_params,
@@ -286,7 +300,8 @@ def run_pipeline(
                 input_folder=f"{MINHASH_BASE_PATH}/{LANG}/buckets",
                 output_folder=f"{MINHASH_BASE_PATH}/{LANG}/remove_ids",
                 config=minhash_config,
-            ), ],
+            ),
+        ],
         tasks=1,  # this step runs on a single task
         **minhash_slurm_params,
         logging_dir=f"{LOGS_FOLDER}/minhash/clustering",
@@ -302,10 +317,7 @@ def run_pipeline(
             MinhashDedupFilter(input_folder=f"{MINHASH_BASE_PATH}/{LANG}/remove_ids"),
             # run the PII removal
             PIIFormatter(),
-            ParquetWriter(
-                f"{MINHASH_BASE_PATH}/{LANG}/deduped_output"
-
-            ),
+            ParquetWriter(f"{MINHASH_BASE_PATH}/{LANG}/deduped_output"),
         ],
         tasks=TOTAL_TASKS,
         **minhash_slurm_params,
@@ -318,55 +330,43 @@ def run_pipeline(
 
 
 # Classify 'unknown'?
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
     input_group = parser.add_mutually_exclusive_group(required=True)
     input_group.add_argument(
-        "--hf-dataset",
-        type=str,
-        help="Hugging Face repository dataset"
+        "--hf-dataset", type=str, help="Hugging Face repository dataset"
     )
 
-    input_group.add_argument(
-        "--input-dir",
-        type=str,
-        help="Input directory"
-    )
+    input_group.add_argument("--input-dir", type=str, help="Input directory")
 
     parser.add_argument(
-        "--slurm",
-        help="Run on a slurm cluster",
-        action="store_true",
-        default=False
+        "--slurm", help="Run on a slurm cluster", action="store_true", default=False
     )
 
     parser.add_argument(
         "--tasks",
         type=int,
         help="number of tasks (should be < than the number of files)",
-        default=1
+        default=1,
     )
 
     parser.add_argument(
         "--workers",
         type=int,
         help="Number of workers (relative to the number available CPUs)",
-        default=0
+        default=0,
     )
 
     parser.add_argument(
-        "--output-dir",
-        type=str,
-        help="Output directory",
-        required=True
+        "--output-dir", type=str, help="Output directory", required=True
     )
 
     parser.add_argument(
         "--token",
         type=str,
         help="Hugging Face API token, this can be supplied, alternatively via an environment variable via .env file.",
-        required=False
+        required=False,
     )
 
     args = parser.parse_args()
@@ -375,12 +375,13 @@ if __name__ == '__main__':
     if hf_token is None:
         if os.environ.get("HUGGINGFACEHUB_API_TOKEN") is None:
             raise ValueError(
-                "Please provide a Hugging Face API token either with the parameter --token or via env variable HUGGINGFACEHUB_API_TOKEN.")
+                "Please provide a Hugging Face API token either with the parameter --token or via env variable HUGGINGFACEHUB_API_TOKEN."
+            )
         else:
             hf_token = os.environ.get("HUGGINGFACEHUB_API_TOKEN")
 
-    nltk.download('punkt_tab')
-    nltk.download('stopwords')
+    nltk.download("punkt_tab")
+    nltk.download("stopwords")
 
     run_pipeline(
         hf_dataset=args.hf_dataset,
@@ -389,5 +390,5 @@ if __name__ == '__main__':
         hf_token=hf_token,
         local=not args.slurm,
         tasks=args.tasks,
-        workers=args.workers
+        workers=args.workers,
     )

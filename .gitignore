@@ -72,3 +72,8 @@ Thumbs.db
 /.git
 data/
 myconfig.yml
+.vscode/
+.ruff_cache/
+statistics/token_stats_visualizations/
+resources/token_stats/
+pyrightconfig.json

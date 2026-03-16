@@ -1,20 +1,16 @@
-"""
-Generate HF dataset card to enable integration into HF dataset framework
-"""
+"""Generate HF dataset card to enable integration into HF dataset framework."""
 
 import argparse
-from collections import defaultdict
 import logging
-from pathlib import Path
 import re
-from typing import Literal, Tuple
+from collections import defaultdict
+from pathlib import Path
+from string import Template
+from typing import Tuple
 
 import pandas as pd
-from string import Template
-
-import pyarrow.parquet as pq
 import pyarrow as pa
-
+import pyarrow.parquet as pq
 from huggingface_hub.repocard import RepoCard
 
 logger = logging.getLogger(__name__)
@@ -80,7 +76,7 @@ def scilons_get_config_name_split_path_from_file_path(
     config_name = input_file_path.parent.name
     dump = input_file_path.parent.parent.name
 
-    split_path = f"data/*.parquet"
+    split_path = "data/*.parquet"
     split_name = dump.replace(
         "-", "_"
     )  # some symbols like dashes '-' are not allowed in split names
@@ -240,7 +236,7 @@ if __name__ == "__main__":
         data_configs = []
     else:
         # extending existing dataset info
-        logger.info(f"Extending dataset info: ")
+        logger.info("Extending dataset info: ")
 
         dataset_infos = card.data["dataset_info"] if "dataset_info" in card.data else []
         data_configs = card.data["configs"] if "configs" in card.data else []

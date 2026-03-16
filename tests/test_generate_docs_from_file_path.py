@@ -21,7 +21,6 @@ def test_generate_docs_from_file_path():
         bibliographical_section=False,
         formula="semantics",
         fasttext_langid_model=os.path.join(DATA_PATH, "models", "lid201-model.ftz"),
-
     )
     args = file_idx, files_count, zip_file_path, config
 

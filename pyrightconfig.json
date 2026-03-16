@@ -1,8 +1,0 @@
-{
-    "exclude": [
-        "**/data/**"
-    ],
-    "extraPaths": [
-        "/netscratch/mostendorff/experiments/lm-datasets/src",
-    ]
-}
